@@ -309,7 +309,13 @@ export interface ClientResponse {
   /** IANA time zone; never changes */
   timeZone: string;
   /** Lifecycle status */
-  status: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+  status:
+    | 'DRAFT'
+    | 'WAITING_FOR_CONFIRMATION'
+    | 'ACTIVE'
+    | 'CONFIRMATION_EXPIRED'
+    | 'SUSPENDED'
+    | 'CLOSED';
   /** Version to send back as expectedVersion when editing */
   version: number;
   /** When the client was registered */
@@ -599,6 +605,17 @@ export interface RentalForSigningRequest {
   discountPercent?: number;
 }
 
+/** The action to perform through an emailed link; the action must match what the link was issued for */
+export interface LinkActionRequest {
+  action: string;
+}
+
+/** Sets the password of the account the link was sent to */
+export type SetPasswordActionRequest = LinkActionRequest & {
+  newPassword?: string;
+  confirmPassword?: string;
+};
+
 /** Request body for registering a rental point */
 export interface PointRequest {
   /** URL-friendly identifier, immutable after registration */
@@ -648,6 +665,14 @@ export interface PlatformManagerResponse {
   deactivatedBy?: AccountRefResponse;
 }
 
+/** The business administrator account */
+export interface Account {
+  /** Display name of the account */
+  displayName: string;
+  /** User name the person signs in with, unique within the business */
+  username: string;
+}
+
 /** Request body for registering a client */
 export interface ClientRequest {
   /** URL-friendly identifier, unique across the installation, immutable after registration; when omitted a free one is derived from the display name (see GET /api/platform/clients/slug-suggestion) */
@@ -658,8 +683,8 @@ export interface ClientRequest {
   legalName: string;
   /** Registration (tax) number */
   registrationNumber?: string;
-  /** Contact email */
-  contactEmail?: string;
+  /** Contact email of the business; the account created with the client receives the password link and the sign-in addresses here */
+  contactEmail: string;
   /** Contact phone */
   contactPhone?: string;
   /** Identifier of an existing geo location; its country is the business country */
@@ -668,6 +693,14 @@ export interface ClientRequest {
   currency: string;
   /** Standard IANA time zone of the client; never changes */
   timeZone: string;
+  /** The business administrator account created together with the client; its owner sets the password through a link the platform manager sends later */
+  account: Account;
+}
+
+/** Result of sending the password link of a business */
+export interface PasswordLinkSentResponse {
+  /** When the sent link stops working */
+  expiresAt: string;
 }
 
 /** Request body for registering a damage report */
@@ -1021,8 +1054,14 @@ export interface PointStatusChangeRequest {
 
 /** Request body for changing the lifecycle status of a client */
 export interface ClientStatusRequest {
-  /** Target status: ACTIVE (activate a draft or resume a suspended client), SUSPENDED (from active), CLOSED (from active or suspended, final) */
-  status: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+  /** Target status: ACTIVE (resume a suspended client), SUSPENDED (from active), CLOSED (from any status except closed, final). A client moves out of DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED only through the password link; ACTIVE is refused from them and the two confirmation statuses are never accepted as a target */
+  status:
+    | 'DRAFT'
+    | 'WAITING_FOR_CONFIRMATION'
+    | 'ACTIVE'
+    | 'CONFIRMATION_EXPIRED'
+    | 'SUSPENDED'
+    | 'CLOSED';
   /** Why the status changes; required for SUSPENDED and CLOSED */
   reason?: string;
   /** Version of the client the change is based on; an outdated version is refused with 409 */
@@ -1229,7 +1268,13 @@ export interface ClientSummaryResponse {
   /** ISO 4217 currency */
   currency: string;
   /** Lifecycle status */
-  status: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+  status:
+    | 'DRAFT'
+    | 'WAITING_FOR_CONFIRMATION'
+    | 'ACTIVE'
+    | 'CONFIRMATION_EXPIRED'
+    | 'SUSPENDED'
+    | 'CLOSED';
   /** When the client was registered */
   createdAt: string;
 }
@@ -1252,6 +1297,30 @@ export interface ClientPointResponse {
   timeZone?: string;
   /** Lifecycle status */
   status: 'INACTIVE' | 'ACTIVE' | 'PERMANENTLY_CLOSED';
+}
+
+/** Delivery record of one message sent to a person of a business; it never carries the message content */
+export interface NotificationResponse {
+  /** Identifier of the message */
+  id: string;
+  /** Kind of the message */
+  kind: 'BUSINESS_REGISTERED' | 'PASSWORD_SETUP_LINK';
+  /** Channel the message goes through */
+  channel: 'EMAIL';
+  /** User the message is for */
+  recipientUserId: string;
+  /** Address the message is sent to; null when the recipient could not be resolved */
+  recipientAddress?: string;
+  /** Delivery outcome: PENDING, SENT or FAILED */
+  status: 'PENDING' | 'SENT' | 'FAILED';
+  /** Number of delivery attempts made */
+  attempts: number;
+  /** When the message was queued */
+  createdAt: string;
+  /** When the message was sent; null until then */
+  sentAt?: string;
+  /** Short reason of the last failed attempt */
+  lastFailureReason?: string;
 }
 
 /** Query parameters narrowing the history of a client; every parameter is optional */

@@ -4,6 +4,8 @@ import type { ClientStatus } from '@bikerental/shared';
 
 export const CLIENT_STATUS_LABELS: Record<ClientStatus, string> = {
   DRAFT: Labels.ClientStatusDraft,
+  WAITING_FOR_CONFIRMATION: Labels.ClientStatusWaitingForConfirmation,
+  CONFIRMATION_EXPIRED: Labels.ClientStatusConfirmationExpired,
   ACTIVE: Labels.ClientStatusActive,
   SUSPENDED: Labels.ClientStatusSuspended,
   CLOSED: Labels.ClientStatusClosed,
@@ -11,6 +13,8 @@ export const CLIENT_STATUS_LABELS: Record<ClientStatus, string> = {
 
 const STATUS_CLASSES: Record<ClientStatus, string> = {
   DRAFT: 'bg-slate-100 text-slate-700',
+  WAITING_FOR_CONFIRMATION: 'bg-sky-100 text-sky-800',
+  CONFIRMATION_EXPIRED: 'bg-orange-100 text-orange-800',
   ACTIVE: 'bg-green-100 text-green-800',
   SUSPENDED: 'bg-amber-100 text-amber-800',
   CLOSED: 'bg-red-100 text-red-800',

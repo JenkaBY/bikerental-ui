@@ -126,6 +126,9 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.AGREEMENT_SIGNING_INVALID_SIGNATURE_IMAGE]: $localize`The signature image is invalid. Please sign again.`,
   [ErrorCode.AGREEMENT_PLACEHOLDER_UNRESOLVED]: agreementPlaceholderUnresolvedMessage,
 
+  // Emailed links
+  [ErrorCode.USERS_LINK_UNUSABLE]: $localize`This link is not valid. Ask for a new one.`,
+
   // Damage reports (maintenance)
   [ErrorCode.MAINTENANCE_EQUIPMENT_NOT_IN_RENTAL]: maintenanceEquipmentNotInRentalMessage,
   [ErrorCode.MAINTENANCE_DAMAGE_REPORT_POINTS_MIXED]: maintenanceDamageReportPointsMixedMessage,
@@ -134,6 +137,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   // Derived from Bean Validation annotations as validation.<snake_case_annotation_name>
   // resolveFieldErrorMessage() uses these before falling back to field.message
 
+  'validation.password_confirmed': $localize`Passwords do not match`,
   'validation.reason_required_for_status': $localize`Give a reason for this status change.`,
   'validation.not_null': $localize`This field is required.`,
   'validation.not_blank': $localize`This field is required.`,

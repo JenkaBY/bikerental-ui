@@ -4,6 +4,7 @@ import type {
   ClientStatusRequest,
   ClientSummaryResponse,
   ClientUpdateRequest,
+  PasswordLinkSentResponse,
 } from '@api-models';
 import type {
   Client,
@@ -11,6 +12,7 @@ import type {
   ClientRegistrationWrite,
   ClientStatusWrite,
   ClientSummary,
+  PasswordLinkSent,
 } from '../models/client.model';
 
 export class ClientMapper {
@@ -42,8 +44,13 @@ export class ClientMapper {
   static toRequest(w: ClientRegistrationWrite): ClientRequest {
     return {
       ...ClientMapper.details(w),
+      contactEmail: w.contactEmail.trim(),
       currency: w.currency.trim().toUpperCase(),
       timeZone: w.timeZone,
+      account: {
+        displayName: w.account.displayName.trim(),
+        username: w.account.username.trim(),
+      },
     };
   }
 
@@ -53,6 +60,10 @@ export class ClientMapper {
 
   static toStatusRequest(w: ClientStatusWrite, expectedVersion: number): ClientStatusRequest {
     return { status: w.status, reason: w.reason.trim() || undefined, expectedVersion };
+  }
+
+  static fromPasswordLinkResponse(r: PasswordLinkSentResponse): PasswordLinkSent {
+    return { expiresAt: new Date(r.expiresAt) };
   }
 
   private static details(w: ClientDetailsWrite): Omit<ClientUpdateRequest, 'expectedVersion'> {

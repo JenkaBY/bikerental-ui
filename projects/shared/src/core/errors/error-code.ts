@@ -128,6 +128,9 @@ export const ErrorCode = {
   CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY: 'tenants.client.business_location_outside_country',
   CLIENT_STATUS_TRANSITION_FORBIDDEN: 'tenants.client.status_transition_forbidden',
   CLIENT_CLOSED_NOT_EDITABLE: 'tenants.client.closed_not_editable',
+
+  // users.* — emailed links
+  USERS_LINK_UNUSABLE: 'users.link.unusable',
 } as const;
 
 export type ErrorCodeValue = (typeof ErrorCode)[keyof typeof ErrorCode];
@@ -208,6 +211,7 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY,
   ErrorCode.CLIENT_STATUS_TRANSITION_FORBIDDEN,
   ErrorCode.CLIENT_CLOSED_NOT_EDITABLE,
+  ErrorCode.USERS_LINK_UNUSABLE,
   ErrorCode.POINT_STATUS_TRANSITION_FORBIDDEN,
   ErrorCode.POINT_LOCATION_CURRENCY_MISMATCH,
   ErrorCode.TENANTS_CLIENT_NOT_ESTABLISHED,

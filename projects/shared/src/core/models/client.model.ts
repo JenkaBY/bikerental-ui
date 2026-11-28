@@ -1,8 +1,31 @@
-export type ClientStatus = 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+export type ClientStatus =
+  | 'DRAFT'
+  | 'WAITING_FOR_CONFIRMATION'
+  | 'ACTIVE'
+  | 'CONFIRMATION_EXPIRED'
+  | 'SUSPENDED'
+  | 'CLOSED';
 
-export const CLIENT_STATUSES: readonly ClientStatus[] = ['DRAFT', 'ACTIVE', 'SUSPENDED', 'CLOSED'];
+export const CLIENT_STATUSES: readonly ClientStatus[] = [
+  'DRAFT',
+  'WAITING_FOR_CONFIRMATION',
+  'ACTIVE',
+  'CONFIRMATION_EXPIRED',
+  'SUSPENDED',
+  'CLOSED',
+];
 
-export type ClientStatusTarget = Exclude<ClientStatus, 'DRAFT'>;
+export type ClientStatusTarget = 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+
+const PASSWORD_LINK_STATUSES: ReadonlySet<ClientStatus> = new Set<ClientStatus>([
+  'DRAFT',
+  'WAITING_FOR_CONFIRMATION',
+  'CONFIRMATION_EXPIRED',
+]);
+
+export function canSendPasswordLink(status: ClientStatus): boolean {
+  return PASSWORD_LINK_STATUSES.has(status);
+}
 
 export interface ClientStatusTransition {
   readonly target: ClientStatusTarget;
@@ -10,7 +33,9 @@ export interface ClientStatusTransition {
 }
 
 const CLIENT_TRANSITIONS: Readonly<Record<ClientStatus, readonly ClientStatusTarget[]>> = {
-  DRAFT: ['ACTIVE', 'CLOSED'],
+  DRAFT: ['CLOSED'],
+  WAITING_FOR_CONFIRMATION: ['CLOSED'],
+  CONFIRMATION_EXPIRED: ['CLOSED'],
   ACTIVE: ['SUSPENDED', 'CLOSED'],
   SUSPENDED: ['ACTIVE', 'CLOSED'],
   CLOSED: [],
@@ -57,9 +82,19 @@ export interface ClientDetailsWrite {
   businessGeoLocationId: number;
 }
 
+export interface ClientAccountWrite {
+  displayName: string;
+  username: string;
+}
+
 export interface ClientRegistrationWrite extends ClientDetailsWrite {
   currency: string;
   timeZone: string;
+  account: ClientAccountWrite;
+}
+
+export interface PasswordLinkSent {
+  readonly expiresAt: Date;
 }
 
 export interface ClientListQuery {

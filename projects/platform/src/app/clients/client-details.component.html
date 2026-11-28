@@ -8,6 +8,12 @@
         <mat-icon>storefront</mat-icon>
         <span>{{ Labels.ClientPointsOpen }}</span>
       </a>
+      @if (canSendPasswordLink(c.status)) {
+        <button mat-stroked-button [disabled]="store.saving()" (click)="sendPasswordLink(c)">
+          <mat-icon>forward_to_inbox</mat-icon>
+          <span>{{ Labels.ClientSendPasswordLink }}</span>
+        </button>
+      }
       <app-client-status-actions
         [status]="c.status"
         [disabled]="store.saving()"
@@ -69,4 +75,5 @@
     </mat-card-content>
   </mat-card>
   <app-client-change-history [slug]="c.slug" [version]="c.version" />
+  <app-client-notifications [slug]="c.slug" [version]="notificationsVersion()" />
 }

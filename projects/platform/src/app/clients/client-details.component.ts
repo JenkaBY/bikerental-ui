@@ -6,11 +6,12 @@ import {
   effect,
   inject,
   input,
+  LOCALE_ID,
   signal,
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -19,10 +20,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ApiErrorParser,
+  canSendPasswordLink,
   ClientRegistryStore,
   ErrorMessageResolver,
   GeoLocationLookupStore,
   Labels,
+  NotificationService,
   PageHeaderComponent,
   suppressErrorNotification,
 } from '@bikerental/shared';
@@ -30,6 +33,7 @@ import type { Client, ClientStatusTransition } from '@bikerental/shared';
 import { ClientStatusBadgeComponent } from './client-status-badge.component';
 import { ClientFormDialogComponent } from './client-form-dialog.component';
 import { ClientChangeHistoryComponent } from './client-change-history.component';
+import { ClientNotificationsComponent } from './client-notifications.component';
 import type { ClientFormDialogData } from './client-form-dialog.component';
 import { ClientStatusActionsComponent } from './client-status-actions.component';
 import { ClientStatusDialogComponent } from './client-status-dialog.component';
@@ -48,6 +52,7 @@ import type { ClientStatusDialogData } from './client-status-dialog.component';
     RouterLink,
     ClientStatusBadgeComponent,
     ClientChangeHistoryComponent,
+    ClientNotificationsComponent,
     ClientStatusActionsComponent,
   ],
   templateUrl: './client-details.component.html',
@@ -59,6 +64,8 @@ export class ClientDetailsComponent {
   protected readonly store = inject(ClientRegistryStore);
   protected readonly lookup = inject(GeoLocationLookupStore);
   protected readonly error = signal<string | null>(null);
+  protected readonly canSendPasswordLink = canSendPasswordLink;
+  protected readonly notificationsVersion = signal(0);
   protected readonly client = computed(() => {
     const client = this.store.client();
     return client?.slug === this.slug() ? client : null;
@@ -68,6 +75,8 @@ export class ClientDetailsComponent {
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly notifications = inject(NotificationService);
+  private readonly locale = inject(LOCALE_ID);
 
   constructor() {
     effect(() => {
@@ -96,6 +105,17 @@ export class ClientDetailsComponent {
       ClientStatusDialogComponent,
       { data: { client, transition }, width: '32rem' },
     );
+  }
+
+  protected sendPasswordLink(client: Client): void {
+    this.store
+      .sendPasswordLink(client)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((sent) => {
+        const until = formatDate(sent.expiresAt, 'dd MMM yyyy HH:mm', this.locale);
+        this.notifications.success(Labels.ClientPasswordLinkSent(until));
+        this.notificationsVersion.update((v) => v + 1);
+      });
   }
 
   private load(slug: string): void {

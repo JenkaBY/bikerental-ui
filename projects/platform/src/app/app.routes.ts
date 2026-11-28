@@ -12,6 +12,16 @@ export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
   {
+    path: 'password',
+    loadComponent: () =>
+      import('./link/password-link.component').then((m) => m.PasswordLinkComponent),
+  },
+  {
+    path: 'link-invalid',
+    loadComponent: () =>
+      import('./link/link-invalid.component').then((m) => m.LinkInvalidComponent),
+  },
+  {
     path: '',
     component: PlatformLayoutComponent,
     canActivate: [authGuard, mustChangePasswordGuard, platformManagerGuard],

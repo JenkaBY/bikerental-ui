@@ -7778,6 +7778,150 @@
         <source>Customer not found</source>
         <target>Клиент не найден</target>
       </trans-unit>
+      <trans-unit id="5335254259057369857" datatype="html">
+        <source>This link is not valid. Ask for a new one.</source>
+        <target>Эта ссылка недействительна. Запросите новую.</target>
+      </trans-unit>
+      <trans-unit id="1301012389976849352" datatype="html">
+        <source>Waiting for confirmation</source>
+        <target>Ожидает подтверждения</target>
+      </trans-unit>
+      <trans-unit id="7509754253312470838" datatype="html">
+        <source>Confirmation expired</source>
+        <target>Срок подтверждения истёк</target>
+      </trans-unit>
+      <trans-unit id="5720143784467480174" datatype="html">
+        <source>Send password link</source>
+        <target>Отправить ссылку для пароля</target>
+      </trans-unit>
+      <trans-unit id="336926288833083814" datatype="html">
+        <source>Password link sent. It is valid until <x id="until" equiv-text="until"/>.</source>
+        <target>Ссылка для пароля отправлена. Она действует до <x id="until" equiv-text="until"/>.</target>
+      </trans-unit>
+      <trans-unit id="3635588318511354998" datatype="html">
+        <source>The administrator account receives the password link here</source>
+        <target>На этот адрес учётная запись администратора получит ссылку для пароля</target>
+      </trans-unit>
+      <trans-unit id="8277036044354944149" datatype="html">
+        <source>Administrator account</source>
+        <target>Учётная запись администратора</target>
+      </trans-unit>
+      <trans-unit id="1629513022003965591" datatype="html">
+        <source>The administrator sets a password through a link you send after registration</source>
+        <target>Администратор задаст пароль по ссылке, которую вы отправите после регистрации</target>
+      </trans-unit>
+      <trans-unit id="5877832705040596037" datatype="html">
+        <source>Administrator name</source>
+        <target>Имя администратора</target>
+      </trans-unit>
+      <trans-unit id="1273174512394432958" datatype="html">
+        <source>Administrator username</source>
+        <target>Логин администратора</target>
+      </trans-unit>
+      <trans-unit id="5822501160330784977" datatype="html">
+        <source>Email history</source>
+        <target>История писем</target>
+      </trans-unit>
+      <trans-unit id="6210843973317950253" datatype="html">
+        <source>No emails have been sent to this client yet</source>
+        <target>Этому клиенту ещё не отправляли писем</target>
+      </trans-unit>
+      <trans-unit id="720944666080849989" datatype="html">
+        <source>The email history could not be loaded.</source>
+        <target>Не удалось загрузить историю писем.</target>
+      </trans-unit>
+      <trans-unit id="6599752784987327249" datatype="html">
+        <source>Kind</source>
+        <target>Вид</target>
+      </trans-unit>
+      <trans-unit id="8443568478896860043" datatype="html">
+        <source>Recipient</source>
+        <target>Получатель</target>
+      </trans-unit>
+      <trans-unit id="4467730511941715714" datatype="html">
+        <source>Attempts</source>
+        <target>Попытки</target>
+      </trans-unit>
+      <trans-unit id="7481183920179363714" datatype="html">
+        <source>Sent</source>
+        <target>Отправлено</target>
+      </trans-unit>
+      <trans-unit id="8340657157626814438" datatype="html">
+        <source>Failure reason</source>
+        <target>Причина ошибки</target>
+      </trans-unit>
+      <trans-unit id="8613568305607450701" datatype="html">
+        <source>Business registered</source>
+        <target>Бизнес зарегистрирован</target>
+      </trans-unit>
+      <trans-unit id="4925824706395815207" datatype="html">
+        <source>Password setup link</source>
+        <target>Ссылка для установки пароля</target>
+      </trans-unit>
+      <trans-unit id="4416413576346763682" datatype="html">
+        <source>Pending</source>
+        <target>В очереди</target>
+      </trans-unit>
+      <trans-unit id="3537129702016731979" datatype="html">
+        <source>Delivered</source>
+        <target>Доставлено</target>
+      </trans-unit>
+      <trans-unit id="7256395947475975935" datatype="html">
+        <source>Failed</source>
+        <target>Ошибка</target>
+      </trans-unit>
+      <trans-unit id="9209117027036326781" datatype="html">
+        <source>Mail server unreachable</source>
+        <target>Почтовый сервер недоступен</target>
+      </trans-unit>
+      <trans-unit id="1150148324162373631" datatype="html">
+        <source>Mail server timed out</source>
+        <target>Почтовый сервер не ответил вовремя</target>
+      </trans-unit>
+      <trans-unit id="6198035296109170927" datatype="html">
+        <source>Mail server rejected the credentials</source>
+        <target>Почтовый сервер отклонил учётные данные</target>
+      </trans-unit>
+      <trans-unit id="2871824228535767024" datatype="html">
+        <source>The email could not be sent</source>
+        <target>Не удалось отправить письмо</target>
+      </trans-unit>
+      <trans-unit id="3772840333487883582" datatype="html">
+        <source>Recipient could not be found</source>
+        <target>Получатель не найден</target>
+      </trans-unit>
+      <trans-unit id="3010025889568367101" datatype="html">
+        <source>Unknown delivery error</source>
+        <target>Неизвестная ошибка доставки</target>
+      </trans-unit>
+      <trans-unit id="2709268365629866749" datatype="html">
+        <source>Set your password</source>
+        <target>Задайте пароль</target>
+      </trans-unit>
+      <trans-unit id="3422117981229933048" datatype="html">
+        <source>Choose the password for your administrator account</source>
+        <target>Выберите пароль для учётной записи администратора</target>
+      </trans-unit>
+      <trans-unit id="6908429302189588668" datatype="html">
+        <source>Set password</source>
+        <target>Задать пароль</target>
+      </trans-unit>
+      <trans-unit id="1754766671402446334" datatype="html">
+        <source>Password set</source>
+        <target>Пароль задан</target>
+      </trans-unit>
+      <trans-unit id="518864026657046102" datatype="html">
+        <source>You can now sign in at your business&apos;s admin address from the email.</source>
+        <target>Теперь вы можете войти по адресу администрирования вашего бизнеса из письма.</target>
+      </trans-unit>
+      <trans-unit id="710306412391339764" datatype="html">
+        <source>Link is not valid</source>
+        <target>Ссылка недействительна</target>
+      </trans-unit>
+      <trans-unit id="8107264462988565893" datatype="html">
+        <source>This link cannot be used. Ask the person who sent it for a new one.</source>
+        <target>Этой ссылкой нельзя воспользоваться. Попросите отправителя прислать новую.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
