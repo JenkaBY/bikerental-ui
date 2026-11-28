@@ -7762,6 +7762,22 @@
         <source>Use up to 50 lowercase letters, numbers, hyphens or underscores</source>
         <target>Не более 50 строчных латинских букв, цифр, дефисов или подчёркиваний</target>
       </trans-unit>
+      <trans-unit id="5485481529564831623" datatype="html">
+        <source>An item with this serial number already exists.</source>
+        <target>Оборудование с таким серийным номером уже существует.</target>
+      </trans-unit>
+      <trans-unit id="7021737054500223202" datatype="html">
+        <source>The selected equipment type no longer exists. Choose another type.</source>
+        <target>Выбранный тип оборудования больше не существует. Выберите другой тип.</target>
+      </trans-unit>
+      <trans-unit id="7341857771499997147" datatype="html">
+        <source>This operation could not be completed. Please try again.</source>
+        <target>Не удалось выполнить операцию. Попробуйте ещё раз.</target>
+      </trans-unit>
+      <trans-unit id="2053062600684479984" datatype="html">
+        <source>Customer not found</source>
+        <target>Клиент не найден</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

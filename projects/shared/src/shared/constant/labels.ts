@@ -91,6 +91,7 @@ export class Labels {
   static readonly Comments = $localize`Comments`;
   static readonly SearchByPhone = $localize`Search customer by phone (min. 4 digits)`;
   static readonly CustomersNotFound = $localize`No customers found`;
+  static readonly CustomerNotFound = $localize`Customer not found`;
 
   static readonly RentalHistory = $localize`Rental History`;
   static readonly RentalId = $localize`Rental ID`;

@@ -61,11 +61,14 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   // Resource lifecycle
   [ErrorCode.INTERNAL_SERVER_ERROR]: $localize`A server error occurred. Please try again later.`,
   [ErrorCode.RESOURCE_NOT_FOUND]: resourceNotFoundMessage,
-  [ErrorCode.REFERENCE_NOT_FOUND]: $localize`A referenced item no longer exists. Please refresh and try again.`,
+  [ErrorCode.REFERENCE_NOT_FOUND]: referenceNotFoundMessage,
   [ErrorCode.RESOURCE_CONFLICT]: resourceConflictMessage,
   [ErrorCode.RESOURCE_OPTIMISTIC_LOCK]: $localize`This record was changed by someone else. Reload and try again.`,
   [ErrorCode.SHARED_EQUIPMENT_NOT_AVAILABLE]: sharedEquipmentNotAvailableMessage,
   [ErrorCode.SHARED_EQUIPMENT_NOT_FOUND]: sharedEquipmentNotFoundMessage,
+
+  // Equipment
+  [ErrorCode.EQUIPMENT_SERIAL_DUPLICATE]: $localize`An item with this serial number already exists.`,
 
   // Finance
   [ErrorCode.INSUFFICIENT_BALANCE]: insufficientBalanceMessage,
@@ -229,7 +232,17 @@ function resourceNotFoundMessage(params: Record<string, unknown>): string {
   return $localize`This rental was not found at your current working point.`;
 }
 
+function referenceNotFoundMessage(params: Record<string, unknown>): string {
+  if (params['resourceName'] === 'EquipmentType') {
+    return $localize`The selected equipment type no longer exists. Choose another type.`;
+  }
+  return $localize`A referenced item no longer exists. Please refresh and try again.`;
+}
+
 function resourceConflictMessage(params: Record<string, unknown>): string {
+  if (params['resourceName'] === 'Transaction') {
+    return $localize`This operation could not be completed. Please try again.`;
+  }
   const identifier = params['identifier'];
   if (typeof identifier === 'string' && identifier.length > 0) {
     return $localize`"${identifier}:identifier:" already exists.`;

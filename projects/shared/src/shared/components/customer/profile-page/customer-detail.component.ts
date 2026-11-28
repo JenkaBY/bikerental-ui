@@ -39,8 +39,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   template: `
     <div class="flex flex-col h-full -mx-4 -mt-4">
       <app-page-header [backLabel]="Labels.CustomerBackButton" (back)="goBack()">
-        @if (!layoutStore.customer()) {
+        @if (layoutStore.customer() === null && layoutStore.isLoading()) {
           <mat-progress-bar mode="indeterminate" class="flex-1" />
+        } @else if (layoutStore.customer() === null) {
+          <span class="flex-1 text-slate-500">{{ Labels.CustomerNotFound }}</span>
         } @else {
           <div class="flex items-center gap-2 flex-1 min-w-0">
             <app-user-avatar

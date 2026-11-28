@@ -106,6 +106,7 @@ export const ErrorCode = {
   // equipment.* — equipment ownership by rental point
   EQUIPMENT_POINT_REQUIRED: 'equipment.point.required',
   EQUIPMENT_POINT_NOT_ACCEPTING: 'equipment.point.not_accepting_equipment',
+  EQUIPMENT_SERIAL_DUPLICATE: 'equipment.serial.duplicate',
 
   // scope.* — operating scope (working point resolved from the session)
   SCOPE_NOT_ESTABLISHED: 'scope.not_established',
@@ -153,6 +154,7 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.SHARED_EQUIPMENT_NOT_FOUND,
   ErrorCode.MAINTENANCE_EQUIPMENT_NOT_IN_RENTAL,
   ErrorCode.EQUIPMENT_POINT_NOT_ACCEPTING,
+  ErrorCode.EQUIPMENT_SERIAL_DUPLICATE,
   ErrorCode.INSUFFICIENT_BALANCE,
   ErrorCode.OVER_BUDGET_SETTLEMENT,
   ErrorCode.INSUFFICIENT_HOLD,

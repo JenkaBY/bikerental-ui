@@ -82,6 +82,9 @@ const POINT_ERROR_CODES = new Set<string>([
           @if (form.controls.serialNumber.hasError('maxlength')) {
             <mat-error>{{ errors.serialNumberMaxLength }}</mat-error>
           }
+          @if (form.controls.serialNumber.hasError('server')) {
+            <mat-error>{{ form.controls.serialNumber.getError('server') }}</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="w-full">
@@ -233,6 +236,11 @@ export class EquipmentDialogComponent {
     if (POINT_ERROR_CODES.has(apiError.code)) {
       this.form.controls.pointSlug.setErrors({ server: message });
       this.form.controls.pointSlug.markAsTouched();
+      return;
+    }
+    if (apiError.code === ErrorCode.EQUIPMENT_SERIAL_DUPLICATE) {
+      this.form.controls.serialNumber.setErrors({ server: message });
+      this.form.controls.serialNumber.markAsTouched();
       return;
     }
     const summary = applyServerErrors(this.form, apiError);
