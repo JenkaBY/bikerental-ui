@@ -8,9 +8,11 @@ import { AuthService } from './auth.service';
 export const SKIP_AUTH_RETRY = new HttpContextToken<boolean>(() => false);
 
 const API_PATH = '/api';
+const PUBLIC_API_PATH = '/api/public/';
 
 function isApiRequest(url: string): boolean {
-  return url.startsWith(`${environment.apiUrl}${API_PATH}`) || url.startsWith(API_PATH);
+  const path = url.startsWith(environment.apiUrl) ? url.slice(environment.apiUrl.length) : url;
+  return path.startsWith(API_PATH) && !path.startsWith(PUBLIC_API_PATH);
 }
 
 export const apiAuthInterceptor: HttpInterceptorFn = (req, next) => {

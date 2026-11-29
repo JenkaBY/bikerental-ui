@@ -1,12 +1,13 @@
 import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import {
   applyServerErrors,
+  createGeoLocationGroup,
   ErrorCode,
   passwordPolicyValidator,
   resolveErrorMessage,
   SERVER_ERROR_KEY,
 } from '@bikerental/shared';
-import type { ApiError, BusinessRegistrationWrite } from '@bikerental/shared';
+import type { ApiError, BusinessRegistrationWrite, GeoLocationFormGroup } from '@bikerental/shared';
 import {
   CLIENT_CURRENCY_PATTERN,
   CLIENT_PHONE_PATTERN,
@@ -18,9 +19,8 @@ function text(validators: ValidatorFn[] = []): FormControl<string> {
 }
 
 export type RegistrationGeoGroup = FormGroup<{
-  country: FormControl<string>;
-  cityId: FormControl<number | null>;
-  timeZone: FormControl<string>;
+  location: GeoLocationFormGroup;
+  timeZone: FormControl<string | null>;
   currency: FormControl<string>;
 }>;
 
@@ -56,9 +56,8 @@ export function createClientRegistrationForm(): ClientRegistrationFormGroup {
       Validators.pattern(CLIENT_PHONE_PATTERN),
     ]),
     geo: new FormGroup({
-      country: text([Validators.required]),
-      cityId: new FormControl<number | null>(null, { validators: [Validators.required] }),
-      timeZone: text([Validators.required]),
+      location: createGeoLocationGroup(),
+      timeZone: new FormControl<string | null>(null, { validators: [Validators.required] }),
       currency: text([Validators.required, Validators.pattern(CLIENT_CURRENCY_PATTERN)]),
     }),
     account: new FormGroup({
@@ -83,7 +82,7 @@ export function toRegistrationWrite(
     contactPhone: v.contactPhone,
     businessGeoLocationId,
     currency: v.geo.currency,
-    timeZone: v.geo.timeZone,
+    timeZone: v.geo.timeZone ?? '',
     account: v.account,
   };
 }
@@ -94,12 +93,12 @@ const CODE_FIELDS: Record<string, string> = {
   [ErrorCode.CLIENT_SLUG_MALFORMED]: 'slug',
   [ErrorCode.USERNAME_DUPLICATE]: 'account.username',
   [ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER]: 'geo.currency',
-  [ErrorCode.CLIENT_LOCATION_UNKNOWN]: 'geo.cityId',
-  [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: 'geo.country',
+  [ErrorCode.CLIENT_LOCATION_UNKNOWN]: 'geo.location.city',
+  [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: 'geo.location.country',
 };
 
 const FIELD_ALIASES: Record<string, string> = {
-  businessGeoLocationId: 'geo.cityId',
+  businessGeoLocationId: 'geo.location.city',
   currency: 'geo.currency',
   timeZone: 'geo.timeZone',
 };

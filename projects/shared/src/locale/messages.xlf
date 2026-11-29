@@ -6,35 +6,35 @@
         <source>Choose your dashboard</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">91</context>
+          <context context-type="linenumber">103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2149300564474427551" datatype="html">
         <source>Administrator</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="890570656409823717" datatype="html">
         <source>Manage equipment, tariffs and customers</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">108</context>
+          <context context-type="linenumber">120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4084236739370914112" datatype="html">
         <source>Open administrator dashboard</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">109</context>
+          <context context-type="linenumber">121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1179184907489210406" datatype="html">
         <source>Operator</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">114</context>
+          <context context-type="linenumber">126</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/models/role.model.ts</context>
@@ -57,35 +57,35 @@
         <source>Operator rental flow</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">115</context>
+          <context context-type="linenumber">127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4233431256118184068" datatype="html">
         <source>Open operator dashboard</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">116</context>
+          <context context-type="linenumber">128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="962765493084218985" datatype="html">
         <source>Platform</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">121</context>
+          <context context-type="linenumber">133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5152967360018126204" datatype="html">
         <source>Manage the platform and its managers</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">122</context>
+          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3708344960904457046" datatype="html">
         <source>Open platform dashboard</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/gateway/src/app/features/home/home.component.ts</context>
-          <context context-type="linenumber">123</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="883225603593837541" datatype="html">
@@ -5999,10 +5999,6 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">748</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1167</context>
-        </context-group>
         <note priority="1" from="description">geo picker</note>
       </trans-unit>
       <trans-unit id="2314075913167237221" datatype="html">
@@ -6010,10 +6006,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">749</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1168</context>
         </context-group>
         <note priority="1" from="description">geo picker</note>
       </trans-unit>
@@ -6076,7 +6068,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1164</context>
+          <context context-type="linenumber">1166</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4526714495197091449" datatype="html">
@@ -8226,95 +8218,102 @@
           <context context-type="linenumber">1158</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6034764369092907657" datatype="html">
+        <source>Running a rental business without an account yet?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6348204559009697086" datatype="html">
+        <source>Register your business</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1162</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1541854154803906455" datatype="html">
         <source>Register your rental business</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1161</context>
+          <context context-type="linenumber">1163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="154062803087712374" datatype="html">
         <source>Create your business and its administrator account. The business is active right away.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1162</context>
+          <context context-type="linenumber">1164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4607581465689784056" datatype="html">
         <source>Business</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1163</context>
+          <context context-type="linenumber">1165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2788288123441008270" datatype="html">
         <source>Location, currency and time zone</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1165</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="8819120606340070847" datatype="html">
-        <source>Choosing the business location is coming soon. Registration opens once it is available.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1166</context>
+          <context context-type="linenumber">1167</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6371408362348413120" datatype="html">
         <source>Business address name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1169</context>
+          <context context-type="linenumber">1168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3081285628782858729" datatype="html">
         <source>Part of your admin and operator addresses. Suggested from the display name.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1170</context>
+          <context context-type="linenumber">1169</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3470963739006455555" datatype="html">
         <source>Checking availability…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1171</context>
+          <context context-type="linenumber">1170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="253724855233545644" datatype="html">
         <source>This address name is available</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1172</context>
+          <context context-type="linenumber">1171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2206102630082612228" datatype="html">
         <source>This address name is not available. Choose another one.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1173</context>
+          <context context-type="linenumber">1172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5310299314907064960" datatype="html">
         <source>This address name is not in a valid format.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1174</context>
+          <context context-type="linenumber">1173</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1854862533285987711" datatype="html">
         <source>You sign in to the admin and operator apps with this username and password.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1175</context>
+          <context context-type="linenumber">1174</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1431416938026210429" datatype="html">
         <source>Password</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1176</context>
+          <context context-type="linenumber">1175</context>
         </context-group>
         <note priority="1" from="description">sign-up field</note>
       </trans-unit>
@@ -8322,49 +8321,49 @@
         <source>8–20 characters with at least one letter and one digit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1177</context>
+          <context context-type="linenumber">1176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3825914940841359471" datatype="html">
         <source>Register business</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1178</context>
+          <context context-type="linenumber">1177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3746020225336863837" datatype="html">
         <source>Your business is registered</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1179</context>
+          <context context-type="linenumber">1178</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3697304368846694319" datatype="html">
         <source>The sign-in addresses were also sent to the contact email. Sign in to the admin app with the username and password you chose.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1180</context>
+          <context context-type="linenumber">1179</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4483643621258144062" datatype="html">
         <source>Admin address</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1181</context>
+          <context context-type="linenumber">1180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5524490811638134147" datatype="html">
         <source>Operator address</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1182</context>
+          <context context-type="linenumber">1181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2856507038230307022" datatype="html">
         <source>Go to admin sign-in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1183</context>
+          <context context-type="linenumber">1182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8433263439578205214" datatype="html">

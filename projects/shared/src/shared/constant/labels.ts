@@ -1158,14 +1158,13 @@ export class Labels {
   static readonly ClientHistoryEmptyState = $localize`No changes recorded yet.`;
   static readonly ClientHistoryLoadError = $localize`The change history could not be loaded.`;
 
+  static readonly GatewaySignUpPrompt = $localize`Running a rental business without an account yet?`;
+  static readonly GatewaySignUpLink = $localize`Register your business`;
   static readonly SignUpTitle = $localize`Register your rental business`;
   static readonly SignUpSubtitle = $localize`Create your business and its administrator account. The business is active right away.`;
   static readonly SignUpBusinessSection = $localize`Business`;
   static readonly SignUpContactSection = $localize`Contacts`;
   static readonly SignUpLocationSection = $localize`Location, currency and time zone`;
-  static readonly SignUpGeoUnavailable = $localize`Choosing the business location is coming soon. Registration opens once it is available.`;
-  static readonly SignUpCountry = $localize`:sign-up field:Country`;
-  static readonly SignUpCity = $localize`:sign-up field:City`;
   static readonly SignUpSlug = $localize`Business address name`;
   static readonly SignUpSlugHint = $localize`Part of your admin and operator addresses. Suggested from the display name.`;
   static readonly SignUpSlugChecking = $localize`Checking availability…`;

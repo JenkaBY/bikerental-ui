@@ -2,6 +2,15 @@ import { inject, Injectable } from '@angular/core';
 import { forkJoin, Observable, of, throwError } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { GeographyService, RequestOptions } from '../generated';
+import type {
+  CityRequest,
+  CityResponse,
+  CountryResponse,
+  CountryTimeZoneResponse,
+  LocationRequest,
+  LocationResponse,
+  PageCityResponse,
+} from '@api-models';
 import { GeoMapper } from '../../mappers/geo.mapper';
 import {
   GEO_CITY_PAGE_SIZE,
@@ -21,24 +30,24 @@ export class GeoLocationSaveError extends Error {
 
 @Injectable({ providedIn: 'root' })
 export class GeoService {
-  private readonly api = inject(GeographyService);
+  protected readonly api = inject(GeographyService);
 
   countries(query?: string): Observable<GeoCountry[]> {
-    return this.api
-      .searchCountries(query?.trim() || undefined)
-      .pipe(map((items) => items.map(GeoMapper.countryFromResponse)));
+    return this.searchCountriesRequest(query?.trim() || undefined).pipe(
+      map((items) => items.map(GeoMapper.countryFromResponse)),
+    );
   }
 
   cities(countryCode: string, query?: string): Observable<GeoCity[]> {
-    return this.api
-      .searchCities(countryCode, query?.trim() || undefined, 0, GEO_CITY_PAGE_SIZE)
-      .pipe(map((page) => (page.items ?? []).map(GeoMapper.cityFromResponse)));
+    return this.searchCitiesRequest(countryCode, query?.trim() || undefined).pipe(
+      map((page) => (page.items ?? []).map(GeoMapper.cityFromResponse)),
+    );
   }
 
   countryTimeZones(countryCode: string): Observable<GeoCountryTimeZone[]> {
-    return this.api
-      .listCountryTimeZones(countryCode)
-      .pipe(map((items) => items.map(GeoMapper.countryTimeZoneFromResponse)));
+    return this.countryTimeZonesRequest(countryCode).pipe(
+      map((items) => items.map(GeoMapper.countryTimeZoneFromResponse)),
+    );
   }
 
   location(id: number): Observable<GeoLocation> {
@@ -60,9 +69,8 @@ export class GeoService {
   saveLocation(write: GeoLocationWrite, options?: RequestOptions<'json'>): Observable<GeoLocation> {
     return this.resolveCity(write.countryCode, write.city, options).pipe(
       switchMap((city) =>
-        this.api.createLocation(
+        this.createLocationRequest(
           GeoMapper.toLocationRequest(write.countryCode, city.id, write.street),
-          undefined,
           options,
         ),
       ),
@@ -77,8 +85,35 @@ export class GeoService {
     options?: RequestOptions<'json'>,
   ): Observable<GeoCity> {
     if (typeof city !== 'string') return of(city);
-    return this.api
-      .createCity(countryCode, { name: city.trim() }, undefined, options)
-      .pipe(map(GeoMapper.cityFromResponse));
+    return this.createCityRequest(countryCode, { name: city.trim() }, options).pipe(
+      map(GeoMapper.cityFromResponse),
+    );
+  }
+
+  protected searchCountriesRequest(query?: string): Observable<CountryResponse[]> {
+    return this.api.searchCountries(query);
+  }
+
+  protected searchCitiesRequest(countryCode: string, query?: string): Observable<PageCityResponse> {
+    return this.api.searchCities(countryCode, query, 0, GEO_CITY_PAGE_SIZE);
+  }
+
+  protected countryTimeZonesRequest(countryCode: string): Observable<CountryTimeZoneResponse[]> {
+    return this.api.listCountryTimeZones(countryCode);
+  }
+
+  protected createCityRequest(
+    countryCode: string,
+    request: CityRequest,
+    options?: RequestOptions<'json'>,
+  ): Observable<CityResponse> {
+    return this.api.createCity(countryCode, request, undefined, options);
+  }
+
+  protected createLocationRequest(
+    request: LocationRequest,
+    options?: RequestOptions<'json'>,
+  ): Observable<LocationResponse> {
+    return this.api.createLocation(request, undefined, options);
   }
 }
