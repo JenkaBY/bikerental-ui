@@ -7942,10 +7942,6 @@
         <source>Location, currency and time zone</source>
         <target>Местоположение, валюта и часовой пояс</target>
       </trans-unit>
-      <trans-unit id="8819120606340070847" datatype="html">
-        <source>Choosing the business location is coming soon. Registration opens once it is available.</source>
-        <target>Выбор местоположения бизнеса скоро появится. Регистрация откроется, как только он станет доступен.</target>
-      </trans-unit>
       <trans-unit id="6371408362348413120" datatype="html">
         <source>Business address name</source>
         <target>Имя бизнеса в адресе</target>

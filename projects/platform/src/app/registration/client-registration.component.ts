@@ -12,16 +12,23 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { debounceTime, distinctUntilChanged, filter, of, startWith, switchMap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, of, startWith, switchMap, tap } from 'rxjs';
 import {
   ApiErrorParser,
   BusinessRegistrationStore,
   clearServerErrors,
+  applyGeoLocationErrors,
   FormErrorMessages,
+  GeoLocationSaveError,
+  GeoService,
+  isSameGeoLocation,
   Labels,
   NotificationService,
-  PUBLIC_GEO_LOOKUP,
+  PublicGeoService,
+  suppressErrorNotification,
+  toGeoLocationWrite,
 } from '@bikerental/shared';
+import type { GeoLocation } from '@bikerental/shared';
 import {
   applyRegistrationErrors,
   createClientRegistrationForm,
@@ -43,21 +50,25 @@ const INPUT_DEBOUNCE_MS = 400;
     RegistrationGeoSectionComponent,
     RegistrationSuccessComponent,
   ],
-  providers: [BusinessRegistrationStore],
+  providers: [
+    BusinessRegistrationStore,
+    PublicGeoService,
+    { provide: GeoService, useExisting: PublicGeoService },
+  ],
   templateUrl: './client-registration.component.html',
 })
 export class ClientRegistrationComponent implements OnInit {
   protected readonly store = inject(BusinessRegistrationStore);
-  private readonly geo = inject(PUBLIC_GEO_LOOKUP);
+  private readonly geo = inject(PublicGeoService);
   private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly Labels = Labels;
   protected readonly errors = FormErrorMessages;
   protected readonly form = createClientRegistrationForm();
-  protected readonly geoAvailable = this.geo.available;
 
   private readonly slugEdited = signal(false);
+  private readonly savedLocation = signal<GeoLocation | null>(null);
   private readonly status = toSignal(this.form.statusChanges.pipe(startWith(this.form.status)), {
     initialValue: this.form.status,
   });
@@ -86,7 +97,6 @@ export class ClientRegistrationComponent implements OnInit {
 
   protected readonly canSubmit = computed(
     () =>
-      this.geoAvailable &&
       this.status() === 'VALID' &&
       this.slugVerdict() === 'AVAILABLE' &&
       !this.store.checking() &&
@@ -130,15 +140,30 @@ export class ClientRegistrationComponent implements OnInit {
   protected submit(): void {
     if (!this.canSubmit()) return;
     clearServerErrors(this.form);
-    const { country, cityId } = this.form.controls.geo.getRawValue();
-    this.geo
-      .createLocation({ countryCode: country, cityId: cityId ?? 0 })
+    const write = toGeoLocationWrite(this.form.controls.geo.controls.location);
+    if (!write) return;
+    const saved = this.savedLocation();
+    const location$ =
+      saved && isSameGeoLocation(write, saved)
+        ? of(saved)
+        : this.geo
+            .saveLocation(write, { context: suppressErrorNotification() })
+            .pipe(tap((location) => this.savedLocation.set(location)));
+    location$
       .pipe(
-        switchMap((locationId) => this.store.register(toRegistrationWrite(this.form, locationId))),
+        switchMap((location) => this.store.register(toRegistrationWrite(this.form, location.id))),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
         error: (err: unknown) => {
+          if (err instanceof GeoLocationSaveError) {
+            const geoSummary = applyGeoLocationErrors(
+              this.form.controls.geo.controls.location,
+              err.cause,
+            );
+            if (geoSummary.length) this.notifications.error(geoSummary.join(' '));
+            return;
+          }
           const summary = applyRegistrationErrors(this.form, ApiErrorParser.parse(err));
           if (this.form.controls.slug.hasError('server')) this.store.clearSlugCheck();
           if (summary.length) this.notifications.error(summary.join(' '));

@@ -618,6 +618,70 @@ export type SetPasswordActionRequest = LinkActionRequest & {
   confirmPassword?: string;
 };
 
+/** Request body for creating a location */
+export interface LocationRequest {
+  /** ISO 3166-1 alpha-2 country code */
+  country: string;
+  /** Identifier of a city of the country */
+  cityId: number;
+  /** Street and building, at most 255 characters; a blank value is stored as absent */
+  street?: string;
+}
+
+/** City of a location */
+export interface LocationCityResponse {
+  /** City identifier */
+  id: number;
+  /** Name in the response language */
+  name: string;
+  /** Region name; absent for a user-entered city */
+  region?: string;
+  /** True for a city entered by a user */
+  userEntered?: boolean;
+}
+
+/** Country of a location */
+export interface LocationCountryResponse {
+  /** ISO 3166-1 alpha-2 code */
+  code: string;
+  /** Name in the response language */
+  name: string;
+}
+
+/** An immutable place: country, city and the optional street */
+export interface LocationResponse {
+  /** Location identifier */
+  id: number;
+  /** Country */
+  country: LocationCountryResponse;
+  /** City */
+  city: LocationCityResponse;
+  /** Street and building; absent when none was given */
+  street?: string;
+}
+
+/** Request body for creating a user-entered city */
+export interface CityRequest {
+  /** City name, 1 to 100 characters after trimming, with at least one letter */
+  name: string;
+}
+
+/** A city of a country */
+export interface CityResponse {
+  /** The application's city identifier; consumers store it, never the name */
+  id: number;
+  /** Display name in the response language */
+  name: string;
+  /** Region name, tells same-named cities apart; absent for a user-entered city */
+  region?: string;
+  /** The city's own time zone; absent for a user-entered city */
+  timeZone?: string;
+  /** The own time zone, otherwise the default zone of the country */
+  suggestedTimeZone?: string;
+  /** True for a city entered by a user, false for a reference city */
+  userEntered?: boolean;
+}
+
 /** The business administrator account */
 export interface Account {
   /** Display name of the account */
@@ -779,70 +843,6 @@ export interface PenaltyResponse {
   status?: 'PENDING' | 'SETTLED';
   /** Finance transaction id; null while the penalty is PENDING */
   transactionId?: string;
-}
-
-/** Request body for creating a location */
-export interface LocationRequest {
-  /** ISO 3166-1 alpha-2 country code */
-  country: string;
-  /** Identifier of a city of the country */
-  cityId: number;
-  /** Street and building, at most 255 characters; a blank value is stored as absent */
-  street?: string;
-}
-
-/** City of a location */
-export interface LocationCityResponse {
-  /** City identifier */
-  id: number;
-  /** Name in the response language */
-  name: string;
-  /** Region name; absent for a user-entered city */
-  region?: string;
-  /** True for a city entered by a user */
-  userEntered?: boolean;
-}
-
-/** Country of a location */
-export interface LocationCountryResponse {
-  /** ISO 3166-1 alpha-2 code */
-  code: string;
-  /** Name in the response language */
-  name: string;
-}
-
-/** An immutable place: country, city and the optional street */
-export interface LocationResponse {
-  /** Location identifier */
-  id: number;
-  /** Country */
-  country: LocationCountryResponse;
-  /** City */
-  city: LocationCityResponse;
-  /** Street and building; absent when none was given */
-  street?: string;
-}
-
-/** Request body for creating a user-entered city */
-export interface CityRequest {
-  /** City name, 1 to 100 characters after trimming, with at least one letter */
-  name: string;
-}
-
-/** A city of a country */
-export interface CityResponse {
-  /** The application's city identifier; consumers store it, never the name */
-  id: number;
-  /** Display name in the response language */
-  name: string;
-  /** Region name, tells same-named cities apart; absent for a user-entered city */
-  region?: string;
-  /** The city's own time zone; absent for a user-entered city */
-  timeZone?: string;
-  /** The own time zone, otherwise the default zone of the country */
-  suggestedTimeZone?: string;
-  /** True for a city entered by a user, false for a reference city */
-  userEntered?: boolean;
 }
 
 /** Request body for recording a fund withdrawal */
@@ -1267,6 +1267,46 @@ export interface PageAvailableEquipmentResponse {
   pageRequest?: PageRequest;
 }
 
+/** A country of the reference list */
+export interface CountryResponse {
+  /** ISO 3166-1 alpha-2 code */
+  code: string;
+  /** Name in the response language */
+  name: string;
+  /** Default time zone, the zone of the capital; absent for a country without zones */
+  defaultTimeZone?: string;
+}
+
+/** A time zone of a country */
+export interface CountryTimeZoneResponse {
+  /** IANA zone name */
+  name: string;
+  /** True for the default zone of the country, the zone of its capital */
+  defaultZone?: boolean;
+}
+
+/** The currencies that are legal tender in a country */
+export interface CountryCurrenciesResponse {
+  /** ISO 3166-1 alpha-2 code of the country */
+  countryCode: string;
+  /** ISO 4217 codes ordered by code */
+  currencies: Array<string>;
+}
+
+export interface PageCityResponse {
+  items?: Array<CityResponse>;
+  totalItems?: number;
+  pageRequest?: PageRequest;
+}
+
+/** The time zone of a city and where it comes from */
+export interface CityTimeZoneResponse {
+  /** IANA zone name; absent when neither the city nor its country has a zone */
+  timeZone?: string;
+  /** CITY: the own zone of the city; COUNTRY_DEFAULT: the default zone of its country; NONE: no zone is known */
+  source: 'CITY' | 'COUNTRY_DEFAULT' | 'NONE';
+}
+
 /** A free slug derived from a business name */
 export interface SlugSuggestionResponse {
   /** The suggested free slug, wrapped in a list */
@@ -1442,38 +1482,6 @@ export interface TimeZoneResponse {
   name: string;
   /** True when the zone belongs to the requested country */
   ofCountry?: boolean;
-}
-
-/** A country of the reference list */
-export interface CountryResponse {
-  /** ISO 3166-1 alpha-2 code */
-  code: string;
-  /** Name in the response language */
-  name: string;
-  /** Default time zone, the zone of the capital; absent for a country without zones */
-  defaultTimeZone?: string;
-}
-
-/** A time zone of a country */
-export interface CountryTimeZoneResponse {
-  /** IANA zone name */
-  name: string;
-  /** True for the default zone of the country, the zone of its capital */
-  defaultZone?: boolean;
-}
-
-export interface PageCityResponse {
-  items?: Array<CityResponse>;
-  totalItems?: number;
-  pageRequest?: PageRequest;
-}
-
-/** The time zone of a city and where it comes from */
-export interface CityTimeZoneResponse {
-  /** IANA zone name; absent when neither the city nor its country has a zone */
-  timeZone?: string;
-  /** CITY: the own zone of the city; COUNTRY_DEFAULT: the default zone of its country; NONE: no zone is known */
-  source: 'CITY' | 'COUNTRY_DEFAULT' | 'NONE';
 }
 
 export interface TransactionFilterParams {

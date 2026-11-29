@@ -1163,9 +1163,6 @@ export class Labels {
   static readonly SignUpBusinessSection = $localize`Business`;
   static readonly SignUpContactSection = $localize`Contacts`;
   static readonly SignUpLocationSection = $localize`Location, currency and time zone`;
-  static readonly SignUpGeoUnavailable = $localize`Choosing the business location is coming soon. Registration opens once it is available.`;
-  static readonly SignUpCountry = $localize`:sign-up field:Country`;
-  static readonly SignUpCity = $localize`:sign-up field:City`;
   static readonly SignUpSlug = $localize`Business address name`;
   static readonly SignUpSlugHint = $localize`Part of your admin and operator addresses. Suggested from the display name.`;
   static readonly SignUpSlugChecking = $localize`Checking availability…`;

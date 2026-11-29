@@ -1,126 +1,115 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   inject,
   input,
   OnInit,
-  signal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
-import { forkJoin, of, switchMap } from 'rxjs';
-import { FormErrorMessages, Labels, PUBLIC_GEO_LOOKUP } from '@bikerental/shared';
-import type { PublicGeoCity, PublicGeoCountry } from '@bikerental/shared';
+import { catchError, distinctUntilChanged, map, of, startWith, switchMap } from 'rxjs';
+import {
+  FormErrorMessages,
+  GeoLocationFieldsComponent,
+  Labels,
+  PublicGeoService,
+  syncGeoLocationEnabled,
+  TimeZoneSelectComponent,
+} from '@bikerental/shared';
 import type { RegistrationGeoGroup } from './client-registration-form';
 
 @Component({
   selector: 'app-registration-geo-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    GeoLocationFieldsComponent,
+    TimeZoneSelectComponent,
+  ],
   template: `
-    @if (!lookup.available) {
-      <div class="p-3 rounded bg-amber-50 text-amber-900 text-sm" role="status">
-        {{ Labels.SignUpGeoUnavailable }}
-      </div>
-    } @else {
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2" [formGroup]="group()">
-        <mat-form-field appearance="outline">
-          <mat-label>{{ Labels.SignUpCountry }}</mat-label>
-          <mat-select formControlName="country">
-            @for (c of countries(); track c.code) {
-              <mat-option [value]="c.code">{{ c.name }}</mat-option>
-            }
-          </mat-select>
-          @if (group().controls.country.hasError('server')) {
-            <mat-error>{{ group().controls.country.getError('server') }}</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>{{ Labels.SignUpCity }}</mat-label>
-          <mat-select formControlName="cityId">
-            @for (c of cities(); track c.id) {
-              <mat-option [value]="c.id">{{ c.name }}</mat-option>
-            }
-          </mat-select>
-          @if (group().controls.cityId.hasError('server')) {
-            <mat-error>{{ group().controls.cityId.getError('server') }}</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>{{ Labels.ClientTimeZone }}</mat-label>
-          <mat-select formControlName="timeZone">
-            @for (z of timeZones(); track z) {
-              <mat-option [value]="z">{{ z }}</mat-option>
-            }
-          </mat-select>
-          @if (group().controls.timeZone.hasError('server')) {
-            <mat-error>{{ group().controls.timeZone.getError('server') }}</mat-error>
-          }
-        </mat-form-field>
+    <div [formGroup]="group()">
+      <app-geo-location-fields
+        [group]="group().controls.location"
+        (zoneSuggested)="group().controls.timeZone.setValue($event)"
+      />
+      @if (group().controls.location.controls.country.hasError('server')) {
+        <div class="text-xs text-red-700 mb-2">
+          {{ group().controls.location.controls.country.getError('server') }}
+        </div>
+      }
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4">
+        <app-time-zone-select
+          formControlName="timeZone"
+          [countryCode]="countryCode()"
+          [hint]="Labels.ClientTimeZoneHint"
+        />
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.ClientCurrency }}</mat-label>
           <mat-select formControlName="currency">
-            @for (c of currencies(); track c) {
-              <mat-option [value]="c">{{ c }}</mat-option>
+            @for (code of currencies(); track code) {
+              <mat-option [value]="code">{{ code }}</mat-option>
+            } @empty {
+              <mat-option disabled>{{ Labels.GeoCountryFirstHint }}</mat-option>
             }
           </mat-select>
-          @if (group().controls.currency.hasError('required')) {
-            <mat-error>{{ errors.required }}</mat-error>
-          }
           @if (group().controls.currency.hasError('server')) {
             <mat-error>{{ group().controls.currency.getError('server') }}</mat-error>
+          } @else if (group().controls.currency.hasError('required')) {
+            <mat-error>{{ errors.required }}</mat-error>
           }
         </mat-form-field>
       </div>
-    }
+    </div>
   `,
 })
 export class RegistrationGeoSectionComponent implements OnInit {
   readonly group = input.required<RegistrationGeoGroup>();
 
-  protected readonly lookup = inject(PUBLIC_GEO_LOOKUP);
+  private readonly geo = inject(PublicGeoService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly cdr = inject(ChangeDetectorRef);
   protected readonly Labels = Labels;
   protected readonly errors = FormErrorMessages;
 
-  protected readonly countries = signal<PublicGeoCountry[]>([]);
-  protected readonly cities = signal<PublicGeoCity[]>([]);
-  protected readonly timeZones = signal<string[]>([]);
-  protected readonly currencies = signal<string[]>([]);
+  protected readonly countryCode = toSignal(
+    toObservable(this.group).pipe(
+      switchMap((group) => {
+        const country = group.controls.location.controls.country;
+        return country.valueChanges.pipe(startWith(country.value));
+      }),
+      map((country) => country?.code ?? null),
+      distinctUntilChanged(),
+    ),
+    { initialValue: null },
+  );
+
+  protected readonly currencies = toSignal(
+    toObservable(this.countryCode).pipe(
+      switchMap((code) =>
+        code ? this.geo.currencies(code).pipe(catchError(() => of([] as string[]))) : of([]),
+      ),
+    ),
+    { initialValue: [] as string[] },
+  );
+
+  private readonly currencies$ = toObservable(this.currencies);
 
   ngOnInit(): void {
-    if (!this.lookup.available) return;
-    const controls = this.group().controls;
-    controls.country.valueChanges
-      .pipe(
-        switchMap((code) =>
-          code
-            ? forkJoin({
-                cities: this.lookup.cities(code),
-                zones: this.lookup.timeZones(code),
-                currencies: this.lookup.currencies(code),
-              })
-            : of({ cities: [], zones: [], currencies: [] }),
-        ),
-        takeUntilDestroyed(this.destroyRef),
-      )
-      .subscribe(({ cities, zones, currencies }) => {
-        this.cities.set(cities);
-        this.timeZones.set(zones);
-        this.currencies.set(currencies);
-        controls.cityId.setValue(cities.length === 1 ? cities[0].id : null);
-        controls.timeZone.setValue(zones.length === 1 ? zones[0] : '');
-        controls.currency.setValue(currencies.length === 1 ? currencies[0] : '');
-      });
-    this.lookup
-      .countries()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((list) => {
-        this.countries.set(list);
-        if (list.length === 1) controls.country.setValue(list[0].code);
-      });
+    syncGeoLocationEnabled(this.group().controls.location);
+    this.group()
+      .events.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.cdr.markForCheck());
+    this.currencies$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((list) => {
+      const currency = this.group().controls.currency;
+      currency.setValue(
+        list.length === 1 ? list[0] : list.includes(currency.value) ? currency.value : '',
+      );
+    });
   }
 }
