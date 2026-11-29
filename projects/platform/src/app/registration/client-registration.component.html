@@ -22,27 +22,10 @@
               <mat-error>{{ form.controls.displayName.getError('server') }}</mat-error>
             }
           </mat-form-field>
-          <mat-form-field appearance="outline">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>{{ Labels.SignUpSlug }}</mat-label>
             <input matInput formControlName="slug" autocomplete="off" (input)="onSlugInput()" />
-            @if (store.checking()) {
-              <mat-hint>{{ Labels.SignUpSlugChecking }}</mat-hint>
-            } @else {
-              @switch (slugVerdict()) {
-                @case ('AVAILABLE') {
-                  <mat-hint class="text-green-700">{{ Labels.SignUpSlugAvailable }}</mat-hint>
-                }
-                @case ('UNAVAILABLE') {
-                  <mat-hint class="text-red-700">{{ Labels.SignUpSlugUnavailable }}</mat-hint>
-                }
-                @case ('MALFORMED') {
-                  <mat-hint class="text-red-700">{{ Labels.SignUpSlugMalformed }}</mat-hint>
-                }
-                @default {
-                  <mat-hint>{{ Labels.SignUpSlugHint }}</mat-hint>
-                }
-              }
-            }
+            <mat-hint [class]="slugHint().cssClass">{{ slugHint().text }}</mat-hint>
             @if (form.controls.slug.hasError('server')) {
               <mat-error>{{ form.controls.slug.getError('server') }}</mat-error>
             } @else if (form.controls.slug.hasError('required')) {
@@ -131,7 +114,7 @@
               }}</mat-error>
             }
           </mat-form-field>
-          <mat-form-field appearance="outline">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>{{ Labels.SignUpPassword }}</mat-label>
             <input
               matInput

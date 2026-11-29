@@ -92,6 +92,7 @@ const CODE_FIELDS: Record<string, string> = {
   [ErrorCode.CLIENT_SLUG_DUPLICATE]: 'slug',
   [ErrorCode.CLIENT_SLUG_RESERVED]: 'slug',
   [ErrorCode.CLIENT_SLUG_MALFORMED]: 'slug',
+  [ErrorCode.USERNAME_DUPLICATE]: 'account.username',
   [ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER]: 'geo.currency',
   [ErrorCode.CLIENT_LOCATION_UNKNOWN]: 'geo.cityId',
   [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: 'geo.country',

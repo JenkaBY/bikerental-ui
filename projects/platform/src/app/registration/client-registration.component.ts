@@ -70,6 +70,20 @@ export class ClientRegistrationComponent implements OnInit {
     return check && check.slug === this.slugValue().trim() ? check.verdict : null;
   });
 
+  protected readonly slugHint = computed(() => {
+    if (this.store.checking()) return { text: Labels.SignUpSlugChecking, cssClass: '' };
+    switch (this.slugVerdict()) {
+      case 'AVAILABLE':
+        return { text: Labels.SignUpSlugAvailable, cssClass: 'text-green-700' };
+      case 'UNAVAILABLE':
+        return { text: Labels.SignUpSlugUnavailable, cssClass: 'text-red-700' };
+      case 'MALFORMED':
+        return { text: Labels.SignUpSlugMalformed, cssClass: 'text-red-700' };
+      default:
+        return { text: Labels.SignUpSlugHint, cssClass: '' };
+    }
+  });
+
   protected readonly canSubmit = computed(
     () =>
       this.geoAvailable &&
@@ -126,6 +140,7 @@ export class ClientRegistrationComponent implements OnInit {
       .subscribe({
         error: (err: unknown) => {
           const summary = applyRegistrationErrors(this.form, ApiErrorParser.parse(err));
+          if (this.form.controls.slug.hasError('server')) this.store.clearSlugCheck();
           if (summary.length) this.notifications.error(summary.join(' '));
         },
       });
