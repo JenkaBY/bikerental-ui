@@ -8002,6 +8002,14 @@
         <source>Go to admin sign-in</source>
         <target>Перейти ко входу администратора</target>
       </trans-unit>
+      <trans-unit id="6034764369092907657" datatype="html">
+        <source>Running a rental business without an account yet?</source>
+        <target>Ведёте прокат, но ещё не зарегистрированы?</target>
+      </trans-unit>
+      <trans-unit id="6348204559009697086" datatype="html">
+        <source>Register your business</source>
+        <target>Зарегистрировать бизнес</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
