@@ -45,11 +45,13 @@ export class ClientMapper {
     return {
       ...ClientMapper.details(w),
       contactEmail: w.contactEmail.trim(),
+      contactPhone: w.contactPhone.trim(),
       currency: w.currency.trim().toUpperCase(),
       timeZone: w.timeZone,
       account: {
         displayName: w.account.displayName.trim(),
         username: w.account.username.trim(),
+        password: null,
       },
     };
   }

@@ -203,6 +203,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.SETTINGS_CURRENCY_BUSINESS_LEVEL_ONLY]: $localize`The currency symbol is set for the whole business and cannot be changed for a single rental point.`,
   [ErrorCode.CLIENT_SLUG_DUPLICATE]: clientSlugDuplicateMessage,
   [ErrorCode.CLIENT_SLUG_RESERVED]: clientSlugReservedMessage,
+  [ErrorCode.CLIENT_SLUG_MALFORMED]: $localize`The business address name is not in a valid format.`,
   [ErrorCode.CLIENT_LOCATION_UNKNOWN]: $localize`The chosen business location does not exist. Choose the location again.`,
   [ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER]: clientCurrencyNotLegalTenderMessage,
   [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: clientLocationOutsideCountryMessage,

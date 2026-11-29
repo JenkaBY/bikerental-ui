@@ -1157,4 +1157,28 @@ export class Labels {
   static readonly ClientHistoryReason = $localize`Reason`;
   static readonly ClientHistoryEmptyState = $localize`No changes recorded yet.`;
   static readonly ClientHistoryLoadError = $localize`The change history could not be loaded.`;
+
+  static readonly SignUpTitle = $localize`Register your rental business`;
+  static readonly SignUpSubtitle = $localize`Create your business and its administrator account. The business is active right away.`;
+  static readonly SignUpBusinessSection = $localize`Business`;
+  static readonly SignUpContactSection = $localize`Contacts`;
+  static readonly SignUpLocationSection = $localize`Location, currency and time zone`;
+  static readonly SignUpGeoUnavailable = $localize`Choosing the business location is coming soon. Registration opens once it is available.`;
+  static readonly SignUpCountry = $localize`:sign-up field:Country`;
+  static readonly SignUpCity = $localize`:sign-up field:City`;
+  static readonly SignUpSlug = $localize`Business address name`;
+  static readonly SignUpSlugHint = $localize`Part of your admin and operator addresses. Suggested from the display name.`;
+  static readonly SignUpSlugChecking = $localize`Checking availability…`;
+  static readonly SignUpSlugAvailable = $localize`This address name is available`;
+  static readonly SignUpSlugUnavailable = $localize`This address name is not available. Choose another one.`;
+  static readonly SignUpSlugMalformed = $localize`This address name is not in a valid format.`;
+  static readonly SignUpAccountHint = $localize`You sign in to the admin and operator apps with this username and password.`;
+  static readonly SignUpPassword = $localize`:sign-up field:Password`;
+  static readonly SignUpPasswordHint = $localize`8–20 characters with at least one letter and one digit`;
+  static readonly SignUpSubmit = $localize`Register business`;
+  static readonly SignUpSuccessTitle = $localize`Your business is registered`;
+  static readonly SignUpSuccessText = $localize`The sign-in addresses were also sent to the contact email. Sign in to the admin app with the username and password you chose.`;
+  static readonly SignUpAdminAddress = $localize`Admin address`;
+  static readonly SignUpOperatorAddress = $localize`Operator address`;
+  static readonly SignUpGoToAdmin = $localize`Go to admin sign-in`;
 }

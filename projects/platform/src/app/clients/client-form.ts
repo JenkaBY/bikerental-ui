@@ -58,7 +58,11 @@ export function createClientForm(registering: boolean): ClientFormGroup {
       Validators.email,
       Validators.maxLength(255),
     ]),
-    contactPhone: text([Validators.maxLength(20), Validators.pattern(CLIENT_PHONE_PATTERN)]),
+    contactPhone: text([
+      ...(registering ? [Validators.required] : []),
+      Validators.maxLength(20),
+      Validators.pattern(CLIENT_PHONE_PATTERN),
+    ]),
     location: createGeoLocationGroup(),
     timeZone: new FormControl<string | null>(
       { value: null, disabled: !registering },

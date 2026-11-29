@@ -21,6 +21,7 @@ import {
   errorInterceptor,
   HealthPollerService,
   provideDefaultClient,
+  provideDevPublicGeoLookup,
   provideOidcAuth,
   TIME_TRAVEL_STORE_TOKEN,
 } from '@bikerental/shared';
@@ -49,5 +50,6 @@ export const appConfig: ApplicationConfig = {
     { provide: APP_BRAND, useValue: envBrand },
     provideDefaultClient({ basePath: environment.apiUrl }),
     { provide: TIME_TRAVEL_STORE_TOKEN, useValue: null },
+    ...(environment.production ? [] : [provideDevPublicGeoLookup()]),
   ],
 };

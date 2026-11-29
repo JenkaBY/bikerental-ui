@@ -24,10 +24,13 @@ import {
   RequestOptions,
   ClientResponse,
   ClientUpdateRequest,
+  ClientRequest,
+  ClientRegistrationResponse,
   Pageable,
   PageClientSummaryResponse,
-  ClientRequest,
   ClientStatusRequest,
+  SlugSuggestionResponse,
+  SlugAvailabilityResponse,
   ClientPointResponse,
   NotificationResponse,
   ClientChangeFilterParams,
@@ -136,6 +139,51 @@ export class ClientsService {
     return this.httpClient.put(url, clientUpdateRequest, requestOptions);
   }
 
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientRegistrationResponse>;
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientRegistrationResponse>>;
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientRegistrationResponse>>;
+  /** A visitor registers a business with its own account as the administrator. The business is active at once and the administrator signs in with the password given here. The addresses of the admin and operator applications are returned and emailed. Anyone may call it; a bearer token sent with the request is ignored. A refusal creates nothing */
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/clients`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, clientRequest, requestOptions);
+  }
+
   listClients(
     pageable: Pageable,
     status?:
@@ -236,7 +284,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<ClientResponse>>;
-  /** Registers a client as a draft together with the account of its administrator (no password is set yet). The currency must be legal tender in the country of the business location; without a slug a free one is derived from the display name; the slug, the currency and the time zone never change (platform manager only) */
+  /** Registers a client as a draft together with the account of its administrator (no password is set yet; a request that carries account.password is refused). The currency must be legal tender in the country of the business location; without a slug a free one is derived from the display name; the slug, the currency and the time zone never change (platform manager only) */
   registerClient(
     clientRequest: ClientRequest,
     observe?: 'body' | 'events' | 'response',
@@ -354,6 +402,100 @@ export class ClientsService {
     };
 
     return this.httpClient.patch(url, clientStatusRequest, requestOptions);
+  }
+
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<SlugSuggestionResponse>;
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<SlugSuggestionResponse>>;
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<SlugSuggestionResponse>>;
+  /** Derives one free slug from a business name for the registration form. Anyone may call it */
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/clients/slug-suggestion`;
+
+    let params = new HttpParams();
+    if (name != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, name, 'name');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<SlugAvailabilityResponse>;
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<SlugAvailabilityResponse>>;
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<SlugAvailabilityResponse>>;
+  /** Tells whether a registration may use the slug; a slug outside the slug format is answered with MALFORMED and a slug that is taken or reserved with UNAVAILABLE. Anyone may call it */
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/clients/slug-availability`;
+
+    let params = new HttpParams();
+    if (slug != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, slug, 'slug');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
   }
 
   listClientPoints(

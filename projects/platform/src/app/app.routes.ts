@@ -10,6 +10,13 @@ import { PlatformLayoutComponent } from './layout/platform-layout.component';
 
 export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
+  {
+    path: 'client/registration',
+    loadComponent: () =>
+      import('./registration/client-registration.component').then(
+        (m) => m.ClientRegistrationComponent,
+      ),
+  },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
   {
     path: 'password',

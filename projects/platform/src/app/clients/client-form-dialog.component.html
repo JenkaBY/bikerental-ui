@@ -99,6 +99,9 @@
     <mat-form-field appearance="outline">
       <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
       <input matInput type="tel" formControlName="contactPhone" />
+      @if (form.controls.contactPhone.hasError('required')) {
+        <mat-error>{{ errors.required }}</mat-error>
+      }
       @if (form.controls.contactPhone.hasError('pattern')) {
         <mat-error>{{ errors.phonePattern }}</mat-error>
       }

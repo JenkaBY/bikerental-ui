@@ -7922,6 +7922,90 @@
         <source>This link cannot be used. Ask the person who sent it for a new one.</source>
         <target>Этой ссылкой нельзя воспользоваться. Попросите отправителя прислать новую.</target>
       </trans-unit>
+      <trans-unit id="3560548362595235073" datatype="html">
+        <source>The business address name is not in a valid format.</source>
+        <target>Имя бизнеса в адресе имеет недопустимый формат.</target>
+      </trans-unit>
+      <trans-unit id="1541854154803906455" datatype="html">
+        <source>Register your rental business</source>
+        <target>Зарегистрируйте свой прокат</target>
+      </trans-unit>
+      <trans-unit id="154062803087712374" datatype="html">
+        <source>Create your business and its administrator account. The business is active right away.</source>
+        <target>Создайте бизнес и учётную запись его администратора. Бизнес начинает работать сразу.</target>
+      </trans-unit>
+      <trans-unit id="4607581465689784056" datatype="html">
+        <source>Business</source>
+        <target>Бизнес</target>
+      </trans-unit>
+      <trans-unit id="2788288123441008270" datatype="html">
+        <source>Location, currency and time zone</source>
+        <target>Местоположение, валюта и часовой пояс</target>
+      </trans-unit>
+      <trans-unit id="8819120606340070847" datatype="html">
+        <source>Choosing the business location is coming soon. Registration opens once it is available.</source>
+        <target>Выбор местоположения бизнеса скоро появится. Регистрация откроется, как только он станет доступен.</target>
+      </trans-unit>
+      <trans-unit id="6371408362348413120" datatype="html">
+        <source>Business address name</source>
+        <target>Имя бизнеса в адресе</target>
+      </trans-unit>
+      <trans-unit id="3081285628782858729" datatype="html">
+        <source>Part of your admin and operator addresses. Suggested from the display name.</source>
+        <target>Входит в адреса приложений администратора и оператора. Предлагается по отображаемому названию.</target>
+      </trans-unit>
+      <trans-unit id="3470963739006455555" datatype="html">
+        <source>Checking availability…</source>
+        <target>Проверяем доступность…</target>
+      </trans-unit>
+      <trans-unit id="253724855233545644" datatype="html">
+        <source>This address name is available</source>
+        <target>Это имя свободно</target>
+      </trans-unit>
+      <trans-unit id="2206102630082612228" datatype="html">
+        <source>This address name is not available. Choose another one.</source>
+        <target>Это имя недоступно. Выберите другое.</target>
+      </trans-unit>
+      <trans-unit id="5310299314907064960" datatype="html">
+        <source>This address name is not in a valid format.</source>
+        <target>Это имя имеет недопустимый формат.</target>
+      </trans-unit>
+      <trans-unit id="1854862533285987711" datatype="html">
+        <source>You sign in to the admin and operator apps with this username and password.</source>
+        <target>С этим именем пользователя и паролем вы входите в приложения администратора и оператора.</target>
+      </trans-unit>
+      <trans-unit id="1431416938026210429" datatype="html">
+        <source>Password</source>
+        <target>Пароль</target>
+      </trans-unit>
+      <trans-unit id="6415331632911986216" datatype="html">
+        <source>8–20 characters with at least one letter and one digit</source>
+        <target>От 8 до 20 символов, хотя бы одна буква и одна цифра</target>
+      </trans-unit>
+      <trans-unit id="3825914940841359471" datatype="html">
+        <source>Register business</source>
+        <target>Зарегистрировать бизнес</target>
+      </trans-unit>
+      <trans-unit id="3746020225336863837" datatype="html">
+        <source>Your business is registered</source>
+        <target>Ваш бизнес зарегистрирован</target>
+      </trans-unit>
+      <trans-unit id="3697304368846694319" datatype="html">
+        <source>The sign-in addresses were also sent to the contact email. Sign in to the admin app with the username and password you chose.</source>
+        <target>Адреса для входа также отправлены на контактный email. Войдите в приложение администратора с выбранными именем пользователя и паролем.</target>
+      </trans-unit>
+      <trans-unit id="4483643621258144062" datatype="html">
+        <source>Admin address</source>
+        <target>Адрес администратора</target>
+      </trans-unit>
+      <trans-unit id="5524490811638134147" datatype="html">
+        <source>Operator address</source>
+        <target>Адрес оператора</target>
+      </trans-unit>
+      <trans-unit id="2856507038230307022" datatype="html">
+        <source>Go to admin sign-in</source>
+        <target>Перейти ко входу администратора</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

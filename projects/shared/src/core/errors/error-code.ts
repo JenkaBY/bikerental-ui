@@ -123,6 +123,7 @@ export const ErrorCode = {
   // tenants.* — client registry
   CLIENT_SLUG_DUPLICATE: 'tenants.client.slug_duplicate',
   CLIENT_SLUG_RESERVED: 'tenants.client.slug_reserved',
+  CLIENT_SLUG_MALFORMED: 'tenants.client.slug_malformed',
   CLIENT_LOCATION_UNKNOWN: 'tenants.client.location_unknown',
   CLIENT_CURRENCY_NOT_LEGAL_TENDER: 'tenants.client.currency_not_legal_tender',
   CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY: 'tenants.client.business_location_outside_country',
@@ -206,6 +207,7 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.SETTINGS_CURRENCY_BUSINESS_LEVEL_ONLY,
   ErrorCode.CLIENT_SLUG_DUPLICATE,
   ErrorCode.CLIENT_SLUG_RESERVED,
+  ErrorCode.CLIENT_SLUG_MALFORMED,
   ErrorCode.CLIENT_LOCATION_UNKNOWN,
   ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER,
   ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY,

@@ -320,8 +320,10 @@ export interface ClientResponse {
   version: number;
   /** When the client was registered */
   createdAt: string;
-  /** Identifier of the platform manager who registered the client */
+  /** User who registered the client: the platform manager, or the client's own administrator when it registered itself */
   createdBy?: string;
+  /** Identifier of the user account created together with the client to administer it */
+  administrator?: string;
   /** When the client was last changed */
   updatedAt: string;
 }
@@ -616,6 +618,52 @@ export type SetPasswordActionRequest = LinkActionRequest & {
   confirmPassword?: string;
 };
 
+/** The business administrator account */
+export interface Account {
+  /** Display name of the account */
+  displayName: string;
+  /** User name the person signs in with, unique within the business */
+  username: string;
+  /** Password chosen by the visitor (8-20 characters, at least one letter and one digit); required on the public route, refused on the platform route */
+  password: string | null;
+}
+
+/** Request body for registering a client */
+export interface ClientRequest {
+  /** URL-friendly identifier, unique across the installation, immutable after registration; when omitted a free one is derived from the display name (see GET /api/platform/clients/slug-suggestion) */
+  slug?: string | null;
+  /** Name the business is known by */
+  displayName: string;
+  /** Name of the legal entity */
+  legalName: string;
+  /** Registration (tax) number */
+  registrationNumber?: string;
+  /** Contact email of the business; the account created with the client receives the password link and the sign-in addresses here */
+  contactEmail: string;
+  /** Contact phone */
+  contactPhone: string;
+  /** Identifier of an existing geo location; its country is the business country */
+  businessGeoLocationId: number;
+  /** ISO 4217 currency of the client's books; it must be legal tender in the country of the business location and never changes */
+  currency: string;
+  /** Standard IANA time zone of the client; never changes */
+  timeZone: string;
+  /** The business administrator account created together with the client; on the platform route its owner sets the password through a link the platform manager sends later, on the public route the visitor chooses the password here */
+  account: Account;
+}
+
+/** A business registered by its own visitor */
+export interface ClientRegistrationResponse {
+  /** URL-friendly identifier of the new business */
+  slug: string;
+  /** Name the business is known by */
+  displayName: string;
+  /** Address of the administrator application of the business */
+  adminAddress: string;
+  /** Address of the operator application of the business */
+  operatorAddress: string;
+}
+
 /** Request body for registering a rental point */
 export interface PointRequest {
   /** URL-friendly identifier, immutable after registration */
@@ -663,38 +711,6 @@ export interface PlatformManagerResponse {
   createdBy?: AccountRefResponse;
   deactivatedAt?: string;
   deactivatedBy?: AccountRefResponse;
-}
-
-/** The business administrator account */
-export interface Account {
-  /** Display name of the account */
-  displayName: string;
-  /** User name the person signs in with, unique within the business */
-  username: string;
-}
-
-/** Request body for registering a client */
-export interface ClientRequest {
-  /** URL-friendly identifier, unique across the installation, immutable after registration; when omitted a free one is derived from the display name (see GET /api/platform/clients/slug-suggestion) */
-  slug?: string | null;
-  /** Name the business is known by */
-  displayName: string;
-  /** Name of the legal entity */
-  legalName: string;
-  /** Registration (tax) number */
-  registrationNumber?: string;
-  /** Contact email of the business; the account created with the client receives the password link and the sign-in addresses here */
-  contactEmail: string;
-  /** Contact phone */
-  contactPhone?: string;
-  /** Identifier of an existing geo location; its country is the business country */
-  businessGeoLocationId: number;
-  /** ISO 4217 currency of the client's books; it must be legal tender in the country of the business location and never changes */
-  currency: string;
-  /** Standard IANA time zone of the client; never changes */
-  timeZone: string;
-  /** The business administrator account created together with the client; its owner sets the password through a link the platform manager sends later */
-  account: Account;
 }
 
 /** Result of sending the password link of a business */
@@ -1251,6 +1267,20 @@ export interface PageAvailableEquipmentResponse {
   pageRequest?: PageRequest;
 }
 
+/** A free slug derived from a business name */
+export interface SlugSuggestionResponse {
+  /** The suggested free slug, wrapped in a list */
+  slugs: Array<string>;
+}
+
+/** Whether a registration may use a slug */
+export interface SlugAvailabilityResponse {
+  /** The slug checked */
+  slug: string;
+  /** AVAILABLE - free to use; UNAVAILABLE - taken or reserved, the two are not told apart; MALFORMED - not in the slug format */
+  verdict: 'AVAILABLE' | 'UNAVAILABLE' | 'MALFORMED';
+}
+
 export interface PagePointResponse {
   items?: Array<PointResponse>;
   totalItems?: number;
@@ -1363,8 +1393,8 @@ export interface FieldChangeResponse {
 export interface SlugCheckResponse {
   /** The slug checked or suggested */
   slug: string;
-  /** AVAILABLE - free to use; RESERVED - an address the platform itself uses; TAKEN - used by another client */
-  verdict: 'AVAILABLE' | 'RESERVED' | 'TAKEN';
+  /** AVAILABLE - free to use; RESERVED - an address the platform itself uses; TAKEN - used by another client; MALFORMED - not in the slug format */
+  verdict: 'AVAILABLE' | 'RESERVED' | 'TAKEN' | 'MALFORMED';
 }
 
 export interface DamageReportSearchFilterParams {

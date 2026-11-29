@@ -31,3 +31,4 @@ export * from './client.model';
 export * from './client-change.model';
 export * from './client-notification.model';
 export * from './client-point.model';
+export * from './business-registration.model';
