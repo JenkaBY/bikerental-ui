@@ -1,10 +1,11 @@
 export type SettingValue = number | string;
 
-export type SettingValueKind = 'minutes' | 'money' | 'text' | 'unknown';
+export type SettingValueKind = 'minutes' | 'money' | 'integer' | 'boolean' | 'text' | 'unknown';
 
 export type SettingSource =
   | 'POINT'
   | 'BUSINESS'
+  | 'PLATFORM'
   | 'DERIVED'
   | 'INSTALLATION_DEFAULT'
   | 'NOT_DECLARED';
@@ -78,4 +79,13 @@ export interface BusinessSettingChangeFilter {
   readonly settingKey?: string;
   readonly from?: Date;
   readonly to?: Date;
+}
+
+export interface PlatformSettingChange {
+  readonly key: string;
+  readonly previousValue: SettingValue | null;
+  readonly newValue: SettingValue | null;
+  readonly changeKind: SettingChangeKind;
+  readonly changedAt: Date;
+  readonly changedBy: string;
 }

@@ -185,6 +185,10 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.TENANTS_CLIENT_NOT_ESTABLISHED]: $localize`Your account is not linked to a business yet. Ask a platform manager to set it up.`,
   [ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE]: $localize`Your business is not active yet. Ask a platform manager to activate it.`,
   [ErrorCode.TENANTS_CLIENT_SUSPENDED]: $localize`Your business is suspended. Contact a platform manager to restore access.`,
+  [ErrorCode.SELF_REGISTRATION_CLOSED]: $localize`Sign-up is closed at the moment. Please try again later.`,
+  [ErrorCode.SELF_REGISTRATION_SOURCE_LIMIT]: selfRegistrationSourceLimitMessage,
+  [ErrorCode.SELF_REGISTRATION_DAILY_CAP]: selfRegistrationDailyCapMessage,
+  [ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT]: geoPublicWritesSourceLimitMessage,
   [ErrorCode.TENANTS_CLIENT_CLOSED]: $localize`Your business is closed. Access is no longer available.`,
 
   // Geo locations
@@ -577,4 +581,29 @@ function validationDigitsMessage(params: Record<string, unknown>): string {
       : $localize`Must have at most ${integer}:integer: digits and ${fraction}:fraction: decimal places.`;
   }
   return $localize`The value has too many digits.`;
+}
+
+function retryAfterText(params: Record<string, unknown>): string {
+  const seconds = Number(params['retryAfterSeconds']);
+  if (!Number.isFinite(seconds) || seconds <= 0) return '';
+  if (seconds < 60) return $localize`Try again in ${Math.ceil(seconds)}:seconds: s.`;
+  if (seconds < 3600) return $localize`Try again in ${Math.ceil(seconds / 60)}:minutes: min.`;
+  return $localize`Try again in ${Math.ceil(seconds / 3600)}:hours: h.`;
+}
+
+function withRetryAfter(message: string, params: Record<string, unknown>): string {
+  const retry = retryAfterText(params);
+  return retry ? `${message} ${retry}` : message;
+}
+
+function selfRegistrationSourceLimitMessage(params: Record<string, unknown>): string {
+  return withRetryAfter($localize`Too many sign-up attempts from your network.`, params);
+}
+
+function selfRegistrationDailyCapMessage(params: Record<string, unknown>): string {
+  return withRetryAfter($localize`The daily sign-up limit has been reached.`, params);
+}
+
+function geoPublicWritesSourceLimitMessage(params: Record<string, unknown>): string {
+  return withRetryAfter($localize`Too many places were added from your network.`, params);
 }

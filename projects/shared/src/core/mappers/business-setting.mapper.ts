@@ -22,6 +22,8 @@ import type {
 const KIND_BY_VALUE_TYPE: Record<string, SettingValueKind> = {
   MINUTES: 'minutes',
   MONEY: 'money',
+  INTEGER: 'integer',
+  BOOLEAN: 'boolean',
   DATE_TIME_PATTERN: 'text',
   DATE_PATTERN: 'text',
   SINGLE_LINE_TEXT: 'text',
@@ -101,15 +103,15 @@ export class BusinessSettingMapper {
     }));
   }
 
-  private static ruleFromResponse(r: SettingRuleResponse): SettingRule {
+  static ruleFromResponse(r: SettingRuleResponse): SettingRule {
     return { type: r.type, params: isRecord(r.params) ? r.params : {} };
   }
 
-  private static kindOf(valueType: string | null | undefined): SettingValueKind {
+  static kindOf(valueType: string | null | undefined): SettingValueKind {
     return (valueType && KIND_BY_VALUE_TYPE[valueType]) || 'unknown';
   }
 
-  private static toValue(raw: unknown): SettingValue | null {
+  static toValue(raw: unknown): SettingValue | null {
     if (raw === null || raw === undefined) return null;
     if (typeof raw === 'number' || typeof raw === 'string') return raw;
     return JSON.stringify(raw);

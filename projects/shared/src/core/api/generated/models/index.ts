@@ -270,6 +270,58 @@ export interface PointResponse {
   status: 'INACTIVE' | 'ACTIVE' | 'PERMANENTLY_CLOSED';
 }
 
+/** Set a platform setting */
+export interface PlatformSettingChangeRequest {
+  /** Typed value: true or false, a whole number, minutes as a whole number */
+  value: string;
+  /** Version of the setting the client saw; 0 when it was never stored */
+  expectedVersion: number;
+}
+
+/** One installation-level platform setting with its rule, default and effective value */
+export interface PlatformSettingResponse {
+  /** Key of the setting */
+  key: string;
+  /** What the setting controls */
+  description: string;
+  /** Type of the value */
+  valueType:
+    | 'BOOLEAN'
+    | 'INTEGER'
+    | 'MINUTES'
+    | 'MONEY'
+    | 'CURRENCY_CODE'
+    | 'GEO_LOCATION_REF'
+    | 'TIME_ZONE'
+    | 'DATE_TIME_PATTERN'
+    | 'DATE_PATTERN'
+    | 'SINGLE_LINE_TEXT';
+  /** Unit the value is expressed in: MINUTES, or null */
+  unit?: string;
+  /** The rules a value must satisfy, one entry per rule */
+  rules: Array<SettingRuleResponse>;
+  /** Value in effect: the stored value, otherwise the default */
+  value: any;
+  /** STORED when a platform manager set the value, DEFAULT otherwise */
+  source: 'STORED' | 'DEFAULT';
+  /** Value shipped with the deployment */
+  defaultValue: any;
+  /** Version to send back as expectedVersion; 0 when the setting was never stored */
+  version: number;
+  /** Time of the last change; null when never stored */
+  updatedAt?: string;
+  /** Id of the platform manager who made the last change; null when never stored */
+  updatedBy?: string;
+}
+
+/** One rule a value of the setting must satisfy, with the parameters it is applied with */
+export interface SettingRuleResponse {
+  /** Rule type: range, scale, length, single_line or pattern_parts; the same code a violation of the rule carries */
+  type: string;
+  /** Parameters of the rule: range {min, max}, scale {maxScale}, length {minLength, maxLength}, single_line {}, pattern_parts {requiredParts, forbiddenParts} */
+  params: Record<string, any>;
+}
+
 /** Request body for editing the details of a client */
 export interface ClientUpdateRequest {
   /** Version of the client the edit is based on; an outdated version is refused with 409 */
@@ -315,7 +367,8 @@ export interface ClientResponse {
     | 'ACTIVE'
     | 'CONFIRMATION_EXPIRED'
     | 'SUSPENDED'
-    | 'CLOSED';
+    | 'CLOSED'
+    | 'INACTIVE';
   /** Version to send back as expectedVersion when editing */
   version: number;
   /** When the client was registered */
@@ -454,14 +507,6 @@ export interface SettingPointValueResponse {
   version: number;
 }
 
-/** One rule a value of the setting must satisfy, with the parameters it is applied with */
-export interface SettingRuleResponse {
-  /** Rule type: range, scale, length, single_line or pattern_parts; the same code a violation of the rule carries */
-  type: string;
-  /** Parameters of the rule: range {min, max}, scale {maxScale}, length {minLength, maxLength}, single_line {}, pattern_parts {requiredParts, forbiddenParts} */
-  params: Record<string, any>;
-}
-
 /** One business setting with its rule, installation default, business value and effective value */
 export interface SettingViewResponse {
   /** Catalogue key of the setting */
@@ -470,6 +515,8 @@ export interface SettingViewResponse {
   description: string;
   /** Type of the value */
   valueType:
+    | 'BOOLEAN'
+    | 'INTEGER'
     | 'MINUTES'
     | 'MONEY'
     | 'CURRENCY_CODE'
@@ -740,6 +787,12 @@ export interface PointRequest {
   timeZone: string;
   /** Contact details */
   contacts: PointContactsRequest;
+}
+
+/** Return a platform setting to its default */
+export interface PlatformSettingResetRequest {
+  /** Version of the setting the client saw; 0 when it was never stored */
+  expectedVersion: number;
 }
 
 export interface CreatePlatformManagerRequest {
@@ -1077,7 +1130,8 @@ export interface ClientStatusRequest {
     | 'ACTIVE'
     | 'CONFIRMATION_EXPIRED'
     | 'SUSPENDED'
-    | 'CLOSED';
+    | 'CLOSED'
+    | 'INACTIVE';
   /** Why the status changes; required for SUSPENDED and CLOSED */
   reason?: string;
   /** Version of the client the change is based on; an outdated version is refused with 409 */
@@ -1327,6 +1381,22 @@ export interface PagePointResponse {
   pageRequest?: PageRequest;
 }
 
+/** One accepted change of a platform setting */
+export interface PlatformSettingChangeResponse {
+  /** Key of the setting */
+  key: string;
+  /** Typed value in force before the change */
+  previousValue?: any;
+  /** Typed value stored by the change; null for a RESET */
+  newValue?: any;
+  /** SET for a new value, RESET for a return to the default */
+  changeKind: 'SET' | 'RESET';
+  /** Time of the change */
+  changedAt: string;
+  /** Id of the platform manager who made the change */
+  changedBy: string;
+}
+
 /** A client in the registry list */
 export interface ClientSummaryResponse {
   /** URL-friendly identifier */
@@ -1344,7 +1414,8 @@ export interface ClientSummaryResponse {
     | 'ACTIVE'
     | 'CONFIRMATION_EXPIRED'
     | 'SUSPENDED'
-    | 'CLOSED';
+    | 'CLOSED'
+    | 'INACTIVE';
   /** When the client was registered */
   createdAt: string;
 }
@@ -1894,6 +1965,8 @@ export interface SettingChangeResponse {
   pointSlug?: string;
   /** Type of the value; null when the setting left the catalogue */
   valueType?:
+    | 'BOOLEAN'
+    | 'INTEGER'
     | 'MINUTES'
     | 'MONEY'
     | 'CURRENCY_CODE'

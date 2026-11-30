@@ -19,7 +19,7 @@
         [disabled]="store.saving()"
         (transition)="changeStatus(c, $event)"
       />
-      @if (c.status !== 'CLOSED') {
+      @if (!isTerminal(c.status)) {
         <button mat-raised-button color="primary" (click)="edit(c)">
           <mat-icon>edit</mat-icon>
           <span>{{ Labels.Edit }}</span>
@@ -69,6 +69,8 @@
       </dl>
       @if (c.status === 'CLOSED') {
         <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientClosedReadOnlyHint }}</p>
+      } @else if (c.status === 'INACTIVE') {
+        <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientInactiveReadOnlyHint }}</p>
       } @else {
         <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientImmutableHint }}</p>
       }

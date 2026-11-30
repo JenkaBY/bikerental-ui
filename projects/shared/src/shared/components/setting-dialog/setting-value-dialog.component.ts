@@ -5,32 +5,42 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { ApiErrorParser } from '../../../core/errors/api-error.parser';
+import type { ApiError } from '../../../core/errors/api-error.model';
+import { ErrorCode } from '../../../core/errors/error-code';
+import { resolveErrorMessage } from '../../../core/errors/error-message.resolver';
+import { NotificationService } from '../../../core/errors/notification.service';
 import {
-  ApiErrorParser,
   applyServerErrors,
-  BusinessSettingMapper,
-  BusinessSettingsStore,
-  businessSettingValueValidator,
-  CancelButtonComponent,
   clearServerErrors,
+  SERVER_ERROR_KEY,
+} from '../../../core/errors/server-errors.util';
+import { BusinessSettingMapper } from '../../../core/mappers/business-setting.mapper';
+import type {
+  BusinessSetting,
+  SettingValue,
+  SettingViolation,
+} from '../../../core/models/business-setting.model';
+import { SETTING_EDIT_STORE } from '../../../core/state/setting-edit.store';
+import {
   datePatternSymbols,
   describeSettingRule,
   describeSettingViolation,
-  ErrorCode,
   formatSettingValue,
-  FormErrorMessages,
-  Labels,
-  NotificationService,
-  parseSettingInput,
-  resolveErrorMessage,
-  SERVER_ERROR_KEY,
-  SETTING_VIOLATIONS_KEY,
   settingHint,
   settingLabel,
   settingUnitSuffix,
-} from '@bikerental/shared';
-import type { ApiError } from '@bikerental/shared';
-import type { BusinessSetting, SettingValue, SettingViolation } from '@ui-models';
+} from '../../business-setting.meta';
+import { Labels } from '../../constant/labels';
+import {
+  businessSettingValueValidator,
+  isNumericKind,
+  parseSettingInput,
+  SETTING_VIOLATIONS_KEY,
+} from '../../validators/business-setting-validators';
+import { FormErrorMessages } from '../../validators/form-error-messages';
+import { CancelButtonComponent } from '../cancel-button/cancel-button.component';
 import { DatePatternLegendComponent } from './date-pattern-legend.component';
 
 export interface SettingDialogPoint {
@@ -38,7 +48,7 @@ export interface SettingDialogPoint {
   name: string;
 }
 
-export interface BusinessSettingDialogData {
+export interface SettingValueDialogData {
   setting: BusinessSetting;
   point?: SettingDialogPoint;
 }
@@ -50,13 +60,14 @@ const RELOAD_CODES = new Set<string>([
 ]);
 
 @Component({
-  selector: 'app-business-setting-dialog',
+  selector: 'app-setting-value-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ReactiveFormsModule,
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
+    MatSelectModule,
     MatButtonModule,
     CancelButtonComponent,
     DatePatternLegendComponent,
@@ -96,14 +107,21 @@ const RELOAD_CODES = new Set<string>([
         <form [formGroup]="form" (ngSubmit)="save()">
           <mat-form-field appearance="outline" class="w-full">
             <mat-label>{{ Labels.BusinessSettingValueLabel }}</mat-label>
-            <input
-              matInput
-              formControlName="value"
-              [type]="numeric ? 'number' : 'text'"
-              [step]="setting.kind === 'money' ? '0.01' : '1'"
-              [class.font-mono]="setting.kind === 'text'"
-              autocomplete="off"
-            />
+            @if (setting.kind === 'boolean') {
+              <mat-select formControlName="value">
+                <mat-option value="true">{{ Labels.SettingBooleanOn }}</mat-option>
+                <mat-option value="false">{{ Labels.SettingBooleanOff }}</mat-option>
+              </mat-select>
+            } @else {
+              <input
+                matInput
+                formControlName="value"
+                [type]="numeric ? 'number' : 'text'"
+                [step]="setting.kind === 'money' ? '0.01' : '1'"
+                [class.font-mono]="setting.kind === 'text'"
+                autocomplete="off"
+              />
+            }
             @if (unit) {
               <span matTextSuffix>{{ unit }}</span>
             }
@@ -135,13 +153,13 @@ const RELOAD_CODES = new Set<string>([
     </mat-dialog-actions>
   `,
 })
-export class BusinessSettingDialogComponent {
+export class SettingValueDialogComponent {
   protected readonly Labels = Labels;
   protected readonly FormErrorMessages = FormErrorMessages;
   protected readonly SERVER_ERROR_KEY = SERVER_ERROR_KEY;
   protected readonly SETTING_VIOLATIONS_KEY = SETTING_VIOLATIONS_KEY;
-  protected readonly store = inject(BusinessSettingsStore);
-  private readonly data = inject<BusinessSettingDialogData>(MAT_DIALOG_DATA);
+  protected readonly store = inject(SETTING_EDIT_STORE);
+  private readonly data = inject<SettingValueDialogData>(MAT_DIALOG_DATA);
   protected readonly setting = this.data.setting;
   private readonly point = this.data.point;
   private readonly ownPointValue =
@@ -152,11 +170,11 @@ export class BusinessSettingDialogComponent {
     : Labels.BusinessSettingDialogTitle;
 
   private readonly dialogRef =
-    inject<MatDialogRef<BusinessSettingDialogComponent, boolean>>(MatDialogRef);
+    inject<MatDialogRef<SettingValueDialogComponent, boolean>>(MatDialogRef);
   private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly numeric = this.setting.kind === 'minutes' || this.setting.kind === 'money';
+  protected readonly numeric = isNumericKind(this.setting.kind);
   protected readonly unit = settingUnitSuffix(this.setting.kind, this.setting.unit);
   protected readonly ruleTexts = this.setting.rules.map(describeSettingRule).filter(Boolean);
   protected readonly label = settingLabel(this.setting.key, this.setting.description);

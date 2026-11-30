@@ -9,6 +9,7 @@ export const CLIENT_STATUS_LABELS: Record<ClientStatus, string> = {
   ACTIVE: Labels.ClientStatusActive,
   SUSPENDED: Labels.ClientStatusSuspended,
   CLOSED: Labels.ClientStatusClosed,
+  INACTIVE: Labels.ClientStatusInactive,
 };
 
 const STATUS_CLASSES: Record<ClientStatus, string> = {
@@ -18,6 +19,7 @@ const STATUS_CLASSES: Record<ClientStatus, string> = {
   ACTIVE: 'bg-green-100 text-green-800',
   SUSPENDED: 'bg-amber-100 text-amber-800',
   CLOSED: 'bg-red-100 text-red-800',
+  INACTIVE: 'bg-slate-200 text-slate-600',
 };
 
 @Component({

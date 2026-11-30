@@ -17,6 +17,7 @@ import {
   ApiErrorParser,
   BusinessSettingsStore,
   ConfirmDialogComponent,
+  SettingValueDialogComponent,
   formatSettingValue,
   Labels,
   NotificationService,
@@ -25,12 +26,8 @@ import {
   settingBusyKey,
   settingLabel,
 } from '@bikerental/shared';
-import type { ConfirmDialogData } from '@bikerental/shared';
+import type { ConfirmDialogData, SettingValueDialogData } from '@bikerental/shared';
 import type { BusinessSetting, Point, SettingValue } from '@ui-models';
-import {
-  BusinessSettingDialogComponent,
-  BusinessSettingDialogData,
-} from './business-setting-dialog.component';
 
 interface PointSettingRow {
   slug: string;
@@ -121,8 +118,8 @@ export class BusinessSettingPointsComponent {
   });
 
   protected edit(row: PointSettingRow): void {
-    this.dialog.open<BusinessSettingDialogComponent, BusinessSettingDialogData, boolean>(
-      BusinessSettingDialogComponent,
+    this.dialog.open<SettingValueDialogComponent, SettingValueDialogData, boolean>(
+      SettingValueDialogComponent,
       {
         data: { setting: this.setting(), point: { slug: row.slug, name: row.name } },
         width: '560px',

@@ -21,6 +21,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ApiErrorParser,
   canSendPasswordLink,
+  isTerminalClientStatus,
   ClientRegistryStore,
   ErrorMessageResolver,
   GeoLocationLookupStore,
@@ -65,6 +66,7 @@ export class ClientDetailsComponent {
   protected readonly lookup = inject(GeoLocationLookupStore);
   protected readonly error = signal<string | null>(null);
   protected readonly canSendPasswordLink = canSendPasswordLink;
+  protected readonly isTerminal = isTerminalClientStatus;
   protected readonly notificationsVersion = signal(0);
   protected readonly client = computed(() => {
     const client = this.store.client();

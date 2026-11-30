@@ -24,6 +24,10 @@ export const SETTING_SOURCE_META: Record<SettingSource, SettingSourceMeta> = {
     label: Labels.BusinessSettingSourceDefault,
     badgeClass: 'bg-gray-100 text-gray-600',
   },
+  PLATFORM: {
+    label: Labels.PlatformSettingSourceStored,
+    badgeClass: 'bg-indigo-100 text-indigo-700',
+  },
   POINT: { label: Labels.BusinessSettingSourcePoint, badgeClass: 'bg-amber-100 text-amber-700' },
   DERIVED: { label: Labels.BusinessSettingSourceDerived, badgeClass: 'bg-sky-100 text-sky-700' },
   NOT_DECLARED: {
@@ -52,6 +56,22 @@ interface SettingText {
 }
 
 const SETTING_TEXTS: Readonly<Record<string, SettingText>> = {
+  'platform.self-registration.open': {
+    label: Labels.SettingSelfRegistrationOpenLabel,
+    hint: Labels.SettingSelfRegistrationOpenHint,
+  },
+  'platform.self-registration.per-source.limit': {
+    label: Labels.SettingSelfRegistrationSourceLimitLabel,
+    hint: Labels.SettingSelfRegistrationSourceLimitHint,
+  },
+  'platform.self-registration.per-source.window': {
+    label: Labels.SettingSelfRegistrationSourceWindowLabel,
+    hint: Labels.SettingSelfRegistrationSourceWindowHint,
+  },
+  'platform.self-registration.daily-cap': {
+    label: Labels.SettingSelfRegistrationDailyCapLabel,
+    hint: Labels.SettingSelfRegistrationDailyCapHint,
+  },
   'app.tariff.quote-ttl': { label: Labels.SettingQuoteTtlLabel, hint: Labels.SettingQuoteTtlHint },
   'app.finance.debt-write-off.tolerance': {
     label: Labels.SettingDebtWriteOffToleranceLabel,
@@ -145,6 +165,8 @@ export function formatSettingValue(
   unit: string | null,
 ): string {
   if (value === null || value === '') return '—';
+  if (kind === 'boolean')
+    return String(value) === 'true' ? Labels.SettingBooleanOn : Labels.SettingBooleanOff;
   if (kind === 'money' && typeof value === 'number') return `${value.toFixed(2)} ${unit ?? ''}`;
   const suffix = settingUnitSuffix(kind, unit);
   return suffix ? `${value} ${suffix}` : String(value);

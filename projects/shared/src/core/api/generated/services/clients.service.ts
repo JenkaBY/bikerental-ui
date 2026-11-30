@@ -154,7 +154,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<ClientRegistrationResponse>>;
-  /** A visitor registers a business with its own account as the administrator. The business is active at once and the administrator signs in with the password given here. The addresses of the admin and operator applications are returned and emailed. Anyone may call it; a bearer token sent with the request is ignored. A refusal creates nothing */
+  /** A visitor registers a business with its own account as the administrator. The business is active at once and the administrator signs in with the password given here. The addresses of the admin and operator applications are returned and emailed. Anyone may call it; a bearer token sent with the request is ignored. A refusal creates nothing; a visitor is limited per source address and the installation per day, and a platform manager can close registration */
   registerBusiness(
     clientRequest: ClientRequest,
     observe?: 'body' | 'events' | 'response',
@@ -192,7 +192,8 @@ export class ClientsService {
       | 'ACTIVE'
       | 'CONFIRMATION_EXPIRED'
       | 'SUSPENDED'
-      | 'CLOSED',
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'body',
     options?: RequestOptions<'json'>,
@@ -205,7 +206,8 @@ export class ClientsService {
       | 'ACTIVE'
       | 'CONFIRMATION_EXPIRED'
       | 'SUSPENDED'
-      | 'CLOSED',
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'response',
     options?: RequestOptions<'json'>,
@@ -218,7 +220,8 @@ export class ClientsService {
       | 'ACTIVE'
       | 'CONFIRMATION_EXPIRED'
       | 'SUSPENDED'
-      | 'CLOSED',
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'events',
     options?: RequestOptions<'json'>,
@@ -232,7 +235,8 @@ export class ClientsService {
       | 'ACTIVE'
       | 'CONFIRMATION_EXPIRED'
       | 'SUSPENDED'
-      | 'CLOSED',
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'body' | 'events' | 'response',
     options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,

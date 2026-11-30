@@ -900,6 +900,21 @@ export class Labels {
   static readonly BusinessSettingResetConfirmButton = $localize`:business setting:Reset`;
   static readonly BusinessSettingResetSuccess = $localize`Setting reset to default`;
   static readonly BusinessSettingMinutesUnit = $localize`:minutes unit short:min`;
+  static readonly SettingBooleanOn = $localize`:setting boolean:On`;
+  static readonly SettingBooleanOff = $localize`:setting boolean:Off`;
+  static readonly PlatformSettingsNavLabel = $localize`Platform settings`;
+  static readonly PlatformSettingsSubtitle = $localize`Installation-wide switches and limits that apply to every business`;
+  static readonly PlatformSettingsEmptyState = $localize`No platform settings are available.`;
+  static readonly PlatformSettingsLoadError = $localize`Platform settings could not be loaded.`;
+  static readonly PlatformSettingSourceStored = $localize`Set by platform manager`;
+  static readonly SettingSelfRegistrationOpenLabel = $localize`Self sign-up open`;
+  static readonly SettingSelfRegistrationOpenHint = $localize`When off, new businesses cannot sign up on their own.`;
+  static readonly SettingSelfRegistrationSourceLimitLabel = $localize`Sign-ups per network address`;
+  static readonly SettingSelfRegistrationSourceLimitHint = $localize`How many sign-ups one network address may make within the window.`;
+  static readonly SettingSelfRegistrationSourceWindowLabel = $localize`Sign-up limit window`;
+  static readonly SettingSelfRegistrationSourceWindowHint = $localize`Length of the window the per-address limit is counted over.`;
+  static readonly SettingSelfRegistrationDailyCapLabel = $localize`Daily sign-up cap`;
+  static readonly SettingSelfRegistrationDailyCapHint = $localize`Most sign-ups accepted across the platform per UTC day.`;
 
   static businessSettingResetDialogMessage(description: string, value: string): string {
     return $localize`“${description}:description:” will return to its default value: ${value}:value:.`;
@@ -1096,6 +1111,7 @@ export class Labels {
   static readonly ClientStatusClosed = $localize`Closed`;
   static readonly ClientStatusWaitingForConfirmation = $localize`Waiting for confirmation`;
   static readonly ClientStatusConfirmationExpired = $localize`Confirmation expired`;
+  static readonly ClientStatusInactive = $localize`:client status:Inactive (never confirmed)`;
   static readonly ClientSendPasswordLink = $localize`Send password link`;
   static ClientPasswordLinkSent(until: string): string {
     return $localize`Password link sent. It is valid until ${until}:until:.`;
@@ -1143,6 +1159,7 @@ export class Labels {
   static readonly ClientStatusChangedSuccess = $localize`Client status changed.`;
   static readonly ClientCloseFinalWarning = $localize`Closing is final: a closed client cannot be reopened or edited, and its people lose access for good.`;
   static readonly ClientSuspendWarning = $localize`The client's people will be refused on every request until the client is resumed.`;
+  static readonly ClientInactiveReadOnlyHint = $localize`This client never confirmed its sign-up and became inactive. Its details can no longer be changed, and its address name can be registered again.`;
   static readonly ClientClosedReadOnlyHint = $localize`This client is closed. Its details can no longer be changed.`;
   static readonly ClientStatusStale = $localize`This client was changed by someone else. Reload it and try again.`;
   static readonly ClientHistoryTitle = $localize`Change history`;

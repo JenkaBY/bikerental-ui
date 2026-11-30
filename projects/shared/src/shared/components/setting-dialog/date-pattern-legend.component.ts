@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Labels } from '@bikerental/shared';
-import type { DatePatternSymbol } from '@bikerental/shared';
+import type { DatePatternSymbol } from '../../business-setting.meta';
+import { Labels } from '../../constant/labels';
 
 @Component({
   selector: 'app-date-pattern-legend',
