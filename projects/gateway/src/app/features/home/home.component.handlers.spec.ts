@@ -46,16 +46,19 @@ describe('HomeComponent handlers', () => {
   const templates = {
     admin: environment.adminAddressTemplate,
     operator: environment.operatorAddressTemplate,
+    platform: environment.platformAddress,
   };
 
   beforeEach(() => {
     environment.adminAddressTemplate = '';
     environment.operatorAddressTemplate = '';
+    environment.platformAddress = '';
   });
 
   afterEach(() => {
     environment.adminAddressTemplate = templates.admin;
     environment.operatorAddressTemplate = templates.operator;
+    environment.platformAddress = templates.platform;
   });
 
   it('navigates to the business admin preserving en locale', async () => {
