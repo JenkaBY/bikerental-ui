@@ -42,7 +42,7 @@ export class ApiErrorParser {
       status,
       detail: firstString(body, ['detail', 'title']) ?? error.message,
       fieldErrors: readFieldErrors(body),
-      params: readParams(body),
+      params: withRetryAfter(readParams(body), error),
       traceId: firstString(body, ['correlationId', 'traceId', 'trace_id']),
       raw: body as unknown as ProblemDetail,
     };
@@ -102,6 +102,12 @@ function toFieldError(raw: unknown): FieldError | null {
     message,
     params: isRecord(raw['params']) ? raw['params'] : undefined,
   };
+}
+
+function withRetryAfter(params: UnknownRecord, error: HttpErrorResponse): UnknownRecord {
+  const header = error.headers?.get('Retry-After');
+  const seconds = header === null || header === undefined ? NaN : Number(header);
+  return Number.isFinite(seconds) ? { ...params, retryAfterSeconds: seconds } : params;
 }
 
 function readParams(body: UnknownRecord): UnknownRecord {

@@ -98,10 +98,14 @@ export const ErrorCode = {
   TENANTS_CLIENT_NOT_YET_ACTIVE: 'tenants.client.not_yet_active',
   TENANTS_CLIENT_SUSPENDED: 'tenants.client.suspended',
   TENANTS_CLIENT_CLOSED: 'tenants.client.closed',
+  SELF_REGISTRATION_CLOSED: 'tenants.self_registration.closed',
+  SELF_REGISTRATION_SOURCE_LIMIT: 'tenants.self_registration.source_limit',
+  SELF_REGISTRATION_DAILY_CAP: 'tenants.self_registration.daily_cap',
 
   // geo.* — city checks while creating a location
   GEO_CITY_NOT_FOUND: 'geo.city.not_found',
   GEO_CITY_NOT_IN_COUNTRY: 'geo.city.not_in_country',
+  GEO_PUBLIC_WRITES_SOURCE_LIMIT: 'geo.public_writes.source_limit',
 
   // equipment.* — equipment ownership by rental point
   EQUIPMENT_POINT_REQUIRED: 'equipment.point.required',
@@ -220,6 +224,10 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE,
   ErrorCode.TENANTS_CLIENT_SUSPENDED,
   ErrorCode.TENANTS_CLIENT_CLOSED,
+  ErrorCode.SELF_REGISTRATION_CLOSED,
+  ErrorCode.SELF_REGISTRATION_SOURCE_LIMIT,
+  ErrorCode.SELF_REGISTRATION_DAILY_CAP,
+  ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT,
 ]);
 
 const CLIENT_DEFECT_CODES = new Set<string>([

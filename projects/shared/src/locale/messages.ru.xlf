@@ -8010,6 +8010,102 @@
         <source>Register your business</source>
         <target>Зарегистрировать бизнес</target>
       </trans-unit>
+      <trans-unit id="6111848188178257695" datatype="html">
+        <source>Sign-up is closed at the moment. Please try again later.</source>
+        <target>Регистрация сейчас закрыта. Попробуйте позже.</target>
+      </trans-unit>
+      <trans-unit id="2217194006643739459" datatype="html">
+        <source>Try again in <x id="seconds" equiv-text="Math.ceil(seconds)"/> s.</source>
+        <target>Попробуйте снова через <x id="seconds" equiv-text="Math.ceil(seconds)"/> с.</target>
+      </trans-unit>
+      <trans-unit id="4263233961192685752" datatype="html">
+        <source>Try again in <x id="minutes" equiv-text="Math.ceil(seconds / 60)"/> min.</source>
+        <target>Попробуйте снова через <x id="minutes" equiv-text="Math.ceil(seconds / 60)"/> мин.</target>
+      </trans-unit>
+      <trans-unit id="1045314777396400532" datatype="html">
+        <source>Try again in <x id="hours" equiv-text="Math.ceil(seconds / 3600)"/> h.</source>
+        <target>Попробуйте снова через <x id="hours" equiv-text="Math.ceil(seconds / 3600)"/> ч.</target>
+      </trans-unit>
+      <trans-unit id="2681377825053307076" datatype="html">
+        <source>Too many sign-up attempts from your network.</source>
+        <target>Слишком много попыток регистрации из вашей сети.</target>
+      </trans-unit>
+      <trans-unit id="4585293255007327223" datatype="html">
+        <source>The daily sign-up limit has been reached.</source>
+        <target>Достигнут дневной лимит регистраций.</target>
+      </trans-unit>
+      <trans-unit id="8160576722240814166" datatype="html">
+        <source>Too many places were added from your network.</source>
+        <target>Из вашей сети добавлено слишком много мест.</target>
+      </trans-unit>
+      <trans-unit id="8990769651805334695" datatype="html">
+        <source>On</source>
+        <target>Вкл.</target>
+      </trans-unit>
+      <trans-unit id="3500458863157551898" datatype="html">
+        <source>Off</source>
+        <target>Выкл.</target>
+      </trans-unit>
+      <trans-unit id="2032942917532130545" datatype="html">
+        <source>Platform settings</source>
+        <target>Настройки платформы</target>
+      </trans-unit>
+      <trans-unit id="5346170855309156744" datatype="html">
+        <source>Installation-wide switches and limits that apply to every business</source>
+        <target>Переключатели и лимиты всей установки, действующие для каждого бизнеса</target>
+      </trans-unit>
+      <trans-unit id="496894127074199819" datatype="html">
+        <source>No platform settings are available.</source>
+        <target>Нет доступных настроек платформы.</target>
+      </trans-unit>
+      <trans-unit id="3665530139101924080" datatype="html">
+        <source>Platform settings could not be loaded.</source>
+        <target>Не удалось загрузить настройки платформы.</target>
+      </trans-unit>
+      <trans-unit id="2536543566927859598" datatype="html">
+        <source>Set by platform manager</source>
+        <target>Задано менеджером платформы</target>
+      </trans-unit>
+      <trans-unit id="8286951017963713764" datatype="html">
+        <source>Self sign-up open</source>
+        <target>Самостоятельная регистрация открыта</target>
+      </trans-unit>
+      <trans-unit id="7296003797950712443" datatype="html">
+        <source>When off, new businesses cannot sign up on their own.</source>
+        <target>Когда выключено, новые бизнесы не могут зарегистрироваться самостоятельно.</target>
+      </trans-unit>
+      <trans-unit id="2863481791096647160" datatype="html">
+        <source>Sign-ups per network address</source>
+        <target>Регистраций с одного сетевого адреса</target>
+      </trans-unit>
+      <trans-unit id="1668138252207930800" datatype="html">
+        <source>How many sign-ups one network address may make within the window.</source>
+        <target>Сколько регистраций может выполнить один сетевой адрес в пределах окна.</target>
+      </trans-unit>
+      <trans-unit id="2414585393397822003" datatype="html">
+        <source>Sign-up limit window</source>
+        <target>Окно лимита регистраций</target>
+      </trans-unit>
+      <trans-unit id="1204271919558948126" datatype="html">
+        <source>Length of the window the per-address limit is counted over.</source>
+        <target>Длительность окна, за которое считается лимит на адрес.</target>
+      </trans-unit>
+      <trans-unit id="7686008928882752725" datatype="html">
+        <source>Daily sign-up cap</source>
+        <target>Дневной лимит регистраций</target>
+      </trans-unit>
+      <trans-unit id="1641529802208147189" datatype="html">
+        <source>Most sign-ups accepted across the platform per UTC day.</source>
+        <target>Максимум регистраций на всей платформе за сутки по UTC.</target>
+      </trans-unit>
+      <trans-unit id="4265142465374138363" datatype="html">
+        <source>Inactive (never confirmed)</source>
+        <target>Неактивен (не подтверждён)</target>
+      </trans-unit>
+      <trans-unit id="6398806814219145008" datatype="html">
+        <source>This client never confirmed its sign-up and became inactive. Its details can no longer be changed, and its address name can be registered again.</source>
+        <target>Этот клиент так и не подтвердил регистрацию и стал неактивным. Его данные больше нельзя изменить, а его адресное имя снова доступно для регистрации.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

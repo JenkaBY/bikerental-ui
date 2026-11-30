@@ -55,6 +55,11 @@ export const routes: Routes = [
           import('./clients/client-points.component').then((m) => m.ClientPointsComponent),
       },
       {
+        path: 'settings',
+        loadChildren: () =>
+          import('./settings/platform-settings.routes').then((m) => m.PLATFORM_SETTINGS_ROUTES),
+      },
+      {
         path: 'profile',
         loadChildren: () => import('@bikerental/shared').then((m) => m.PROFILE_SETTINGS_ROUTES),
       },

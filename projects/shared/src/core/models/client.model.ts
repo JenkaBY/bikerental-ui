@@ -4,7 +4,8 @@ export type ClientStatus =
   | 'ACTIVE'
   | 'CONFIRMATION_EXPIRED'
   | 'SUSPENDED'
-  | 'CLOSED';
+  | 'CLOSED'
+  | 'INACTIVE';
 
 export const CLIENT_STATUSES: readonly ClientStatus[] = [
   'DRAFT',
@@ -13,6 +14,7 @@ export const CLIENT_STATUSES: readonly ClientStatus[] = [
   'CONFIRMATION_EXPIRED',
   'SUSPENDED',
   'CLOSED',
+  'INACTIVE',
 ];
 
 export type ClientStatusTarget = 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
@@ -22,6 +24,10 @@ const PASSWORD_LINK_STATUSES: ReadonlySet<ClientStatus> = new Set<ClientStatus>(
   'WAITING_FOR_CONFIRMATION',
   'CONFIRMATION_EXPIRED',
 ]);
+
+export function isTerminalClientStatus(status: ClientStatus): boolean {
+  return status === 'CLOSED' || status === 'INACTIVE';
+}
 
 export function canSendPasswordLink(status: ClientStatus): boolean {
   return PASSWORD_LINK_STATUSES.has(status);
@@ -39,6 +45,7 @@ const CLIENT_TRANSITIONS: Readonly<Record<ClientStatus, readonly ClientStatusTar
   ACTIVE: ['SUSPENDED', 'CLOSED'],
   SUSPENDED: ['ACTIVE', 'CLOSED'],
   CLOSED: [],
+  INACTIVE: [],
 };
 
 export function clientStatusTransitions(from: ClientStatus): readonly ClientStatusTransition[] {

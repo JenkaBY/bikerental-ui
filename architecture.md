@@ -136,7 +136,7 @@ CONSUMES:
 
 SERVICE_NAME: platform
 TYPE: Frontend
-PURPOSE: Authenticated, desktop-first SPA for the `PLATFORM_MANAGER` role — platform-wide administration; platform managers (list, create with a one-time temporary password, deactivate) and the client registry (paged list, register/edit, details with a paged change history). Payments and tariffs sections come later.
+PURPOSE: Authenticated, desktop-first SPA for the `PLATFORM_MANAGER` role — platform-wide administration; platform managers (list, create with a one-time temporary password, deactivate) and the client registry (paged list, register/edit, details with a paged change history; terminal statuses `CLOSED` and `INACTIVE`), and platform settings (`/settings`: generic installation-level settings list, edit with optimistic version, reset, change log via `BusinessSettingsService` `/api/platform/settings/**`). Payments and tariffs sections come later.
 ENTRY_POINT: `projects/platform/src/main.ts`
 EXPOSES:
   - PROTOCOL: HTTP

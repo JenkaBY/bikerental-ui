@@ -21,12 +21,16 @@ import { Observable } from 'rxjs';
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from '../tokens';
 import { HttpParamsBuilder } from '../utils/http-params-builder';
 import {
-  SettingChangeRequest,
+  PlatformSettingChangeRequest,
   RequestOptions,
+  PlatformSettingResponse,
+  SettingChangeRequest,
   SettingViewResponse,
+  PlatformSettingResetRequest,
   SettingResetRequest,
-  SettingChangesFilterParams,
   Pageable,
+  PlatformSettingChangeResponse,
+  SettingChangesFilterParams,
   SettingChangeResponse,
 } from '../models';
 
@@ -39,6 +43,55 @@ export class BusinessSettingsService {
   private createContextWithClientId(existingContext?: HttpContext): HttpContext {
     const context = existingContext || new HttpContext();
     return context.set(this.clientContextToken, 'default');
+  }
+
+  changePlatformSetting(
+    key: string,
+    platformSettingChangeRequest: PlatformSettingChangeRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<PlatformSettingResponse>;
+  changePlatformSetting(
+    key: string,
+    platformSettingChangeRequest: PlatformSettingChangeRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<PlatformSettingResponse>>;
+  changePlatformSetting(
+    key: string,
+    platformSettingChangeRequest: PlatformSettingChangeRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<PlatformSettingResponse>>;
+  /** Sets the value of a platform setting; it takes effect at once, without a restart. An invalid value and a stale version are rejected and nothing is saved (platform manager only) */
+  changePlatformSetting(
+    key: string,
+    platformSettingChangeRequest: PlatformSettingChangeRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/settings/${key}`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.put(url, platformSettingChangeRequest, requestOptions);
   }
 
   change(
@@ -90,6 +143,55 @@ export class BusinessSettingsService {
     return this.httpClient.put(url, settingChangeRequest, requestOptions);
   }
 
+  resetPlatformSetting(
+    key: string,
+    platformSettingResetRequest: PlatformSettingResetRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<PlatformSettingResponse>;
+  resetPlatformSetting(
+    key: string,
+    platformSettingResetRequest: PlatformSettingResetRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<PlatformSettingResponse>>;
+  resetPlatformSetting(
+    key: string,
+    platformSettingResetRequest: PlatformSettingResetRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<PlatformSettingResponse>>;
+  /** Removes the stored value; the default then applies again. Resetting a setting that has no stored value changes nothing (platform manager only) */
+  resetPlatformSetting(
+    key: string,
+    platformSettingResetRequest: PlatformSettingResetRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/settings/${key}/resets`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, platformSettingResetRequest, requestOptions);
+  }
+
   reset(
     key: string,
     settingResetRequest: SettingResetRequest,
@@ -137,6 +239,97 @@ export class BusinessSettingsService {
     };
 
     return this.httpClient.post(url, settingResetRequest, requestOptions);
+  }
+
+  listPlatformSettings(
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<PlatformSettingResponse>;
+  listPlatformSettings(
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<PlatformSettingResponse>>;
+  listPlatformSettings(
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<PlatformSettingResponse>>;
+  /** Every installation-level platform setting with its rule, default, effective value and version (platform manager only) */
+  listPlatformSettings(
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/settings`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  listPlatformSettingChanges(
+    pageable: Pageable,
+    key?: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<PlatformSettingChangeResponse>;
+  listPlatformSettingChanges(
+    pageable: Pageable,
+    key?: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<PlatformSettingChangeResponse>>;
+  listPlatformSettingChanges(
+    pageable: Pageable,
+    key?: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<PlatformSettingChangeResponse>>;
+  /** A page of every accepted change - a new value or a return to the default - newest first, optionally of one setting. The order is fixed; a sort parameter is ignored (platform manager only) */
+  listPlatformSettingChanges(
+    pageable: Pageable,
+    key?: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/settings/changes`;
+
+    let params = new HttpParams();
+    if (key != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, key, 'key');
+    }
+    if (pageable != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
   }
 
   getAll(observe?: 'body', options?: RequestOptions<'json'>): Observable<SettingViewResponse>;
