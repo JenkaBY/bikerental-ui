@@ -8106,6 +8106,18 @@
         <source>This client never confirmed its sign-up and became inactive. Its details can no longer be changed, and its address name can be registered again.</source>
         <target>Этот клиент так и не подтвердил регистрацию и стал неактивным. Его данные больше нельзя изменить, а его адресное имя снова доступно для регистрации.</target>
       </trans-unit>
+      <trans-unit id="3332314959329525752" datatype="html">
+        <source>You have been signed out</source>
+        <target>Вы вышли из системы</target>
+      </trans-unit>
+      <trans-unit id="8792229494734529963" datatype="html">
+        <source>Your session has ended. Sign in again to continue.</source>
+        <target>Ваш сеанс завершён. Войдите снова, чтобы продолжить.</target>
+      </trans-unit>
+      <trans-unit id="4991358387795601748" datatype="html">
+        <source>Sign in again</source>
+        <target>Войти снова</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

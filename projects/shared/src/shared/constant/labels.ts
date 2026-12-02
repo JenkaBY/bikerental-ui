@@ -466,6 +466,9 @@ export class Labels {
   static readonly AccessDeniedTitle = $localize`Access denied`;
   static readonly AccessDeniedDetail = $localize`You do not have permission to view this page.`;
   static readonly BackToHome = $localize`Back to home`;
+  static readonly SignedOutTitle = $localize`You have been signed out`;
+  static readonly SignedOutDetail = $localize`Your session has ended. Sign in again to continue.`;
+  static readonly SignInAgain = $localize`Sign in again`;
 
   // ── Health Indicator ──────────────────────────────────────────────────────
 
