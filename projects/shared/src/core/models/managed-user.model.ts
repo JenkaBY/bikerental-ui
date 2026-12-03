@@ -4,6 +4,7 @@ export interface ManagedUser {
   readonly id: string;
   readonly username: string;
   readonly email: string;
+  readonly phone: string | null;
   readonly displayName: string;
   readonly status: 'ACTIVE' | 'DISABLED';
   readonly mustChangePassword: boolean;
@@ -14,6 +15,7 @@ export interface ManagedUser {
 export interface ManagedUserCreateWrite {
   username: string;
   email: string;
+  phone: string;
   displayName?: string;
   roles: Role[];
   password?: string;
@@ -21,6 +23,7 @@ export interface ManagedUserCreateWrite {
 
 export interface ManagedUserUpdateWrite {
   displayName?: string;
+  phone?: string;
   roles?: Role[];
   status?: 'ACTIVE' | 'DISABLED';
 }

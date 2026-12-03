@@ -17,6 +17,7 @@ export class PlatformManagerMapper {
       id: r.id ?? '',
       username: r.username ?? '',
       email: r.email ?? '',
+      phone: r.phone || null,
       displayName: r.displayName ?? '',
       status: r.status ?? 'ACTIVE',
       mustChangePassword: r.mustChangePassword ?? false,
@@ -32,6 +33,7 @@ export class PlatformManagerMapper {
     return {
       username: w.username,
       email: w.email,
+      phone: w.phone,
       displayName: w.displayName || undefined,
       password: w.password || undefined,
     };

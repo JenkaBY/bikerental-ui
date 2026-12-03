@@ -501,6 +501,7 @@ export class Labels {
   static readonly UsersLoadError = $localize`Failed to load users`;
   static readonly UserColumnUsername = $localize`Username`;
   static readonly UserColumnEmail = $localize`Email`;
+  static readonly UserColumnPhone = $localize`Phone`;
   static readonly UserColumnDisplayName = $localize`Display name`;
   static readonly UserColumnRoles = $localize`Roles`;
   static readonly UserColumnStatus = $localize`Status`;
@@ -518,6 +519,7 @@ export class Labels {
   static readonly CreateUserDialogTitle = $localize`New User`;
   static readonly UserUsernameLabel = $localize`Username`;
   static readonly UserEmailLabel = $localize`Email`;
+  static readonly AccountPhoneHint = $localize`Example: +375 29 123-45-67`;
   static readonly UserDisplayNameLabel = $localize`Display name`;
   static readonly UserRolesLabel = $localize`Roles`;
   static readonly UserPasswordLabel = $localize`Password (optional)`;

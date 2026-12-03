@@ -24,3 +24,11 @@ export function phonePatternValidator(): ValidatorFn {
     return null;
   };
 }
+
+export const ACCOUNT_PHONE_MAX_LENGTH = 20;
+
+export const AccountPhoneValidators = [
+  Validators.required,
+  Validators.maxLength(ACCOUNT_PHONE_MAX_LENGTH),
+  phonePatternValidator(),
+];

@@ -8,6 +8,7 @@ export class UserProfileMapper {
       id: r.id ?? '',
       username: r.username ?? '',
       email: r.email ?? '',
+      phone: r.phone || null,
       displayName: r.displayName ?? r.username ?? '',
       roles,
       isAdmin: roles.includes('ADMIN'),

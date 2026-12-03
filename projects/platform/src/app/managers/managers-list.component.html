@@ -27,6 +27,11 @@
           <td mat-cell *matCellDef="let row">{{ row.email }}</td>
         </ng-container>
 
+        <ng-container matColumnDef="phone">
+          <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnPhone }}</th>
+          <td mat-cell *matCellDef="let row">{{ row.phone ?? '—' }}</td>
+        </ng-container>
+
         <ng-container matColumnDef="displayName">
           <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnDisplayName }}</th>
           <td mat-cell *matCellDef="let row">{{ row.displayName }}</td>

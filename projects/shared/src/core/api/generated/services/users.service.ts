@@ -28,6 +28,7 @@ import {
   CreateUserRequest,
   UserCreationResponse,
   ChangePasswordRequest,
+  ChangePhoneRequest,
   UserProfileResponse,
 } from '../models';
 
@@ -97,7 +98,7 @@ export class UsersService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<UserResponse>>;
-  /** Updates roles, status and display name (admin only) */
+  /** Updates roles, status, display name and phone (admin only) */
   update(
     id: string,
     updateUserRequest: UpdateUserRequest,
@@ -476,6 +477,51 @@ export class UsersService {
     };
 
     return this.httpClient.patch(url, requestBody, requestOptions);
+  }
+
+  changePhone(
+    changePhoneRequest: ChangePhoneRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<any>;
+  changePhone(
+    changePhoneRequest: ChangePhoneRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<any>>;
+  changePhone(
+    changePhoneRequest: ChangePhoneRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<any>>;
+  /** Replaces the authenticated user's contact phone */
+  changePhone(
+    changePhoneRequest: ChangePhoneRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/auth/me/phone`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.patch(url, changePhoneRequest, requestOptions);
   }
 
   me(observe?: 'body', options?: RequestOptions<'json'>): Observable<UserProfileResponse>;

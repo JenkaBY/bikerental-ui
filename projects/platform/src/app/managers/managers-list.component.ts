@@ -49,6 +49,7 @@ export class ManagersListComponent implements OnInit {
   protected readonly displayedColumns = [
     'username',
     'email',
+    'phone',
     'displayName',
     'status',
     'created',

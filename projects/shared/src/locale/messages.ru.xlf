@@ -354,6 +354,14 @@
           <context context-type="linenumber">92</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4247333978891324370" datatype="html">
+        <source>This phone number is already in use.</source>
+        <target>Этот номер телефона уже используется.</target>
+      </trans-unit>
+      <trans-unit id="7683564143489953262" datatype="html">
+        <source>Example: +375 29 123-45-67</source>
+        <target>Пример: +375 29 123-45-67</target>
+      </trans-unit>
       <trans-unit id="301565970318735798" datatype="html">
         <source>This email address is already in use.</source>
         <target>Этот адрес электронной почты уже используется.</target>

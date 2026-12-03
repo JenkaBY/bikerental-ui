@@ -97,6 +97,32 @@ export class ProfileStore {
       );
   }
 
+  changePhone(phone: string): Observable<void> {
+    const current = this.userStore.currentUser();
+    this._saving.set(true);
+
+    if (this.stubMode) {
+      if (current) {
+        this.userStore.setUser({ ...current, phone });
+      }
+      this._saving.set(false);
+      return of(undefined);
+    }
+
+    return this.users
+      .changePhone({ phone }, 'response', { context: suppressErrorNotification() })
+      .pipe(
+        map(() => undefined),
+        tap(() => {
+          const latest = this.userStore.currentUser();
+          if (latest) {
+            this.userStore.setUser({ ...latest, phone });
+          }
+        }),
+        finalize(() => this._saving.set(false)),
+      );
+  }
+
   changePassword(input: ChangePasswordInput): Observable<void> {
     this._saving.set(true);
 

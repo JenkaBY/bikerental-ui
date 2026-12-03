@@ -13,6 +13,8 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import {
+  AccountPhoneFieldComponent,
+  AccountPhoneValidators,
   ApiErrorParser,
   ErrorMessageResolver,
   applyServerErrors,
@@ -46,6 +48,7 @@ function atLeastOneRoleValidator(control: AbstractControl) {
     MatCheckboxModule,
     MatButtonModule,
     CancelButtonComponent,
+    AccountPhoneFieldComponent,
   ],
   template: `
     <h2 mat-dialog-title>{{ Labels.CreateUserDialogTitle }}</h2>
@@ -75,6 +78,8 @@ function atLeastOneRoleValidator(control: AbstractControl) {
             <mat-error>{{ form.controls.email.getError('server') }}</mat-error>
           }
         </mat-form-field>
+
+        <app-account-phone-field [control]="form.controls.phone" />
 
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.UserDisplayNameLabel }}</mat-label>
@@ -131,6 +136,7 @@ export class UserCreateDialogComponent {
       nonNullable: true,
       validators: [Validators.required, Validators.email],
     }),
+    phone: new FormControl('', { nonNullable: true, validators: AccountPhoneValidators }),
     displayName: new FormControl('', { nonNullable: true }),
     roles: new FormGroup(
       Object.fromEntries(
@@ -145,7 +151,7 @@ export class UserCreateDialogComponent {
     if (this.form.invalid || this.saving()) return;
 
     clearServerErrors(this.form);
-    const { username, email, displayName, roles, password } = this.form.getRawValue();
+    const { username, email, phone, displayName, roles, password } = this.form.getRawValue();
     const selectedRoles = (Object.keys(roles) as Role[]).filter((role) => roles[role]);
     const passwordSupplied = password.trim().length > 0;
 
@@ -154,6 +160,7 @@ export class UserCreateDialogComponent {
         {
           username,
           email,
+          phone: phone.trim(),
           displayName: displayName || undefined,
           roles: selectedRoles,
           password: passwordSupplied ? password : undefined,

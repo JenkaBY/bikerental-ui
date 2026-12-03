@@ -6,6 +6,8 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import {
+  AccountPhoneFieldComponent,
+  AccountPhoneValidators,
   ApiErrorParser,
   applyServerErrors,
   CancelButtonComponent,
@@ -30,6 +32,7 @@ import type { TemporaryPasswordDialogData } from '@bikerental/shared';
     MatInputModule,
     MatButtonModule,
     CancelButtonComponent,
+    AccountPhoneFieldComponent,
   ],
   template: `
     <h2 mat-dialog-title>{{ Labels.CreatePlatformManagerDialogTitle }}</h2>
@@ -59,6 +62,8 @@ import type { TemporaryPasswordDialogData } from '@bikerental/shared';
             <mat-error>{{ form.controls.email.getError('server') }}</mat-error>
           }
         </mat-form-field>
+
+        <app-account-phone-field [control]="form.controls.phone" />
 
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.UserDisplayNameLabel }}</mat-label>
@@ -113,6 +118,7 @@ export class ManagerCreateDialogComponent {
       nonNullable: true,
       validators: [Validators.required, Validators.email, Validators.maxLength(255)],
     }),
+    phone: new FormControl('', { nonNullable: true, validators: AccountPhoneValidators }),
     displayName: new FormControl('', {
       nonNullable: true,
       validators: [Validators.maxLength(200)],
@@ -124,7 +130,7 @@ export class ManagerCreateDialogComponent {
     if (this.form.invalid || this.saving()) return;
 
     clearServerErrors(this.form);
-    const { username, email, displayName, password } = this.form.getRawValue();
+    const { username, email, phone, displayName, password } = this.form.getRawValue();
     const passwordSupplied = password.trim().length > 0;
 
     this.store
@@ -132,6 +138,7 @@ export class ManagerCreateDialogComponent {
         {
           username,
           email,
+          phone: phone.trim(),
           displayName: displayName || undefined,
           password: passwordSupplied ? password : undefined,
         },

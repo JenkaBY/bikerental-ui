@@ -78,6 +78,11 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
               <td mat-cell *matCellDef="let row">{{ row.email }}</td>
             </ng-container>
 
+            <ng-container matColumnDef="phone">
+              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnPhone }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.phone ?? '—' }}</td>
+            </ng-container>
+
             <ng-container matColumnDef="displayName">
               <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnDisplayName }}</th>
               <td mat-cell *matCellDef="let row">{{ row.displayName }}</td>
@@ -185,6 +190,7 @@ export class UsersListComponent implements OnInit {
   protected readonly displayedColumns = [
     'username',
     'email',
+    'phone',
     'displayName',
     'roles',
     'status',
