@@ -157,8 +157,11 @@ jobs:
             <head>
               <meta charset="utf-8" />
               <title>Bike Rental</title>
-              <meta http-equiv="refresh" content="0; url=BASE_PLACEHOLDER/APP_PLACEHOLDER/en/" />
-              <script>window.location.replace('BASE_PLACEHOLDER/APP_PLACEHOLDER/en/');</script>
+              <script>
+                window.location.replace(
+                  'BASE_PLACEHOLDER/APP_PLACEHOLDER/en/' + window.location.search + window.location.hash,
+                );
+              </script>
             </head>
             <body></body>
           </html>

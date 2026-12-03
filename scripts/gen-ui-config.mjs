@@ -205,8 +205,11 @@ function render(apps, locales) {
 
 		# A known application carrying no locale at all. Answered separately from the rule below so the
 		# redirect lands on a directory WITH its trailing slash and the browser makes one hop, not two.
+		# The query string is carried across the hop and the locale is the one the person last used: the
+		# platform application's sign-in return address is exactly this bare address, so the one-time
+		# code and state must survive it, and a locale must not be part of what the backend registers.
 		@bare path_regexp bare ^/(${appsAlternation})/?$
-		redir @bare /{re.bare.1}/${DEFAULT_LOCALE_SEGMENT}/ 302
+		redir @bare /{re.bare.1}/{tenant_locale}/?{query} 302
 
 		# A known application carrying a locale that was not built. The optional group swallows the
 		# locale-shaped segment; the remainder of the path is preserved across the redirect.

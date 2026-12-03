@@ -50,7 +50,8 @@ function returnAddresses(): ReturnAddresses {
     };
   }
 
-  const appBaseUrl = document.baseURI.endsWith('/') ? document.baseURI : `${document.baseURI}/`;
+  const baseUrl = app.withoutLocale().toString();
+  const appBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   return { redirectUrl: appBaseUrl, postLogoutRedirectUri: appBaseUrl };
 }
 
@@ -63,7 +64,7 @@ export function provideOidcAuth(clientId: string): EnvironmentProviders {
   });
 }
 
-function oidcConfig(clientId: string): OpenIdConfiguration {
+export function oidcConfig(clientId: string): OpenIdConfiguration {
   const slug = DeployedPath.fromBase(document.baseURI).slug;
   const configId = slug ? `oidc-${clientId}-${slug}` : `oidc-${clientId}`;
 
@@ -77,6 +78,7 @@ function oidcConfig(clientId: string): OpenIdConfiguration {
     ...returnAddresses(),
     responseType: 'code',
     scope: 'openid profile offline_access',
+    checkRedirectUrlWhenCheckingIfIsCallback: false,
     useRefreshToken: true,
     silentRenew: false,
     autoUserInfo: false,

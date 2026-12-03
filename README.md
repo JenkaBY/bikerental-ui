@@ -124,7 +124,7 @@ Pages site is laid out as:
 ```
 /<repo>/                  → gateway (root redirect → /<repo>/en/)
 /<repo>/{en,ru}/          → gateway shell
-/<repo>/admin/            → redirect → /<repo>/admin/en/   (Create per-app locale redirects step)
+/<repo>/admin/            → redirect → /<repo>/admin/en/   (Create per-app locale redirects step; the query string and hash are kept)
 /<repo>/admin/{en,ru}/    → admin SPA
 /<repo>/operator/         → redirect → /<repo>/operator/en/
 /<repo>/operator/{en,ru}/ → operator SPA
@@ -173,6 +173,8 @@ https://bike-rental.<host>/healthz         → the container is up
 https://bike-rental.<host>/velo-riga/admin/{en,ru}/…  → admin SPA of business velo-riga (operator alike)
 https://bike-rental.<host>/velo-riga/admin[/…]        → admin shell of the last-used locale (cookie), no redirect —
                                                        this is the sign-in callback / post-logout address
+https://bike-rental.<host>/platform[/]                → 302 /platform/{last-used locale}/?<query> — the query survives the hop,
+                                                       because this bare address is the platform's sign-in return address
 https://bike-rental.<host>/velo-riga/anything-else    → 404 (only the two business SPAs live under a slug)
 https://bike-rental.<host>/admin/{en,ru}/             → the build's own files; the shell sends a slug-less visit to /
 https://bike-rental.<host>/wat             → 404
@@ -215,7 +217,7 @@ and signs the person in to that business only, so each SPA sends its slug back u
 | ---------------------- | ---------------------------------------------- | ---------------------------- |
 | `bike-rental-admin`    | `{origin}{prefix}/{slug}/admin/login/callback`    | `{origin}{prefix}/{slug}/admin`    |
 | `bike-rental-operator` | `{origin}{prefix}/{slug}/operator/login/callback` | `{origin}{prefix}/{slug}/operator` |
-| `bike-rental-platform` | the platform base (`…/platform/…`), unchanged      | same                          |
+| `bike-rental-platform` | `{origin}{prefix}/platform/` (no locale; the host redirects it to a locale shell and keeps `?code=…&state=…`) | same |
 
 The backend registers these as **templates** — everything around `{slug}` is matched literally — so
 each environment registers its own:
