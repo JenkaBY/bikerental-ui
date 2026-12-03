@@ -64,7 +64,7 @@ export function provideOidcAuth(clientId: string): EnvironmentProviders {
   });
 }
 
-function oidcConfig(clientId: string): OpenIdConfiguration {
+export function oidcConfig(clientId: string): OpenIdConfiguration {
   const slug = DeployedPath.fromBase(document.baseURI).slug;
   const configId = slug ? `oidc-${clientId}-${slug}` : `oidc-${clientId}`;
 
