@@ -27,6 +27,10 @@ export type ClientFormGroup = FormGroup<{
   contactPhone: FormControl<string>;
   location: GeoLocationFormGroup;
   timeZone: FormControl<string | null>;
+  account: FormGroup<{
+    displayName: FormControl<string>;
+    username: FormControl<string>;
+  }>;
 }>;
 
 export function noConsecutiveSpacesValidator(control: AbstractControl): ValidationErrors | null {
@@ -40,7 +44,7 @@ function text(validators: ValidatorFn[] = []): FormControl<string> {
 }
 
 export function createClientForm(registering: boolean): ClientFormGroup {
-  return new FormGroup({
+  const form: ClientFormGroup = new FormGroup({
     currency: text([Validators.required, Validators.pattern(CLIENT_CURRENCY_PATTERN)]),
     displayName: text([
       Validators.required,
@@ -49,14 +53,28 @@ export function createClientForm(registering: boolean): ClientFormGroup {
     ]),
     legalName: text([Validators.required, Validators.maxLength(300)]),
     registrationNumber: text([Validators.maxLength(50)]),
-    contactEmail: text([Validators.email, Validators.maxLength(255)]),
-    contactPhone: text([Validators.maxLength(20), Validators.pattern(CLIENT_PHONE_PATTERN)]),
+    contactEmail: text([
+      ...(registering ? [Validators.required] : []),
+      Validators.email,
+      Validators.maxLength(255),
+    ]),
+    contactPhone: text([
+      ...(registering ? [Validators.required] : []),
+      Validators.maxLength(20),
+      Validators.pattern(CLIENT_PHONE_PATTERN),
+    ]),
     location: createGeoLocationGroup(),
     timeZone: new FormControl<string | null>(
       { value: null, disabled: !registering },
       { validators: [Validators.required] },
     ),
+    account: new FormGroup({
+      displayName: text([Validators.required, Validators.maxLength(200)]),
+      username: text([Validators.required, Validators.maxLength(100)]),
+    }),
   });
+  if (!registering) form.controls.account.disable();
+  return form;
 }
 
 const CODE_FIELDS: Record<string, string> = {

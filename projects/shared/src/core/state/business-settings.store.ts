@@ -7,6 +7,7 @@ import { suppressErrorNotification } from '../errors/http-error-context';
 import { BusinessSettingMapper } from '../mappers/business-setting.mapper';
 import { BusinessCurrencyStore } from './business-currency.store';
 import type { BusinessSetting, BusinessSettingChangeWrite } from '../models';
+import type { SettingEditStore } from './setting-edit.store';
 
 export function settingBusyKey(key: string, pointSlug?: string): string {
   return pointSlug ? `${key}@${pointSlug}` : key;
@@ -22,7 +23,7 @@ interface BusinessSettingsState {
 }
 
 @Injectable()
-export class BusinessSettingsStore {
+export class BusinessSettingsStore implements SettingEditStore {
   private readonly service = inject(BusinessSettingsService);
   private readonly currency = inject(BusinessCurrencyStore);
 

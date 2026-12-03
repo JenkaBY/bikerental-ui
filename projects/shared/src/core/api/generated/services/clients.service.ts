@@ -24,11 +24,15 @@ import {
   RequestOptions,
   ClientResponse,
   ClientUpdateRequest,
+  ClientRequest,
+  ClientRegistrationResponse,
   Pageable,
   PageClientSummaryResponse,
-  ClientRequest,
   ClientStatusRequest,
+  SlugSuggestionResponse,
+  SlugAvailabilityResponse,
   ClientPointResponse,
+  NotificationResponse,
   ClientChangeFilterParams,
   ClientChangeResponse,
   SlugCheckResponse,
@@ -135,23 +139,89 @@ export class ClientsService {
     return this.httpClient.put(url, clientUpdateRequest, requestOptions);
   }
 
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientRegistrationResponse>;
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientRegistrationResponse>>;
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientRegistrationResponse>>;
+  /** A visitor registers a business with its own account as the administrator. The business is active at once and the administrator signs in with the password given here. The addresses of the admin and operator applications are returned and emailed. Anyone may call it; a bearer token sent with the request is ignored. A refusal creates nothing; a visitor is limited per source address and the installation per day, and a platform manager can close registration */
+  registerBusiness(
+    clientRequest: ClientRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/clients`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, clientRequest, requestOptions);
+  }
+
   listClients(
     pageable: Pageable,
-    status?: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED',
+    status?:
+      | 'DRAFT'
+      | 'WAITING_FOR_CONFIRMATION'
+      | 'ACTIVE'
+      | 'CONFIRMATION_EXPIRED'
+      | 'SUSPENDED'
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'body',
     options?: RequestOptions<'json'>,
   ): Observable<PageClientSummaryResponse>;
   listClients(
     pageable: Pageable,
-    status?: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED',
+    status?:
+      | 'DRAFT'
+      | 'WAITING_FOR_CONFIRMATION'
+      | 'ACTIVE'
+      | 'CONFIRMATION_EXPIRED'
+      | 'SUSPENDED'
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'response',
     options?: RequestOptions<'json'>,
   ): Observable<HttpResponse<PageClientSummaryResponse>>;
   listClients(
     pageable: Pageable,
-    status?: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED',
+    status?:
+      | 'DRAFT'
+      | 'WAITING_FOR_CONFIRMATION'
+      | 'ACTIVE'
+      | 'CONFIRMATION_EXPIRED'
+      | 'SUSPENDED'
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'events',
     options?: RequestOptions<'json'>,
@@ -159,7 +229,14 @@ export class ClientsService {
   /** Returns a page of clients, newest first, optionally filtered by status and by a case-insensitive text matched against the slug, the display name and the legal name (platform manager only) */
   listClients(
     pageable: Pageable,
-    status?: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED',
+    status?:
+      | 'DRAFT'
+      | 'WAITING_FOR_CONFIRMATION'
+      | 'ACTIVE'
+      | 'CONFIRMATION_EXPIRED'
+      | 'SUSPENDED'
+      | 'CLOSED'
+      | 'INACTIVE',
     query?: string,
     observe?: 'body' | 'events' | 'response',
     options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
@@ -211,7 +288,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<ClientResponse>>;
-  /** Registers a client as a draft. The currency must be legal tender in the country of the business location; without a slug a free one is derived from the display name; the slug, the currency and the time zone never change (platform manager only) */
+  /** Registers a client as a draft together with the account of its administrator (no password is set yet; a request that carries account.password is refused). The currency must be legal tender in the country of the business location; without a slug a free one is derived from the display name; the slug, the currency and the time zone never change (platform manager only) */
   registerClient(
     clientRequest: ClientRequest,
     observe?: 'body' | 'events' | 'response',
@@ -241,6 +318,47 @@ export class ClientsService {
     return this.httpClient.post(url, clientRequest, requestOptions);
   }
 
+  sendClientPasswordLink(
+    clientSlug: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<any>;
+  sendClientPasswordLink(
+    clientSlug: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<any>>;
+  sendClientPasswordLink(
+    clientSlug: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<any>>;
+  /** Emails the business administrator a link to set the account password and moves the client to WAITING_FOR_CONFIRMATION. Allowed from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED; sending again makes every earlier link stop working. The response never contains the link (platform manager only) */
+  sendClientPasswordLink(
+    clientSlug: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/password-links`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, null, requestOptions);
+  }
+
   changeClientStatus(
     clientSlug: string,
     clientStatusRequest: ClientStatusRequest,
@@ -259,7 +377,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<ClientResponse>>;
-  /** Moves a client to the target status: DRAFT to ACTIVE, ACTIVE to SUSPENDED, SUSPENDED to ACTIVE, ACTIVE or SUSPENDED to CLOSED (final). Suspending and closing need a reason. A suspended or closed client's users are refused on their very next request; no business record changes (platform manager only) */
+  /** Moves a client to the target status: ACTIVE to SUSPENDED, SUSPENDED to ACTIVE, any status to CLOSED (final). Suspending and closing need a reason. A client is activated only by setting its account password through the emailed link: ACTIVE is refused from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED, and WAITING_FOR_CONFIRMATION / CONFIRMATION_EXPIRED are never accepted as a target. A suspended or closed client's users are refused on their very next request; no business record changes (platform manager only) */
   changeClientStatus(
     clientSlug: string,
     clientStatusRequest: ClientStatusRequest,
@@ -288,6 +406,100 @@ export class ClientsService {
     };
 
     return this.httpClient.patch(url, clientStatusRequest, requestOptions);
+  }
+
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<SlugSuggestionResponse>;
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<SlugSuggestionResponse>>;
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<SlugSuggestionResponse>>;
+  /** Derives one free slug from a business name for the registration form. Anyone may call it */
+  suggestBusinessSlug(
+    name: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/clients/slug-suggestion`;
+
+    let params = new HttpParams();
+    if (name != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, name, 'name');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<SlugAvailabilityResponse>;
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<SlugAvailabilityResponse>>;
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<SlugAvailabilityResponse>>;
+  /** Tells whether a registration may use the slug; a slug outside the slug format is answered with MALFORMED and a slug that is taken or reserved with UNAVAILABLE. Anyone may call it */
+  checkBusinessSlug(
+    slug: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/clients/slug-availability`;
+
+    let params = new HttpParams();
+    if (slug != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, slug, 'slug');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
   }
 
   listClientPoints(
@@ -325,6 +537,57 @@ export class ClientsService {
     if (status != null) {
       params = HttpParamsBuilder.addToHttpParams(params, status, 'status');
     }
+    if (pageable != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  listClientNotifications(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<NotificationResponse>;
+  listClientNotifications(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<NotificationResponse>>;
+  listClientNotifications(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<NotificationResponse>>;
+  /** Returns a page of the delivery records of a client - kind, channel, recipient address, outcome (PENDING, SENT, FAILED), attempts, times and the short reason of the last failure - newest first. The message content, and so any activation link, is never returned. The order is fixed; a sort parameter is ignored (platform manager only) */
+  listClientNotifications(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/notifications`;
+
+    let params = new HttpParams();
     if (pageable != null) {
       params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
     }

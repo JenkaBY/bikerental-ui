@@ -91,6 +91,7 @@ export class Labels {
   static readonly Comments = $localize`Comments`;
   static readonly SearchByPhone = $localize`Search customer by phone (min. 4 digits)`;
   static readonly CustomersNotFound = $localize`No customers found`;
+  static readonly CustomerNotFound = $localize`Customer not found`;
 
   static readonly RentalHistory = $localize`Rental History`;
   static readonly RentalId = $localize`Rental ID`;
@@ -899,6 +900,21 @@ export class Labels {
   static readonly BusinessSettingResetConfirmButton = $localize`:business setting:Reset`;
   static readonly BusinessSettingResetSuccess = $localize`Setting reset to default`;
   static readonly BusinessSettingMinutesUnit = $localize`:minutes unit short:min`;
+  static readonly SettingBooleanOn = $localize`:setting boolean:On`;
+  static readonly SettingBooleanOff = $localize`:setting boolean:Off`;
+  static readonly PlatformSettingsNavLabel = $localize`Platform settings`;
+  static readonly PlatformSettingsSubtitle = $localize`Installation-wide switches and limits that apply to every business`;
+  static readonly PlatformSettingsEmptyState = $localize`No platform settings are available.`;
+  static readonly PlatformSettingsLoadError = $localize`Platform settings could not be loaded.`;
+  static readonly PlatformSettingSourceStored = $localize`Set by platform manager`;
+  static readonly SettingSelfRegistrationOpenLabel = $localize`Self sign-up open`;
+  static readonly SettingSelfRegistrationOpenHint = $localize`When off, new businesses cannot sign up on their own.`;
+  static readonly SettingSelfRegistrationSourceLimitLabel = $localize`Sign-ups per network address`;
+  static readonly SettingSelfRegistrationSourceLimitHint = $localize`How many sign-ups one network address may make within the window.`;
+  static readonly SettingSelfRegistrationSourceWindowLabel = $localize`Sign-up limit window`;
+  static readonly SettingSelfRegistrationSourceWindowHint = $localize`Length of the window the per-address limit is counted over.`;
+  static readonly SettingSelfRegistrationDailyCapLabel = $localize`Daily sign-up cap`;
+  static readonly SettingSelfRegistrationDailyCapHint = $localize`Most sign-ups accepted across the platform per UTC day.`;
 
   static businessSettingResetDialogMessage(description: string, value: string): string {
     return $localize`“${description}:description:” will return to its default value: ${value}:value:.`;
@@ -1093,6 +1109,46 @@ export class Labels {
   static readonly ClientStatusActive = $localize`Active`;
   static readonly ClientStatusSuspended = $localize`Suspended`;
   static readonly ClientStatusClosed = $localize`Closed`;
+  static readonly ClientStatusWaitingForConfirmation = $localize`Waiting for confirmation`;
+  static readonly ClientStatusConfirmationExpired = $localize`Confirmation expired`;
+  static readonly ClientStatusInactive = $localize`:client status:Inactive (never confirmed)`;
+  static readonly ClientSendPasswordLink = $localize`Send password link`;
+  static ClientPasswordLinkSent(until: string): string {
+    return $localize`Password link sent. It is valid until ${until}:until:.`;
+  }
+  static readonly ClientContactEmailAccountHint = $localize`The administrator account receives the password link here`;
+  static readonly ClientAccountSection = $localize`Administrator account`;
+  static readonly ClientAccountHint = $localize`The administrator sets a password through a link you send after registration`;
+  static readonly ClientAccountDisplayName = $localize`Administrator name`;
+  static readonly ClientAccountUsername = $localize`Administrator username`;
+  static readonly ClientNotificationsTitle = $localize`Email history`;
+  static readonly ClientNotificationsEmptyState = $localize`No emails have been sent to this client yet`;
+  static readonly ClientNotificationsLoadError = $localize`The email history could not be loaded.`;
+  static readonly ClientNotificationColumnCreatedAt = $localize`:client email:Created`;
+  static readonly ClientNotificationColumnKind = $localize`:client email:Kind`;
+  static readonly ClientNotificationColumnRecipient = $localize`Recipient`;
+  static readonly ClientNotificationColumnStatus = $localize`:client email:Status`;
+  static readonly ClientNotificationColumnAttempts = $localize`Attempts`;
+  static readonly ClientNotificationColumnSentAt = $localize`:client email:Sent`;
+  static readonly ClientNotificationColumnFailure = $localize`Failure reason`;
+  static readonly ClientNotificationKindBusinessRegistered = $localize`Business registered`;
+  static readonly ClientNotificationKindPasswordSetupLink = $localize`Password setup link`;
+  static readonly ClientNotificationStatusPending = $localize`:email delivery:Pending`;
+  static readonly ClientNotificationStatusSent = $localize`:email delivery:Delivered`;
+  static readonly ClientNotificationStatusFailed = $localize`:email delivery:Failed`;
+  static readonly ClientNotificationFailureUnreachable = $localize`Mail server unreachable`;
+  static readonly ClientNotificationFailureTimeout = $localize`Mail server timed out`;
+  static readonly ClientNotificationFailureAuthentication = $localize`Mail server rejected the credentials`;
+  static readonly ClientNotificationFailureSendFailed = $localize`The email could not be sent`;
+  static readonly ClientNotificationFailureRecipientUnknown = $localize`Recipient could not be found`;
+  static readonly ClientNotificationFailureUnknown = $localize`Unknown delivery error`;
+  static readonly PasswordLinkTitle = $localize`Set your password`;
+  static readonly PasswordLinkSubtitle = $localize`Choose the password for your administrator account`;
+  static readonly PasswordLinkCta = $localize`Set password`;
+  static readonly PasswordLinkDoneTitle = $localize`Password set`;
+  static readonly PasswordLinkDoneText = $localize`You can now sign in at your business's admin address from the email.`;
+  static readonly LinkInvalidTitle = $localize`Link is not valid`;
+  static readonly LinkInvalidText = $localize`This link cannot be used. Ask the person who sent it for a new one.`;
   static readonly ClientActivateAction = $localize`Activate`;
   static readonly ClientSuspendAction = $localize`Suspend`;
   static readonly ClientResumeAction = $localize`Resume`;
@@ -1103,6 +1159,7 @@ export class Labels {
   static readonly ClientStatusChangedSuccess = $localize`Client status changed.`;
   static readonly ClientCloseFinalWarning = $localize`Closing is final: a closed client cannot be reopened or edited, and its people lose access for good.`;
   static readonly ClientSuspendWarning = $localize`The client's people will be refused on every request until the client is resumed.`;
+  static readonly ClientInactiveReadOnlyHint = $localize`This client never confirmed its sign-up and became inactive. Its details can no longer be changed, and its address name can be registered again.`;
   static readonly ClientClosedReadOnlyHint = $localize`This client is closed. Its details can no longer be changed.`;
   static readonly ClientStatusStale = $localize`This client was changed by someone else. Reload it and try again.`;
   static readonly ClientHistoryTitle = $localize`Change history`;
@@ -1117,4 +1174,27 @@ export class Labels {
   static readonly ClientHistoryReason = $localize`Reason`;
   static readonly ClientHistoryEmptyState = $localize`No changes recorded yet.`;
   static readonly ClientHistoryLoadError = $localize`The change history could not be loaded.`;
+
+  static readonly GatewaySignUpPrompt = $localize`Running a rental business without an account yet?`;
+  static readonly GatewaySignUpLink = $localize`Register your business`;
+  static readonly SignUpTitle = $localize`Register your rental business`;
+  static readonly SignUpSubtitle = $localize`Create your business and its administrator account. The business is active right away.`;
+  static readonly SignUpBusinessSection = $localize`Business`;
+  static readonly SignUpContactSection = $localize`Contacts`;
+  static readonly SignUpLocationSection = $localize`Location, currency and time zone`;
+  static readonly SignUpSlug = $localize`Business address name`;
+  static readonly SignUpSlugHint = $localize`Part of your admin and operator addresses. Suggested from the display name.`;
+  static readonly SignUpSlugChecking = $localize`Checking availability…`;
+  static readonly SignUpSlugAvailable = $localize`This address name is available`;
+  static readonly SignUpSlugUnavailable = $localize`This address name is not available. Choose another one.`;
+  static readonly SignUpSlugMalformed = $localize`This address name is not in a valid format.`;
+  static readonly SignUpAccountHint = $localize`You sign in to the admin and operator apps with this username and password.`;
+  static readonly SignUpPassword = $localize`:sign-up field:Password`;
+  static readonly SignUpPasswordHint = $localize`8–20 characters with at least one letter and one digit`;
+  static readonly SignUpSubmit = $localize`Register business`;
+  static readonly SignUpSuccessTitle = $localize`Your business is registered`;
+  static readonly SignUpSuccessText = $localize`The sign-in addresses were also sent to the contact email. Sign in to the admin app with the username and password you chose.`;
+  static readonly SignUpAdminAddress = $localize`Admin address`;
+  static readonly SignUpOperatorAddress = $localize`Operator address`;
+  static readonly SignUpGoToAdmin = $localize`Go to admin sign-in`;
 }

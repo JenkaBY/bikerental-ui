@@ -10,4 +10,5 @@ export const environment = {
   adminAddressTemplate: '',
   operatorAddressTemplate: '',
   gatewayAddress: '',
+  platformAddress: '',
 };

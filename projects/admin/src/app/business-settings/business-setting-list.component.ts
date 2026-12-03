@@ -19,6 +19,7 @@ import {
   ApiErrorParser,
   BusinessSettingsStore,
   ConfirmDialogComponent,
+  SettingValueDialogComponent,
   ErrorCode,
   formatSettingValue,
   Labels,
@@ -29,12 +30,12 @@ import {
   settingHint,
   settingLabel,
 } from '@bikerental/shared';
-import type { ConfirmDialogData, SettingSourceMeta } from '@bikerental/shared';
+import type {
+  ConfirmDialogData,
+  SettingSourceMeta,
+  SettingValueDialogData,
+} from '@bikerental/shared';
 import type { BusinessSetting, SettingValue } from '@ui-models';
-import {
-  BusinessSettingDialogComponent,
-  BusinessSettingDialogData,
-} from './business-setting-dialog.component';
 import { BusinessSettingPointsComponent } from './business-setting-points.component';
 
 const RELOAD_CODES = new Set<string>([
@@ -183,8 +184,8 @@ export class BusinessSettingListComponent implements OnInit {
   }
 
   openEditDialog(setting: BusinessSetting): void {
-    this.dialog.open<BusinessSettingDialogComponent, BusinessSettingDialogData, boolean>(
-      BusinessSettingDialogComponent,
+    this.dialog.open<SettingValueDialogComponent, SettingValueDialogData, boolean>(
+      SettingValueDialogComponent,
       { data: { setting }, width: '560px', viewContainerRef: this.viewContainerRef },
     );
   }

@@ -14,7 +14,9 @@ import type {
   ClientStatus,
   ClientStatusWrite,
   ClientSummary,
+  PasswordLinkSent,
 } from '../models/client.model';
+import type { PasswordLinkSentResponse } from '@api-models';
 import type { GeoLocationWrite } from '../models/geo.model';
 import { GeoLocationLookupStore } from './geo-location-lookup.store';
 
@@ -115,6 +117,17 @@ export class ClientRegistryStore {
         tap((updated) => this.replace(updated)),
         finalize(() => this._saving.set(false)),
       );
+  }
+
+  sendPasswordLink(client: Client): Observable<PasswordLinkSent> {
+    this._saving.set(true);
+    return this.service.sendClientPasswordLink(client.slug, 'body').pipe(
+      map((response) =>
+        ClientMapper.fromPasswordLinkResponse(response as PasswordLinkSentResponse),
+      ),
+      switchMap((sent) => this.loadClient(client.slug).pipe(map(() => sent))),
+      finalize(() => this._saving.set(false)),
+    );
   }
 
   update(

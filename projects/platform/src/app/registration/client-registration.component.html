@@ -1,0 +1,148 @@
+<main class="min-h-screen bg-slate-50 flex justify-center px-4 py-8">
+  <section class="w-full max-w-3xl bg-white rounded-lg shadow p-6">
+    @if (store.result(); as result) {
+      <app-registration-success [result]="result" />
+    } @else {
+      <h1 class="text-2xl font-medium mb-1">{{ Labels.SignUpTitle }}</h1>
+      <p class="text-sm text-slate-600 mb-6">{{ Labels.SignUpSubtitle }}</p>
+
+      <form [formGroup]="form" class="flex flex-col gap-6" (ngSubmit)="submit()">
+        <fieldset class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+          <legend class="text-sm font-medium mb-2">{{ Labels.SignUpBusinessSection }}</legend>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.ClientDisplayName }}</mat-label>
+            <input matInput formControlName="displayName" />
+            @if (form.controls.displayName.hasError('required')) {
+              <mat-error>{{ errors.nameRequired }}</mat-error>
+            } @else if (form.controls.displayName.hasError('maxlength')) {
+              <mat-error>{{ errors.nameMaxLength }}</mat-error>
+            } @else if (form.controls.displayName.hasError('consecutiveSpaces')) {
+              <mat-error>{{ errors.consecutiveSpaces }}</mat-error>
+            } @else if (form.controls.displayName.hasError('server')) {
+              <mat-error>{{ form.controls.displayName.getError('server') }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ Labels.SignUpSlug }}</mat-label>
+            <input matInput formControlName="slug" autocomplete="off" (input)="onSlugInput()" />
+            <mat-hint [class]="slugHint().cssClass">{{ slugHint().text }}</mat-hint>
+            @if (form.controls.slug.hasError('server')) {
+              <mat-error>{{ form.controls.slug.getError('server') }}</mat-error>
+            } @else if (form.controls.slug.hasError('required')) {
+              <mat-error>{{ errors.required }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.ClientLegalName }}</mat-label>
+            <input matInput formControlName="legalName" />
+            @if (form.controls.legalName.hasError('required')) {
+              <mat-error>{{ errors.required }}</mat-error>
+            } @else if (form.controls.legalName.hasError('maxlength')) {
+              <mat-error>{{ errors.legalNameMaxLength }}</mat-error>
+            } @else if (form.controls.legalName.hasError('server')) {
+              <mat-error>{{ form.controls.legalName.getError('server') }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.ClientRegistrationNumber }}</mat-label>
+            <input matInput formControlName="registrationNumber" />
+            @if (form.controls.registrationNumber.hasError('maxlength')) {
+              <mat-error>{{ errors.serialNumberMaxLength }}</mat-error>
+            } @else if (form.controls.registrationNumber.hasError('server')) {
+              <mat-error>{{ form.controls.registrationNumber.getError('server') }}</mat-error>
+            }
+          </mat-form-field>
+        </fieldset>
+
+        <fieldset class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+          <legend class="text-sm font-medium mb-2">{{ Labels.SignUpContactSection }}</legend>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
+            <input matInput type="email" formControlName="contactEmail" />
+            @if (form.controls.contactEmail.hasError('required')) {
+              <mat-error>{{ errors.required }}</mat-error>
+            } @else if (form.controls.contactEmail.hasError('email')) {
+              <mat-error>{{ errors.emailInvalid }}</mat-error>
+            } @else if (form.controls.contactEmail.hasError('maxlength')) {
+              <mat-error>{{ errors.emailMaxLength }}</mat-error>
+            } @else if (form.controls.contactEmail.hasError('server')) {
+              <mat-error>{{ form.controls.contactEmail.getError('server') }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
+            <input matInput type="tel" formControlName="contactPhone" />
+            @if (form.controls.contactPhone.hasError('required')) {
+              <mat-error>{{ errors.required }}</mat-error>
+            } @else if (form.controls.contactPhone.hasError('pattern')) {
+              <mat-error>{{ errors.phonePattern }}</mat-error>
+            } @else if (form.controls.contactPhone.hasError('maxlength')) {
+              <mat-error>{{ errors.phoneMaxLength }}</mat-error>
+            } @else if (form.controls.contactPhone.hasError('server')) {
+              <mat-error>{{ form.controls.contactPhone.getError('server') }}</mat-error>
+            }
+          </mat-form-field>
+        </fieldset>
+
+        <fieldset>
+          <legend class="text-sm font-medium mb-2">{{ Labels.SignUpLocationSection }}</legend>
+          <app-registration-geo-section [group]="form.controls.geo" />
+        </fieldset>
+
+        <fieldset class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-2" formGroupName="account">
+          <legend class="text-sm font-medium">{{ Labels.ClientAccountSection }}</legend>
+          <p class="sm:col-span-3 text-xs text-slate-500 mb-2">{{ Labels.SignUpAccountHint }}</p>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.ClientAccountDisplayName }}</mat-label>
+            <input matInput formControlName="displayName" />
+            @if (form.controls.account.controls.displayName.hasError('required')) {
+              <mat-error>{{ errors.required }}</mat-error>
+            } @else if (form.controls.account.controls.displayName.hasError('server')) {
+              <mat-error>{{
+                form.controls.account.controls.displayName.getError('server')
+              }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.ClientAccountUsername }}</mat-label>
+            <input matInput formControlName="username" autocomplete="username" />
+            @if (form.controls.account.controls.username.hasError('required')) {
+              <mat-error>{{ errors.required }}</mat-error>
+            } @else if (form.controls.account.controls.username.hasError('server')) {
+              <mat-error>{{
+                form.controls.account.controls.username.getError('server')
+              }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ Labels.SignUpPassword }}</mat-label>
+            <input
+              matInput
+              type="password"
+              formControlName="password"
+              autocomplete="new-password"
+            />
+            <mat-hint>{{ Labels.SignUpPasswordHint }}</mat-hint>
+            @if (form.controls.account.controls.password.hasError('required')) {
+              <mat-error>{{ errors.passwordRequired }}</mat-error>
+            } @else if (form.controls.account.controls.password.hasError('passwordLength')) {
+              <mat-error>{{ errors.passwordLength }}</mat-error>
+            } @else if (form.controls.account.controls.password.hasError('passwordComposition')) {
+              <mat-error>{{ errors.passwordComposition }}</mat-error>
+            } @else if (form.controls.account.controls.password.hasError('server')) {
+              <mat-error>{{
+                form.controls.account.controls.password.getError('server')
+              }}</mat-error>
+            }
+          </mat-form-field>
+        </fieldset>
+
+        <div class="flex justify-end">
+          <button mat-flat-button color="primary" type="submit" [disabled]="!canSubmit()">
+            {{ Labels.SignUpSubmit }}
+          </button>
+        </div>
+      </form>
+    }
+  </section>
+</main>

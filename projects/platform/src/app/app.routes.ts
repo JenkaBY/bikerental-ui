@@ -10,7 +10,24 @@ import { PlatformLayoutComponent } from './layout/platform-layout.component';
 
 export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
+  {
+    path: 'client/registration',
+    loadComponent: () =>
+      import('./registration/client-registration.component').then(
+        (m) => m.ClientRegistrationComponent,
+      ),
+  },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
+  {
+    path: 'password',
+    loadComponent: () =>
+      import('./link/password-link.component').then((m) => m.PasswordLinkComponent),
+  },
+  {
+    path: 'link-invalid',
+    loadComponent: () =>
+      import('./link/link-invalid.component').then((m) => m.LinkInvalidComponent),
+  },
   {
     path: '',
     component: PlatformLayoutComponent,
@@ -36,6 +53,11 @@ export const routes: Routes = [
         path: 'clients/:slug/points',
         loadComponent: () =>
           import('./clients/client-points.component').then((m) => m.ClientPointsComponent),
+      },
+      {
+        path: 'settings',
+        loadChildren: () =>
+          import('./settings/platform-settings.routes').then((m) => m.PLATFORM_SETTINGS_ROUTES),
       },
       {
         path: 'profile',

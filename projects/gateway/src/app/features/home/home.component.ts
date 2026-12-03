@@ -8,6 +8,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { map } from 'rxjs';
@@ -42,7 +43,13 @@ function businessSlugValidator(control: AbstractControl<string>): ValidationErro
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DashboardCardComponent, ReactiveFormsModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    DashboardCardComponent,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   template: `
     <div class="max-w-3xl mx-auto px-4 py-8">
       <header class="mb-6 text-center">
@@ -80,6 +87,11 @@ function businessSlugValidator(control: AbstractControl<string>): ValidationErro
           ></app-dashboard-card>
         }
       </div>
+
+      <section class="mt-8 flex flex-col items-center gap-2 text-center">
+        <p class="text-sm text-slate-600">{{ labels.GatewaySignUpPrompt }}</p>
+        <a mat-stroked-button color="primary" [href]="signUpUrl">{{ labels.GatewaySignUpLink }}</a>
+      </section>
     </div>
   `,
 })
@@ -125,6 +137,8 @@ export class HomeComponent {
     },
   ];
 
+  protected readonly signUpUrl = this.platformUrl('client/registration');
+
   protected isTenantApp(app: string): boolean {
     return TENANT_APPS.includes(app);
   }
@@ -134,7 +148,8 @@ export class HomeComponent {
       this.openBusinessApp(card.app);
       return;
     }
-    this.document.location.href = this.appPath(card.app).toString();
+    this.document.location.href =
+      card.app === 'platform' ? this.platformUrl() : this.appPath(card.app).toString();
   }
 
   protected openBusinessApp(app: string): void {
@@ -148,6 +163,13 @@ export class HomeComponent {
     this.document.location.href = template
       ? template.replace('{slug}', slug)
       : this.appPath(app).withSlug(slug).toString();
+  }
+
+  private platformUrl(route = ''): string {
+    const address = environment.platformAddress;
+    return address
+      ? new URL(route, address).toString()
+      : this.appPath('platform').withRoute(route).toString();
   }
 
   private appPath(app: string): DeployedPath {

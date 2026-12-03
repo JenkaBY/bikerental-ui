@@ -11,7 +11,7 @@ export const SETTING_VIOLATIONS_KEY = 'settingViolations';
 export function parseSettingInput(raw: string, kind: SettingValueKind): SettingValue | null {
   const trimmed = raw.trim();
   if (trimmed === '') return null;
-  if (kind === 'minutes' || kind === 'money') {
+  if (isNumericKind(kind)) {
     const value = Number(trimmed.replace(',', '.'));
     return Number.isFinite(value) ? value : null;
   }
@@ -36,11 +36,13 @@ function collectViolations(
   kind: SettingValueKind,
   rules: readonly SettingRule[],
 ): SettingViolation[] {
-  const numeric = kind === 'minutes' || kind === 'money';
+  const numeric = isNumericKind(kind);
   const value = parseSettingInput(raw, kind);
 
   if (numeric && typeof value !== 'number') return [{ code: 'type', rule: {} }];
   if (kind === 'minutes' && !Number.isInteger(value)) return [{ code: 'whole_minutes', rule: {} }];
+  if (kind === 'integer' && !Number.isInteger(value)) return [{ code: 'type', rule: {} }];
+  if (kind === 'boolean' && raw !== 'true' && raw !== 'false') return [{ code: 'type', rule: {} }];
 
   return rules
     .filter((rule) => breaks(rule, raw, value))
@@ -80,4 +82,8 @@ function toNumber(value: unknown): number | null {
   if (value === null || value === undefined || value === '') return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
+}
+
+export function isNumericKind(kind: SettingValueKind): boolean {
+  return kind === 'minutes' || kind === 'money' || kind === 'integer';
 }

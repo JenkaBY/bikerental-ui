@@ -7762,6 +7762,350 @@
         <source>Use up to 50 lowercase letters, numbers, hyphens or underscores</source>
         <target>Не более 50 строчных латинских букв, цифр, дефисов или подчёркиваний</target>
       </trans-unit>
+      <trans-unit id="5485481529564831623" datatype="html">
+        <source>An item with this serial number already exists.</source>
+        <target>Оборудование с таким серийным номером уже существует.</target>
+      </trans-unit>
+      <trans-unit id="7021737054500223202" datatype="html">
+        <source>The selected equipment type no longer exists. Choose another type.</source>
+        <target>Выбранный тип оборудования больше не существует. Выберите другой тип.</target>
+      </trans-unit>
+      <trans-unit id="7341857771499997147" datatype="html">
+        <source>This operation could not be completed. Please try again.</source>
+        <target>Не удалось выполнить операцию. Попробуйте ещё раз.</target>
+      </trans-unit>
+      <trans-unit id="2053062600684479984" datatype="html">
+        <source>Customer not found</source>
+        <target>Клиент не найден</target>
+      </trans-unit>
+      <trans-unit id="5335254259057369857" datatype="html">
+        <source>This link is not valid. Ask for a new one.</source>
+        <target>Эта ссылка недействительна. Запросите новую.</target>
+      </trans-unit>
+      <trans-unit id="1301012389976849352" datatype="html">
+        <source>Waiting for confirmation</source>
+        <target>Ожидает подтверждения</target>
+      </trans-unit>
+      <trans-unit id="7509754253312470838" datatype="html">
+        <source>Confirmation expired</source>
+        <target>Срок подтверждения истёк</target>
+      </trans-unit>
+      <trans-unit id="5720143784467480174" datatype="html">
+        <source>Send password link</source>
+        <target>Отправить ссылку для пароля</target>
+      </trans-unit>
+      <trans-unit id="336926288833083814" datatype="html">
+        <source>Password link sent. It is valid until <x id="until" equiv-text="until"/>.</source>
+        <target>Ссылка для пароля отправлена. Она действует до <x id="until" equiv-text="until"/>.</target>
+      </trans-unit>
+      <trans-unit id="3635588318511354998" datatype="html">
+        <source>The administrator account receives the password link here</source>
+        <target>На этот адрес учётная запись администратора получит ссылку для пароля</target>
+      </trans-unit>
+      <trans-unit id="8277036044354944149" datatype="html">
+        <source>Administrator account</source>
+        <target>Учётная запись администратора</target>
+      </trans-unit>
+      <trans-unit id="1629513022003965591" datatype="html">
+        <source>The administrator sets a password through a link you send after registration</source>
+        <target>Администратор задаст пароль по ссылке, которую вы отправите после регистрации</target>
+      </trans-unit>
+      <trans-unit id="5877832705040596037" datatype="html">
+        <source>Administrator name</source>
+        <target>Имя администратора</target>
+      </trans-unit>
+      <trans-unit id="1273174512394432958" datatype="html">
+        <source>Administrator username</source>
+        <target>Логин администратора</target>
+      </trans-unit>
+      <trans-unit id="5822501160330784977" datatype="html">
+        <source>Email history</source>
+        <target>История писем</target>
+      </trans-unit>
+      <trans-unit id="6210843973317950253" datatype="html">
+        <source>No emails have been sent to this client yet</source>
+        <target>Этому клиенту ещё не отправляли писем</target>
+      </trans-unit>
+      <trans-unit id="720944666080849989" datatype="html">
+        <source>The email history could not be loaded.</source>
+        <target>Не удалось загрузить историю писем.</target>
+      </trans-unit>
+      <trans-unit id="6599752784987327249" datatype="html">
+        <source>Kind</source>
+        <target>Вид</target>
+      </trans-unit>
+      <trans-unit id="8443568478896860043" datatype="html">
+        <source>Recipient</source>
+        <target>Получатель</target>
+      </trans-unit>
+      <trans-unit id="4467730511941715714" datatype="html">
+        <source>Attempts</source>
+        <target>Попытки</target>
+      </trans-unit>
+      <trans-unit id="7481183920179363714" datatype="html">
+        <source>Sent</source>
+        <target>Отправлено</target>
+      </trans-unit>
+      <trans-unit id="8340657157626814438" datatype="html">
+        <source>Failure reason</source>
+        <target>Причина ошибки</target>
+      </trans-unit>
+      <trans-unit id="8613568305607450701" datatype="html">
+        <source>Business registered</source>
+        <target>Бизнес зарегистрирован</target>
+      </trans-unit>
+      <trans-unit id="4925824706395815207" datatype="html">
+        <source>Password setup link</source>
+        <target>Ссылка для установки пароля</target>
+      </trans-unit>
+      <trans-unit id="4416413576346763682" datatype="html">
+        <source>Pending</source>
+        <target>В очереди</target>
+      </trans-unit>
+      <trans-unit id="3537129702016731979" datatype="html">
+        <source>Delivered</source>
+        <target>Доставлено</target>
+      </trans-unit>
+      <trans-unit id="7256395947475975935" datatype="html">
+        <source>Failed</source>
+        <target>Ошибка</target>
+      </trans-unit>
+      <trans-unit id="9209117027036326781" datatype="html">
+        <source>Mail server unreachable</source>
+        <target>Почтовый сервер недоступен</target>
+      </trans-unit>
+      <trans-unit id="1150148324162373631" datatype="html">
+        <source>Mail server timed out</source>
+        <target>Почтовый сервер не ответил вовремя</target>
+      </trans-unit>
+      <trans-unit id="6198035296109170927" datatype="html">
+        <source>Mail server rejected the credentials</source>
+        <target>Почтовый сервер отклонил учётные данные</target>
+      </trans-unit>
+      <trans-unit id="2871824228535767024" datatype="html">
+        <source>The email could not be sent</source>
+        <target>Не удалось отправить письмо</target>
+      </trans-unit>
+      <trans-unit id="3772840333487883582" datatype="html">
+        <source>Recipient could not be found</source>
+        <target>Получатель не найден</target>
+      </trans-unit>
+      <trans-unit id="3010025889568367101" datatype="html">
+        <source>Unknown delivery error</source>
+        <target>Неизвестная ошибка доставки</target>
+      </trans-unit>
+      <trans-unit id="2709268365629866749" datatype="html">
+        <source>Set your password</source>
+        <target>Задайте пароль</target>
+      </trans-unit>
+      <trans-unit id="3422117981229933048" datatype="html">
+        <source>Choose the password for your administrator account</source>
+        <target>Выберите пароль для учётной записи администратора</target>
+      </trans-unit>
+      <trans-unit id="6908429302189588668" datatype="html">
+        <source>Set password</source>
+        <target>Задать пароль</target>
+      </trans-unit>
+      <trans-unit id="1754766671402446334" datatype="html">
+        <source>Password set</source>
+        <target>Пароль задан</target>
+      </trans-unit>
+      <trans-unit id="518864026657046102" datatype="html">
+        <source>You can now sign in at your business&apos;s admin address from the email.</source>
+        <target>Теперь вы можете войти по адресу администрирования вашего бизнеса из письма.</target>
+      </trans-unit>
+      <trans-unit id="710306412391339764" datatype="html">
+        <source>Link is not valid</source>
+        <target>Ссылка недействительна</target>
+      </trans-unit>
+      <trans-unit id="8107264462988565893" datatype="html">
+        <source>This link cannot be used. Ask the person who sent it for a new one.</source>
+        <target>Этой ссылкой нельзя воспользоваться. Попросите отправителя прислать новую.</target>
+      </trans-unit>
+      <trans-unit id="3560548362595235073" datatype="html">
+        <source>The business address name is not in a valid format.</source>
+        <target>Имя бизнеса в адресе имеет недопустимый формат.</target>
+      </trans-unit>
+      <trans-unit id="1541854154803906455" datatype="html">
+        <source>Register your rental business</source>
+        <target>Зарегистрируйте свой прокат</target>
+      </trans-unit>
+      <trans-unit id="154062803087712374" datatype="html">
+        <source>Create your business and its administrator account. The business is active right away.</source>
+        <target>Создайте бизнес и учётную запись его администратора. Бизнес начинает работать сразу.</target>
+      </trans-unit>
+      <trans-unit id="4607581465689784056" datatype="html">
+        <source>Business</source>
+        <target>Бизнес</target>
+      </trans-unit>
+      <trans-unit id="2788288123441008270" datatype="html">
+        <source>Location, currency and time zone</source>
+        <target>Местоположение, валюта и часовой пояс</target>
+      </trans-unit>
+      <trans-unit id="6371408362348413120" datatype="html">
+        <source>Business address name</source>
+        <target>Имя бизнеса в адресе</target>
+      </trans-unit>
+      <trans-unit id="3081285628782858729" datatype="html">
+        <source>Part of your admin and operator addresses. Suggested from the display name.</source>
+        <target>Входит в адреса приложений администратора и оператора. Предлагается по отображаемому названию.</target>
+      </trans-unit>
+      <trans-unit id="3470963739006455555" datatype="html">
+        <source>Checking availability…</source>
+        <target>Проверяем доступность…</target>
+      </trans-unit>
+      <trans-unit id="253724855233545644" datatype="html">
+        <source>This address name is available</source>
+        <target>Это имя свободно</target>
+      </trans-unit>
+      <trans-unit id="2206102630082612228" datatype="html">
+        <source>This address name is not available. Choose another one.</source>
+        <target>Это имя недоступно. Выберите другое.</target>
+      </trans-unit>
+      <trans-unit id="5310299314907064960" datatype="html">
+        <source>This address name is not in a valid format.</source>
+        <target>Это имя имеет недопустимый формат.</target>
+      </trans-unit>
+      <trans-unit id="1854862533285987711" datatype="html">
+        <source>You sign in to the admin and operator apps with this username and password.</source>
+        <target>С этим именем пользователя и паролем вы входите в приложения администратора и оператора.</target>
+      </trans-unit>
+      <trans-unit id="1431416938026210429" datatype="html">
+        <source>Password</source>
+        <target>Пароль</target>
+      </trans-unit>
+      <trans-unit id="6415331632911986216" datatype="html">
+        <source>8–20 characters with at least one letter and one digit</source>
+        <target>От 8 до 20 символов, хотя бы одна буква и одна цифра</target>
+      </trans-unit>
+      <trans-unit id="3825914940841359471" datatype="html">
+        <source>Register business</source>
+        <target>Зарегистрировать бизнес</target>
+      </trans-unit>
+      <trans-unit id="3746020225336863837" datatype="html">
+        <source>Your business is registered</source>
+        <target>Ваш бизнес зарегистрирован</target>
+      </trans-unit>
+      <trans-unit id="3697304368846694319" datatype="html">
+        <source>The sign-in addresses were also sent to the contact email. Sign in to the admin app with the username and password you chose.</source>
+        <target>Адреса для входа также отправлены на контактный email. Войдите в приложение администратора с выбранными именем пользователя и паролем.</target>
+      </trans-unit>
+      <trans-unit id="4483643621258144062" datatype="html">
+        <source>Admin address</source>
+        <target>Адрес администратора</target>
+      </trans-unit>
+      <trans-unit id="5524490811638134147" datatype="html">
+        <source>Operator address</source>
+        <target>Адрес оператора</target>
+      </trans-unit>
+      <trans-unit id="2856507038230307022" datatype="html">
+        <source>Go to admin sign-in</source>
+        <target>Перейти ко входу администратора</target>
+      </trans-unit>
+      <trans-unit id="6034764369092907657" datatype="html">
+        <source>Running a rental business without an account yet?</source>
+        <target>Ведёте прокат, но ещё не зарегистрированы?</target>
+      </trans-unit>
+      <trans-unit id="6348204559009697086" datatype="html">
+        <source>Register your business</source>
+        <target>Зарегистрировать бизнес</target>
+      </trans-unit>
+      <trans-unit id="6111848188178257695" datatype="html">
+        <source>Sign-up is closed at the moment. Please try again later.</source>
+        <target>Регистрация сейчас закрыта. Попробуйте позже.</target>
+      </trans-unit>
+      <trans-unit id="2217194006643739459" datatype="html">
+        <source>Try again in <x id="seconds" equiv-text="Math.ceil(seconds)"/> s.</source>
+        <target>Попробуйте снова через <x id="seconds" equiv-text="Math.ceil(seconds)"/> с.</target>
+      </trans-unit>
+      <trans-unit id="4263233961192685752" datatype="html">
+        <source>Try again in <x id="minutes" equiv-text="Math.ceil(seconds / 60)"/> min.</source>
+        <target>Попробуйте снова через <x id="minutes" equiv-text="Math.ceil(seconds / 60)"/> мин.</target>
+      </trans-unit>
+      <trans-unit id="1045314777396400532" datatype="html">
+        <source>Try again in <x id="hours" equiv-text="Math.ceil(seconds / 3600)"/> h.</source>
+        <target>Попробуйте снова через <x id="hours" equiv-text="Math.ceil(seconds / 3600)"/> ч.</target>
+      </trans-unit>
+      <trans-unit id="2681377825053307076" datatype="html">
+        <source>Too many sign-up attempts from your network.</source>
+        <target>Слишком много попыток регистрации из вашей сети.</target>
+      </trans-unit>
+      <trans-unit id="4585293255007327223" datatype="html">
+        <source>The daily sign-up limit has been reached.</source>
+        <target>Достигнут дневной лимит регистраций.</target>
+      </trans-unit>
+      <trans-unit id="8160576722240814166" datatype="html">
+        <source>Too many places were added from your network.</source>
+        <target>Из вашей сети добавлено слишком много мест.</target>
+      </trans-unit>
+      <trans-unit id="8990769651805334695" datatype="html">
+        <source>On</source>
+        <target>Вкл.</target>
+      </trans-unit>
+      <trans-unit id="3500458863157551898" datatype="html">
+        <source>Off</source>
+        <target>Выкл.</target>
+      </trans-unit>
+      <trans-unit id="2032942917532130545" datatype="html">
+        <source>Platform settings</source>
+        <target>Настройки платформы</target>
+      </trans-unit>
+      <trans-unit id="5346170855309156744" datatype="html">
+        <source>Installation-wide switches and limits that apply to every business</source>
+        <target>Переключатели и лимиты всей установки, действующие для каждого бизнеса</target>
+      </trans-unit>
+      <trans-unit id="496894127074199819" datatype="html">
+        <source>No platform settings are available.</source>
+        <target>Нет доступных настроек платформы.</target>
+      </trans-unit>
+      <trans-unit id="3665530139101924080" datatype="html">
+        <source>Platform settings could not be loaded.</source>
+        <target>Не удалось загрузить настройки платформы.</target>
+      </trans-unit>
+      <trans-unit id="2536543566927859598" datatype="html">
+        <source>Set by platform manager</source>
+        <target>Задано менеджером платформы</target>
+      </trans-unit>
+      <trans-unit id="8286951017963713764" datatype="html">
+        <source>Self sign-up open</source>
+        <target>Самостоятельная регистрация открыта</target>
+      </trans-unit>
+      <trans-unit id="7296003797950712443" datatype="html">
+        <source>When off, new businesses cannot sign up on their own.</source>
+        <target>Когда выключено, новые бизнесы не могут зарегистрироваться самостоятельно.</target>
+      </trans-unit>
+      <trans-unit id="2863481791096647160" datatype="html">
+        <source>Sign-ups per network address</source>
+        <target>Регистраций с одного сетевого адреса</target>
+      </trans-unit>
+      <trans-unit id="1668138252207930800" datatype="html">
+        <source>How many sign-ups one network address may make within the window.</source>
+        <target>Сколько регистраций может выполнить один сетевой адрес в пределах окна.</target>
+      </trans-unit>
+      <trans-unit id="2414585393397822003" datatype="html">
+        <source>Sign-up limit window</source>
+        <target>Окно лимита регистраций</target>
+      </trans-unit>
+      <trans-unit id="1204271919558948126" datatype="html">
+        <source>Length of the window the per-address limit is counted over.</source>
+        <target>Длительность окна, за которое считается лимит на адрес.</target>
+      </trans-unit>
+      <trans-unit id="7686008928882752725" datatype="html">
+        <source>Daily sign-up cap</source>
+        <target>Дневной лимит регистраций</target>
+      </trans-unit>
+      <trans-unit id="1641529802208147189" datatype="html">
+        <source>Most sign-ups accepted across the platform per UTC day.</source>
+        <target>Максимум регистраций на всей платформе за сутки по UTC.</target>
+      </trans-unit>
+      <trans-unit id="4265142465374138363" datatype="html">
+        <source>Inactive (never confirmed)</source>
+        <target>Неактивен (не подтверждён)</target>
+      </trans-unit>
+      <trans-unit id="6398806814219145008" datatype="html">
+        <source>This client never confirmed its sign-up and became inactive. Its details can no longer be changed, and its address name can be registered again.</source>
+        <target>Этот клиент так и не подтвердил регистрацию и стал неактивным. Его данные больше нельзя изменить, а его адресное имя снова доступно для регистрации.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

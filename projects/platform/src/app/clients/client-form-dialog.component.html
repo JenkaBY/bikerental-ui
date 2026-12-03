@@ -79,6 +79,12 @@
     <mat-form-field appearance="outline">
       <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
       <input matInput type="email" formControlName="contactEmail" />
+      @if (!isEdit) {
+        <mat-hint>{{ Labels.ClientContactEmailAccountHint }}</mat-hint>
+      }
+      @if (form.controls.contactEmail.hasError('required')) {
+        <mat-error>{{ errors.required }}</mat-error>
+      }
       @if (form.controls.contactEmail.hasError('email')) {
         <mat-error>{{ errors.emailInvalid }}</mat-error>
       }
@@ -93,6 +99,9 @@
     <mat-form-field appearance="outline">
       <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
       <input matInput type="tel" formControlName="contactPhone" />
+      @if (form.controls.contactPhone.hasError('required')) {
+        <mat-error>{{ errors.required }}</mat-error>
+      }
       @if (form.controls.contactPhone.hasError('pattern')) {
         <mat-error>{{ errors.phonePattern }}</mat-error>
       }
@@ -103,6 +112,35 @@
         <mat-error>{{ form.controls.contactPhone.getError('server') }}</mat-error>
       }
     </mat-form-field>
+
+    @if (!isEdit) {
+      <div class="col-span-2 grid grid-cols-2 gap-x-4 mt-4" formGroupName="account">
+        <div class="col-span-2 text-sm font-medium">{{ Labels.ClientAccountSection }}</div>
+        <div class="col-span-2 text-xs text-slate-500 mb-2">{{ Labels.ClientAccountHint }}</div>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ Labels.ClientAccountDisplayName }}</mat-label>
+          <input matInput formControlName="displayName" />
+          @if (form.controls.account.controls.displayName.hasError('required')) {
+            <mat-error>{{ errors.required }}</mat-error>
+          }
+          @if (form.controls.account.controls.displayName.hasError('server')) {
+            <mat-error>{{
+              form.controls.account.controls.displayName.getError('server')
+            }}</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ Labels.ClientAccountUsername }}</mat-label>
+          <input matInput formControlName="username" autocomplete="off" />
+          @if (form.controls.account.controls.username.hasError('required')) {
+            <mat-error>{{ errors.required }}</mat-error>
+          }
+          @if (form.controls.account.controls.username.hasError('server')) {
+            <mat-error>{{ form.controls.account.controls.username.getError('server') }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    }
 
     <div class="col-span-2">
       <div class="text-sm font-medium">{{ Labels.ClientBusinessLocation }}</div>

@@ -98,14 +98,19 @@ export const ErrorCode = {
   TENANTS_CLIENT_NOT_YET_ACTIVE: 'tenants.client.not_yet_active',
   TENANTS_CLIENT_SUSPENDED: 'tenants.client.suspended',
   TENANTS_CLIENT_CLOSED: 'tenants.client.closed',
+  SELF_REGISTRATION_CLOSED: 'tenants.self_registration.closed',
+  SELF_REGISTRATION_SOURCE_LIMIT: 'tenants.self_registration.source_limit',
+  SELF_REGISTRATION_DAILY_CAP: 'tenants.self_registration.daily_cap',
 
   // geo.* — city checks while creating a location
   GEO_CITY_NOT_FOUND: 'geo.city.not_found',
   GEO_CITY_NOT_IN_COUNTRY: 'geo.city.not_in_country',
+  GEO_PUBLIC_WRITES_SOURCE_LIMIT: 'geo.public_writes.source_limit',
 
   // equipment.* — equipment ownership by rental point
   EQUIPMENT_POINT_REQUIRED: 'equipment.point.required',
   EQUIPMENT_POINT_NOT_ACCEPTING: 'equipment.point.not_accepting_equipment',
+  EQUIPMENT_SERIAL_DUPLICATE: 'equipment.serial.duplicate',
 
   // scope.* — operating scope (working point resolved from the session)
   SCOPE_NOT_ESTABLISHED: 'scope.not_established',
@@ -122,11 +127,15 @@ export const ErrorCode = {
   // tenants.* — client registry
   CLIENT_SLUG_DUPLICATE: 'tenants.client.slug_duplicate',
   CLIENT_SLUG_RESERVED: 'tenants.client.slug_reserved',
+  CLIENT_SLUG_MALFORMED: 'tenants.client.slug_malformed',
   CLIENT_LOCATION_UNKNOWN: 'tenants.client.location_unknown',
   CLIENT_CURRENCY_NOT_LEGAL_TENDER: 'tenants.client.currency_not_legal_tender',
   CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY: 'tenants.client.business_location_outside_country',
   CLIENT_STATUS_TRANSITION_FORBIDDEN: 'tenants.client.status_transition_forbidden',
   CLIENT_CLOSED_NOT_EDITABLE: 'tenants.client.closed_not_editable',
+
+  // users.* — emailed links
+  USERS_LINK_UNUSABLE: 'users.link.unusable',
 } as const;
 
 export type ErrorCodeValue = (typeof ErrorCode)[keyof typeof ErrorCode];
@@ -153,6 +162,7 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.SHARED_EQUIPMENT_NOT_FOUND,
   ErrorCode.MAINTENANCE_EQUIPMENT_NOT_IN_RENTAL,
   ErrorCode.EQUIPMENT_POINT_NOT_ACCEPTING,
+  ErrorCode.EQUIPMENT_SERIAL_DUPLICATE,
   ErrorCode.INSUFFICIENT_BALANCE,
   ErrorCode.OVER_BUDGET_SETTLEMENT,
   ErrorCode.INSUFFICIENT_HOLD,
@@ -201,17 +211,23 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.SETTINGS_CURRENCY_BUSINESS_LEVEL_ONLY,
   ErrorCode.CLIENT_SLUG_DUPLICATE,
   ErrorCode.CLIENT_SLUG_RESERVED,
+  ErrorCode.CLIENT_SLUG_MALFORMED,
   ErrorCode.CLIENT_LOCATION_UNKNOWN,
   ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER,
   ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY,
   ErrorCode.CLIENT_STATUS_TRANSITION_FORBIDDEN,
   ErrorCode.CLIENT_CLOSED_NOT_EDITABLE,
+  ErrorCode.USERS_LINK_UNUSABLE,
   ErrorCode.POINT_STATUS_TRANSITION_FORBIDDEN,
   ErrorCode.POINT_LOCATION_CURRENCY_MISMATCH,
   ErrorCode.TENANTS_CLIENT_NOT_ESTABLISHED,
   ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE,
   ErrorCode.TENANTS_CLIENT_SUSPENDED,
   ErrorCode.TENANTS_CLIENT_CLOSED,
+  ErrorCode.SELF_REGISTRATION_CLOSED,
+  ErrorCode.SELF_REGISTRATION_SOURCE_LIMIT,
+  ErrorCode.SELF_REGISTRATION_DAILY_CAP,
+  ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT,
 ]);
 
 const CLIENT_DEFECT_CODES = new Set<string>([

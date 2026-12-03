@@ -110,6 +110,7 @@ export class ClientFormDialogComponent {
             ...details,
             currency: raw.currency,
             timeZone: raw.timeZone ?? '',
+            account: raw.account,
           },
           location,
         );

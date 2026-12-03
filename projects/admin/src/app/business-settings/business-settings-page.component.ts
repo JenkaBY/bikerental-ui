@@ -7,13 +7,19 @@ import {
   Labels,
   PointAdminStore,
   SegmentedTabsComponent,
+  SETTING_EDIT_STORE,
 } from '@bikerental/shared';
 import type { SegmentTab } from '@bikerental/shared';
 
 @Component({
   selector: 'app-business-settings-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [BusinessSettingsStore, BusinessSettingHistoryStore, PointAdminStore],
+  providers: [
+    BusinessSettingsStore,
+    BusinessSettingHistoryStore,
+    PointAdminStore,
+    { provide: SETTING_EDIT_STORE, useExisting: BusinessSettingsStore },
+  ],
   imports: [MatCardModule, RouterOutlet, SegmentedTabsComponent],
   template: `
     <mat-card>

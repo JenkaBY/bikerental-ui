@@ -270,6 +270,58 @@ export interface PointResponse {
   status: 'INACTIVE' | 'ACTIVE' | 'PERMANENTLY_CLOSED';
 }
 
+/** Set a platform setting */
+export interface PlatformSettingChangeRequest {
+  /** Typed value: true or false, a whole number, minutes as a whole number */
+  value: string;
+  /** Version of the setting the client saw; 0 when it was never stored */
+  expectedVersion: number;
+}
+
+/** One installation-level platform setting with its rule, default and effective value */
+export interface PlatformSettingResponse {
+  /** Key of the setting */
+  key: string;
+  /** What the setting controls */
+  description: string;
+  /** Type of the value */
+  valueType:
+    | 'BOOLEAN'
+    | 'INTEGER'
+    | 'MINUTES'
+    | 'MONEY'
+    | 'CURRENCY_CODE'
+    | 'GEO_LOCATION_REF'
+    | 'TIME_ZONE'
+    | 'DATE_TIME_PATTERN'
+    | 'DATE_PATTERN'
+    | 'SINGLE_LINE_TEXT';
+  /** Unit the value is expressed in: MINUTES, or null */
+  unit?: string;
+  /** The rules a value must satisfy, one entry per rule */
+  rules: Array<SettingRuleResponse>;
+  /** Value in effect: the stored value, otherwise the default */
+  value: any;
+  /** STORED when a platform manager set the value, DEFAULT otherwise */
+  source: 'STORED' | 'DEFAULT';
+  /** Value shipped with the deployment */
+  defaultValue: any;
+  /** Version to send back as expectedVersion; 0 when the setting was never stored */
+  version: number;
+  /** Time of the last change; null when never stored */
+  updatedAt?: string;
+  /** Id of the platform manager who made the last change; null when never stored */
+  updatedBy?: string;
+}
+
+/** One rule a value of the setting must satisfy, with the parameters it is applied with */
+export interface SettingRuleResponse {
+  /** Rule type: range, scale, length, single_line or pattern_parts; the same code a violation of the rule carries */
+  type: string;
+  /** Parameters of the rule: range {min, max}, scale {maxScale}, length {minLength, maxLength}, single_line {}, pattern_parts {requiredParts, forbiddenParts} */
+  params: Record<string, any>;
+}
+
 /** Request body for editing the details of a client */
 export interface ClientUpdateRequest {
   /** Version of the client the edit is based on; an outdated version is refused with 409 */
@@ -309,13 +361,22 @@ export interface ClientResponse {
   /** IANA time zone; never changes */
   timeZone: string;
   /** Lifecycle status */
-  status: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+  status:
+    | 'DRAFT'
+    | 'WAITING_FOR_CONFIRMATION'
+    | 'ACTIVE'
+    | 'CONFIRMATION_EXPIRED'
+    | 'SUSPENDED'
+    | 'CLOSED'
+    | 'INACTIVE';
   /** Version to send back as expectedVersion when editing */
   version: number;
   /** When the client was registered */
   createdAt: string;
-  /** Identifier of the platform manager who registered the client */
+  /** User who registered the client: the platform manager, or the client's own administrator when it registered itself */
   createdBy?: string;
+  /** Identifier of the user account created together with the client to administer it */
+  administrator?: string;
   /** When the client was last changed */
   updatedAt: string;
 }
@@ -446,14 +507,6 @@ export interface SettingPointValueResponse {
   version: number;
 }
 
-/** One rule a value of the setting must satisfy, with the parameters it is applied with */
-export interface SettingRuleResponse {
-  /** Rule type: range, scale, length, single_line or pattern_parts; the same code a violation of the rule carries */
-  type: string;
-  /** Parameters of the rule: range {min, max}, scale {maxScale}, length {minLength, maxLength}, single_line {}, pattern_parts {requiredParts, forbiddenParts} */
-  params: Record<string, any>;
-}
-
 /** One business setting with its rule, installation default, business value and effective value */
 export interface SettingViewResponse {
   /** Catalogue key of the setting */
@@ -462,6 +515,8 @@ export interface SettingViewResponse {
   description: string;
   /** Type of the value */
   valueType:
+    | 'BOOLEAN'
+    | 'INTEGER'
     | 'MINUTES'
     | 'MONEY'
     | 'CURRENCY_CODE'
@@ -599,138 +654,16 @@ export interface RentalForSigningRequest {
   discountPercent?: number;
 }
 
-/** Request body for registering a rental point */
-export interface PointRequest {
-  /** URL-friendly identifier, immutable after registration */
-  slug: string;
-  /** Display name */
-  name: string;
-  /** Identifier of a location created through POST /api/geo/locations; a changed address is a new location */
-  geoLocationId: number;
-  /** Standard IANA time zone name; any zone of the list is accepted, not only the zone of the country or the city */
-  timeZone: string;
-  /** Contact details */
-  contacts: PointContactsRequest;
+/** The action to perform through an emailed link; the action must match what the link was issued for */
+export interface LinkActionRequest {
+  action: string;
 }
 
-export interface CreatePlatformManagerRequest {
-  /** Unique login name */
-  username: string;
-  /** Unique email address */
-  email: string;
-  /** Human-friendly display name */
-  displayName?: string;
-  /** Optional initial temporary password; generated when omitted */
-  password?: string;
-}
-
-export interface AccountRefResponse {
-  id?: string;
-  displayName?: string;
-}
-
-export interface PlatformManagerCreationResponse {
-  user?: PlatformManagerResponse;
-  temporaryPassword?: string;
-}
-
-export interface PlatformManagerResponse {
-  id?: string;
-  username?: string;
-  email?: string;
-  displayName?: string;
-  status?: 'ACTIVE' | 'DISABLED';
-  mustChangePassword?: boolean;
-  lastLoginAt?: string;
-  createdAt?: string;
-  createdBy?: AccountRefResponse;
-  deactivatedAt?: string;
-  deactivatedBy?: AccountRefResponse;
-}
-
-/** Request body for registering a client */
-export interface ClientRequest {
-  /** URL-friendly identifier, unique across the installation, immutable after registration; when omitted a free one is derived from the display name (see GET /api/platform/clients/slug-suggestion) */
-  slug?: string | null;
-  /** Name the business is known by */
-  displayName: string;
-  /** Name of the legal entity */
-  legalName: string;
-  /** Registration (tax) number */
-  registrationNumber?: string;
-  /** Contact email */
-  contactEmail?: string;
-  /** Contact phone */
-  contactPhone?: string;
-  /** Identifier of an existing geo location; its country is the business country */
-  businessGeoLocationId: number;
-  /** ISO 4217 currency of the client's books; it must be legal tender in the country of the business location and never changes */
-  currency: string;
-  /** Standard IANA time zone of the client; never changes */
-  timeZone: string;
-}
-
-/** Request body for registering a damage report */
-export interface RegisterDamageReportRequest {
-  /** Equipment ids covered by the report, 1-5 elements */
-  equipmentIds: Array<number>;
-  /** Rental the damaged equipment belongs to; exactly one of rentalId or customerId is required */
-  rentalId?: number;
-  /** Customer responsible for the damage; exactly one of rentalId or customerId is required */
-  customerId?: string;
-  /** Condition applied to every listed equipment item */
-  condition: 'BROKEN' | 'NEEDS_MAINTENANCE';
-  /** What happened; persisted on the report and forwarded to the equipment condition audit trail */
-  description: string;
-  /** Optional penalty charged to the responsible customer */
-  penaltyAmount?: number;
-  /** Key attached to the penalty and reused verbatim for every future settlement attempt */
-  idempotencyKey: string;
-}
-
-/** One equipment item covered by a damage report */
-export interface DamageReportItemResponse {
-  /** Equipment id */
-  equipmentId?: number;
-  /** Equipment uid */
-  equipmentUid?: string;
-  /** Condition the item had before the report */
-  previousCondition?: string;
-  /** Condition the item has after the report */
-  condition?: string;
-}
-
-/** A registered damage report */
-export interface DamageReportResponse {
-  /** Damage report id */
-  id?: number;
-  /** Rental the report is tied to; null for a report filed directly against a customer */
-  rentalId?: number;
-  /** Customer held responsible */
-  customerId?: string;
-  /** Equipment items covered by the report */
-  items?: Array<DamageReportItemResponse>;
-  /** What happened */
-  description?: string;
-  /** When the report was filed */
-  reportedAt?: string;
-  /** Operator who filed the report */
-  operatorId?: string;
-  /** Penalty outcome; null when no penalty was requested */
-  penalty?: PenaltyResponse;
-  /** Slug of the rental point where the report was raised; null only for reports filed before points were recorded */
-  pointSlug?: string;
-}
-
-/** Penalty attached to a damage report */
-export interface PenaltyResponse {
-  /** Charged amount */
-  amount?: number;
-  /** Settlement state */
-  status?: 'PENDING' | 'SETTLED';
-  /** Finance transaction id; null while the penalty is PENDING */
-  transactionId?: string;
-}
+/** Sets the password of the account the link was sent to */
+export type SetPasswordActionRequest = LinkActionRequest & {
+  newPassword?: string;
+  confirmPassword?: string;
+};
 
 /** Request body for creating a location */
 export interface LocationRequest {
@@ -794,6 +727,175 @@ export interface CityResponse {
   suggestedTimeZone?: string;
   /** True for a city entered by a user, false for a reference city */
   userEntered?: boolean;
+}
+
+/** The business administrator account */
+export interface Account {
+  /** Display name of the account */
+  displayName: string;
+  /** User name the person signs in with, unique within the business */
+  username: string;
+  /** Password chosen by the visitor (8-20 characters, at least one letter and one digit); required on the public route, refused on the platform route */
+  password: string | null;
+}
+
+/** Request body for registering a client */
+export interface ClientRequest {
+  /** URL-friendly identifier, unique across the installation, immutable after registration; when omitted a free one is derived from the display name (see GET /api/platform/clients/slug-suggestion) */
+  slug?: string | null;
+  /** Name the business is known by */
+  displayName: string;
+  /** Name of the legal entity */
+  legalName: string;
+  /** Registration (tax) number */
+  registrationNumber?: string;
+  /** Contact email of the business; the account created with the client receives the password link and the sign-in addresses here */
+  contactEmail: string;
+  /** Contact phone */
+  contactPhone: string;
+  /** Identifier of an existing geo location; its country is the business country */
+  businessGeoLocationId: number;
+  /** ISO 4217 currency of the client's books; it must be legal tender in the country of the business location and never changes */
+  currency: string;
+  /** Standard IANA time zone of the client; never changes */
+  timeZone: string;
+  /** The business administrator account created together with the client; on the platform route its owner sets the password through a link the platform manager sends later, on the public route the visitor chooses the password here */
+  account: Account;
+}
+
+/** A business registered by its own visitor */
+export interface ClientRegistrationResponse {
+  /** URL-friendly identifier of the new business */
+  slug: string;
+  /** Name the business is known by */
+  displayName: string;
+  /** Address of the administrator application of the business */
+  adminAddress: string;
+  /** Address of the operator application of the business */
+  operatorAddress: string;
+}
+
+/** Request body for registering a rental point */
+export interface PointRequest {
+  /** URL-friendly identifier, immutable after registration */
+  slug: string;
+  /** Display name */
+  name: string;
+  /** Identifier of a location created through POST /api/geo/locations; a changed address is a new location */
+  geoLocationId: number;
+  /** Standard IANA time zone name; any zone of the list is accepted, not only the zone of the country or the city */
+  timeZone: string;
+  /** Contact details */
+  contacts: PointContactsRequest;
+}
+
+/** Return a platform setting to its default */
+export interface PlatformSettingResetRequest {
+  /** Version of the setting the client saw; 0 when it was never stored */
+  expectedVersion: number;
+}
+
+export interface CreatePlatformManagerRequest {
+  /** Unique login name */
+  username: string;
+  /** Unique email address */
+  email: string;
+  /** Human-friendly display name */
+  displayName?: string;
+  /** Optional initial temporary password; generated when omitted */
+  password?: string;
+}
+
+export interface AccountRefResponse {
+  id?: string;
+  displayName?: string;
+}
+
+export interface PlatformManagerCreationResponse {
+  user?: PlatformManagerResponse;
+  temporaryPassword?: string;
+}
+
+export interface PlatformManagerResponse {
+  id?: string;
+  username?: string;
+  email?: string;
+  displayName?: string;
+  status?: 'ACTIVE' | 'DISABLED';
+  mustChangePassword?: boolean;
+  lastLoginAt?: string;
+  createdAt?: string;
+  createdBy?: AccountRefResponse;
+  deactivatedAt?: string;
+  deactivatedBy?: AccountRefResponse;
+}
+
+/** Result of sending the password link of a business */
+export interface PasswordLinkSentResponse {
+  /** When the sent link stops working */
+  expiresAt: string;
+}
+
+/** Request body for registering a damage report */
+export interface RegisterDamageReportRequest {
+  /** Equipment ids covered by the report, 1-5 elements */
+  equipmentIds: Array<number>;
+  /** Rental the damaged equipment belongs to; exactly one of rentalId or customerId is required */
+  rentalId?: number;
+  /** Customer responsible for the damage; exactly one of rentalId or customerId is required */
+  customerId?: string;
+  /** Condition applied to every listed equipment item */
+  condition: 'BROKEN' | 'NEEDS_MAINTENANCE';
+  /** What happened; persisted on the report and forwarded to the equipment condition audit trail */
+  description: string;
+  /** Optional penalty charged to the responsible customer */
+  penaltyAmount?: number;
+  /** Key attached to the penalty and reused verbatim for every future settlement attempt */
+  idempotencyKey: string;
+}
+
+/** One equipment item covered by a damage report */
+export interface DamageReportItemResponse {
+  /** Equipment id */
+  equipmentId?: number;
+  /** Equipment uid */
+  equipmentUid?: string;
+  /** Condition the item had before the report */
+  previousCondition?: string;
+  /** Condition the item has after the report */
+  condition?: string;
+}
+
+/** A registered damage report */
+export interface DamageReportResponse {
+  /** Damage report id */
+  id?: number;
+  /** Rental the report is tied to; null for a report filed directly against a customer */
+  rentalId?: number;
+  /** Customer held responsible */
+  customerId?: string;
+  /** Equipment items covered by the report */
+  items?: Array<DamageReportItemResponse>;
+  /** What happened */
+  description?: string;
+  /** When the report was filed */
+  reportedAt?: string;
+  /** Operator who filed the report */
+  operatorId?: string;
+  /** Penalty outcome; null when no penalty was requested */
+  penalty?: PenaltyResponse;
+  /** Slug of the rental point where the report was raised; null only for reports filed before points were recorded */
+  pointSlug?: string;
+}
+
+/** Penalty attached to a damage report */
+export interface PenaltyResponse {
+  /** Charged amount */
+  amount?: number;
+  /** Settlement state */
+  status?: 'PENDING' | 'SETTLED';
+  /** Finance transaction id; null while the penalty is PENDING */
+  transactionId?: string;
 }
 
 /** Request body for recording a fund withdrawal */
@@ -1021,8 +1123,15 @@ export interface PointStatusChangeRequest {
 
 /** Request body for changing the lifecycle status of a client */
 export interface ClientStatusRequest {
-  /** Target status: ACTIVE (activate a draft or resume a suspended client), SUSPENDED (from active), CLOSED (from active or suspended, final) */
-  status: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+  /** Target status: ACTIVE (resume a suspended client), SUSPENDED (from active), CLOSED (from any status except closed, final). A client moves out of DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED only through the password link; ACTIVE is refused from them and the two confirmation statuses are never accepted as a target */
+  status:
+    | 'DRAFT'
+    | 'WAITING_FOR_CONFIRMATION'
+    | 'ACTIVE'
+    | 'CONFIRMATION_EXPIRED'
+    | 'SUSPENDED'
+    | 'CLOSED'
+    | 'INACTIVE';
   /** Why the status changes; required for SUSPENDED and CLOSED */
   reason?: string;
   /** Version of the client the change is based on; an outdated version is refused with 409 */
@@ -1212,10 +1321,80 @@ export interface PageAvailableEquipmentResponse {
   pageRequest?: PageRequest;
 }
 
+/** A country of the reference list */
+export interface CountryResponse {
+  /** ISO 3166-1 alpha-2 code */
+  code: string;
+  /** Name in the response language */
+  name: string;
+  /** Default time zone, the zone of the capital; absent for a country without zones */
+  defaultTimeZone?: string;
+}
+
+/** A time zone of a country */
+export interface CountryTimeZoneResponse {
+  /** IANA zone name */
+  name: string;
+  /** True for the default zone of the country, the zone of its capital */
+  defaultZone?: boolean;
+}
+
+/** The currencies that are legal tender in a country */
+export interface CountryCurrenciesResponse {
+  /** ISO 3166-1 alpha-2 code of the country */
+  countryCode: string;
+  /** ISO 4217 codes ordered by code */
+  currencies: Array<string>;
+}
+
+export interface PageCityResponse {
+  items?: Array<CityResponse>;
+  totalItems?: number;
+  pageRequest?: PageRequest;
+}
+
+/** The time zone of a city and where it comes from */
+export interface CityTimeZoneResponse {
+  /** IANA zone name; absent when neither the city nor its country has a zone */
+  timeZone?: string;
+  /** CITY: the own zone of the city; COUNTRY_DEFAULT: the default zone of its country; NONE: no zone is known */
+  source: 'CITY' | 'COUNTRY_DEFAULT' | 'NONE';
+}
+
+/** A free slug derived from a business name */
+export interface SlugSuggestionResponse {
+  /** The suggested free slug, wrapped in a list */
+  slugs: Array<string>;
+}
+
+/** Whether a registration may use a slug */
+export interface SlugAvailabilityResponse {
+  /** The slug checked */
+  slug: string;
+  /** AVAILABLE - free to use; UNAVAILABLE - taken or reserved, the two are not told apart; MALFORMED - not in the slug format */
+  verdict: 'AVAILABLE' | 'UNAVAILABLE' | 'MALFORMED';
+}
+
 export interface PagePointResponse {
   items?: Array<PointResponse>;
   totalItems?: number;
   pageRequest?: PageRequest;
+}
+
+/** One accepted change of a platform setting */
+export interface PlatformSettingChangeResponse {
+  /** Key of the setting */
+  key: string;
+  /** Typed value in force before the change */
+  previousValue?: any;
+  /** Typed value stored by the change; null for a RESET */
+  newValue?: any;
+  /** SET for a new value, RESET for a return to the default */
+  changeKind: 'SET' | 'RESET';
+  /** Time of the change */
+  changedAt: string;
+  /** Id of the platform manager who made the change */
+  changedBy: string;
 }
 
 /** A client in the registry list */
@@ -1229,7 +1408,14 @@ export interface ClientSummaryResponse {
   /** ISO 4217 currency */
   currency: string;
   /** Lifecycle status */
-  status: 'DRAFT' | 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+  status:
+    | 'DRAFT'
+    | 'WAITING_FOR_CONFIRMATION'
+    | 'ACTIVE'
+    | 'CONFIRMATION_EXPIRED'
+    | 'SUSPENDED'
+    | 'CLOSED'
+    | 'INACTIVE';
   /** When the client was registered */
   createdAt: string;
 }
@@ -1252,6 +1438,30 @@ export interface ClientPointResponse {
   timeZone?: string;
   /** Lifecycle status */
   status: 'INACTIVE' | 'ACTIVE' | 'PERMANENTLY_CLOSED';
+}
+
+/** Delivery record of one message sent to a person of a business; it never carries the message content */
+export interface NotificationResponse {
+  /** Identifier of the message */
+  id: string;
+  /** Kind of the message */
+  kind: 'BUSINESS_REGISTERED' | 'PASSWORD_SETUP_LINK';
+  /** Channel the message goes through */
+  channel: 'EMAIL';
+  /** User the message is for */
+  recipientUserId: string;
+  /** Address the message is sent to; null when the recipient could not be resolved */
+  recipientAddress?: string;
+  /** Delivery outcome: PENDING, SENT or FAILED */
+  status: 'PENDING' | 'SENT' | 'FAILED';
+  /** Number of delivery attempts made */
+  attempts: number;
+  /** When the message was queued */
+  createdAt: string;
+  /** When the message was sent; null until then */
+  sentAt?: string;
+  /** Short reason of the last failed attempt */
+  lastFailureReason?: string;
 }
 
 /** Query parameters narrowing the history of a client; every parameter is optional */
@@ -1294,8 +1504,8 @@ export interface FieldChangeResponse {
 export interface SlugCheckResponse {
   /** The slug checked or suggested */
   slug: string;
-  /** AVAILABLE - free to use; RESERVED - an address the platform itself uses; TAKEN - used by another client */
-  verdict: 'AVAILABLE' | 'RESERVED' | 'TAKEN';
+  /** AVAILABLE - free to use; RESERVED - an address the platform itself uses; TAKEN - used by another client; MALFORMED - not in the slug format */
+  verdict: 'AVAILABLE' | 'RESERVED' | 'TAKEN' | 'MALFORMED';
 }
 
 export interface DamageReportSearchFilterParams {
@@ -1343,38 +1553,6 @@ export interface TimeZoneResponse {
   name: string;
   /** True when the zone belongs to the requested country */
   ofCountry?: boolean;
-}
-
-/** A country of the reference list */
-export interface CountryResponse {
-  /** ISO 3166-1 alpha-2 code */
-  code: string;
-  /** Name in the response language */
-  name: string;
-  /** Default time zone, the zone of the capital; absent for a country without zones */
-  defaultTimeZone?: string;
-}
-
-/** A time zone of a country */
-export interface CountryTimeZoneResponse {
-  /** IANA zone name */
-  name: string;
-  /** True for the default zone of the country, the zone of its capital */
-  defaultZone?: boolean;
-}
-
-export interface PageCityResponse {
-  items?: Array<CityResponse>;
-  totalItems?: number;
-  pageRequest?: PageRequest;
-}
-
-/** The time zone of a city and where it comes from */
-export interface CityTimeZoneResponse {
-  /** IANA zone name; absent when neither the city nor its country has a zone */
-  timeZone?: string;
-  /** CITY: the own zone of the city; COUNTRY_DEFAULT: the default zone of its country; NONE: no zone is known */
-  source: 'CITY' | 'COUNTRY_DEFAULT' | 'NONE';
 }
 
 export interface TransactionFilterParams {
@@ -1787,6 +1965,8 @@ export interface SettingChangeResponse {
   pointSlug?: string;
   /** Type of the value; null when the setting left the catalogue */
   valueType?:
+    | 'BOOLEAN'
+    | 'INTEGER'
     | 'MINUTES'
     | 'MONEY'
     | 'CURRENCY_CODE'

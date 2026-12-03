@@ -1,20 +1,22 @@
 import {
+  AfterContentInit,
   ChangeDetectorRef,
   DestroyRef,
   Directive,
   inject,
-  OnInit,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
+import { MatFormFieldControl } from '@angular/material/form-field';
 import { Labels } from '../../constant/labels';
 import { FormErrorMessages } from '../../validators/form-error-messages';
 
 @Directive()
-export abstract class GeoControlBase<T, P = T> implements ControlValueAccessor, OnInit {
+export abstract class GeoControlBase<T, P = T> implements ControlValueAccessor, AfterContentInit {
   protected readonly labels = Labels;
   protected readonly errors = FormErrorMessages;
 
@@ -23,6 +25,7 @@ export abstract class GeoControlBase<T, P = T> implements ControlValueAccessor, 
   private readonly ngControl = inject(NgControl, { self: true, optional: true });
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly fieldControl = viewChild(MatFormFieldControl);
 
   protected readonly value = signal<T | null>(null);
   protected readonly disabled = signal(false);
@@ -35,10 +38,11 @@ export abstract class GeoControlBase<T, P = T> implements ControlValueAccessor, 
     if (this.ngControl) this.ngControl.valueAccessor = this;
   }
 
-  ngOnInit(): void {
-    this.ngControl?.control?.events
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.cdr.markForCheck());
+  ngAfterContentInit(): void {
+    this.ngControl?.control?.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this.refreshErrorState();
+      this.cdr.markForCheck();
+    });
   }
 
   writeValue(value: T | null): void {
@@ -68,6 +72,13 @@ export abstract class GeoControlBase<T, P = T> implements ControlValueAccessor, 
 
   protected serverError(): string | null {
     return this.ngControl?.getError('server') ?? null;
+  }
+
+  private refreshErrorState(): void {
+    const field: unknown = this.fieldControl();
+    if (field && typeof field === 'object' && 'updateErrorState' in field) {
+      (field as { updateErrorState(): void }).updateErrorState();
+    }
   }
 
   private invalid(): boolean {
