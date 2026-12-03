@@ -9,6 +9,8 @@ import {
   NotificationService,
   SUPPRESS_ERROR_NOTIFICATION,
 } from '../errors';
+import { AuthService } from '../auth/auth.service';
+import { isBusinessStoppedCode, SessionEndReasonStore } from '../auth/session-end-reason.store';
 import { OperatingScopeStore } from '../state/operating-scope.store';
 import { ErrorService } from './error.service';
 
@@ -23,6 +25,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const resolver = inject(ErrorMessageResolver);
   const notifications = inject(NotificationService);
   const scope = inject(OperatingScopeStore);
+  const endReason = inject(SessionEndReasonStore);
+  const auth = inject(AuthService);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -30,7 +34,10 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         const apiError = ApiErrorParser.parse(error);
         errorService.setError(apiError);
 
-        if (apiError.code === ErrorCode.SCOPE_NOT_ESTABLISHED) {
+        if (error.status === 403 && isBusinessStoppedCode(apiError.code)) {
+          endReason.record(apiError.code);
+          auth.endSession();
+        } else if (apiError.code === ErrorCode.SCOPE_NOT_ESTABLISHED) {
           if (scope.markNotEstablished()) {
             notifications.warn(resolver.resolve(apiError));
           }

@@ -24,9 +24,11 @@ import { UserProfileMapper, UserSettingsMapper } from '../mappers';
 import { UserStore } from '../state/user.store';
 import { readAccessTokenClaims } from './auth.token-claims';
 import { devLoginRedirect } from './dev-login';
+import { SessionEndReasonStore } from './session-end-reason.store';
 
 const RETURN_URL_STORAGE_KEY = 'auth_return_url';
 const ACCESS_TOKEN_STALE_MS = 60_000;
+const SIGNED_OUT_ROUTE = '/signed-out';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -36,6 +38,7 @@ export class AuthService {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
+  private readonly endReason = inject(SessionEndReasonStore);
 
   private readonly _roles = signal<string[]>([]);
   private readonly _uid = signal<string | null>(null);
@@ -81,6 +84,7 @@ export class AuthService {
           this.resetClaims();
           return of(result);
         }
+        this.endReason.clear();
         this.hydrate();
         this.restoreReturnUrl();
         return this.syncClaims(result);
@@ -92,9 +96,30 @@ export class AuthService {
     if (this.loginRedirectInFlight) {
       return;
     }
+    if (this.endReason.hasReason()) {
+      this.showSignedOut();
+      return;
+    }
     this.loginRedirectInFlight = true;
     this.saveReturnUrl(returnUrl ?? this.router.url);
     this.oidc.authorize();
+  }
+
+  signInAgain(): void {
+    this.endReason.clear();
+    this.login('/');
+  }
+
+  endSession(): void {
+    if (this.loginRedirectInFlight) {
+      return;
+    }
+    if (this.endReason.hasReason()) {
+      this.signOutLocally();
+      this.showSignedOut();
+      return;
+    }
+    this.redirectToLogin();
   }
 
   logout(): void {
@@ -179,6 +204,13 @@ export class AuthService {
       }),
       catchError(() => of(true)),
     );
+  }
+
+  private showSignedOut(): void {
+    if (this.router.url.startsWith(SIGNED_OUT_ROUTE)) {
+      return;
+    }
+    this.router.navigateByUrl(SIGNED_OUT_ROUTE, { replaceUrl: true });
   }
 
   private redirectToLogin(): void {

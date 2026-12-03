@@ -4,12 +4,14 @@ import {
   authGuard,
   ChangePasswordComponent,
   ForbiddenComponent,
+  SignedOutComponent,
   mustChangePasswordGuard,
 } from '@bikerental/shared';
 import { AdminLayoutComponent } from './layout/admin-layout.component';
 
 export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
+  { path: 'signed-out', component: SignedOutComponent },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
   {
     path: '',

@@ -4,6 +4,7 @@ import {
   ChangePasswordComponent,
   customerProfileGuard,
   ForbiddenComponent,
+  SignedOutComponent,
   mustChangePasswordGuard,
   operatorGuard,
 } from '@bikerental/shared';
@@ -12,6 +13,7 @@ import { financeReceiptGuard } from './cash/finance-receipt.guard';
 
 export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
+  { path: 'signed-out', component: SignedOutComponent },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
   {
     path: '',
