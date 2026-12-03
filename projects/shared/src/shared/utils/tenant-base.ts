@@ -1,5 +1,5 @@
 import { environment } from '../../environments/environment';
-import { TENANT_SLUG_PATTERN } from './deployed-path';
+import { DeployedPath, TENANT_SLUG_PATTERN } from './deployed-path';
 
 export const LOCALE_COOKIE = 'bikerental_locale';
 
@@ -40,6 +40,14 @@ export function adoptTenantBase(app: string): boolean {
   }
   base.setAttribute('href', tenantBase);
   return true;
+}
+
+export function rememberLocaleFromBase(): void {
+  const locale = DeployedPath.fromBase(document.baseURI).locale;
+
+  if (locale) {
+    rememberLocale(locale);
+  }
 }
 
 function rememberLocale(locale: string): void {

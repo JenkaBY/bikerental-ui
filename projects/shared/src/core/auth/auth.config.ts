@@ -50,7 +50,8 @@ function returnAddresses(): ReturnAddresses {
     };
   }
 
-  const appBaseUrl = document.baseURI.endsWith('/') ? document.baseURI : `${document.baseURI}/`;
+  const baseUrl = app.withoutLocale().toString();
+  const appBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   return { redirectUrl: appBaseUrl, postLogoutRedirectUri: appBaseUrl };
 }
 
@@ -77,6 +78,7 @@ function oidcConfig(clientId: string): OpenIdConfiguration {
     ...returnAddresses(),
     responseType: 'code',
     scope: 'openid profile offline_access',
+    checkRedirectUrlWhenCheckingIfIsCallback: false,
     useRefreshToken: true,
     silentRenew: false,
     autoUserInfo: false,
