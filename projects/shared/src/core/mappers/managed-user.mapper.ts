@@ -18,6 +18,7 @@ export class ManagedUserMapper {
       id: r.id ?? '',
       username: r.username ?? '',
       email: r.email ?? '',
+      phone: r.phone || null,
       displayName: r.displayName ?? '',
       status: r.status ?? 'ACTIVE',
       mustChangePassword: r.mustChangePassword ?? false,
@@ -30,6 +31,7 @@ export class ManagedUserMapper {
     return {
       username: w.username,
       email: w.email,
+      phone: w.phone,
       displayName: w.displayName || undefined,
       roles: w.roles,
       password: w.password || undefined,
@@ -39,6 +41,7 @@ export class ManagedUserMapper {
   static toUpdateRequest(w: ManagedUserUpdateWrite): UpdateUserRequest {
     return {
       displayName: w.displayName,
+      phone: w.phone,
       roles: w.roles,
       status: w.status,
     };

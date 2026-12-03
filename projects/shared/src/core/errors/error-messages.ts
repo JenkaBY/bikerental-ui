@@ -103,6 +103,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.ACCESS_DENIED]: $localize`You do not have permission to perform this action.`,
   [ErrorCode.USERNAME_DUPLICATE]: $localize`This username is already taken.`,
   [ErrorCode.EMAIL_DUPLICATE]: $localize`This email address is already in use.`,
+  [ErrorCode.PHONE_DUPLICATE]: $localize`This phone number is already in use.`,
   [ErrorCode.PASSWORD_POLICY_VIOLATION]: $localize`The password does not meet the required policy (8–20 characters, at least one letter and one digit).`,
   [ErrorCode.PASSWORD_INVALID_CURRENT]: $localize`The current password is incorrect.`,
   [ErrorCode.ROLE_NOT_ASSIGNABLE]: $localize`This role cannot be assigned to a business account.`,

@@ -548,6 +548,8 @@ export interface SettingViewResponse {
 export interface UpdateUserRequest {
   /** Human-friendly display name */
   displayName?: string;
+  /** New contact phone; unchanged when omitted, cannot be cleared */
+  phone?: string;
   /** Replacement set of roles; ignored when empty */
   roles?: Array<'ADMIN' | 'OPERATOR' | 'PLATFORM_MANAGER'>;
   /** Account status */
@@ -558,6 +560,7 @@ export interface UserResponse {
   id?: string;
   username?: string;
   email?: string;
+  phone?: string;
   displayName?: string;
   status?: 'ACTIVE' | 'DISABLED';
   mustChangePassword?: boolean;
@@ -800,6 +803,8 @@ export interface CreatePlatformManagerRequest {
   username: string;
   /** Unique email address */
   email: string;
+  /** Contact phone; unique within the account's scope */
+  phone: string;
   /** Human-friendly display name */
   displayName?: string;
   /** Optional initial temporary password; generated when omitted */
@@ -820,6 +825,7 @@ export interface PlatformManagerResponse {
   id?: string;
   username?: string;
   email?: string;
+  phone?: string;
   displayName?: string;
   status?: 'ACTIVE' | 'DISABLED';
   mustChangePassword?: boolean;
@@ -1060,6 +1066,8 @@ export interface CreateUserRequest {
   username: string;
   /** Unique email address */
   email: string;
+  /** Contact phone; unique within the account's scope */
+  phone: string;
   /** Human-friendly display name */
   displayName?: string;
   /** Roles assigned to the account; at least one is required */
@@ -1146,6 +1154,11 @@ export interface ChangeEquipmentConditionRequest {
   condition: 'GOOD' | 'NEEDS_MAINTENANCE' | 'BROKEN' | 'DECOMMISSIONED';
   /** Reason of the condition change, persisted verbatim into the audit trail */
   reason: string;
+}
+
+export interface ChangePhoneRequest {
+  /** New contact phone of the signed-in user */
+  phone: string;
 }
 
 export interface Pageable {
@@ -2002,6 +2015,7 @@ export interface UserProfileResponse {
   id?: string;
   username?: string;
   email?: string;
+  phone?: string;
   displayName?: string;
   status?: 'ACTIVE' | 'DISABLED';
   mustChangePassword?: boolean;

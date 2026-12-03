@@ -7,6 +7,7 @@ export interface PlatformManager {
   readonly id: string;
   readonly username: string;
   readonly email: string;
+  readonly phone: string | null;
   readonly displayName: string;
   readonly status: 'ACTIVE' | 'DISABLED';
   readonly mustChangePassword: boolean;
@@ -20,6 +21,7 @@ export interface PlatformManager {
 export interface PlatformManagerCreateWrite {
   username: string;
   email: string;
+  phone: string;
   displayName?: string;
   password?: string;
 }

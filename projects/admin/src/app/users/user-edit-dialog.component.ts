@@ -14,6 +14,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import {
+  AccountPhoneFieldComponent,
+  AccountPhoneValidators,
   ApiErrorParser,
   ErrorMessageResolver,
   applyServerErrors,
@@ -50,6 +52,7 @@ function atLeastOneRoleValidator(control: AbstractControl): ValidationErrors | n
     MatCheckboxModule,
     MatButtonModule,
     CancelButtonComponent,
+    AccountPhoneFieldComponent,
   ],
   template: `
     <h2 mat-dialog-title>{{ Labels.EditUserDialogTitle }}</h2>
@@ -64,6 +67,8 @@ function atLeastOneRoleValidator(control: AbstractControl): ValidationErrors | n
           <mat-label>{{ Labels.UserEmailLabel }}</mat-label>
           <input matInput [value]="data.user.email" disabled />
         </mat-form-field>
+
+        <app-account-phone-field [control]="form.controls.phone" />
 
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.UserDisplayNameLabel }}</mat-label>
@@ -121,6 +126,10 @@ export class UserEditDialogComponent {
 
   protected readonly form = new FormGroup({
     displayName: new FormControl(this.data.user.displayName, { nonNullable: true }),
+    phone: new FormControl(this.data.user.phone ?? '', {
+      nonNullable: true,
+      validators: AccountPhoneValidators,
+    }),
     roles: new FormGroup(
       Object.fromEntries(
         this.assignableRoles.map((role) => [
@@ -137,13 +146,19 @@ export class UserEditDialogComponent {
     if (this.form.invalid || this.saving()) return;
 
     clearServerErrors(this.form);
-    const { displayName, roles, status } = this.form.getRawValue();
+    const { displayName, phone, roles, status } = this.form.getRawValue();
+    const phoneChanged = this.form.controls.phone.dirty;
     const selectedRoles = (Object.keys(roles) as Role[]).filter((role) => roles[role]);
 
     this.store
       .update(
         this.data.user.id,
-        { displayName, roles: selectedRoles, status },
+        {
+          displayName,
+          phone: phoneChanged ? phone.trim() : undefined,
+          roles: selectedRoles,
+          status,
+        },
         { context: suppressErrorNotification() },
       )
       .pipe(takeUntilDestroyed(this.destroyRef))

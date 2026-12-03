@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -6,10 +7,19 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Labels } from '../../constant/labels';
 import { FormErrorMessages } from '../../validators/form-error-messages';
+import { AccountPhoneValidators } from '../../validators/phone-validators';
+import {
+  ApiErrorParser,
+  applyServerErrors,
+  clearServerErrors,
+  ErrorMessageResolver,
+  NotificationService,
+} from '../../../core/errors';
 import { UserStore } from '../../../core/state/user.store';
 import { ProfileStore } from '../../../core/state/profile.store';
 import { ROLE_LABELS, type Role } from '../../../core/models/role.model';
 import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
+import { AccountPhoneFieldComponent } from '../account-phone-field/account-phone-field.component';
 
 @Component({
   selector: 'app-profile-account',
@@ -22,6 +32,7 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
     MatButtonModule,
     MatIconModule,
     UserAvatarComponent,
+    AccountPhoneFieldComponent,
   ],
   template: `
     <div class="flex flex-col gap-4 p-3 md:p-4 max-w-xl">
@@ -66,6 +77,8 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
           }
         </mat-form-field>
 
+        <app-account-phone-field [control]="form.controls.phone" />
+
         <mat-form-field appearance="outline">
           <mat-label>{{ labels.UserDisplayNameLabel }}</mat-label>
           <input matInput formControlName="displayName" />
@@ -79,7 +92,7 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
             mat-flat-button
             color="primary"
             type="submit"
-            [disabled]="form.invalid || form.pristine"
+            [disabled]="form.invalid || form.pristine || saving()"
           >
             {{ labels.Save }}
           </button>
@@ -91,6 +104,11 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 export class ProfileAccountComponent {
   private readonly userStore = inject(UserStore);
   private readonly profileStore = inject(ProfileStore);
+  private readonly notifications = inject(NotificationService);
+  private readonly resolver = inject(ErrorMessageResolver);
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly saving = this.profileStore.saving;
 
   protected readonly labels = Labels;
   protected readonly errors = FormErrorMessages;
@@ -108,6 +126,7 @@ export class ProfileAccountComponent {
 
   protected readonly form = new FormGroup({
     email: new FormControl('', { nonNullable: true, validators: [Validators.email] }),
+    phone: new FormControl('', { nonNullable: true, validators: AccountPhoneValidators }),
     displayName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
 
@@ -115,7 +134,7 @@ export class ProfileAccountComponent {
     const user = this.userStore.currentUser();
     if (user) {
       this.form.patchValue(
-        { email: user.email, displayName: user.displayName },
+        { email: user.email, phone: user.phone ?? '', displayName: user.displayName },
         { emitEvent: false },
       );
     }
@@ -126,7 +145,30 @@ export class ProfileAccountComponent {
       this.form.markAllAsTouched();
       return;
     }
-    const { email, displayName } = this.form.getRawValue();
+    const { email, phone, displayName } = this.form.getRawValue();
+    if (!this.form.controls.phone.dirty) {
+      this.saveLocal(email, displayName);
+      return;
+    }
+    clearServerErrors(this.form);
+    this.profileStore
+      .changePhone(phone.trim())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => this.saveLocal(email, displayName),
+        error: (err: unknown) => {
+          const apiError = ApiErrorParser.parse(err);
+          const summary = applyServerErrors(this.form, apiError);
+          if (summary.length) {
+            this.notifications.error(summary.join(' '));
+          } else if (apiError.fieldErrors.length === 0) {
+            this.notifications.error(this.resolver.resolve(apiError));
+          }
+        },
+      });
+  }
+
+  private saveLocal(email: string, displayName: string): void {
     this.profileStore.saveProfile({ email, displayName });
     this.form.markAsPristine();
   }

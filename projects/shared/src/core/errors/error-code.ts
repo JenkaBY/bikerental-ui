@@ -60,6 +60,7 @@ export const ErrorCode = {
   ACCESS_DENIED: 'identity.access.denied',
   USERNAME_DUPLICATE: 'identity.username.duplicate',
   EMAIL_DUPLICATE: 'identity.email.duplicate',
+  PHONE_DUPLICATE: 'identity.phone.duplicate',
   PASSWORD_POLICY_VIOLATION: 'identity.password.policy_violation',
   PASSWORD_INVALID_CURRENT: 'identity.password.invalid_current',
   SETTINGS_WORKING_POINT_NOT_APPLICABLE: 'identity.settings.working_point_not_applicable',
