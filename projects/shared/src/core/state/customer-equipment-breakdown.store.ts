@@ -6,12 +6,13 @@ import type { ApiError } from '../errors/api-error.model';
 import { ApiErrorParser } from '../errors/api-error.parser';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import { AnalyticsCustomerMapper } from '../mappers/analytics-customer.mapper';
-import type {
-  CustomerAnalyticsRange,
-  CustomerEquipmentBreakdown,
-  CustomerEquipmentTypeRow,
-  CustomerRef,
-  RevenueMetrics,
+import {
+  samePointSlugs,
+  type CustomerAnalyticsRange,
+  type CustomerEquipmentBreakdown,
+  type CustomerEquipmentTypeRow,
+  type CustomerRef,
+  type RevenueMetrics,
 } from '@ui-models';
 import { toIsoDate } from '../../shared/utils/date.util';
 import { EquipmentTypeStore } from './equipment-type.store';
@@ -37,7 +38,8 @@ function sameBreakdownRange(
   return (
     a?.from.getTime() === b?.from.getTime() &&
     a?.to.getTime() === b?.to.getTime() &&
-    a?.operatorId === b?.operatorId
+    a?.operatorId === b?.operatorId &&
+    samePointSlugs(a?.pointSlugs, b?.pointSlugs)
   );
 }
 
@@ -69,6 +71,7 @@ export class CustomerEquipmentBreakdownStore {
               from: toIsoDate(params.range.from),
               to: toIsoDate(params.range.to),
               operatorId: params.range.operatorId,
+              pointSlug: params.range.pointSlugs?.length ? [...params.range.pointSlugs] : undefined,
             },
             'body',
             { context: suppressErrorNotification() },

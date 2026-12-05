@@ -8126,6 +8126,22 @@
         <source>Sign in again</source>
         <target>Войти снова</target>
       </trans-unit>
+      <trans-unit id="2997712095326378893" datatype="html">
+        <source>One of the selected rental points was not found. Change the point selection and try again.</source>
+        <target>Одна из выбранных точек проката не найдена. Измените выбор точек и попробуйте снова.</target>
+      </trans-unit>
+      <trans-unit id="1271430906225992628" datatype="html">
+        <source>No point</source>
+        <target>Без точки</target>
+      </trans-unit>
+      <trans-unit id="3101519816837206659" datatype="html">
+        <source>Deferred paid revenue</source>
+        <target>Отложенная оплаченная выручка</target>
+      </trans-unit>
+      <trans-unit id="6594073847315712917" datatype="html">
+        <source>Payments captured before the rental lines are known. They move into paid rental revenue once the rental is completed.</source>
+        <target>Платежи, полученные до того, как известны позиции аренды. После завершения аренды они переходят в оплаченную выручку от аренды.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

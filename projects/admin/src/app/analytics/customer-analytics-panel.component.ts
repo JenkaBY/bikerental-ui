@@ -9,7 +9,8 @@ import {
   Labels,
   REVENUE_METRIC_KEYS,
   REVENUE_METRIC_META,
-  resolveErrorMessage,
+  resolvePointFilterErrorMessage,
+  type ApiError,
   type CustomerAnalyticsRange,
   type CustomerSpendListState,
   type CustomerSpendSort,
@@ -125,7 +126,9 @@ export class CustomerAnalyticsPanelComponent {
 
   protected readonly Labels = Labels;
   protected readonly REVENUE_METRIC_META = REVENUE_METRIC_META;
-  protected readonly resolveErrorMessage = resolveErrorMessage;
+  protected resolveErrorMessage(err: ApiError): string {
+    return resolvePointFilterErrorMessage(err, !!this.range().pointSlugs?.length);
+  }
   protected readonly listMetricKeys = REVENUE_METRIC_KEYS;
   protected readonly chartMetricKeys = REVENUE_METRIC_KEYS;
 

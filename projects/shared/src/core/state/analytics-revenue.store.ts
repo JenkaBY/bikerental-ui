@@ -4,7 +4,7 @@ import { catchError, map, of } from 'rxjs';
 import type { ApiError } from '../errors/api-error.model';
 import { ApiErrorParser } from '../errors/api-error.parser';
 import {
-  REVENUE_METRIC_KEYS,
+  ALL_REVENUE_METRIC_KEYS,
   type RevenueBucket,
   type RevenueMetricKey,
   type RevenueMetrics,
@@ -108,14 +108,14 @@ export class AnalyticsRevenueStore {
 
   unattributedFor(bucket: RevenueBucket): RevenueMetrics {
     const rowSums = new Map<RevenueMetricKey, number>();
-    for (const key of REVENUE_METRIC_KEYS) rowSums.set(key, 0);
+    for (const key of ALL_REVENUE_METRIC_KEYS) rowSums.set(key, 0);
     for (const row of bucket.rows) {
-      for (const key of REVENUE_METRIC_KEYS) {
+      for (const key of ALL_REVENUE_METRIC_KEYS) {
         rowSums.set(key, (rowSums.get(key) ?? 0) + row.metrics[key].amount);
       }
     }
     const result = {} as Record<RevenueMetricKey, RevenueMetrics[RevenueMetricKey]>;
-    for (const key of REVENUE_METRIC_KEYS) {
+    for (const key of ALL_REVENUE_METRIC_KEYS) {
       const currency = bucket.totals[key].currency;
       result[key] = makeMoney(bucket.totals[key].amount - (rowSums.get(key) ?? 0), currency);
     }

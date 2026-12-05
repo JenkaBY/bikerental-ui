@@ -8,6 +8,7 @@ export type MessageTemplate = string | ((params: Record<string, unknown>) => str
 
 export class ErrorMessages {
   static readonly generic = $localize`Something went wrong. Please try again.`;
+  static readonly pointFilterNotFound = $localize`One of the selected rental points was not found. Change the point selection and try again.`;
   static readonly network = $localize`No connection to the server. Check your network and try again.`;
 
   static withReference(message: string, traceId: string): string {

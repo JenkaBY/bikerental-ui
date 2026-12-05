@@ -19,8 +19,12 @@ import { Labels, PointAdminStore } from '@bikerental/shared';
   template: `
     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="min-w-48">
       <mat-label>{{ Labels.AnalyticsPointFilterLabel }}</mat-label>
-      <mat-select [value]="value()" (selectionChange)="onSelectionChange($event)">
-        <mat-option [value]="undefined">{{ Labels.AnalyticsAllPointsOption }}</mat-option>
+      <mat-select
+        multiple
+        [value]="value()"
+        [placeholder]="Labels.AnalyticsAllPointsOption"
+        (selectionChange)="onSelectionChange($event)"
+      >
         @for (point of store.points(); track point.slug) {
           <mat-option [value]="point.slug">{{ point.name }}</mat-option>
         }
@@ -31,8 +35,8 @@ import { Labels, PointAdminStore } from '@bikerental/shared';
 export class PointSelectComponent {
   protected readonly store = inject(PointAdminStore);
 
-  readonly value = input<string | undefined>(undefined);
-  readonly valueChange = output<string | undefined>();
+  readonly value = input<readonly string[]>([]);
+  readonly valueChange = output<readonly string[]>();
 
   protected readonly Labels = Labels;
 
@@ -44,6 +48,6 @@ export class PointSelectComponent {
   }
 
   protected onSelectionChange(event: MatSelectChange): void {
-    this.valueChange.emit(event.value as string | undefined);
+    this.valueChange.emit(event.value as string[]);
   }
 }

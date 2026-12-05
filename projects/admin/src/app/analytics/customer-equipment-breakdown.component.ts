@@ -8,7 +8,8 @@ import {
   CustomerEquipmentBreakdownStore,
   EQUIPMENT_REVENUE_METRIC_KEYS,
   Labels,
-  resolveErrorMessage,
+  resolvePointFilterErrorMessage,
+  type ApiError,
   type CustomerAnalyticsRange,
 } from '@bikerental/shared';
 import { CustomerEquipmentTableComponent } from './customer-equipment-table.component';
@@ -87,7 +88,9 @@ export class CustomerEquipmentBreakdownComponent {
 
   protected readonly Labels = Labels;
   protected readonly metricKeys = EQUIPMENT_REVENUE_METRIC_KEYS;
-  protected readonly resolveErrorMessage = resolveErrorMessage;
+  protected resolveErrorMessage(err: ApiError): string {
+    return resolvePointFilterErrorMessage(err, !!this.range().pointSlugs?.length);
+  }
 
   protected readonly typeNameForFn = (slug: string): string => this.store.typeNameFor(slug);
   protected readonly unitNameForFn = (id: string): string => this.store.unitNameFor(id);
