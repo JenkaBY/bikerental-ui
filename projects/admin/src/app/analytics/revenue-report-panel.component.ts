@@ -16,7 +16,8 @@ import {
   Labels,
   REVENUE_METRIC_META,
   REVENUE_REPORT_SOURCES,
-  resolveErrorMessage,
+  resolvePointFilterErrorMessage,
+  type ApiError,
   type RevenueBucket,
   type RevenueMetricKey,
   type RevenueMetrics,
@@ -101,7 +102,9 @@ export class RevenueReportPanelComponent {
 
   protected readonly Labels = Labels;
   protected readonly REVENUE_METRIC_META = REVENUE_METRIC_META;
-  protected readonly resolveErrorMessage = resolveErrorMessage;
+  protected resolveErrorMessage(err: ApiError): string {
+    return resolvePointFilterErrorMessage(err, !!this.query().pointSlugs?.length);
+  }
 
   protected readonly nameForFn = (key: string): string => this.store.source()?.nameFor(key) ?? key;
   protected readonly unattributedForFn = (bucket: RevenueBucket): RevenueMetrics =>

@@ -682,6 +682,9 @@ export class Labels {
   static readonly AnalyticsBucketColumn = $localize`Period`;
   static readonly AnalyticsExpandBucketTooltip = $localize`Show breakdown`;
   static readonly AnalyticsUnattributedRow = $localize`Unattributed`;
+  static readonly AnalyticsNoPointRow = $localize`No point`;
+  static readonly AnalyticsMetricDeferredPaidRevenue = $localize`Deferred paid revenue`;
+  static readonly AnalyticsMetricDeferredPaidRevenueHint = $localize`Payments captured before the rental lines are known. They move into paid rental revenue once the rental is completed.`;
   static readonly AnalyticsUnattributedHint = $localize`Revenue whose opening operator is unknown. Included in the totals but not in any operator row.`;
 
   static readonly AnalyticsCustomersTab = $localize`By Customer`;

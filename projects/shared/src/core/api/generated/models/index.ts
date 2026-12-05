@@ -2032,39 +2032,44 @@ export interface PointRevenueFilterParams {
   to: string;
   /** Bucket granularity; weeks start on Monday, edge buckets are partial */
   granularity?: 'DAY' | 'WEEK' | 'MONTH' | 'TOTAL';
-  /** Optional point filter; a point with no attributed revenue yields an empty zero-filled series, not an error */
-  pointSlug?: string;
+  /** Optional point filter, repeatable (?pointSlug=a&pointSlug=b): only the named points are listed and the row of facts without a point is left out. A point that is unknown or belongs to another client is answered 404 shared.resource.not_found; a point with no revenue yields a zero-filled series */
+  pointSlug?: Array<string>;
 }
 
 /** One time bucket; present even when there was no activity, with zeroed totals */
 export interface PointRevenueBucketResponse {
-  bucketStart?: string;
-  bucketEnd?: string;
-  points?: Array<PointRevenueRowResponse>;
-  bucketTotals?: PointRevenueMetricsResponse;
+  bucketStart: string;
+  bucketEnd: string;
+  points: Array<PointRevenueRowResponse>;
+  bucketTotals: PointRevenueMetricsResponse;
 }
 
-/** The point-attributed revenue metrics; wallet movement is not attributed to a point and is therefore absent */
+/** The metrics of one point (or of the "no point" row). Earned revenue that reconciles with the point's revenue position in the books is paidRentalRevenue + deferredPaidRevenue + penaltyRevenue; accruedRentalRevenue and writtenOffAmount are reporting figures without a revenue-position counterpart */
 export interface PointRevenueMetricsResponse {
-  accruedRentalRevenue?: number;
-  paidRentalRevenue?: number;
-  writtenOffAmount?: number;
-  penaltyRevenue?: number;
+  accruedRentalRevenue: number;
+  paidRentalRevenue: number;
+  writtenOffAmount: number;
+  penaltyRevenue: number;
+  /** Captured payments whose rental lines are not yet known, dated by the payment itself; they move into paidRentalRevenue, with the same date, once the rental is completed */
+  deferredPaidRevenue: number;
+  walletDeposits: number;
+  walletWithdrawals: number;
 }
 
-/** Revenue by point. Bucket totals and grand totals are the sum of the point rows. */
+/** Revenue by point. Bucket totals and grand totals are the sum of all rows, including the row of facts without a point, and therefore equal the client's total. */
 export interface PointRevenueReportResponse {
-  from?: string;
-  to?: string;
-  granularity?: 'DAY' | 'WEEK' | 'MONTH' | 'TOTAL';
-  buckets?: Array<PointRevenueBucketResponse>;
-  totals?: PointRevenueMetricsResponse;
+  from: string;
+  to: string;
+  granularity: 'DAY' | 'WEEK' | 'MONTH' | 'TOTAL';
+  buckets: Array<PointRevenueBucketResponse>;
+  totals: PointRevenueMetricsResponse;
 }
 
-/** One point's figures inside a bucket; the point is an opaque slug the caller resolves to a name, including points that have since been suspended or closed */
+/** One point's figures inside a bucket; the point is an opaque slug the caller resolves to a name, including points that have since been suspended or closed. The row of facts that carry no point has pointSlug null and unattributed true */
 export interface PointRevenueRowResponse {
   pointSlug?: string;
-  metrics?: PointRevenueMetricsResponse;
+  unattributed?: boolean;
+  metrics: PointRevenueMetricsResponse;
 }
 
 export interface OperatorRevenueFilterParams {
@@ -2076,8 +2081,8 @@ export interface OperatorRevenueFilterParams {
   granularity?: 'DAY' | 'WEEK' | 'MONTH' | 'TOTAL';
   /** Optional operator filter; an unknown operator yields an empty zero-filled series */
   operatorId?: string;
-  /** Optional point filter, administrators only: narrows the report to revenue attributed to that point (rental revenue to the pick-up point). Wallet deposits and withdrawals are not attributed to a point and are reported as zero when this filter is set. An operator sending it is refused with scope.caller_supplied */
-  pointSlug?: string;
+  /** Optional point filter, repeatable (?pointSlug=a&pointSlug=b), administrators only: narrows the report to revenue attributed to those points (rental revenue to the pick-up point) and reports the wallet deposits and withdrawals taken or paid out at them. A point that is unknown or belongs to another client is answered 404 shared.resource.not_found; an operator sending the parameter is refused with scope.caller_supplied */
+  pointSlug?: Array<string>;
 }
 
 /** One time bucket; present even when there was no activity, with zeroed totals */
@@ -2126,8 +2131,8 @@ export interface EquipmentRevenueFilterParams {
   operatorId?: string;
   /** Optional single unit filter */
   equipmentId?: number;
-  /** Optional point filter, administrators only: narrows the report to revenue attributed to that point (rental revenue to the pick-up point). Wallet deposits and withdrawals are not attributed to a point and are reported as zero when this filter is set. An operator sending it is refused with scope.caller_supplied */
-  pointSlug?: string;
+  /** Optional point filter, repeatable (?pointSlug=a&pointSlug=b), administrators only: narrows the report to revenue attributed to those points (rental revenue to the pick-up point). A point that is unknown or belongs to another client is answered 404 shared.resource.not_found; an operator sending the parameter is refused with scope.caller_supplied */
+  pointSlug?: Array<string>;
 }
 
 /** One time bucket; present even when there was no activity, with zeroed totals */
@@ -2173,8 +2178,8 @@ export interface EquipmentTypeRevenueFilterParams {
   operatorId?: string;
   /** Optional equipment type filter; a type with no recorded revenue yields a zero-filled series, not an error */
   equipmentTypeSlug?: string;
-  /** Optional point filter, administrators only: narrows the report to revenue attributed to that point (rental revenue to the pick-up point). Wallet deposits and withdrawals are not attributed to a point and are reported as zero when this filter is set. An operator sending it is refused with scope.caller_supplied */
-  pointSlug?: string;
+  /** Optional point filter, repeatable (?pointSlug=a&pointSlug=b), administrators only: narrows the report to revenue attributed to those points (rental revenue to the pick-up point). A point that is unknown or belongs to another client is answered 404 shared.resource.not_found; an operator sending the parameter is refused with scope.caller_supplied */
+  pointSlug?: Array<string>;
 }
 
 /** One time bucket; present even when there was no activity, with zeroed totals */
@@ -2213,6 +2218,8 @@ export interface CustomerSpendFilterParams {
   size?: number;
   /** Sort as '<field>,<direction>'. Field is one of accruedRentalRevenue, paidRentalRevenue, writtenOffAmount, penaltyRevenue, walletDeposits, walletWithdrawals or customerId; direction is asc or desc and defaults to desc. Ties always break on customerId ascending, so a page requested twice returns the same rows in the same order */
   sort?: string;
+  /** Optional point filter, repeatable (?pointSlug=a&pointSlug=b): ranks customers by the facts of those points. A point that is unknown or belongs to another client is answered 404 shared.resource.not_found */
+  pointSlug?: Array<string>;
 }
 
 /** One customer's spend over the whole requested range; the customer is an opaque identifier, never a name or a contact detail */
@@ -2234,6 +2241,8 @@ export interface CustomerEquipmentBreakdownFilterParams {
   to: string;
   /** Optional operator filter */
   operatorId?: string;
+  /** Optional point filter, repeatable (?pointSlug=a&pointSlug=b): narrows the breakdown to the facts of those points. A point that is unknown or belongs to another client is answered 404 shared.resource.not_found */
+  pointSlug?: Array<string>;
 }
 
 /** What one customer's money went on. Only the three metrics that have an equipment dimension appear: written-off amounts and wallet movement belong to a rental or a customer as a whole and are reported by the customer summary and the ranked list instead. The type level is the rollup of the unit level over the same rows, and both reconcile with that customer's own accrued, paid and penalty figures. */
@@ -2268,6 +2277,8 @@ export interface CustomerAnalyticsFilterParams {
   granularity?: 'DAY' | 'WEEK' | 'MONTH' | 'TOTAL';
   /** Optional operator filter; narrows the money figures to money opened or performed by that operator. The customer counts are never narrowed by it - a customer belongs to the business, not to an operator */
   operatorId?: string;
+  /** Optional point filter, repeatable (?pointSlug=a&pointSlug=b): narrows the money figures and the active customers to the facts of those points. The new and registered customer counts are never narrowed by it. A point that is unknown or belongs to another client is answered 404 shared.resource.not_found */
+  pointSlug?: Array<string>;
 }
 
 /** Customer analytics for a period. Each metric summed across all customers equals the corresponding grand total of the operator report for the same period. Figures are eventually consistent. Identifiers only - the caller resolves names. */

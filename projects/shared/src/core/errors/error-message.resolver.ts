@@ -10,6 +10,15 @@ export function resolveErrorMessage(error: ApiError): string {
     : message;
 }
 
+export function resolvePointFilterErrorMessage(
+  error: ApiError,
+  pointFilterActive: boolean,
+): string {
+  return pointFilterActive && error.status === 404
+    ? ErrorMessages.pointFilterNotFound
+    : resolveErrorMessage(error);
+}
+
 function resolveBaseMessage(error: ApiError): string {
   if (error.code === NETWORK_ERROR_CODE) return ErrorMessages.network;
 

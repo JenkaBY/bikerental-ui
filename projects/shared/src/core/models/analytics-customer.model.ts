@@ -75,6 +75,16 @@ export interface CustomerAnalyticsRange {
   readonly to: Date;
   readonly granularity: RevenueGranularity;
   readonly operatorId?: string;
+  readonly pointSlugs?: readonly string[];
+}
+
+export function samePointSlugs(
+  a: readonly string[] | undefined,
+  b: readonly string[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  return left.length === right.length && left.every((slug, i) => slug === right[i]);
 }
 
 export interface CustomerSpendListState {
