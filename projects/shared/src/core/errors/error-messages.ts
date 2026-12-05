@@ -176,6 +176,9 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   // Class-level range-size rule (field: null; params.maxDays names the limit)
   'validation.max_date_range': maxDateRangeMessage,
 
+  // Cross-client summary filter (field: clientSlugs)
+  'validation.registered_clients': $localize`Choose only registered clients.`,
+
   // Class-level damage report rule (field: null) — should be unreachable since the UI always
   // supplies exactly one of rentalId/customerId, kept as a safety net
   [ErrorCode.RESPONSIBLE_PARTY_REQUIRED]: $localize`Select either a rental or a customer to attach this report to — not both, not neither.`,
@@ -192,6 +195,8 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.SELF_REGISTRATION_DAILY_CAP]: selfRegistrationDailyCapMessage,
   [ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT]: geoPublicWritesSourceLimitMessage,
   [ErrorCode.TENANTS_CLIENT_CLOSED]: $localize`Your business is closed. Access is no longer available.`,
+
+  [ErrorCode.ANALYTICS_REBUILD_IN_PROGRESS]: $localize`A rebuild of this client is already running. Wait for it to finish before starting another.`,
 
   // Geo locations
   [ErrorCode.GEO_CITY_NOT_FOUND]: $localize`The chosen city was not found. Choose the city again.`,

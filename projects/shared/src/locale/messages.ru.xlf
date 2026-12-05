@@ -8142,6 +8142,234 @@
         <source>Payments captured before the rental lines are known. They move into paid rental revenue once the rental is completed.</source>
         <target>Платежи, полученные до того, как известны позиции аренды. После завершения аренды они переходят в оплаченную выручку от аренды.</target>
       </trans-unit>
+      <trans-unit id="3052241861698601402" datatype="html">
+        <source>Choose only registered clients.</source>
+        <target>Выбирайте только зарегистрированных клиентов.</target>
+      </trans-unit>
+      <trans-unit id="1215152007977094900" datatype="html">
+        <source>A rebuild of this client is already running. Wait for it to finish before starting another.</source>
+        <target>Пересборка этого клиента уже идёт. Дождитесь её окончания, прежде чем запускать новую.</target>
+      </trans-unit>
+      <trans-unit id="1710773516351374715" datatype="html">
+        <source>Client figures</source>
+        <target>Показатели клиентов</target>
+      </trans-unit>
+      <trans-unit id="1213751714128102525" datatype="html">
+        <source>Reporting data rebuilds</source>
+        <target>Пересборки отчётных данных</target>
+      </trans-unit>
+      <trans-unit id="7695287623306114087" datatype="html">
+        <source>A rebuild recounts the client&apos;s daily report figures from its recorded facts and compares them with the stored ones.</source>
+        <target>Пересборка заново считает дневные показатели отчётов клиента по записанным фактам и сравнивает их с сохранёнными.</target>
+      </trans-unit>
+      <trans-unit id="8652339775404076073" datatype="html">
+        <source>Rebuild reporting data</source>
+        <target>Пересобрать отчётные данные</target>
+      </trans-unit>
+      <trans-unit id="489368807064340200" datatype="html">
+        <source>A rebuild is running. The list updates by itself.</source>
+        <target>Идёт пересборка. Список обновляется сам.</target>
+      </trans-unit>
+      <trans-unit id="650118829552223281" datatype="html">
+        <source>Rebuild reporting data?</source>
+        <target>Пересобрать отчётные данные?</target>
+      </trans-unit>
+      <trans-unit id="6752133813840763255" datatype="html">
+        <source>The client&apos;s report figures will be recounted in the background. This may take several minutes.</source>
+        <target>Показатели отчётов клиента будут пересчитаны в фоне. Это может занять несколько минут.</target>
+      </trans-unit>
+      <trans-unit id="5951703736151015473" datatype="html">
+        <source>Start rebuild</source>
+        <target>Запустить пересборку</target>
+      </trans-unit>
+      <trans-unit id="1835104125123321035" datatype="html">
+        <source>Rebuild started</source>
+        <target>Пересборка запущена</target>
+      </trans-unit>
+      <trans-unit id="8421583941877306329" datatype="html">
+        <source>Could not load the rebuilds.</source>
+        <target>Не удалось загрузить пересборки.</target>
+      </trans-unit>
+      <trans-unit id="7106677597675017358" datatype="html">
+        <source>No rebuilds yet.</source>
+        <target>Пересборок пока не было.</target>
+      </trans-unit>
+      <trans-unit id="3326877877555410533" datatype="html">
+        <source>Started</source>
+        <target>Начало</target>
+      </trans-unit>
+      <trans-unit id="340430316261570792" datatype="html">
+        <source>Finished</source>
+        <target>Окончание</target>
+      </trans-unit>
+      <trans-unit id="7207197358153226695" datatype="html">
+        <source>Started by</source>
+        <target>Кто запустил</target>
+      </trans-unit>
+      <trans-unit id="2525230676386818985" datatype="html">
+        <source>Result</source>
+        <target>Результат</target>
+      </trans-unit>
+      <trans-unit id="2956098160626271284" datatype="html">
+        <source>Running</source>
+        <target>Выполняется</target>
+      </trans-unit>
+      <trans-unit id="2807689216255894412" datatype="html">
+        <source>Succeeded</source>
+        <target>Успешно</target>
+      </trans-unit>
+      <trans-unit id="8562778474158270448" datatype="html">
+        <source>Abandoned</source>
+        <target>Прервана</target>
+      </trans-unit>
+      <trans-unit id="2062900783506435231" datatype="html">
+        <source>No differences</source>
+        <target>Расхождений нет</target>
+      </trans-unit>
+      <trans-unit id="4202788797996920651" datatype="html">
+        <source>Differences: <x id="count" equiv-text="count"/></source>
+        <target>Расхождений: <x id="count" equiv-text="count"/></target>
+      </trans-unit>
+      <trans-unit id="6753775934680835801" datatype="html">
+        <source>Reporting data rebuild</source>
+        <target>Пересборка отчётных данных</target>
+      </trans-unit>
+      <trans-unit id="7173512372516207922" datatype="html">
+        <source>Could not load the rebuild.</source>
+        <target>Не удалось загрузить пересборку.</target>
+      </trans-unit>
+      <trans-unit id="3418384617741004160" datatype="html">
+        <source>The rebuild is running. This page updates by itself when it finishes.</source>
+        <target>Идёт пересборка. Страница обновится сама, когда она закончится.</target>
+      </trans-unit>
+      <trans-unit id="438066472250608638" datatype="html">
+        <source>Differences found</source>
+        <target>Найдены расхождения</target>
+      </trans-unit>
+      <trans-unit id="5471314984809383526" datatype="html">
+        <source>The recounted figures differ from the stored ones. Stop and investigate before starting another rebuild.</source>
+        <target>Пересчитанные показатели отличаются от сохранённых. Остановитесь и разберитесь, прежде чем запускать новую пересборку.</target>
+      </trans-unit>
+      <trans-unit id="2751762521365783868" datatype="html">
+        <source>The rebuild failed</source>
+        <target>Пересборка завершилась ошибкой</target>
+      </trans-unit>
+      <trans-unit id="6691771719266669762" datatype="html">
+        <source>The rebuild was abandoned before it finished.</source>
+        <target>Пересборка была прервана до завершения.</target>
+      </trans-unit>
+      <trans-unit id="6270233900633880353" datatype="html">
+        <source>Comparison per table</source>
+        <target>Сравнение по таблицам</target>
+      </trans-unit>
+      <trans-unit id="1358239534403218079" datatype="html">
+        <source>Table</source>
+        <target>Таблица</target>
+      </trans-unit>
+      <trans-unit id="4905195252245680585" datatype="html">
+        <source>Rows, before → after</source>
+        <target>Строки, до → после</target>
+      </trans-unit>
+      <trans-unit id="7745478701376293042" datatype="html">
+        <source>Figures, before → after</source>
+        <target>Показатели, до → после</target>
+      </trans-unit>
+      <trans-unit id="4157270513372784554" datatype="html">
+        <source>Differences</source>
+        <target>Расхождения</target>
+      </trans-unit>
+      <trans-unit id="7521804789462222807" datatype="html">
+        <source>Business date</source>
+        <target>Рабочая дата</target>
+      </trans-unit>
+      <trans-unit id="9127604588498960753" datatype="html">
+        <source>Subject</source>
+        <target>Объект</target>
+      </trans-unit>
+      <trans-unit id="9079143231473125231" datatype="html">
+        <source>Metric</source>
+        <target>Показатель</target>
+      </trans-unit>
+      <trans-unit id="1218334388194408974" datatype="html">
+        <source>Before</source>
+        <target>До</target>
+      </trans-unit>
+      <trans-unit id="6371576811194810854" datatype="html">
+        <source>After</source>
+        <target>После</target>
+      </trans-unit>
+      <trans-unit id="1704124978792160785" datatype="html">
+        <source>Showing the first <x id="shown" equiv-text="shown"/> of <x id="total" equiv-text="total"/> differences.</source>
+        <target>Показаны первые <x id="shown" equiv-text="shown"/> из <x id="total" equiv-text="total"/> расхождений.</target>
+      </trans-unit>
+      <trans-unit id="1999648110656146466" datatype="html">
+        <source>The comparison is available once the rebuild has succeeded.</source>
+        <target>Сравнение будет доступно после успешной пересборки.</target>
+      </trans-unit>
+      <trans-unit id="289695748497985592" datatype="html">
+        <source>All clients</source>
+        <target>Все клиенты</target>
+      </trans-unit>
+      <trans-unit id="8461842260159597706" datatype="html">
+        <source>Show</source>
+        <target>Показать</target>
+      </trans-unit>
+      <trans-unit id="1170805418470235797" datatype="html">
+        <source>No total across clients</source>
+        <target>Без общего итога по клиентам</target>
+      </trans-unit>
+      <trans-unit id="205834415039888536" datatype="html">
+        <source>Each client keeps its own books in its own currency, so amounts are never added, averaged, ranked or converted across clients.</source>
+        <target>Каждый клиент ведёт свой учёт в своей валюте, поэтому суммы разных клиентов не складываются, не усредняются, не ранжируются и не конвертируются.</target>
+      </trans-unit>
+      <trans-unit id="665180677917221758" datatype="html">
+        <source>The period can be at most 366 days.</source>
+        <target>Период может быть не длиннее 366 дней.</target>
+      </trans-unit>
+      <trans-unit id="3583642188975818528" datatype="html">
+        <source>The start date must not be after the end date.</source>
+        <target>Дата начала не может быть позже даты окончания.</target>
+      </trans-unit>
+      <trans-unit id="2575486924758487590" datatype="html">
+        <source>Wallet</source>
+        <target>Кошелёк</target>
+      </trans-unit>
+      <trans-unit id="6131565606627464793" datatype="html">
+        <source>Outstanding</source>
+        <target>К получению</target>
+      </trans-unit>
+      <trans-unit id="5471222959055643943" datatype="html">
+        <source>Accrued</source>
+        <target>Начислено</target>
+      </trans-unit>
+      <trans-unit id="8282940047848889809" datatype="html">
+        <source>Paid</source>
+        <target>Оплачено</target>
+      </trans-unit>
+      <trans-unit id="2127810861310406212" datatype="html">
+        <source>Deposits</source>
+        <target>Пополнения</target>
+      </trans-unit>
+      <trans-unit id="707619768121669363" datatype="html">
+        <source>Withdrawals</source>
+        <target>Выводы</target>
+      </trans-unit>
+      <trans-unit id="7467173777971554472" datatype="html">
+        <source>Deferred payments</source>
+        <target>Отложенные платежи</target>
+      </trans-unit>
+      <trans-unit id="7610439281997564252" datatype="html">
+        <source>Deferred payments dated in the period that are still outstanding today.</source>
+        <target>Отложенные платежи с датой в периоде, которые на сегодня ещё не погашены.</target>
+      </trans-unit>
+      <trans-unit id="5633336142374251056" datatype="html">
+        <source>No clients for this period.</source>
+        <target>За этот период клиентов нет.</target>
+      </trans-unit>
+      <trans-unit id="4462507310930282192" datatype="html">
+        <source>Could not load the figures.</source>
+        <target>Не удалось загрузить показатели.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

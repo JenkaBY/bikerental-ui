@@ -76,6 +76,7 @@
       }
     </mat-card-content>
   </mat-card>
+  <app-client-rebuilds [slug]="c.slug" />
   <app-client-change-history [slug]="c.slug" [version]="c.version" />
   <app-client-notifications [slug]="c.slug" [version]="notificationsVersion()" />
 }

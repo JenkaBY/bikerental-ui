@@ -1,17 +1,13 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable, of, Subscription } from 'rxjs';
 import { catchError, finalize, map, switchMap } from 'rxjs/operators';
-import type {
-  ClientChangeResponse,
-  PageRequest,
-  PlatformManagerResponse,
-  UserResponse,
-} from '@api-models';
-import { ClientsService, PlatformManagersService, UsersService } from '../api/generated';
+import type { ClientChangeResponse, PageRequest } from '@api-models';
+import { ClientsService } from '../api/generated';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import { ClientChangeMapper } from '../mappers/client-change.mapper';
 import type { ClientChangeRow } from '../models/client-change.model';
 import { Labels } from '../../shared/constant/labels';
+import { AccountNameResolver } from './account-name.resolver';
 
 interface ClientChangePageResponse {
   items?: ClientChangeResponse[];
@@ -36,8 +32,7 @@ const DEFAULT_PAGE_SIZE = 20;
 @Injectable()
 export class ClientChangeHistoryStore {
   private readonly service = inject(ClientsService);
-  private readonly usersService = inject(UsersService);
-  private readonly managersService = inject(PlatformManagersService);
+  private readonly names = inject(AccountNameResolver);
 
   private readonly _query = signal<ClientChangeQuery | null>(null);
   private readonly _page = signal<ClientChangePage>(EMPTY_PAGE);
@@ -95,7 +90,7 @@ export class ClientChangeHistoryStore {
     const totalItems = response.totalItems ?? 0;
     const ids = [...new Set(changes.flatMap((c) => (c.changedBy ? [c.changedBy] : [])))];
 
-    return this.resolveNames(ids).pipe(
+    return this.names.resolve(ids).pipe(
       map((names) => {
         return {
           rows: changes.map((change) => ({
@@ -109,31 +104,4 @@ export class ClientChangeHistoryStore {
       }),
     );
   }
-
-  private resolveNames(ids: string[]): Observable<Map<string, string>> {
-    if (!ids.length) return of(new Map<string, string>());
-    const options = { context: suppressErrorNotification() };
-    return this.usersService.list(ids, 'body', options).pipe(
-      catchError(() => of<UserResponse[]>([])),
-      map((users) => toNameMap(users)),
-      switchMap((names) => {
-        if (ids.every((id) => names.has(id))) return of(names);
-        return this.managersService.listPlatformManagers('body', options).pipe(
-          catchError(() => of<PlatformManagerResponse[]>([])),
-          map((managers) => new Map([...toNameMap(managers), ...names])),
-        );
-      }),
-    );
-  }
-}
-
-function toNameMap(
-  accounts: readonly { id?: string; displayName?: string; username?: string }[],
-): Map<string, string> {
-  const names = new Map<string, string>();
-  for (const a of accounts) {
-    const name = a.displayName || a.username;
-    if (a.id && name) names.set(a.id, name);
-  }
-  return names;
 }

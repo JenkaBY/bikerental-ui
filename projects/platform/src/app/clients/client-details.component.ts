@@ -35,6 +35,7 @@ import { ClientStatusBadgeComponent } from './client-status-badge.component';
 import { ClientFormDialogComponent } from './client-form-dialog.component';
 import { ClientChangeHistoryComponent } from './client-change-history.component';
 import { ClientNotificationsComponent } from './client-notifications.component';
+import { ClientRebuildsComponent } from './client-rebuilds.component';
 import type { ClientFormDialogData } from './client-form-dialog.component';
 import { ClientStatusActionsComponent } from './client-status-actions.component';
 import { ClientStatusDialogComponent } from './client-status-dialog.component';
@@ -54,6 +55,7 @@ import type { ClientStatusDialogData } from './client-status-dialog.component';
     ClientStatusBadgeComponent,
     ClientChangeHistoryComponent,
     ClientNotificationsComponent,
+    ClientRebuildsComponent,
     ClientStatusActionsComponent,
   ],
   templateUrl: './client-details.component.html',

@@ -21,8 +21,13 @@ import { Observable } from 'rxjs';
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from '../tokens';
 import { HttpParamsBuilder } from '../utils/http-params-builder';
 import {
-  PointRevenueFilterParams,
+  Pageable,
   RequestOptions,
+  PageAnalyticsRebuildSummaryResponse,
+  AnalyticsRebuildDetailsResponse,
+  ClientSummaryFilterParams,
+  ClientSummariesResponse,
+  PointRevenueFilterParams,
   PointRevenueReportResponse,
   OperatorRevenueFilterParams,
   OperatorRevenueReportResponse,
@@ -47,6 +52,190 @@ export class AnalyticsService {
   private createContextWithClientId(existingContext?: HttpContext): HttpContext {
     const context = existingContext || new HttpContext();
     return context.set(this.clientContextToken, 'default');
+  }
+
+  listAnalyticsRebuilds(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<PageAnalyticsRebuildSummaryResponse>;
+  listAnalyticsRebuilds(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<PageAnalyticsRebuildSummaryResponse>>;
+  listAnalyticsRebuilds(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<PageAnalyticsRebuildSummaryResponse>>;
+  /** A page of the rebuilds of one client, newest first: who started each, when it started and ended, its status and whether differences were found. The order is fixed; a sort parameter is ignored (platform manager only) */
+  listAnalyticsRebuilds(
+    clientSlug: string,
+    pageable: Pageable,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/analytics-rebuilds`;
+
+    let params = new HttpParams();
+    if (pageable != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  startAnalyticsRebuild(
+    clientSlug: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<any>;
+  startAnalyticsRebuild(
+    clientSlug: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<any>>;
+  startAnalyticsRebuild(
+    clientSlug: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<any>>;
+  /** Starts a deliberate rebuild of the daily and per-subject figures of one client from that client's recorded facts. It runs in the background; read the outcome and the before/after comparison from the rebuild record. One rebuild per client at a time (platform manager only) */
+  startAnalyticsRebuild(
+    clientSlug: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/analytics-rebuilds`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, null, requestOptions);
+  }
+
+  getAnalyticsRebuild(
+    clientSlug: string,
+    rebuildId: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<AnalyticsRebuildDetailsResponse>;
+  getAnalyticsRebuild(
+    clientSlug: string,
+    rebuildId: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<AnalyticsRebuildDetailsResponse>>;
+  getAnalyticsRebuild(
+    clientSlug: string,
+    rebuildId: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<AnalyticsRebuildDetailsResponse>>;
+  /** The rebuild record with the before/after comparison and, for a failed rebuild, the failure reason (platform manager only) */
+  getAnalyticsRebuild(
+    clientSlug: string,
+    rebuildId: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/analytics-rebuilds/${rebuildId}`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  getClientSummaries(
+    filterParams: ClientSummaryFilterParams,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientSummariesResponse>;
+  getClientSummaries(
+    filterParams: ClientSummaryFilterParams,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientSummariesResponse>>;
+  getClientSummaries(
+    filterParams: ClientSummaryFilterParams,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientSummariesResponse>>;
+  /** Returns, for each client that had figures in the period or is active now, its revenue (ACCRUED, PAID, WRITTEN_OFF, PENALTY), wallet (DEPOSIT, WITHDRAWAL) and outstanding (DEFERRED_PAYMENT: payments dated in the period that are still outstanding) amounts as typed lists, each amount in the currency of that client. Clients are ordered by slug. No figure is added, averaged or ranked across clients: crossClientTotal is always null and totalOmittedReason states that each client keeps its own books in its own currency. Each client's figures equal its own reports for the same period. The optional clientSlugs parameter narrows the list to those clients, each listed whatever its status. Slugs only - the caller resolves names and statuses (platform manager only). */
+  getClientSummaries(
+    filterParams: ClientSummaryFilterParams,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/analytics/client-summaries`;
+
+    let params = new HttpParams();
+    if (filterParams != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, filterParams, 'filterParams');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
   }
 
   getPointRevenue(

@@ -55,6 +55,18 @@ export const routes: Routes = [
           import('./clients/client-points.component').then((m) => m.ClientPointsComponent),
       },
       {
+        path: 'clients/:slug/rebuilds/:rebuildId',
+        loadComponent: () =>
+          import('./clients/rebuild-details.component').then((m) => m.RebuildDetailsComponent),
+      },
+      {
+        path: 'analytics',
+        loadComponent: () =>
+          import('./analytics/client-figures-page.component').then(
+            (m) => m.ClientFiguresPageComponent,
+          ),
+      },
+      {
         path: 'settings',
         loadChildren: () =>
           import('./settings/platform-settings.routes').then((m) => m.PLATFORM_SETTINGS_ROUTES),

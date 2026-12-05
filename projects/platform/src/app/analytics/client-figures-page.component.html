@@ -1,0 +1,79 @@
+<app-page-header [title]="Labels.ClientFiguresTitle" />
+
+<form class="mt-4 flex flex-wrap items-start gap-3" [formGroup]="form" (ngSubmit)="apply()">
+  <mat-form-field appearance="outline" class="w-44">
+    <mat-label>{{ Labels.ClientFiguresFrom }}</mat-label>
+    <input matInput [matDatepicker]="fromPicker" formControlName="from" />
+    <mat-datepicker-toggle matIconSuffix [for]="fromPicker" />
+    <mat-datepicker #fromPicker />
+    @if (form.controls.from.hasError('required')) {
+      <mat-error>{{ FormErrorMessages.required }}</mat-error>
+    }
+    @if (form.controls.from.hasError('server')) {
+      <mat-error>{{ form.controls.from.getError('server') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-44">
+    <mat-label>{{ Labels.ClientFiguresTo }}</mat-label>
+    <input matInput [matDatepicker]="toPicker" formControlName="to" />
+    <mat-datepicker-toggle matIconSuffix [for]="toPicker" />
+    <mat-datepicker #toPicker />
+    @if (form.controls.to.hasError('required')) {
+      <mat-error>{{ FormErrorMessages.required }}</mat-error>
+    }
+    @if (form.controls.to.hasError('server')) {
+      <mat-error>{{ form.controls.to.getError('server') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="min-w-64 flex-1 max-w-md">
+    <mat-label>{{ Labels.ClientFiguresClients }}</mat-label>
+    <mat-select
+      multiple
+      formControlName="clientSlugs"
+      [placeholder]="Labels.ClientFiguresAllClients"
+    >
+      @for (option of store.options(); track option.slug) {
+        <mat-option [value]="option.slug">{{ option.displayName }}</mat-option>
+      }
+    </mat-select>
+    @if (form.controls.clientSlugs.hasError('server')) {
+      <mat-error>{{ form.controls.clientSlugs.getError('server') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit" class="mt-2" [disabled]="store.loading()">
+    <mat-icon>search</mat-icon>
+    <span>{{ Labels.ClientFiguresApply }}</span>
+  </button>
+</form>
+
+@if (form.touched && form.hasError('rangeInvalid')) {
+  <p class="text-sm text-red-700" role="alert">{{ Labels.ClientFiguresRangeInvalid }}</p>
+}
+@if (form.touched && form.hasError('rangeTooLong')) {
+  <p class="text-sm text-red-700" role="alert">{{ Labels.ClientFiguresRangeTooLong }}</p>
+}
+@for (message of generalErrors(); track message) {
+  <p class="text-sm text-red-700" role="alert">{{ message }}</p>
+}
+
+<div
+  class="mt-2 flex items-start gap-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+  role="note"
+>
+  <mat-icon class="shrink-0 text-amber-600">info</mat-icon>
+  <div>
+    <p class="font-semibold">{{ Labels.ClientFiguresNoTotalTitle }}</p>
+    <p class="mt-0.5">{{ Labels.ClientFiguresNoTotalNote }}</p>
+  </div>
+</div>
+
+@if (store.loading()) {
+  <mat-progress-bar class="mt-4" mode="indeterminate" />
+}
+
+@if (store.summary()) {
+  <app-client-figures-table [rows]="store.rows()" />
+}

@@ -1205,4 +1205,76 @@ export class Labels {
   static readonly SignUpAdminAddress = $localize`Admin address`;
   static readonly SignUpOperatorAddress = $localize`Operator address`;
   static readonly SignUpGoToAdmin = $localize`Go to admin sign-in`;
+
+  static readonly PlatformAnalyticsNavLabel = $localize`Client figures`;
+  static readonly ClientRebuildsTitle = $localize`Reporting data rebuilds`;
+  static readonly ClientRebuildsHint = $localize`A rebuild recounts the client's daily report figures from its recorded facts and compares them with the stored ones.`;
+  static readonly ClientRebuildStart = $localize`Rebuild reporting data`;
+  static readonly ClientRebuildRunningHint = $localize`A rebuild is running. The list updates by itself.`;
+  static readonly ClientRebuildConfirmTitle = $localize`Rebuild reporting data?`;
+  static readonly ClientRebuildConfirmMessage = $localize`The client's report figures will be recounted in the background. This may take several minutes.`;
+  static readonly ClientRebuildConfirm = $localize`Start rebuild`;
+  static readonly ClientRebuildStarted = $localize`Rebuild started`;
+  static readonly ClientRebuildsLoadError = $localize`Could not load the rebuilds.`;
+  static readonly ClientRebuildsEmptyState = $localize`No rebuilds yet.`;
+  static readonly RebuildColumnStartedAt = $localize`Started`;
+  static readonly RebuildColumnFinishedAt = $localize`Finished`;
+  static readonly RebuildColumnStatus = $localize`Status`;
+  static readonly RebuildColumnRequestedBy = $localize`Started by`;
+  static readonly RebuildColumnResult = $localize`Result`;
+  static readonly RebuildStatusRunning = $localize`Running`;
+  static readonly RebuildStatusSucceeded = $localize`Succeeded`;
+  static readonly RebuildStatusFailed = $localize`Failed`;
+  static readonly RebuildStatusAbandoned = $localize`Abandoned`;
+  static readonly RebuildNoDifferences = $localize`No differences`;
+  static RebuildDifferencesCount(count: number): string {
+    return $localize`Differences: ${count}:count:`;
+  }
+  static readonly RebuildDetailsTitle = $localize`Reporting data rebuild`;
+  static readonly RebuildDetailsLoadError = $localize`Could not load the rebuild.`;
+  static readonly RebuildRunningNotice = $localize`The rebuild is running. This page updates by itself when it finishes.`;
+  static readonly RebuildDifferencesAlertTitle = $localize`Differences found`;
+  static readonly RebuildDifferencesAlertText = $localize`The recounted figures differ from the stored ones. Stop and investigate before starting another rebuild.`;
+  static readonly RebuildFailedTitle = $localize`The rebuild failed`;
+  static readonly RebuildAbandonedText = $localize`The rebuild was abandoned before it finished.`;
+  static readonly RebuildComparisonTitle = $localize`Comparison per table`;
+  static readonly RebuildColumnTable = $localize`Table`;
+  static readonly RebuildColumnRows = $localize`Rows, before → after`;
+  static readonly RebuildColumnFigures = $localize`Figures, before → after`;
+  static readonly RebuildDifferencesTitle = $localize`Differences`;
+  static readonly RebuildColumnDate = $localize`Business date`;
+  static readonly RebuildColumnSubject = $localize`Subject`;
+  static readonly RebuildColumnMetric = $localize`Metric`;
+  static readonly RebuildColumnBefore = $localize`Before`;
+  static readonly RebuildColumnAfter = $localize`After`;
+  static readonly RebuildColumnDelta = $localize`Change`;
+  static RebuildDifferencesTruncated(shown: number, total: number): string {
+    return $localize`Showing the first ${shown}:shown: of ${total}:total: differences.`;
+  }
+  static readonly RebuildNoComparison = $localize`The comparison is available once the rebuild has succeeded.`;
+  static readonly ClientFiguresTitle = $localize`Client figures`;
+  static readonly ClientFiguresFrom = $localize`From`;
+  static readonly ClientFiguresTo = $localize`To`;
+  static readonly ClientFiguresClients = $localize`Clients`;
+  static readonly ClientFiguresAllClients = $localize`All clients`;
+  static readonly ClientFiguresApply = $localize`Show`;
+  static readonly ClientFiguresNoTotalTitle = $localize`No total across clients`;
+  static readonly ClientFiguresNoTotalNote = $localize`Each client keeps its own books in its own currency, so amounts are never added, averaged, ranked or converted across clients.`;
+  static readonly ClientFiguresRangeTooLong = $localize`The period can be at most 366 days.`;
+  static readonly ClientFiguresRangeInvalid = $localize`The start date must not be after the end date.`;
+  static readonly ClientFiguresColumnClient = $localize`Client`;
+  static readonly ClientFiguresColumnCurrency = $localize`Currency`;
+  static readonly ClientFiguresGroupRevenue = $localize`Revenue`;
+  static readonly ClientFiguresGroupWallet = $localize`Wallet`;
+  static readonly ClientFiguresGroupOutstanding = $localize`Outstanding`;
+  static readonly ClientFiguresAccrued = $localize`Accrued`;
+  static readonly ClientFiguresPaid = $localize`Paid`;
+  static readonly ClientFiguresWrittenOff = $localize`Written off`;
+  static readonly ClientFiguresPenalty = $localize`Penalties`;
+  static readonly ClientFiguresDeposit = $localize`Deposits`;
+  static readonly ClientFiguresWithdrawal = $localize`Withdrawals`;
+  static readonly ClientFiguresDeferred = $localize`Deferred payments`;
+  static readonly ClientFiguresDeferredHint = $localize`Deferred payments dated in the period that are still outstanding today.`;
+  static readonly ClientFiguresEmptyState = $localize`No clients for this period.`;
+  static readonly ClientFiguresLoadError = $localize`Could not load the figures.`;
 }

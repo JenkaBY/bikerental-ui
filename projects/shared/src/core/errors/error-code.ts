@@ -128,6 +128,9 @@ export const ErrorCode = {
   // tenants.* — client registry
   CLIENT_SLUG_DUPLICATE: 'tenants.client.slug_duplicate',
   CLIENT_SLUG_RESERVED: 'tenants.client.slug_reserved',
+
+  // analytics.* — platform rebuild of client reporting data
+  ANALYTICS_REBUILD_IN_PROGRESS: 'analytics.rebuild_in_progress',
   CLIENT_SLUG_MALFORMED: 'tenants.client.slug_malformed',
   CLIENT_LOCATION_UNKNOWN: 'tenants.client.location_unknown',
   CLIENT_CURRENCY_NOT_LEGAL_TENDER: 'tenants.client.currency_not_legal_tender',
