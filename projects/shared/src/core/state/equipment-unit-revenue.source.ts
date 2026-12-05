@@ -31,7 +31,7 @@ export class EquipmentUnitRevenueSource implements RevenueReportSource {
       from: toIsoDate(query.from),
       to: toIsoDate(query.to),
       granularity: query.granularity,
-      pointSlug: query.pointSlug,
+      pointSlug: query.pointSlugs?.length ? [...query.pointSlugs] : undefined,
       operatorId: undefined,
       equipmentTypeSlug: query.scopeId ?? '',
       equipmentId: query.dimensionId ? Number(query.dimensionId) : undefined,

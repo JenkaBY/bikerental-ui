@@ -4,7 +4,12 @@ import { finalize, map } from 'rxjs/operators';
 import { AnalyticsService } from '../api/generated';
 import type { PointRevenueFilterParams } from '@api-models';
 import { AnalyticsRevenueMapper } from '../mappers/analytics-revenue.mapper';
-import { POINT_REVENUE_METRIC_KEYS, type RevenueQuery, type RevenueReport } from '@ui-models';
+import {
+  POINT_REVENUE_METRIC_KEYS,
+  UNATTRIBUTED_POINT_KEY,
+  type RevenueQuery,
+  type RevenueReport,
+} from '@ui-models';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import { Labels } from '../../shared/constant/labels';
 import { toIsoDate } from '../../shared/utils/date.util';
@@ -32,7 +37,7 @@ export class PointRevenueSource implements RevenueReportSource {
       from: toIsoDate(query.from),
       to: toIsoDate(query.to),
       granularity: query.granularity,
-      pointSlug: query.pointSlug,
+      pointSlug: query.pointSlugs?.length ? [...query.pointSlugs] : undefined,
     };
     return this.analyticsService
       .getPointRevenue(params, 'body', { context: suppressErrorNotification() })
@@ -49,6 +54,7 @@ export class PointRevenueSource implements RevenueReportSource {
   }
 
   nameFor(key: string): string {
+    if (key === UNATTRIBUTED_POINT_KEY) return Labels.AnalyticsNoPointRow;
     return this.pointStore.nameBySlug().get(key) ?? key;
   }
 }

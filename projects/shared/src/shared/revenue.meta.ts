@@ -25,6 +25,12 @@ export const REVENUE_METRIC_META: Record<RevenueMetricKey, RevenueMetricMeta> = 
     hint: Labels.AnalyticsMetricPaidRentalRevenueHint,
     group: 'revenue',
   },
+  deferredPaidRevenue: {
+    key: 'deferredPaidRevenue',
+    label: Labels.AnalyticsMetricDeferredPaidRevenue,
+    hint: Labels.AnalyticsMetricDeferredPaidRevenueHint,
+    group: 'revenue',
+  },
   penaltyRevenue: {
     key: 'penaltyRevenue',
     label: Labels.AnalyticsMetricPenaltyRevenue,

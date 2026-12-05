@@ -8,7 +8,7 @@ import {
   type CustomerSpendRow,
   type CustomerSpendSort,
   type CustomerSpendSortField,
-  type RevenueMetricKey,
+  type ClientRevenueMetricKey,
 } from '@bikerental/shared';
 
 @Component({
@@ -82,7 +82,7 @@ import {
 })
 export class CustomerSpendTableComponent {
   readonly rows = input.required<readonly CustomerSpendRow[]>();
-  readonly metricKeys = input.required<readonly RevenueMetricKey[]>();
+  readonly metricKeys = input.required<readonly ClientRevenueMetricKey[]>();
   readonly sort = input.required<CustomerSpendSort>();
   readonly sortChange = output<CustomerSpendSort>();
   readonly rowSelect = output<string>();

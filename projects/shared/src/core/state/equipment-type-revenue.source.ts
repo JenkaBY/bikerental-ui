@@ -39,7 +39,7 @@ export class EquipmentTypeRevenueSource implements RevenueReportSource {
       from: toIsoDate(query.from),
       to: toIsoDate(query.to),
       granularity: query.granularity,
-      pointSlug: query.pointSlug,
+      pointSlug: query.pointSlugs?.length ? [...query.pointSlugs] : undefined,
       operatorId: undefined,
       equipmentTypeSlug: query.dimensionId,
     };

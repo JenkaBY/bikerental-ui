@@ -18,6 +18,7 @@ import {
   type Page,
   type RevenueMetricKey,
   type RevenueMetrics,
+  samePointSlugs,
 } from '@ui-models';
 import { toIsoDate } from '../../shared/utils/date.util';
 
@@ -50,7 +51,8 @@ function sameRange(a: CustomerAnalyticsRange | null, b: CustomerAnalyticsRange |
     a?.from.getTime() === b?.from.getTime() &&
     a?.to.getTime() === b?.to.getTime() &&
     a?.granularity === b?.granularity &&
-    a?.operatorId === b?.operatorId
+    a?.operatorId === b?.operatorId &&
+    samePointSlugs(a?.pointSlugs, b?.pointSlugs)
   );
 }
 
@@ -83,6 +85,7 @@ export class CustomerAnalyticsStore {
             to: toIsoDate(params.to),
             granularity: params.granularity,
             operatorId: params.operatorId,
+            pointSlug: params.pointSlugs?.length ? [...params.pointSlugs] : undefined,
           },
           'body',
           { context: suppressErrorNotification() },
@@ -114,6 +117,7 @@ export class CustomerAnalyticsStore {
             from: toIsoDate(params.range.from),
             to: toIsoDate(params.range.to),
             operatorId: params.range.operatorId,
+            pointSlug: params.range.pointSlugs?.length ? [...params.range.pointSlugs] : undefined,
             page: params.list.pageIndex,
             size: params.list.pageSize,
             sort: formatCustomerSpendSort(params.list.sort),

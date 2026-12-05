@@ -9,7 +9,8 @@ import type {
   PointRevenueReportResponse,
 } from '@api-models';
 import {
-  REVENUE_METRIC_KEYS,
+  ALL_REVENUE_METRIC_KEYS,
+  UNATTRIBUTED_POINT_KEY,
   type RevenueBucket,
   type RevenueDimensionRow,
   type RevenueGranularity,
@@ -23,6 +24,7 @@ import { makeMoney } from './money.mapper';
 interface RevenueMetricsResponseLike {
   accruedRentalRevenue?: number;
   paidRentalRevenue?: number;
+  deferredPaidRevenue?: number;
   writtenOffAmount?: number;
   penaltyRevenue?: number;
   walletDeposits?: number;
@@ -46,7 +48,7 @@ interface RevenueReportResponseLike<B extends RevenueBucketResponseLike> {
 export class AnalyticsRevenueMapper {
   static metricsFromResponse(r: RevenueMetricsResponseLike | undefined): RevenueMetrics {
     const result = {} as Record<RevenueMetricKey, RevenueMetrics[RevenueMetricKey]>;
-    for (const key of REVENUE_METRIC_KEYS) {
+    for (const key of ALL_REVENUE_METRIC_KEYS) {
       result[key] = makeMoney(r?.[key] ?? 0);
     }
     return result;
@@ -102,8 +104,9 @@ export class AnalyticsRevenueMapper {
   static pointReportFromResponse(r: PointRevenueReportResponse): RevenueReport {
     return AnalyticsRevenueMapper.fromResponse(r, (bucket: PointRevenueBucketResponse) =>
       (bucket.points ?? []).map((row) => ({
-        key: row.pointSlug ?? '',
+        key: row.unattributed || !row.pointSlug ? UNATTRIBUTED_POINT_KEY : row.pointSlug,
         metrics: AnalyticsRevenueMapper.metricsFromResponse(row.metrics),
+        unattributed: row.unattributed || !row.pointSlug,
       })),
     );
   }

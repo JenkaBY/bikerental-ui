@@ -94,13 +94,11 @@ function defaultRange(): { from: Date; to: Date } {
         <p class="text-xs text-slate-400 mb-3">{{ Labels.AnalyticsFreshnessNote }}</p>
 
         <app-revenue-filter [value]="filterValue()" (filterChange)="onFilterChange($event)">
-          @if (!isCustomers()) {
-            <app-point-select
-              dimension-filter
-              [value]="pointSlug()"
-              (valueChange)="onPointChange($event)"
-            />
-          }
+          <app-point-select
+            dimension-filter
+            [value]="pointSlugs()"
+            (valueChange)="onPointChange($event)"
+          />
           @if (reportId() === 'operators' || isCustomers()) {
             <app-operator-select
               dimension-filter
@@ -185,7 +183,11 @@ export class AnalyticsPageComponent {
   });
   protected readonly dimensionId = computed(() => this.params()['dimensionId'] || undefined);
   protected readonly scopeId = computed(() => this.params()['scopeId'] || undefined);
-  protected readonly pointSlug = computed(() => this.params()['pointSlug'] || undefined);
+  protected readonly pointSlugs = computed<readonly string[]>(() => {
+    const raw: unknown = this.params()['pointSlug'];
+    const values = Array.isArray(raw) ? raw : [raw];
+    return values.filter((v): v is string => typeof v === 'string' && v.length > 0);
+  });
   protected readonly customerId = computed(() => this.params()['customerId'] || undefined);
 
   protected readonly pageIndex = computed(() => {
@@ -214,7 +216,7 @@ export class AnalyticsPageComponent {
     granularity: this.granularity(),
     dimensionId: this.dimensionId(),
     scopeId: this.scopeId(),
-    pointSlug: this.pointSlug(),
+    pointSlugs: this.pointSlugs(),
   }));
 
   protected readonly customerRange = computed<CustomerAnalyticsRange>(() => ({
@@ -222,6 +224,7 @@ export class AnalyticsPageComponent {
     to: this.to(),
     granularity: this.granularity(),
     operatorId: this.dimensionId(),
+    pointSlugs: this.pointSlugs(),
   }));
 
   protected readonly listState = computed<CustomerSpendListState>(() => ({
@@ -259,8 +262,8 @@ export class AnalyticsPageComponent {
     this.updateUrl({ dimensionId: id ?? null, page: null }, true);
   }
 
-  protected onPointChange(slug: string | undefined): void {
-    this.updateUrl({ pointSlug: slug ?? null }, true);
+  protected onPointChange(slugs: readonly string[]): void {
+    this.updateUrl({ pointSlug: slugs.length ? [...slugs] : null, page: null }, true);
   }
 
   protected onScopeChange(slug: string | undefined): void {

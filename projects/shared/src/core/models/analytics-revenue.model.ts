@@ -11,7 +11,11 @@ export const REVENUE_METRIC_KEYS = [
   'walletWithdrawals',
 ] as const;
 
-export type RevenueMetricKey = (typeof REVENUE_METRIC_KEYS)[number];
+export const ALL_REVENUE_METRIC_KEYS = [...REVENUE_METRIC_KEYS, 'deferredPaidRevenue'] as const;
+
+export type ClientRevenueMetricKey = (typeof REVENUE_METRIC_KEYS)[number];
+
+export type RevenueMetricKey = (typeof ALL_REVENUE_METRIC_KEYS)[number];
 
 export type RevenueMetrics = Readonly<Record<RevenueMetricKey, Money>>;
 
@@ -20,6 +24,7 @@ export type RevenueMetricGroup = 'revenue' | 'forgone' | 'cashMovement';
 export const REVENUE_METRIC_GROUPS: Readonly<Record<RevenueMetricKey, RevenueMetricGroup>> = {
   accruedRentalRevenue: 'revenue',
   paidRentalRevenue: 'revenue',
+  deferredPaidRevenue: 'revenue',
   penaltyRevenue: 'revenue',
   writtenOffAmount: 'forgone',
   walletDeposits: 'cashMovement',
@@ -29,7 +34,10 @@ export const REVENUE_METRIC_GROUPS: Readonly<Record<RevenueMetricKey, RevenueMet
 export interface RevenueDimensionRow {
   readonly key: string;
   readonly metrics: RevenueMetrics;
+  readonly unattributed?: boolean;
 }
+
+export const UNATTRIBUTED_POINT_KEY = '~no-point';
 
 export interface RevenueBucket {
   readonly start: Date;
@@ -52,7 +60,7 @@ export interface RevenueQuery {
   readonly granularity: RevenueGranularity;
   readonly dimensionId?: string;
   readonly scopeId?: string;
-  readonly pointSlug?: string;
+  readonly pointSlugs?: readonly string[];
 }
 
 export const MAX_REVENUE_RANGE_DAYS = 366;
@@ -66,5 +74,9 @@ export const EQUIPMENT_REVENUE_METRIC_KEYS = [
 export const POINT_REVENUE_METRIC_KEYS = [
   'accruedRentalRevenue',
   'paidRentalRevenue',
+  'deferredPaidRevenue',
+  'penaltyRevenue',
   'writtenOffAmount',
+  'walletDeposits',
+  'walletWithdrawals',
 ] as const satisfies readonly RevenueMetricKey[];
