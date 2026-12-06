@@ -8398,6 +8398,246 @@
         <source>Record</source>
         <target>Учётные данные</target>
       </trans-unit>
+      <trans-unit id="7295605454215313190" datatype="html">
+        <source>Limits</source>
+        <target>Лимиты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1282</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="845244215608469480" datatype="html">
+        <source>Limit history</source>
+        <target>История лимитов</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1283</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2047235296669800551" datatype="html">
+        <source>User accounts</source>
+        <target>Учётные записи пользователей</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1285</context>
+        </context-group>
+        <note priority="1" from="description">limit dimension</note>
+      </trans-unit>
+      <trans-unit id="429975334865538950" datatype="html">
+        <source>Equipment units</source>
+        <target>Единицы оборудования</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1286</context>
+        </context-group>
+        <note priority="1" from="description">limit dimension</note>
+      </trans-unit>
+      <trans-unit id="3493278756250185609" datatype="html">
+        <source>unlimited</source>
+        <target>без ограничений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1287</context>
+        </context-group>
+        <note priority="1" from="description">limit value</note>
+      </trans-unit>
+      <trans-unit id="2485969382829178841" datatype="html">
+        <source>Limit</source>
+        <target>Лимит</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1288</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1300</context>
+        </context-group>
+        <note priority="1" from="description">limit column</note>
+      </trans-unit>
+      <trans-unit id="4829269483835317423" datatype="html">
+        <source>In force</source>
+        <target>Действует</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1289</context>
+        </context-group>
+        <note priority="1" from="description">limit column</note>
+      </trans-unit>
+      <trans-unit id="9155608366859514313" datatype="html">
+        <source>Source</source>
+        <target>Источник</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1290</context>
+        </context-group>
+        <note priority="1" from="description">limit column</note>
+      </trans-unit>
+      <trans-unit id="142654590491855672" datatype="html">
+        <source>Usage</source>
+        <target>Использование</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1292</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1310</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1311</context>
+        </context-group>
+        <note priority="1" from="description">limit column</note>
+      </trans-unit>
+      <trans-unit id="8677805343149319369" datatype="html">
+        <source>Own</source>
+        <target>Собственный</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1295</context>
+        </context-group>
+        <note priority="1" from="description">limit source</note>
+      </trans-unit>
+      <trans-unit id="6855462350544488601" datatype="html">
+        <source>default</source>
+        <target>по умолчанию</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1296</context>
+        </context-group>
+        <note priority="1" from="description">limit standing</note>
+      </trans-unit>
+      <trans-unit id="3194460889810774633" datatype="html">
+        <source>Set limit</source>
+        <target>Задать лимит</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1297</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8061819496355936781" datatype="html">
+        <source>Make unlimited</source>
+        <target>Снять ограничение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6510259332805639660" datatype="html">
+        <source>0 allows nothing</source>
+        <target>0 — ничего не разрешено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1301</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7089884920410176918" datatype="html">
+        <source>The client will be able to add any number of these records.</source>
+        <target>Клиент сможет добавлять любое количество таких записей.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1303</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2761999144860689596" datatype="html">
+        <source>The client&apos;s own value is removed and the installation default applies.</source>
+        <target>Собственное значение клиента будет удалено, и начнёт действовать значение по умолчанию.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1304</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="212529137479625352" datatype="html">
+        <source>Limit saved</source>
+        <target>Лимит сохранён</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1305</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5181828654619101937" datatype="html">
+        <source>Limit reset to default</source>
+        <target>Лимит сброшен до значения по умолчанию</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1306</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1771160709161080484" datatype="html">
+        <source>Could not load the limits.</source>
+        <target>Не удалось загрузить лимиты.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1307</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7445229977405766525" datatype="html">
+        <source>Could not load the limit history.</source>
+        <target>Не удалось загрузить историю лимитов.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1308</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1029513606485321556" datatype="html">
+        <source>No limit changes yet.</source>
+        <target>Изменений лимитов пока нет.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1309</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4196895590765609993" datatype="html">
+        <source>Limits of your business and how much of each is in use.</source>
+        <target>Лимиты вашего бизнеса и сколько из каждого уже используется.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1312</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="679514015260527610" datatype="html">
+        <source>Could not load usage.</source>
+        <target>Не удалось загрузить данные об использовании.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1313</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3865365129653798547" datatype="html">
+        <source><x id="usage" equiv-text="usage"/> of <x id="limit" equiv-text="limit"/></source>
+        <target><x id="usage" equiv-text="usage"/> из <x id="limit" equiv-text="limit"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1316</context>
+        </context-group>
+        <note priority="1" from="description">limit usage</note>
+      </trans-unit>
+      <trans-unit id="296755913331375023" datatype="html">
+        <source><x id="usage" equiv-text="usage"/>, unlimited</source>
+        <target><x id="usage" equiv-text="usage"/>, без ограничений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1320</context>
+        </context-group>
+        <note priority="1" from="description">limit usage</note>
+      </trans-unit>
+      <trans-unit id="1010318289606617161" datatype="html">
+        <source>default (<x id="value" equiv-text="value"/>)</source>
+        <target>по умолчанию (<x id="value" equiv-text="value"/>)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1324</context>
+        </context-group>
+        <note priority="1" from="description">limit standing</note>
+      </trans-unit>
+      <trans-unit id="1138259496484585837" datatype="html">
+        <source>The limit must be a whole number of 0 or more</source>
+        <target>Лимит должен быть целым числом не меньше 0</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/validators/form-error-messages.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

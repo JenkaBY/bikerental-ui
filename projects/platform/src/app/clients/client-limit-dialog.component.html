@@ -1,0 +1,64 @@
+<h2 mat-dialog-title>{{ action }} · {{ dimension }}</h2>
+<mat-dialog-content>
+  <dl class="mb-4 grid grid-cols-2 gap-2 text-sm">
+    <div>
+      <dt class="text-xs text-slate-500">{{ Labels.LimitColumnInForce }}</dt>
+      <dd>{{ current }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs text-slate-500">{{ Labels.LimitColumnDefault }}</dt>
+      <dd>{{ defaultValue }}</dd>
+    </div>
+  </dl>
+  @if (data.mode === 'unlimited') {
+    <p class="mb-4 rounded bg-amber-50 p-3 text-sm text-amber-900">
+      {{ Labels.LimitUnlimitedWarning }}
+    </p>
+  } @else if (data.mode === 'reset') {
+    <p class="mb-4 rounded bg-slate-50 p-3 text-sm text-slate-700">
+      {{ Labels.LimitResetWarning }}
+    </p>
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()" id="client-limit-form">
+    @if (data.mode === 'value') {
+      <mat-form-field class="w-full">
+        <mat-label>{{ Labels.LimitValueField }}</mat-label>
+        <input matInput type="number" min="0" step="1" formControlName="value" required />
+        <mat-hint>{{ Labels.LimitValueHint }}</mat-hint>
+        @if (form.controls.value.hasError('required')) {
+          <mat-error>{{ FormErrorMessages.required }}</mat-error>
+        } @else if (
+          form.controls.value.hasError('min') || form.controls.value.hasError('pattern')
+        ) {
+          <mat-error>{{ FormErrorMessages.limitValueInvalid }}</mat-error>
+        }
+        @if (form.controls.value.hasError('server')) {
+          <mat-error>{{ form.controls.value.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+    }
+    <mat-form-field class="w-full">
+      <mat-label>{{ Labels.LimitReasonOptional }}</mat-label>
+      <textarea matInput formControlName="reason" rows="3" [attr.maxlength]="reasonMax"></textarea>
+      <mat-hint align="end">{{ form.controls.reason.value.length }} / {{ reasonMax }}</mat-hint>
+      @if (form.controls.reason.hasError('maxlength')) {
+        <mat-error>{{ FormErrorMessages.clientStatusReasonTooLong }}</mat-error>
+      }
+      @if (form.controls.reason.hasError('server')) {
+        <mat-error>{{ form.controls.reason.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>{{ Labels.Cancel }}</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="client-limit-form"
+    [disabled]="store.saving()"
+  >
+    {{ action }}
+  </button>
+</mat-dialog-actions>

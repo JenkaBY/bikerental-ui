@@ -381,6 +381,28 @@ export interface ClientResponse {
   updatedAt: string;
 }
 
+/** A new limit of one dimension of a client */
+export interface LimitChangeRequest {
+  /** -1 for unlimited, 0 for nothing allowed, a positive number for that many */
+  value: number;
+  /** Why the limit is changed */
+  reason?: string;
+}
+
+/** One limited dimension of a client with its usage */
+export interface ClientLimitResponse {
+  /** What is limited */
+  dimension: 'RENTAL_POINTS' | 'USER_ACCOUNTS' | 'EQUIPMENT_UNITS';
+  /** The limit in force: -1 for unlimited, 0 for nothing allowed */
+  limit: number;
+  /** Whether the limit is the installation default or the client's own value */
+  source: 'DEFAULT' | 'OVERRIDE';
+  /** The installation default of this dimension */
+  defaultLimit: number;
+  /** Stored running count of the records that count against the limit */
+  usage: number;
+}
+
 /** Request body for creating or updating equipment */
 export interface EquipmentRequest {
   /** Unique serial number */
@@ -842,6 +864,12 @@ export interface PasswordLinkSentResponse {
   expiresAt: string;
 }
 
+/** Returns a limit to the installation default */
+export interface LimitResetRequest {
+  /** Why the limit is reset */
+  reason?: string;
+}
+
 export interface AnalyticsRebuildStartedResponse {
   rebuildId?: string;
   clientSlug?: string;
@@ -1168,6 +1196,22 @@ export interface ChangePhoneRequest {
   phone: string;
 }
 
+/** One limited dimension as the business administrator sees it */
+export interface UsageLimitResponse {
+  /** What is limited */
+  dimension: 'RENTAL_POINTS' | 'USER_ACCOUNTS' | 'EQUIPMENT_UNITS';
+  /** The limit in force: -1 for unlimited, 0 for nothing allowed */
+  limit: number;
+  /** Stored running count; may exceed the limit after the limit was lowered */
+  usage: number;
+}
+
+/** Limits and usage of the acting client */
+export interface UsageResponse {
+  /** Rental points, user accounts and equipment units, in that order */
+  limits: Array<UsageLimitResponse>;
+}
+
 export interface Pageable {
   page?: number;
   size?: number;
@@ -1482,6 +1526,38 @@ export interface NotificationResponse {
   sentAt?: string;
   /** Short reason of the last failed attempt */
   lastFailureReason?: string;
+}
+
+/** Every dimension of a client in a fixed order */
+export interface ClientLimitsResponse {
+  /** Rental points, user accounts and equipment units, in that order */
+  limits: Array<ClientLimitResponse>;
+}
+
+/** One record of the limit history of a client */
+export interface LimitChangeResponse {
+  /** What was changed */
+  dimension: 'RENTAL_POINTS' | 'USER_ACCOUNTS' | 'EQUIPMENT_UNITS';
+  /** How the limit stood before */
+  old: LimitStandingResponse;
+  /** How the limit stands after */
+  new: LimitStandingResponse;
+  /** Identifier of the platform manager who made the change */
+  changedBy?: string;
+  /** When the change was made */
+  changedAt: string;
+  /** Reason given for the change */
+  reason?: string;
+}
+
+/** How a limit stood before or after a change */
+export interface LimitStandingResponse {
+  /** A value (a number, -1 for unlimited) or the installation default */
+  kind: 'VALUE' | 'DEFAULT';
+  /** The limit when the kind is VALUE: -1 for unlimited, 0 for nothing allowed */
+  value?: number;
+  /** The default in force at that moment, when the kind is DEFAULT and it was known */
+  defaultLimit?: number;
 }
 
 /** Query parameters narrowing the history of a client; every parameter is optional */

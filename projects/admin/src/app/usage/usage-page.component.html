@@ -1,0 +1,42 @@
+<div class="p-4 max-w-3xl">
+  <h1 class="text-lg font-semibold text-slate-800 m-0">{{ Labels.UsageTitle }}</h1>
+  <p class="mt-1 mb-4 text-sm text-slate-500">{{ Labels.UsageHint }}</p>
+
+  @if (store.loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (store.error()) {
+    <div class="text-center mt-6 flex flex-col items-center gap-2" role="alert">
+      <p class="text-slate-500">{{ Labels.UsageLoadError }}</p>
+      <button mat-stroked-button (click)="store.load()">{{ Labels.Retry }}</button>
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      @for (item of store.items(); track item.dimension) {
+        <mat-card>
+          <mat-card-content>
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">
+              {{ dimensionLabel(item.dimension) }}
+            </div>
+            <div
+              class="mt-2 text-2xl font-semibold"
+              [class.text-red-700]="isOverLimit(item.usage, item.limit)"
+              [class.text-slate-800]="!isOverLimit(item.usage, item.limit)"
+            >
+              {{ formatUsage(item.usage, item.limit) }}
+            </div>
+            @if (item.limit !== null) {
+              <mat-progress-bar
+                class="mt-3"
+                mode="determinate"
+                [value]="percent(item)"
+                [color]="isOverLimit(item.usage, item.limit) ? 'warn' : 'primary'"
+              />
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

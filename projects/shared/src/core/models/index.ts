@@ -34,3 +34,4 @@ export * from './client-point.model';
 export * from './business-registration.model';
 export * from './analytics-rebuild.model';
 export * from './client-figures.model';
+export * from './subscription-limit.model';

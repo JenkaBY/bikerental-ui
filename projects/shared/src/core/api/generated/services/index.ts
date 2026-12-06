@@ -21,6 +21,7 @@ export { MaintenanceService } from './maintenance.service';
 export { PlatformManagersService } from './platformManagers.service';
 export { RentalPointsService } from './rentalPoints.service';
 export { RentalsService } from './rentals.service';
+export { SubscriptionLimitsService } from './subscriptionLimits.service';
 export { TariffsService } from './tariffs.service';
 export { TimeTravelControllerService } from './timeTravelController.service';
 export { UsersService } from './users.service';
