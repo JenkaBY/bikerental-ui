@@ -33,7 +33,7 @@ import { MatIcon } from '@angular/material/icon';
     MatIcon,
   ],
   template: `
-    <div class="p-4 md:p-6">
+    <div class="px-4 md:px-6 pb-4 md:pb-6">
       <div class="flex items-center justify-between mb-4">
         <h1 class="text-2xl font-semibold text-slate-800">{{ Labels.CustomersTitle }}</h1>
         <button mat-raised-button color="primary" (click)="openCreateDialog()">

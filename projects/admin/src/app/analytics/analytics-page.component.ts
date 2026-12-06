@@ -76,9 +76,6 @@ function defaultRange(): { from: Date; to: Date } {
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.AnalyticsPageTitle }}</mat-card-title>
-      </mat-card-header>
       <mat-card-content>
         <div class="flex items-center justify-between mb-1">
           <app-segmented-tabs

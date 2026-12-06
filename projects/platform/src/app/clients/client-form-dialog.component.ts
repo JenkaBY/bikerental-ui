@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { map, startWith } from 'rxjs/operators';
+import { of } from 'rxjs';
+import { catchError, distinctUntilChanged, map, startWith, switchMap } from 'rxjs/operators';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -15,6 +16,7 @@ import {
   FormErrorMessages,
   GeoLocationFieldsComponent,
   geoLocationFormValue,
+  GeoService,
   GeoLocationLookupStore,
   GeoLocationSaveError,
   isSameGeoLocation,
@@ -68,17 +70,20 @@ export class ClientFormDialogComponent {
     inject<MatDialogRef<ClientFormDialogComponent, Client>>(MatDialogRef);
   private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly geo = inject(GeoService);
 
   protected readonly countryCode = toSignal(
     this.form.controls.location.controls.country.valueChanges.pipe(
       startWith(this.form.controls.location.controls.country.value),
       map((country) => country?.code ?? null),
+      distinctUntilChanged(),
     ),
     { initialValue: null },
   );
 
   constructor() {
     this.fill();
+    if (!this.isEdit) this.autofillCurrency();
   }
 
   protected onCountryChanged(): void {
@@ -139,6 +144,25 @@ export class ClientFormDialogComponent {
           this.fill();
         },
         error: (err: unknown) => this.handleError(err),
+      });
+  }
+
+  private autofillCurrency(): void {
+    this.form.controls.location.controls.country.valueChanges
+      .pipe(
+        map((country) => country?.code ?? null),
+        distinctUntilChanged(),
+        switchMap((code) =>
+          code ? this.geo.currencies(code).pipe(catchError(() => of([] as string[]))) : of([]),
+        ),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((list) => {
+        const currency = this.form.controls.currency;
+        if (list.length && !list.includes(currency.value.toUpperCase())) {
+          currency.setValue(list[0]);
+          currency.markAsDirty();
+        }
       });
   }
 

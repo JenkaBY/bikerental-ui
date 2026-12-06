@@ -61,7 +61,7 @@ const NAV_ITEMS: NavItem[] = [
       <app-profile-menu (logout)="onLogout()" />
     </app-toolbar>
 
-    <main class="flex-1 overflow-y-auto p-4 [-webkit-overflow-scrolling:touch]">
+    <main class="flex-1 overflow-y-auto px-4 pb-4 pt-0 [-webkit-overflow-scrolling:touch]">
       @for (key of [pointSwitchRefresh.epoch()]; track key) {
         <router-outlet></router-outlet>
       }

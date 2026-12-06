@@ -12,7 +12,7 @@ export class FormErrorMessages {
   static readonly legalNameMaxLength = $localize`Maximum 300 characters`;
   static readonly emailMaxLength = $localize`Maximum 255 characters`;
   static readonly phoneMaxLength = $localize`Maximum 20 characters`;
-  static readonly currencyPattern = $localize`Enter a three-letter ISO 4217 code, for example EUR`;
+  static readonly currencyPattern = $localize`Enter a three-letter currency code, e.g. EUR, USD, BYN`;
   static readonly businessLocationRequired = $localize`Choose the country and city of the business`;
   // Common equipment-related messages
   static readonly conditionIsRequired = $localize`Condition is required`;

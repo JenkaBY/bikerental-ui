@@ -1428,7 +1428,7 @@
       </trans-unit>
       <trans-unit id="4701458262873368094" datatype="html">
         <source>Commissioned</source>
-        <target>Выведено из эксплуатацию</target>
+        <target>Введено в эксплуатацию</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">26</context>
@@ -3968,7 +3968,7 @@
       </trans-unit>
       <trans-unit id="3976836887610862248" datatype="html">
         <source>Damage reports</source>
-        <target>Отчёты о повреждениях</target>
+        <target>Повреждения</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">395</context>
@@ -8369,6 +8369,34 @@
       <trans-unit id="4462507310930282192" datatype="html">
         <source>Could not load the figures.</source>
         <target>Не удалось загрузить показатели.</target>
+      </trans-unit>
+      <trans-unit id="3343064923415126879" datatype="html">
+        <source>New client</source>
+        <target>Новый клиент</target>
+      </trans-unit>
+      <trans-unit id="3316151716769013819" datatype="html">
+        <source>Filled in from the country, e.g. EUR, USD, BYN. Cannot be changed later.</source>
+        <target>Подставляется по стране, например EUR, USD, BYN. Изменить позже нельзя.</target>
+      </trans-unit>
+      <trans-unit id="5284360504662394080" datatype="html">
+        <source>Business name and address</source>
+        <target>Название и адрес бизнеса</target>
+      </trans-unit>
+      <trans-unit id="5294243318998369106" datatype="html">
+        <source>Business administrator account</source>
+        <target>Аккаунт администратора бизнеса</target>
+      </trans-unit>
+      <trans-unit id="5091335471808762021" datatype="html">
+        <source>Enter a three-letter currency code, e.g. EUR, USD, BYN</source>
+        <target>Введите трёхбуквенный код валюты, например EUR, USD, BYN</target>
+      </trans-unit>
+      <trans-unit id="1091646985334636963" datatype="html">
+        <source>Location and settings</source>
+        <target>Местоположение и настройки</target>
+      </trans-unit>
+      <trans-unit id="6150173052210897773" datatype="html">
+        <source>Record</source>
+        <target>Учётные данные</target>
       </trans-unit>
     </body>
   </file>

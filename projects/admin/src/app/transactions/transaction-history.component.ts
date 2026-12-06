@@ -31,9 +31,6 @@ const PAGE_SIZE = 20;
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.TransactionsNavLabel }}</mat-card-title>
-      </mat-card-header>
       <mat-card-content>
         <app-transaction-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
 

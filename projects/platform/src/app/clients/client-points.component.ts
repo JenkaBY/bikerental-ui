@@ -51,6 +51,17 @@ const STATUS_CLASSES: Record<PointStatus, string> = {
     PageHeaderComponent,
   ],
   templateUrl: './client-points.component.html',
+  styles: `
+    :host {
+      display: block;
+      --mat-table-header-container-height: 36px;
+      --mat-table-row-item-container-height: 36px;
+    }
+    .points-filter {
+      --mat-form-field-container-height: 40px;
+      --mat-form-field-container-vertical-padding: 8px;
+    }
+  `,
 })
 export class ClientPointsComponent {
   readonly slug = input.required<string>();

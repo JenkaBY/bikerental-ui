@@ -1,6 +1,6 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { Observable, of, Subscription, timer } from 'rxjs';
-import { catchError, finalize, map, switchMap, tap } from 'rxjs/operators';
+import { catchError, finalize, map, switchMap } from 'rxjs/operators';
 import type { AnalyticsRebuildStartedResponse } from '@api-models';
 import { AnalyticsService } from '../api/generated';
 import { suppressErrorNotification } from '../errors/http-error-context';
@@ -82,7 +82,6 @@ export class ClientRebuildsStore {
         map((r) =>
           AnalyticsRebuildMapper.fromStartedResponse(r as AnalyticsRebuildStartedResponse),
         ),
-        tap(() => this.reload()),
         finalize(() => this._starting.set(false)),
       );
   }

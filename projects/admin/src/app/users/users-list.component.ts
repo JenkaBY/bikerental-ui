@@ -50,10 +50,6 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.UsersListTitle }}</mat-card-title>
-      </mat-card-header>
-
       <mat-card-content>
         <div class="flex justify-start mb-2">
           <button mat-raised-button color="primary" (click)="openCreateDialog()">
@@ -120,9 +116,7 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
               <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnLastLogin }}</th>
               <td mat-cell *matCellDef="let row">
                 {{
-                  row.lastLoginAt
-                    ? (row.lastLoginAt | date: 'dd MMM yyyy HH:mm')
-                    : Labels.UserLastLoginNever
+                  row.lastLoginAt ? (row.lastLoginAt | date: 'short') : Labels.UserLastLoginNever
                 }}
               </td>
             </ng-container>

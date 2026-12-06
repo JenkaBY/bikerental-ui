@@ -42,6 +42,13 @@ const AMOUNT_COLUMNS: readonly AmountColumn[] = [
     ClientStatusBadgeComponent,
   ],
   templateUrl: './client-figures-table.component.html',
+  styles: `
+    :host {
+      display: block;
+      --mat-table-header-container-height: 36px;
+      --mat-table-header-headline-size: 13px;
+    }
+  `,
 })
 export class ClientFiguresTableComponent {
   readonly rows = input.required<readonly ClientFiguresRow[]>();

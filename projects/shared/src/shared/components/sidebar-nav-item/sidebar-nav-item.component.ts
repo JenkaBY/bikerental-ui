@@ -13,15 +13,22 @@ import { NavItem } from './nav-item.model';
       mat-list-item
       [routerLink]="item().route"
       routerLinkActive="active-nav-item"
-      class="w-full flex items-center gap-1 px-4 py-3 rounded-md hover:bg-slate-100! focus:outline-none focus:ring-2 focus:ring-indigo-200"
+      class="w-full flex items-center gap-1 px-3 rounded-md hover:bg-slate-100! focus:outline-none focus:ring-2 focus:ring-indigo-200"
     >
-      <mat-icon matListItemIcon class="text-slate-600 text-xl !mr-2">{{ item().icon }}</mat-icon>
-      <span matListItemTitle class="text-sm font-medium text-slate-800">{{ item().label }}</span>
+      <mat-icon matListItemIcon class="text-slate-600 !text-lg !w-5 !h-5 !leading-5 !mr-2">{{
+        item().icon
+      }}</mat-icon>
+      <span matListItemTitle class="text-[13px] font-medium text-slate-800">{{
+        item().label
+      }}</span>
     </a>
   `,
   styles: `
     :host {
       display: block;
+      --mat-list-list-item-one-line-container-height: 36px;
+      --mat-list-list-item-leading-icon-start-space: 12px;
+      --mat-list-list-item-leading-icon-end-space: 8px;
     }
   `,
 })

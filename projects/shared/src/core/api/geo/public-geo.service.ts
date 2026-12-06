@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import type {
   CityRequest,
   CityResponse,
@@ -16,10 +15,6 @@ import { GeoService } from './geo.service';
 
 @Injectable()
 export class PublicGeoService extends GeoService {
-  currencies(countryCode: string): Observable<string[]> {
-    return this.api.listPublicCountryCurrencies(countryCode).pipe(map((r) => r.currencies));
-  }
-
   protected override searchCountriesRequest(query?: string): Observable<CountryResponse[]> {
     return this.api.searchPublicCountries(query);
   }

@@ -40,9 +40,6 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.Equipment }}</mat-card-title>
-      </mat-card-header>
       <mat-card-content>
         <div class="filter-bar">
           <div class="flex gap-2">

@@ -44,6 +44,10 @@ export class GeoService {
     );
   }
 
+  currencies(countryCode: string): Observable<string[]> {
+    return this.api.listPublicCountryCurrencies(countryCode).pipe(map((r) => r.currencies));
+  }
+
   countryTimeZones(countryCode: string): Observable<GeoCountryTimeZone[]> {
     return this.countryTimeZonesRequest(countryCode).pipe(
       map((items) => items.map(GeoMapper.countryTimeZoneFromResponse)),

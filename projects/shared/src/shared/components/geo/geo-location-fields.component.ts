@@ -25,7 +25,7 @@ import type { GeoLocationFormGroup } from './geo-location.form';
     CityAutocompleteComponent,
   ],
   template: `
-    <div [formGroup]="group()" class="grid grid-cols-1 sm:grid-cols-3 gap-x-4">
+    <div [formGroup]="group()" class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 items-start">
       <app-country-autocomplete formControlName="country" (picked)="onCountryPicked($event)" />
       <app-city-autocomplete
         formControlName="city"

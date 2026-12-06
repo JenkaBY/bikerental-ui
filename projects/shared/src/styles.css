@@ -115,3 +115,15 @@ mat-dialog-actions {
 .mat-mdc-option.equipment-option:hover:not(.mdc-list-item--disabled) {
   background-color: rgba(99, 102, 241, 0.06);
 }
+
+.mat-mdc-form-field-hint-wrapper .mat-mdc-form-field-hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clients-toolbar .mat-button-toggle-appearance-standard .mat-button-toggle-label-content {
+  padding: 0 8px;
+  line-height: 32px;
+}
