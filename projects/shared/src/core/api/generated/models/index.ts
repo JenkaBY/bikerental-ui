@@ -842,6 +842,13 @@ export interface PasswordLinkSentResponse {
   expiresAt: string;
 }
 
+export interface AnalyticsRebuildStartedResponse {
+  rebuildId?: string;
+  clientSlug?: string;
+  status?: 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'ABANDONED';
+  startedAt?: string;
+}
+
 /** Request body for registering a damage report */
 export interface RegisterDamageReportRequest {
   /** Equipment ids covered by the report, 1-5 elements */
@@ -1513,12 +1520,118 @@ export interface FieldChangeResponse {
   newValue?: string;
 }
 
+export interface AnalyticsRebuildSummaryResponse {
+  rebuildId?: string;
+  requestedBy?: string;
+  status?: 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'ABANDONED';
+  startedAt?: string;
+  finishedAt?: string;
+  differencesFound?: boolean;
+  differenceCount?: number;
+}
+
+export interface PageAnalyticsRebuildSummaryResponse {
+  items?: Array<AnalyticsRebuildSummaryResponse>;
+  totalItems?: number;
+  pageRequest?: PageRequest;
+}
+
+export interface AnalyticsRebuildDetailsResponse {
+  rebuildId?: string;
+  requestedBy?: string;
+  status?: 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'ABANDONED';
+  startedAt?: string;
+  finishedAt?: string;
+  differencesFound?: boolean;
+  differenceCount?: number;
+  comparison?: RebuildComparisonResponse;
+  failureReason?: string;
+}
+
+export interface FigureDifferenceResponse {
+  table?: string;
+  businessDate?: string;
+  subjectKey?: string;
+  metric?: string;
+  before?: number;
+  after?: number;
+}
+
+export interface RebuildComparisonResponse {
+  tables?: Array<TableComparisonResponse>;
+  differences?: Array<FigureDifferenceResponse>;
+  differenceCount?: number;
+}
+
+export interface TableComparisonResponse {
+  table?: string;
+  rowsBefore?: number;
+  rowsAfter?: number;
+  figuresBefore?: number;
+  figuresAfter?: number;
+}
+
 /** A client slug and whether a registration may use it */
 export interface SlugCheckResponse {
   /** The slug checked or suggested */
   slug: string;
   /** AVAILABLE - free to use; RESERVED - an address the platform itself uses; TAKEN - used by another client; MALFORMED - not in the slug format */
   verdict: 'AVAILABLE' | 'RESERVED' | 'TAKEN' | 'MALFORMED';
+}
+
+export interface ClientSummaryFilterParams {
+  /** Range start (inclusive), format yyyy-MM-dd */
+  from: string;
+  /** Range end (inclusive), format yyyy-MM-dd */
+  to: string;
+  /** Only these clients, each listed whatever its status (with zeros when it has no figures); absent or empty means every client. A slug that is not a registered client is rejected with 400 */
+  clientSlugs?: Array<string>;
+}
+
+/** Figures of one client for the period; every amount is in the currency of the row */
+export interface ClientFiguresResponse {
+  /** Client slug; the caller resolves the name and the current status from the client registry */
+  clientSlug?: string;
+  /** ISO 4217 code of the client's declared currency */
+  currency?: string;
+  /** Always every type, in the order ACCRUED, PAID, WRITTEN_OFF, PENALTY; zero amounts included */
+  revenue?: Array<RevenueAmountResponse>;
+  /** Always every type, in the order DEPOSIT, WITHDRAWAL; zero amounts included */
+  wallet?: Array<WalletAmountResponse>;
+  /** Always every type: DEFERRED_PAYMENT; zero amount included */
+  outstanding?: Array<OutstandingAmountResponse>;
+}
+
+/** Figures of every client side by side, each in its own currency; never totalled across clients */
+export interface ClientSummariesResponse {
+  from?: string;
+  to?: string;
+  clients?: Array<ClientFiguresResponse>;
+  /** Always null: amounts in different currencies are never added together */
+  crossClientTotal?: number;
+  /** Why no figure is added across clients: each client keeps its own books in its own currency */
+  totalOmittedReason?: 'SEPARATE_BOOKS_PER_CLIENT';
+}
+
+/** One outstanding amount of a client, in the currency of the client */
+export interface OutstandingAmountResponse {
+  /** Which outstanding amount it is */
+  type?: 'DEFERRED_PAYMENT';
+  amount?: number;
+}
+
+/** One revenue figure of a client for the period, in the currency of the client */
+export interface RevenueAmountResponse {
+  /** Which revenue figure the amount is */
+  type?: 'ACCRUED' | 'PAID' | 'WRITTEN_OFF' | 'PENALTY';
+  amount?: number;
+}
+
+/** One wallet movement total of a client for the period, in the currency of the client */
+export interface WalletAmountResponse {
+  /** Which wallet movement the amount is */
+  type?: 'DEPOSIT' | 'WITHDRAWAL';
+  amount?: number;
 }
 
 export interface DamageReportSearchFilterParams {
