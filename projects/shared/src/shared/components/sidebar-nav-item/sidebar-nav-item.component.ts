@@ -30,6 +30,12 @@ import { NavItem } from './nav-item.model';
       --mat-list-list-item-leading-icon-start-space: 12px;
       --mat-list-list-item-leading-icon-end-space: 8px;
     }
+    a.mat-mdc-list-item {
+      height: 36px !important;
+      min-height: 36px;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
   `,
 })
 export class SidebarNavItemComponent {
