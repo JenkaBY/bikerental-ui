@@ -2,9 +2,9 @@
   <span class="font-mono text-sm text-slate-500">{{ slug() }}</span>
 </app-page-header>
 
-<mat-card class="mt-4">
-  <mat-card-content>
-    <mat-form-field class="w-64" subscriptSizing="dynamic">
+<mat-card class="mt-2">
+  <mat-card-content class="!pt-3">
+    <mat-form-field appearance="outline" class="points-filter w-56" subscriptSizing="dynamic">
       <mat-label>{{ Labels.ClientPointsStatusFilter }}</mat-label>
       <mat-select
         [value]="store.status() ?? allStatuses"
@@ -18,7 +18,7 @@
     </mat-form-field>
 
     @if (store.loading()) {
-      <mat-progress-bar mode="indeterminate" class="mt-4" />
+      <mat-progress-bar mode="indeterminate" class="mt-2" />
     }
 
     @if (store.error(); as message) {

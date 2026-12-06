@@ -35,7 +35,7 @@ const PAGE_SIZE = 50;
     PointPeriodFilterComponent,
   ],
   template: `
-    <div class="p-4 md:p-6 flex flex-col gap-4">
+    <div class="px-4 md:px-6 pb-4 md:pb-6 flex flex-col gap-4">
       <div class="flex flex-wrap items-start gap-4">
         <mat-button-toggle-group
           [value]="movements.position()"

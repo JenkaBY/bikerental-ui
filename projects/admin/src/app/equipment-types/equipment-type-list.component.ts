@@ -26,9 +26,6 @@ import {
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.EquipmentTypesPageTitle }}</mat-card-title>
-      </mat-card-header>
       <mat-card-content>
         <div class="actions-bar">
           <button mat-raised-button color="primary" (click)="openCreateDialog()">

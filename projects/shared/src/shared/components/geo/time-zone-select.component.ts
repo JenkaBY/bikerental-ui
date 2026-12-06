@@ -14,7 +14,7 @@ import { GeoControlBase } from './geo-control.base';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatFormFieldModule, MatSelectModule],
   template: `
-    <mat-form-field appearance="outline" class="w-full" subscriptSizing="dynamic">
+    <mat-form-field appearance="outline" class="w-full">
       <mat-label>{{ label() || labels.GeoTimeZone }}</mat-label>
       <mat-select
         [value]="value()"
@@ -32,7 +32,7 @@ import { GeoControlBase } from './geo-control.base';
         }
       </mat-select>
       @if (hint()) {
-        <mat-hint>{{ hint() }}</mat-hint>
+        <mat-hint [title]="hint()">{{ hint() }}</mat-hint>
       }
       @if (hasError('required')) {
         <mat-error>{{ errors.required }}</mat-error>

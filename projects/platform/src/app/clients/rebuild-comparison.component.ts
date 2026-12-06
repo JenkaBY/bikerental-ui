@@ -10,6 +10,13 @@ import type { RebuildComparison, RebuildTableComparison } from '@bikerental/shar
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, DecimalPipe, MatCardModule, MatTableModule],
   templateUrl: './rebuild-comparison.component.html',
+  styles: `
+    :host {
+      display: block;
+      --mat-table-header-container-height: 36px;
+      --mat-table-row-item-container-height: 36px;
+    }
+  `,
 })
 export class RebuildComparisonComponent {
   readonly comparison = input.required<RebuildComparison>();

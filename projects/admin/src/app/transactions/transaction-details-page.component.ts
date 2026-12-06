@@ -22,7 +22,7 @@ import {
   template: `
     <app-page-header [title]="Labels.TransactionDetailsTitle" (back)="location.back()" />
 
-    <div class="p-4 md:p-6">
+    <div class="px-4 md:px-6 pb-4 md:pb-6">
       @if (store.loading()) {
         <mat-progress-bar mode="indeterminate" />
       }

@@ -47,6 +47,12 @@ import { RebuildResultComponent } from './rebuild-result.component';
     RebuildResultComponent,
   ],
   templateUrl: './client-rebuilds.component.html',
+  styles: `
+    :host {
+      display: block;
+      --mat-table-header-container-height: 36px;
+    }
+  `,
 })
 export class ClientRebuildsComponent {
   readonly slug = input.required<string>();

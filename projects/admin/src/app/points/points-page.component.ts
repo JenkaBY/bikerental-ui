@@ -41,9 +41,8 @@ import { PointMoneySummaryCardsComponent } from './point-money-summary-cards.com
   ],
   providers: [PointAdminStore, PointMoneyOverviewStore, PointListViewStore],
   template: `
-    <div class="p-4 md:p-6 flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-semibold text-slate-800 m-0">{{ labels.Points }}</h1>
+    <div class="px-4 md:px-6 pb-4 md:pb-6 flex flex-col gap-4">
+      <div class="flex items-center justify-end">
         <button mat-raised-button color="primary" (click)="openCreateDialog()">
           <mat-icon>add</mat-icon>
           <span>{{ labels.PointNew }}</span>

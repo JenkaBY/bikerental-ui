@@ -58,10 +58,6 @@ const DIALOG_SIZE = { width: '80vw', maxWidth: '1000px', height: '85vh' } as con
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.AgreementsListTitle }}</mat-card-title>
-      </mat-card-header>
-
       <mat-card-content>
         <div class="flex justify-start mb-2">
           <button mat-raised-button color="primary" (click)="openCreateDialog()">

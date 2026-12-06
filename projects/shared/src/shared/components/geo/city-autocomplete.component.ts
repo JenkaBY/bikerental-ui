@@ -15,7 +15,7 @@ import { GEO_SEARCH_DEBOUNCE_MS, GeoAutocompleteBase } from './geo-autocomplete.
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatFormFieldModule, MatInputModule, MatAutocompleteModule],
   template: `
-    <mat-form-field appearance="outline" class="w-full" subscriptSizing="dynamic">
+    <mat-form-field appearance="outline" class="w-full">
       <mat-label>{{ labels.GeoCity }}</mat-label>
       <input
         matInput

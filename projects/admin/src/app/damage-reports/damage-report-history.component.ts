@@ -45,9 +45,6 @@ const PAGE_SIZE = 20;
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.DamageReportsListTitle }}</mat-card-title>
-      </mat-card-header>
       <mat-card-content>
         <app-damage-report-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
 

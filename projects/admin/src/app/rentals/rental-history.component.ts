@@ -60,9 +60,6 @@ const SPLIT_BOTTOM_GAP = 96;
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.Rentals }}</mat-card-title>
-      </mat-card-header>
       <mat-card-content>
         <app-rental-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
 

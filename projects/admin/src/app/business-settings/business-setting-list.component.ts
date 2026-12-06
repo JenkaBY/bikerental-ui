@@ -67,22 +67,29 @@ const RELOAD_CODES = new Set<string>([
     } @else if (store.loaded() && store.settings().length === 0) {
       <div class="text-sm text-slate-500 py-6">{{ Labels.BusinessSettingsEmptyState }}</div>
     } @else if (store.settings().length > 0) {
-      <table mat-table [dataSource]="store.settings()" class="w-full">
+      <table mat-table [dataSource]="store.settings()" class="w-full table-fixed">
         <ng-container matColumnDef="setting">
           <th mat-header-cell *matHeaderCellDef>{{ Labels.BusinessSettingColumnSetting }}</th>
           <td mat-cell *matCellDef="let row" class="!py-2">
             <div class="font-medium">{{ labelOf(row) }}</div>
             @if (hintOf(row); as hint) {
-              <div class="text-xs text-slate-600 max-w-xl">{{ hint }}</div>
+              <div class="text-xs text-slate-600 max-w-xl break-words line-clamp-3" [title]="hint">
+                {{ hint }}
+              </div>
             }
-            <div class="font-mono text-xs text-slate-500">{{ row.key }}</div>
+            <div class="font-mono text-xs text-slate-500 break-all">{{ row.key }}</div>
           </td>
         </ng-container>
 
         <ng-container matColumnDef="value">
           <th mat-header-cell *matHeaderCellDef>{{ Labels.BusinessSettingColumnValue }}</th>
-          <td mat-cell *matCellDef="let row" class="font-mono whitespace-nowrap">
-            {{ format(row, row.effectiveValue) }}
+          <td mat-cell *matCellDef="let row" class="font-mono">
+            <div
+              class="max-w-[14rem] break-words line-clamp-3"
+              [title]="format(row, row.effectiveValue)"
+            >
+              {{ format(row, row.effectiveValue) }}
+            </div>
           </td>
         </ng-container>
 
@@ -90,7 +97,7 @@ const RELOAD_CODES = new Set<string>([
           <th mat-header-cell *matHeaderCellDef>{{ Labels.BusinessSettingColumnSource }}</th>
           <td mat-cell *matCellDef="let row">
             <span
-              class="px-2 py-1 rounded text-xs font-medium whitespace-nowrap"
+              class="inline-block px-2 py-1 rounded text-xs font-medium"
               [class]="sourceOf(row).badgeClass"
             >
               {{ sourceOf(row).label }}
@@ -100,15 +107,20 @@ const RELOAD_CODES = new Set<string>([
 
         <ng-container matColumnDef="default">
           <th mat-header-cell *matHeaderCellDef>{{ Labels.BusinessSettingColumnDefault }}</th>
-          <td mat-cell *matCellDef="let row" class="font-mono text-slate-500 whitespace-nowrap">
-            {{ format(row, row.installationDefault) }}
+          <td mat-cell *matCellDef="let row" class="font-mono text-slate-500">
+            <div
+              class="max-w-[14rem] break-words line-clamp-3"
+              [title]="format(row, row.installationDefault)"
+            >
+              {{ format(row, row.installationDefault) }}
+            </div>
           </td>
         </ng-container>
 
         <ng-container matColumnDef="actions">
           <th mat-header-cell *matHeaderCellDef>{{ Labels.BusinessSettingColumnActions }}</th>
           <td mat-cell *matCellDef="let row">
-            <div class="flex gap-1 items-center">
+            <div class="flex gap-1 items-center flex-nowrap">
               <button
                 mat-icon-button
                 [disabled]="row.kind === 'unknown'"
@@ -142,6 +154,20 @@ const RELOAD_CODES = new Set<string>([
       @for (setting of pointSettings(); track setting.key) {
         <app-business-setting-points [setting]="setting" />
       }
+    }
+  `,
+  styles: `
+    .mat-column-setting {
+      width: 40%;
+    }
+    .mat-column-source {
+      width: 9rem;
+    }
+    .mat-column-actions {
+      width: 8.5rem;
+    }
+    .mat-mdc-cell {
+      overflow-wrap: anywhere;
     }
   `,
 })

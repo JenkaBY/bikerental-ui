@@ -15,14 +15,14 @@ export interface SegmentTab {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, RouterLinkActive, MatIconModule],
   template: `
-    <nav role="tablist" class="flex border-b border-slate-200 bg-white">
+    <nav role="tablist" class="flex gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200">
       @for (tab of tabs(); track tab.id) {
         @if (linkMode()) {
           <a
             role="tab"
-            class="flex-1 flex items-center justify-center gap-1 py-2.5 px-1 text-sm text-slate-500 border-b-2 border-transparent -mb-px whitespace-nowrap"
+            class="flex-1 flex items-center justify-center gap-1 py-2 px-3 text-sm font-medium text-slate-600 rounded-md whitespace-nowrap transition-colors hover:bg-white/70 hover:text-slate-900"
             [routerLink]="tab.id"
-            routerLinkActive="!text-indigo-600 !border-indigo-600 !font-medium"
+            routerLinkActive="!bg-white !text-indigo-700 shadow-sm ring-1 ring-slate-200"
             [routerLinkActiveOptions]="{ exact: exact() }"
             [attr.aria-label]="iconOnly() ? tab.label : null"
             [attr.title]="iconOnly() ? tab.label : null"
@@ -38,12 +38,13 @@ export interface SegmentTab {
           <button
             role="tab"
             type="button"
-            class="flex-1 flex items-center justify-center gap-1 py-2.5 px-1 text-sm border-b-2 -mb-px whitespace-nowrap disabled:text-slate-300 disabled:cursor-not-allowed"
-            [class.text-indigo-600]="tab.id === activeId()"
-            [class.border-indigo-600]="tab.id === activeId()"
-            [class.font-medium]="tab.id === activeId()"
-            [class.text-slate-500]="tab.id !== activeId()"
-            [class.border-transparent]="tab.id !== activeId()"
+            class="flex-1 flex items-center justify-center gap-1 py-2 px-3 text-sm font-medium rounded-md whitespace-nowrap transition-colors hover:text-slate-900 disabled:text-slate-300 disabled:cursor-not-allowed"
+            [class.bg-white]="tab.id === activeId()"
+            [class.text-indigo-700]="tab.id === activeId()"
+            [class.shadow-sm]="tab.id === activeId()"
+            [class.ring-1]="tab.id === activeId()"
+            [class.ring-slate-200]="tab.id === activeId()"
+            [class.text-slate-600]="tab.id !== activeId()"
             [disabled]="tab.disabled"
             [attr.aria-selected]="tab.id === activeId()"
             [attr.aria-label]="iconOnly() ? tab.label : null"

@@ -19,8 +19,7 @@ const PRESET_COLUMNS: Record<PointMovementTablePreset, readonly string[]> = {
   history: ['recordedAtBy', 'kind', 'magnitude'],
 };
 
-const DATE_TIME_FORMAT = 'dd.MM.yyyy HH:mm';
-const TIME_FORMAT = 'HH:mm';
+const DATE_TIME_FORMAT = 'short';
 
 @Component({
   selector: 'app-point-movement-table',
@@ -31,14 +30,14 @@ const TIME_FORMAT = 'HH:mm';
       <ng-container matColumnDef="recordedAt">
         <th mat-header-cell *matHeaderCellDef>{{ labels.PointMovementColumnDate }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap tabular-nums">
-          {{ row.recordedAt | date: dateFormat() }}
+          {{ row.recordedAt | date: dateFormat }}
         </td>
       </ng-container>
       <ng-container matColumnDef="recordedAtBy">
         <th mat-header-cell *matHeaderCellDef>{{ labels.PointMovementColumnDate }}</th>
         <td mat-cell *matCellDef="let row">
           <div class="whitespace-nowrap tabular-nums">
-            {{ row.recordedAt | date: dateFormat() }}
+            {{ row.recordedAt | date: dateFormat }}
           </div>
           <div class="text-xs text-slate-500">{{ row.recordedByName }}</div>
         </td>
@@ -114,14 +113,7 @@ export class PointMovementTableComponent {
 
   protected readonly columns = computed(() => PRESET_COLUMNS[this.preset()]);
 
-  protected readonly dateFormat = computed(() =>
-    this.preset() === 'shift' && !this.spansSeveralDays() ? TIME_FORMAT : DATE_TIME_FORMAT,
-  );
-
-  private readonly spansSeveralDays = computed(() => {
-    const days = new Set(this.rows().map((row) => row.recordedAt.toDateString()));
-    return days.size > 1;
-  });
+  protected readonly dateFormat = DATE_TIME_FORMAT;
 
   protected kindLabel(kind: PointMovementRow['kind']): string {
     return POINT_MOVEMENT_KIND_LABELS[kind];

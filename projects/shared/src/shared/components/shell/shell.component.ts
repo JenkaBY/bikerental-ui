@@ -27,10 +27,11 @@ import { NavItem } from '../sidebar-nav-item/nav-item.model';
         <mat-sidenav
           mode="side"
           [opened]="effectiveOpened()"
-          class="sidenav-with-status w-72 bg-slate-50 border-r border-slate-200"
+          fixedInViewport
+          class="sidenav-with-status w-64 min-w-64 max-w-64 shrink-0 bg-slate-50 border-r border-slate-200"
         >
           <div class="sidenav-inner flex flex-col h-full min-h-0">
-            <div class="min-h-0 overflow-y-auto">
+            <div class="flex-1 min-h-0 overflow-y-auto">
               <app-sidebar [items]="items() ?? []" [brand]="brand()"> </app-sidebar>
             </div>
             <div
@@ -54,7 +55,7 @@ import { NavItem } from '../sidebar-nav-item/nav-item.model';
         </app-toolbar>
 
         <main class="flex-1 overflow-auto bg-white w-full">
-          <div class="p-6 min-h-full">
+          <div class="px-6 pb-6 pt-0 min-h-full">
             <ng-content></ng-content>
           </div>
         </main>

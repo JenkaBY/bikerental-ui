@@ -1,76 +1,71 @@
-<mat-card class="mt-4">
-  <mat-card-header>
-    <mat-card-title>{{ Labels.ClientNotificationsTitle }}</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    @if (store.loading()) {
-      <mat-progress-bar mode="indeterminate" />
-    }
+<div>
+  @if (store.loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
 
-    @if (store.error()) {
-      <div class="text-center mt-6 flex flex-col items-center gap-2" role="alert">
-        <p class="text-slate-500">{{ Labels.ClientNotificationsLoadError }}</p>
-        <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
-      </div>
-    } @else if (!store.loading() && store.rows().length === 0) {
-      <p class="text-sm text-slate-400 py-8 text-center">
-        {{ Labels.ClientNotificationsEmptyState }}
-      </p>
-    } @else {
-      <table mat-table [dataSource]="store.rows()" class="w-full">
-        <ng-container matColumnDef="createdAt">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnCreatedAt }}</th>
-          <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-            {{ row.createdAt | date: 'dd MMM yyyy HH:mm' }}
-          </td>
-        </ng-container>
+  @if (store.error()) {
+    <div class="text-center mt-6 flex flex-col items-center gap-2" role="alert">
+      <p class="text-slate-500">{{ Labels.ClientNotificationsLoadError }}</p>
+      <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
+    </div>
+  } @else if (!store.loading() && store.rows().length === 0) {
+    <p class="text-sm text-slate-400 py-8 text-center">
+      {{ Labels.ClientNotificationsEmptyState }}
+    </p>
+  } @else {
+    <table mat-table [dataSource]="store.rows()" class="w-full">
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnCreatedAt }}</th>
+        <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
+          {{ row.createdAt | date: 'dd MMM yyyy HH:mm' }}
+        </td>
+      </ng-container>
 
-        <ng-container matColumnDef="kind">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnKind }}</th>
-          <td mat-cell *matCellDef="let row">{{ kindLabel(row.kind) }}</td>
-        </ng-container>
+      <ng-container matColumnDef="kind">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnKind }}</th>
+        <td mat-cell *matCellDef="let row">{{ kindLabel(row.kind) }}</td>
+      </ng-container>
 
-        <ng-container matColumnDef="recipient">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnRecipient }}</th>
-          <td mat-cell *matCellDef="let row">{{ row.recipientAddress ?? '—' }}</td>
-        </ng-container>
+      <ng-container matColumnDef="recipient">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnRecipient }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.recipientAddress ?? '—' }}</td>
+      </ng-container>
 
-        <ng-container matColumnDef="status">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnStatus }}</th>
-          <td mat-cell *matCellDef="let row">
-            <span class="px-2 py-1 rounded text-xs font-medium" [class]="statusClass(row.status)">
-              {{ statusLabel(row.status) }}
-            </span>
-          </td>
-        </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnStatus }}</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="px-2 py-1 rounded text-xs font-medium" [class]="statusClass(row.status)">
+            {{ statusLabel(row.status) }}
+          </span>
+        </td>
+      </ng-container>
 
-        <ng-container matColumnDef="attempts">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnAttempts }}</th>
-          <td mat-cell *matCellDef="let row">{{ row.attempts }}</td>
-        </ng-container>
+      <ng-container matColumnDef="attempts">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnAttempts }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.attempts }}</td>
+      </ng-container>
 
-        <ng-container matColumnDef="sentAt">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnSentAt }}</th>
-          <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-            {{ row.sentAt ? (row.sentAt | date: 'dd MMM yyyy HH:mm') : '—' }}
-          </td>
-        </ng-container>
+      <ng-container matColumnDef="sentAt">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnSentAt }}</th>
+        <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
+          {{ row.sentAt ? (row.sentAt | date: 'dd MMM yyyy HH:mm') : '—' }}
+        </td>
+      </ng-container>
 
-        <ng-container matColumnDef="failure">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnFailure }}</th>
-          <td mat-cell *matCellDef="let row">{{ failureLabel(row.lastFailureReason) }}</td>
-        </ng-container>
+      <ng-container matColumnDef="failure">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientNotificationColumnFailure }}</th>
+        <td mat-cell *matCellDef="let row">{{ failureLabel(row.lastFailureReason) }}</td>
+      </ng-container>
 
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-      </table>
-      <mat-paginator
-        [length]="store.totalItems()"
-        [pageIndex]="store.pageIndex()"
-        [pageSize]="store.pageSize()"
-        [pageSizeOptions]="[10, 20, 50]"
-        (page)="onPageChange($event)"
-      />
-    }
-  </mat-card-content>
-</mat-card>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    <mat-paginator
+      [length]="store.totalItems()"
+      [pageIndex]="store.pageIndex()"
+      [pageSize]="store.pageSize()"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPageChange($event)"
+    />
+  }
+</div>

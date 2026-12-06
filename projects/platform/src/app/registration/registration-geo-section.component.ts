@@ -43,7 +43,7 @@ import type { RegistrationGeoGroup } from './client-registration-form';
           {{ group().controls.location.controls.country.getError('server') }}
         </div>
       }
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 items-start">
         <app-time-zone-select
           formControlName="timeZone"
           [countryCode]="countryCode()"

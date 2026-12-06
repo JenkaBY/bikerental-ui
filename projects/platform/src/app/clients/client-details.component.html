@@ -1,24 +1,31 @@
-<app-page-header [title]="client()?.displayName ?? slug()" (back)="back()">
-  @if (client(); as c) {
-    <app-client-status-badge [status]="c.status" />
-  }
-  <div actions>
+<app-page-header (back)="back()">
+  <div class="flex flex-1 min-w-0 items-center gap-2">
+    <h1 class="text-lg font-semibold text-slate-800 truncate min-w-0 m-0">
+      {{ client()?.displayName ?? slug() }}
+    </h1>
+    @if (client(); as c) {
+      <app-client-status-badge [status]="c.status" />
+      <div class="flex items-center gap-2 ml-2">
+        @if (canSendPasswordLink(c.status)) {
+          <button mat-stroked-button [disabled]="store.saving()" (click)="sendPasswordLink(c)">
+            <mat-icon>forward_to_inbox</mat-icon>
+            <span>{{ Labels.ClientSendPasswordLink }}</span>
+          </button>
+        }
+        <app-client-status-actions
+          [status]="c.status"
+          [disabled]="store.saving()"
+          (transition)="changeStatus(c, $event)"
+        />
+      </div>
+    }
+  </div>
+  <div actions class="flex items-center gap-2">
     @if (client(); as c) {
       <a mat-stroked-button [routerLink]="['/clients', c.slug, 'points']">
         <mat-icon>storefront</mat-icon>
         <span>{{ Labels.ClientPointsOpen }}</span>
       </a>
-      @if (canSendPasswordLink(c.status)) {
-        <button mat-stroked-button [disabled]="store.saving()" (click)="sendPasswordLink(c)">
-          <mat-icon>forward_to_inbox</mat-icon>
-          <span>{{ Labels.ClientSendPasswordLink }}</span>
-        </button>
-      }
-      <app-client-status-actions
-        [status]="c.status"
-        [disabled]="store.saving()"
-        (transition)="changeStatus(c, $event)"
-      />
       @if (!isTerminal(c.status)) {
         <button mat-raised-button color="primary" (click)="edit(c)">
           <mat-icon>edit</mat-icon>
@@ -43,40 +50,111 @@
 @if (client(); as c) {
   <mat-card class="mt-4">
     <mat-card-content>
-      <dl class="grid grid-cols-[max-content_1fr] gap-x-8 gap-y-3 text-sm">
-        <dt class="text-slate-500">{{ Labels.ClientSlug }}</dt>
-        <dd class="font-mono">{{ c.slug }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientDisplayName }}</dt>
-        <dd>{{ c.displayName }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientLegalName }}</dt>
-        <dd>{{ c.legalName }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientRegistrationNumber }}</dt>
-        <dd>{{ c.registrationNumber ?? '—' }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientContactEmail }}</dt>
-        <dd>{{ c.contactEmail ?? '—' }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientContactPhone }}</dt>
-        <dd>{{ c.contactPhone ?? '—' }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientCurrency }}</dt>
-        <dd>{{ c.currency }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientBusinessLocation }}</dt>
-        <dd>{{ lookup.describe(c.businessGeoLocationId) }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientTimeZone }}</dt>
-        <dd>{{ c.timeZone }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientCreatedAt }}</dt>
-        <dd>{{ c.createdAt | date: 'dd MMM yyyy HH:mm' }}</dd>
-        <dt class="text-slate-500">{{ Labels.ClientUpdatedAt }}</dt>
-        <dd>{{ c.updatedAt | date: 'dd MMM yyyy HH:mm' }}</dd>
-      </dl>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-4">
+        <section class="min-w-0">
+          <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            {{ Labels.SignUpBusinessSection }}
+          </h3>
+          <dl class="flex flex-col gap-2 text-sm m-0">
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientSlug }}</dt>
+              <dd class="break-words font-mono">{{ c.slug }}</dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientDisplayName }}</dt>
+              <dd class="break-words">{{ c.displayName }}</dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientLegalName }}</dt>
+              <dd class="break-words">{{ c.legalName }}</dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientRegistrationNumber }}</dt>
+              <dd class="break-words">{{ c.registrationNumber ?? '—' }}</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="min-w-0">
+          <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            {{ Labels.SignUpContactSection }}
+          </h3>
+          <dl class="flex flex-col gap-2 text-sm m-0">
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientContactEmail }}</dt>
+              <dd class="break-words">{{ c.contactEmail ?? '—' }}</dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientContactPhone }}</dt>
+              <dd class="break-words">{{ c.contactPhone ?? '—' }}</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="min-w-0">
+          <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            {{ Labels.ClientSettingsSection }}
+          </h3>
+          <dl class="flex flex-col gap-2 text-sm m-0">
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientBusinessLocation }}</dt>
+              <dd class="break-words">{{ lookup.describe(c.businessGeoLocationId) }}</dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientTimeZone }}</dt>
+              <dd class="break-words">{{ c.timeZone }}</dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientCurrency }}</dt>
+              <dd class="break-words">{{ c.currency }}</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="min-w-0">
+          <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            {{ Labels.ClientRecordSection }}
+          </h3>
+          <dl class="flex flex-col gap-2 text-sm m-0">
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientCreatedAt }}</dt>
+              <dd class="break-words">{{ c.createdAt | date: 'short' }}</dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="text-xs text-slate-500">{{ Labels.ClientUpdatedAt }}</dt>
+              <dd class="break-words">{{ c.updatedAt | date: 'short' }}</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
       @if (c.status === 'CLOSED') {
         <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientClosedReadOnlyHint }}</p>
       } @else if (c.status === 'INACTIVE') {
         <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientInactiveReadOnlyHint }}</p>
-      } @else {
-        <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientImmutableHint }}</p>
       }
     </mat-card-content>
   </mat-card>
-  <app-client-rebuilds [slug]="c.slug" />
-  <app-client-change-history [slug]="c.slug" [version]="c.version" />
-  <app-client-notifications [slug]="c.slug" [version]="notificationsVersion()" />
+  <mat-accordion multi class="block mt-4">
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{ Labels.ClientRebuildsTitle }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <ng-template matExpansionPanelContent>
+        <app-client-rebuilds [slug]="c.slug" />
+      </ng-template>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{ Labels.ClientHistoryTitle }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <ng-template matExpansionPanelContent>
+        <app-client-change-history [slug]="c.slug" [version]="c.version" />
+      </ng-template>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{ Labels.ClientNotificationsTitle }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <ng-template matExpansionPanelContent>
+        <app-client-notifications [slug]="c.slug" [version]="notificationsVersion()" />
+      </ng-template>
+    </mat-expansion-panel>
+  </mat-accordion>
 }

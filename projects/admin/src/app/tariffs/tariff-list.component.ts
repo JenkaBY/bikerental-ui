@@ -39,10 +39,6 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
   ],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.Tariffs }}</mat-card-title>
-      </mat-card-header>
-
       <mat-card-content>
         <div class="flex justify-start mb-2">
           <button mat-raised-button color="primary" (click)="openCreateDialog()">
@@ -104,7 +100,7 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
               >
                 {{ Labels.ValidFrom }}
               </th>
-              <td mat-cell *matCellDef="let row">{{ row.validFrom | date }}</td>
+              <td mat-cell *matCellDef="let row">{{ row.validFrom | date: 'shortDate' }}</td>
             </ng-container>
 
             <!-- Valid To -->
@@ -116,7 +112,9 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
               >
                 {{ Labels.ValidTo }}
               </th>
-              <td mat-cell *matCellDef="let row">{{ row.validTo ? (row.validTo | date) : '' }}</td>
+              <td mat-cell *matCellDef="let row">
+                {{ row.validTo ? (row.validTo | date: 'shortDate') : '' }}
+              </td>
             </ng-container>
 
             <ng-container matColumnDef="status">

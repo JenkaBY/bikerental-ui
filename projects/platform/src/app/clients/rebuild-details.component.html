@@ -68,22 +68,32 @@
 
   <mat-card class="mt-4">
     <mat-card-content>
-      <dl class="grid grid-cols-[max-content_1fr] gap-x-8 gap-y-3 text-sm">
-        <dt class="text-slate-500">{{ Labels.RebuildColumnStatus }}</dt>
-        <dd><app-rebuild-status-badge [status]="r.status" /></dd>
-        <dt class="text-slate-500">{{ Labels.RebuildColumnResult }}</dt>
-        <dd>
-          <app-rebuild-result
-            [differencesFound]="r.differencesFound"
-            [differenceCount]="r.differenceCount"
-          />
-        </dd>
-        <dt class="text-slate-500">{{ Labels.RebuildColumnStartedAt }}</dt>
-        <dd>{{ r.startedAt | date: 'dd MMM yyyy HH:mm:ss' }}</dd>
-        <dt class="text-slate-500">{{ Labels.RebuildColumnFinishedAt }}</dt>
-        <dd>{{ r.finishedAt ? (r.finishedAt | date: 'dd MMM yyyy HH:mm:ss') : '—' }}</dd>
-        <dt class="text-slate-500">{{ Labels.RebuildColumnRequestedBy }}</dt>
-        <dd>{{ store.requestedByName() ?? r.requestedBy ?? '—' }}</dd>
+      <dl class="m-0 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm">
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.RebuildColumnStatus }}</dt>
+          <dd class="m-0"><app-rebuild-status-badge [status]="r.status" /></dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.RebuildColumnResult }}</dt>
+          <dd class="m-0">
+            <app-rebuild-result
+              [differencesFound]="r.differencesFound"
+              [differenceCount]="r.differenceCount"
+            />
+          </dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.RebuildColumnStartedAt }}</dt>
+          <dd class="m-0">{{ r.startedAt | date: 'medium' }}</dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.RebuildColumnFinishedAt }}</dt>
+          <dd class="m-0">{{ r.finishedAt ? (r.finishedAt | date: 'medium') : '—' }}</dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.RebuildColumnRequestedBy }}</dt>
+          <dd class="m-0">{{ store.requestedByName() ?? r.requestedBy ?? '—' }}</dd>
+        </div>
       </dl>
     </mat-card-content>
   </mat-card>

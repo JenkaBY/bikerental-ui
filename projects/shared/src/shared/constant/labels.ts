@@ -1079,7 +1079,7 @@ export class Labels {
   static readonly ClientsEmptyState = $localize`No clients match the filter.`;
   static readonly ClientsLoadFailed = $localize`The clients could not be loaded.`;
   static readonly ClientSearchPlaceholder = $localize`Name, legal name or slug`;
-  static readonly NewClientButton = $localize`Register client`;
+  static readonly NewClientButton = $localize`New client`;
   static readonly RegisterClientDialogTitle = $localize`Register client`;
   static readonly EditClientDialogTitle = $localize`Edit client`;
   static readonly RegisterClientConfirmButton = $localize`Register`;
@@ -1095,7 +1095,7 @@ export class Labels {
   static readonly ClientContactEmail = $localize`Contact email`;
   static readonly ClientContactPhone = $localize`Contact phone`;
   static readonly ClientCurrency = $localize`Currency`;
-  static readonly ClientCurrencyHint = $localize`ISO 4217 code. Cannot be changed later.`;
+  static readonly ClientCurrencyHint = $localize`Filled in from the country, e.g. EUR, USD, BYN. Cannot be changed later.`;
   static readonly ClientBusinessLocation = $localize`Business location`;
   static readonly ClientBusinessLocationHint = $localize`The country of this location is the client's country.`;
   static readonly ClientTimeZone = $localize`:client field:Time zone`;
@@ -1110,7 +1110,6 @@ export class Labels {
   static readonly ClientPointsColumnTimeZone = $localize`Time zone`;
   static readonly ClientPointsColumnStatus = $localize`Status`;
   static readonly ClientPointsEmptyState = $localize`This client has no rental points with this status.`;
-  static readonly ClientImmutableHint = $localize`Slug, currency and time zone cannot be changed after registration.`;
   static readonly ClientCreatedAt = $localize`Registered`;
   static readonly ClientUpdatedAt = $localize`Last changed`;
   static readonly ClientStatusDraft = $localize`Draft`;
@@ -1187,8 +1186,12 @@ export class Labels {
   static readonly GatewaySignUpLink = $localize`Register your business`;
   static readonly SignUpTitle = $localize`Register your rental business`;
   static readonly SignUpSubtitle = $localize`Create your business and its administrator account. The business is active right away.`;
+  static readonly ClientSettingsSection = $localize`Location and settings`;
+  static readonly ClientRecordSection = $localize`Record`;
   static readonly SignUpBusinessSection = $localize`Business`;
   static readonly SignUpContactSection = $localize`Contacts`;
+  static readonly SignUpBusinessGroup = $localize`Business name and address`;
+  static readonly SignUpAdminGroup = $localize`Business administrator account`;
   static readonly SignUpLocationSection = $localize`Location, currency and time zone`;
   static readonly SignUpSlug = $localize`Business address name`;
   static readonly SignUpSlugHint = $localize`Part of your admin and operator addresses. Suggested from the display name.`;
@@ -1258,8 +1261,6 @@ export class Labels {
   static readonly ClientFiguresClients = $localize`Clients`;
   static readonly ClientFiguresAllClients = $localize`All clients`;
   static readonly ClientFiguresApply = $localize`Show`;
-  static readonly ClientFiguresNoTotalTitle = $localize`No total across clients`;
-  static readonly ClientFiguresNoTotalNote = $localize`Each client keeps its own books in its own currency, so amounts are never added, averaged, ranked or converted across clients.`;
   static readonly ClientFiguresRangeTooLong = $localize`The period can be at most 366 days.`;
   static readonly ClientFiguresRangeInvalid = $localize`The start date must not be after the end date.`;
   static readonly ClientFiguresColumnClient = $localize`Client`;
