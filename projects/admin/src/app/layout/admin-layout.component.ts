@@ -23,6 +23,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: Labels.Points, route: 'points', icon: 'store' },
   { label: Labels.AnalyticsNavLabel, route: 'analytics', icon: 'analytics' },
   { label: Labels.BusinessSettingsNavLabel, route: 'business-settings', icon: 'tune' },
+  { label: Labels.UsageNavLabel, route: 'usage', icon: 'data_usage' },
 ];
 
 @Component({

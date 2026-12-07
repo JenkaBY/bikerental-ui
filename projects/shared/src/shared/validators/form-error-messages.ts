@@ -1,5 +1,6 @@
 export class FormErrorMessages {
   static readonly required = $localize`This field is required`;
+  static readonly limitValueInvalid = $localize`The limit must be a whole number of 0 or more`;
   static readonly clientStatusReasonTooLong = $localize`The reason must be at most 500 characters`;
   static readonly geoCityNameInvalid = $localize`Enter 1 to 100 characters with at least one letter`;
   static readonly streetMaxLength = $localize`Maximum 255 characters`;

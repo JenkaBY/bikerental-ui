@@ -119,6 +119,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'usage',
+        loadComponent: () =>
+          import('./usage/usage-page.component').then((m) => m.UsagePageComponent),
+      },
+      {
         path: 'profile',
         loadChildren: () => import('@bikerental/shared').then((m) => m.PROFILE_SETTINGS_ROUTES),
       },

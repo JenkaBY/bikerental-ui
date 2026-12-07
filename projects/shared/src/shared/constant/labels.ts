@@ -1278,4 +1278,49 @@ export class Labels {
   static readonly ClientFiguresDeferredHint = $localize`Deferred payments dated in the period that are still outstanding today.`;
   static readonly ClientFiguresEmptyState = $localize`No clients for this period.`;
   static readonly ClientFiguresLoadError = $localize`Could not load the figures.`;
+
+  static readonly ClientLimitsTitle = $localize`Limits`;
+  static readonly ClientLimitHistoryTitle = $localize`Limit history`;
+  static readonly LimitDimensionRentalPoints = $localize`:limit dimension:Rental points`;
+  static readonly LimitDimensionUserAccounts = $localize`:limit dimension:User accounts`;
+  static readonly LimitDimensionEquipmentUnits = $localize`:limit dimension:Equipment units`;
+  static readonly LimitUnlimited = $localize`:limit value:unlimited`;
+  static readonly LimitColumnDimension = $localize`:limit column:Limit`;
+  static readonly LimitColumnInForce = $localize`:limit column:In force`;
+  static readonly LimitColumnSource = $localize`:limit column:Source`;
+  static readonly LimitColumnDefault = $localize`:limit column:Default`;
+  static readonly LimitColumnUsage = $localize`:limit column:Usage`;
+  static readonly LimitColumnChange = $localize`:limit column:Change`;
+  static readonly LimitSourceDefault = $localize`:limit source:Default`;
+  static readonly LimitSourceOverride = $localize`:limit source:Own`;
+  static readonly LimitStandingDefault = $localize`:limit standing:default`;
+  static readonly LimitSetAction = $localize`Set limit`;
+  static readonly LimitUnlimitedAction = $localize`Make unlimited`;
+  static readonly LimitResetAction = $localize`Reset to default`;
+  static readonly LimitValueField = $localize`:limit value field:Limit`;
+  static readonly LimitValueHint = $localize`0 allows nothing`;
+  static readonly LimitReasonOptional = $localize`:limit reason:Reason (optional)`;
+  static readonly LimitUnlimitedWarning = $localize`The client will be able to add any number of these records.`;
+  static readonly LimitResetWarning = $localize`The client's own value is removed and the installation default applies.`;
+  static readonly LimitSaved = $localize`Limit saved`;
+  static readonly LimitResetDone = $localize`Limit reset to default`;
+  static readonly LimitsLoadError = $localize`Could not load the limits.`;
+  static readonly LimitHistoryLoadError = $localize`Could not load the limit history.`;
+  static readonly LimitHistoryEmptyState = $localize`No limit changes yet.`;
+  static readonly UsageNavLabel = $localize`:nav:Usage`;
+  static readonly UsageTitle = $localize`:usage page title:Usage`;
+  static readonly UsageHint = $localize`Limits of your business and how much of each is in use.`;
+  static readonly UsageLoadError = $localize`Could not load usage.`;
+
+  static LimitUsageOf(usage: number, limit: number): string {
+    return $localize`:limit usage:${usage}:usage: of ${limit}:limit:`;
+  }
+
+  static LimitUsageUnlimited(usage: number): string {
+    return $localize`:limit usage:${usage}:usage:, unlimited`;
+  }
+
+  static LimitStandingDefaultOf(value: string): string {
+    return $localize`:limit standing:default (${value}:value:)`;
+  }
 }

@@ -1,0 +1,99 @@
+<div>
+  @if (store.loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (store.error()) {
+    <div class="text-center mt-6 flex flex-col items-center gap-2" role="alert">
+      <p class="text-slate-500">{{ Labels.LimitsLoadError }}</p>
+      <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
+    </div>
+  } @else if (store.limits().length) {
+    <table mat-table [dataSource]="store.limits()" class="w-full">
+      <ng-container matColumnDef="dimension">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.LimitColumnDimension }}</th>
+        <td mat-cell *matCellDef="let l" class="font-medium">{{ dimensionLabel(l.dimension) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="limit">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.LimitColumnInForce }}</th>
+        <td mat-cell *matCellDef="let l">{{ formatLimit(l.limit) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="source">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.LimitColumnSource }}</th>
+        <td mat-cell *matCellDef="let l">
+          @if (l.source === 'OVERRIDE') {
+            <span class="rounded bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
+              {{ Labels.LimitSourceOverride }}
+            </span>
+          } @else {
+            <span class="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+              {{ Labels.LimitSourceDefault }}
+            </span>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="default">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.LimitColumnDefault }}</th>
+        <td mat-cell *matCellDef="let l" class="text-slate-500">
+          {{ formatLimit(l.defaultLimit) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="usage">
+        <th mat-header-cell *matHeaderCellDef>{{ Labels.LimitColumnUsage }}</th>
+        <td
+          mat-cell
+          *matCellDef="let l"
+          [class.text-red-700]="isOverLimit(l.usage, l.limit)"
+          [class.font-medium]="isOverLimit(l.usage, l.limit)"
+        >
+          {{ formatUsage(l.usage, l.limit) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let l" class="text-right whitespace-nowrap">
+          <button
+            mat-icon-button
+            [matTooltip]="Labels.LimitSetAction"
+            [attr.aria-label]="Labels.LimitSetAction"
+            [disabled]="store.saving()"
+            (click)="open(l, 'value')"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            [matTooltip]="Labels.LimitUnlimitedAction"
+            [attr.aria-label]="Labels.LimitUnlimitedAction"
+            [disabled]="store.saving() || (l.source === 'OVERRIDE' && l.limit === null)"
+            (click)="open(l, 'unlimited')"
+          >
+            <mat-icon>all_inclusive</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            [matTooltip]="Labels.LimitResetAction"
+            [attr.aria-label]="Labels.LimitResetAction"
+            [disabled]="store.saving() || l.source === 'DEFAULT'"
+            (click)="open(l, 'reset')"
+          >
+            <mat-icon>restart_alt</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  }
+
+  <h3 class="mt-6 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+    {{ Labels.ClientLimitHistoryTitle }}
+  </h3>
+  <app-client-limit-history [slug]="slug()" [version]="store.version()" />
+</div>
