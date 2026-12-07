@@ -4,7 +4,8 @@ import { catchError, finalize, map } from 'rxjs/operators';
 import { SubscriptionLimitsService } from '../api/generated';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import { SubscriptionLimitMapper } from '../mappers/subscription-limit.mapper';
-import type { UsageItem } from '../models/subscription-limit.model';
+import type { LimitDimension, UsageItem } from '../models/subscription-limit.model';
+import { Labels } from '../../shared/constant/labels';
 
 @Injectable()
 export class UsageStore {
@@ -18,6 +19,21 @@ export class UsageStore {
   readonly items = computed(() => this._items());
   readonly loading = computed(() => this._loading());
   readonly error = computed(() => this._error());
+
+  isBlocked(dimension: LimitDimension): boolean {
+    const item = this.find(dimension);
+    return !!item && item.limit !== null && item.usage >= item.limit;
+  }
+
+  blockReason(dimension: LimitDimension): string {
+    const item = this.find(dimension);
+    if (!item || item.limit === null || item.usage < item.limit) return '';
+    return Labels.LimitReachedHint(item.usage, item.limit);
+  }
+
+  private find(dimension: LimitDimension): UsageItem | undefined {
+    return this._items().find((item) => item.dimension === dimension);
+  }
 
   load(): void {
     this._loading.set(true);

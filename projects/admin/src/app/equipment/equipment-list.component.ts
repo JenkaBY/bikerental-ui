@@ -18,13 +18,14 @@ import {
   Labels,
   PointAdminStore,
   TruncatePipe,
+  UsageStore,
 } from '@bikerental/shared';
 import { Equipment, EquipmentConditionSlug } from '@ui-models';
 
 @Component({
   selector: 'app-equipment-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PointAdminStore],
+  providers: [PointAdminStore, UsageStore],
   imports: [
     TruncatePipe,
     MatCardModule,
@@ -42,11 +43,19 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
     <mat-card>
       <mat-card-content>
         <div class="filter-bar">
-          <div class="flex gap-2">
-            <button mat-raised-button color="primary" (click)="openCreateDialog()">
+          <div class="flex items-center gap-2">
+            <button
+              mat-raised-button
+              color="primary"
+              [disabled]="usage.isBlocked('EQUIPMENT_UNITS')"
+              (click)="openCreateDialog()"
+            >
               <mat-icon>add</mat-icon>
               <span>{{ Labels.Create }}</span>
             </button>
+            @if (usage.blockReason('EQUIPMENT_UNITS'); as reason) {
+              <span class="text-sm text-amber-700">{{ reason }}</span>
+            }
           </div>
         </div>
 
@@ -174,6 +183,7 @@ export class EquipmentListComponent implements OnInit {
   readonly store = inject(EquipmentStore);
   readonly equipmentTypeStore = inject(EquipmentTypeStore);
   readonly pointStore = inject(PointAdminStore);
+  readonly usage = inject(UsageStore);
 
   readonly Labels = Labels;
 
@@ -181,6 +191,7 @@ export class EquipmentListComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadEquipment();
+    this.usage.load();
     this.pointStore.load().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
   }
 
@@ -205,30 +216,33 @@ export class EquipmentListComponent implements OnInit {
   }
 
   openCreateDialog(): void {
-    this.dialog.open<EquipmentDialogComponent, EquipmentDialogData, boolean>(
-      EquipmentDialogComponent,
-      {
+    this.dialog
+      .open<EquipmentDialogComponent, EquipmentDialogData, boolean>(EquipmentDialogComponent, {
         data: {
           types: this.equipmentTypeStore.types(),
           points: this.pointStore.points(),
         },
         disableClose: true,
         autoFocus: true,
-      },
-    );
+      })
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.usage.load());
   }
 
   openEditDialog(e: Equipment): void {
-    this.dialog.open<EquipmentDialogComponent, EquipmentDialogData, boolean>(
-      EquipmentDialogComponent,
-      {
+    this.dialog
+      .open<EquipmentDialogComponent, EquipmentDialogData, boolean>(EquipmentDialogComponent, {
         data: {
           equipment: e,
           types: this.equipmentTypeStore.types(),
           points: this.pointStore.points(),
+          reactivationBlockedReason: this.usage.blockReason('EQUIPMENT_UNITS'),
         },
         autoFocus: 'first-tabbable',
-      },
-    );
+      })
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.usage.load());
   }
 }

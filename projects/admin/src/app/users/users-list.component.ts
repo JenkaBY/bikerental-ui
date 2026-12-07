@@ -27,6 +27,7 @@ import {
   ROLE_LABELS,
   suppressErrorNotification,
   TemporaryPasswordDialogComponent,
+  UsageStore,
   UserStore,
 } from '@bikerental/shared';
 import type { ConfirmDialogData, TemporaryPasswordDialogData } from '@bikerental/shared';
@@ -38,6 +39,7 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
 @Component({
   selector: 'app-users-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [UsageStore],
   imports: [
     DatePipe,
     MatCardModule,
@@ -51,11 +53,19 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
   template: `
     <mat-card>
       <mat-card-content>
-        <div class="flex justify-start mb-2">
-          <button mat-raised-button color="primary" (click)="openCreateDialog()">
+        <div class="flex items-center justify-start gap-3 mb-2">
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="usage.isBlocked('USER_ACCOUNTS')"
+            (click)="openCreateDialog()"
+          >
             <mat-icon>add</mat-icon>
             <span>{{ Labels.NewUserButton }}</span>
           </button>
+          @if (usage.blockReason('USER_ACCOUNTS'); as reason) {
+            <span class="text-sm text-amber-700">{{ reason }}</span>
+          }
         </div>
 
         @if (store.loading()) {
@@ -149,7 +159,7 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
                   </button>
                   <button
                     mat-icon-button
-                    [disabled]="isRowLocked(row) || toggling()[row.id]"
+                    [disabled]="isRowLocked(row) || toggling()[row.id] || isActivationBlocked(row)"
                     [matTooltip]="
                       isBootstrapAdmin(row)
                         ? Labels.UserProtectedTooltip
@@ -181,6 +191,7 @@ export class UsersListComponent implements OnInit {
   protected readonly Labels = Labels;
   protected readonly roleLabels = ROLE_LABELS;
   protected readonly store = inject(ManagedUserStore);
+  protected readonly usage = inject(UsageStore);
   protected readonly displayedColumns = [
     'username',
     'email',
@@ -204,6 +215,11 @@ export class UsersListComponent implements OnInit {
 
   ngOnInit(): void {
     this.load();
+    this.usage.load();
+  }
+
+  isActivationBlocked(row: ManagedUser): boolean {
+    return row.status !== 'ACTIVE' && this.usage.isBlocked('USER_ACCOUNTS');
   }
 
   load(): void {
@@ -242,6 +258,7 @@ export class UsersListComponent implements OnInit {
       .subscribe((created) => {
         if (created) {
           this.load();
+          this.usage.load();
         }
       });
   }
@@ -249,13 +266,17 @@ export class UsersListComponent implements OnInit {
   openEditDialog(row: ManagedUser): void {
     this.dialog
       .open<UserEditDialogComponent, unknown, boolean>(UserEditDialogComponent, {
-        data: { user: row },
+        data: {
+          user: row,
+          activationBlockedReason: this.usage.blockReason('USER_ACCOUNTS'),
+        },
       })
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((updated) => {
         if (updated) {
           this.load();
+          this.usage.load();
         }
       });
   }
@@ -332,9 +353,13 @@ export class UsersListComponent implements OnInit {
       .update(id, { status: 'ACTIVE' }, { context: suppressErrorNotification() })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => this.toggling.update((s) => ({ ...s, [id]: false })),
+        next: () => {
+          this.toggling.update((s) => ({ ...s, [id]: false }));
+          this.usage.load();
+        },
         error: (err) => {
           this.toggling.update((s) => ({ ...s, [id]: false }));
+          this.usage.load();
           const apiError = ApiErrorParser.parse(err);
           this.notifications.error(this.resolver.resolve(apiError));
         },
@@ -347,9 +372,13 @@ export class UsersListComponent implements OnInit {
       .deactivate(id, { context: suppressErrorNotification() })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => this.toggling.update((s) => ({ ...s, [id]: false })),
+        next: () => {
+          this.toggling.update((s) => ({ ...s, [id]: false }));
+          this.usage.load();
+        },
         error: (err) => {
           this.toggling.update((s) => ({ ...s, [id]: false }));
+          this.usage.load();
           const apiError = ApiErrorParser.parse(err);
           this.notifications.error(this.resolver.resolve(apiError));
         },

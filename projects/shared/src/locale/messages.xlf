@@ -656,817 +656,866 @@
         <source>Your business is closed. Access is no longer available.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">197</context>
+          <context context-type="linenumber">198</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1215152007977094900" datatype="html">
         <source>A rebuild of this client is already running. Wait for it to finish before starting another.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">199</context>
+          <context context-type="linenumber">200</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2823715611556147824" datatype="html">
         <source>The chosen city was not found. Choose the city again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">202</context>
+          <context context-type="linenumber">203</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2333585902312896782" datatype="html">
         <source>The chosen city is not in the chosen country. Choose the city again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">203</context>
+          <context context-type="linenumber">204</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7470775818177495946" datatype="html">
         <source>Select the rental point this equipment belongs to.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">207</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7265921227767684501" datatype="html">
         <source>This rental point is permanently closed and does not accept equipment.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">207</context>
+          <context context-type="linenumber">208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3464881901979411516" datatype="html">
         <source>This setting can no longer be edited. The list has been refreshed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">210</context>
+          <context context-type="linenumber">211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8530853686322572623" datatype="html">
         <source>This setting cannot be changed at this level.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">211</context>
+          <context context-type="linenumber">212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5368382844397043936" datatype="html">
         <source>The value does not satisfy the setting&apos;s rules.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">212</context>
+          <context context-type="linenumber">213</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5211222276528455578" datatype="html">
         <source>This setting was changed by another administrator. The latest value has been loaded — review it and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">213</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3120586368224668558" datatype="html">
         <source>The currency symbol is set for the whole business and cannot be changed for a single rental point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">214</context>
+          <context context-type="linenumber">215</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3560548362595235073" datatype="html">
         <source>The business address name is not in a valid format.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">217</context>
+          <context context-type="linenumber">218</context>
         </context-group>
       </trans-unit>
       <trans-unit id="364507357847961236" datatype="html">
         <source>The chosen business location does not exist. Choose the location again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">218</context>
+          <context context-type="linenumber">219</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5312752477438696146" datatype="html">
         <source>This status change is not allowed for the client in its current status. A closed client cannot be reopened.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">221</context>
+          <context context-type="linenumber">222</context>
         </context-group>
       </trans-unit>
       <trans-unit id="926454547313766613" datatype="html">
         <source>A closed client cannot be edited.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">222</context>
+          <context context-type="linenumber">223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5762131625471893866" datatype="html">
         <source>Enter a valid ISO 4217 currency code, for example EUR.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">223</context>
+          <context context-type="linenumber">224</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8158327917487402751" datatype="html">
         <source>A rental point must be given exactly when the level is a rental point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">224</context>
+          <context context-type="linenumber">225</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2789703760518234806" datatype="html">
         <source>No working point is assigned to you. Ask an administrator to assign one.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">228</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1462190043303627194" datatype="html">
         <source>The app sent an invalid request. Please report this issue.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">228</context>
+          <context context-type="linenumber">229</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7575122597500884042" datatype="html">
         <source>The app sent an invalid working point. Please report this issue.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">229</context>
+          <context context-type="linenumber">230</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7489297968526341319" datatype="html">
         <source>Your account has no working point to assign.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">230</context>
+          <context context-type="linenumber">231</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7954154648075969172" datatype="html">
         <source>The requested item was not found.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">243</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1686694820981668173" datatype="html">
         <source>Rental #<x id="identifier" equiv-text="String(identifier)"/> was not found at your current working point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">246</context>
+          <context context-type="linenumber">247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5446698671731195694" datatype="html">
         <source>This rental was not found at your current working point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">249</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7021737054500223202" datatype="html">
         <source>The selected equipment type no longer exists. Choose another type.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">253</context>
+          <context context-type="linenumber">254</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8506247556846282806" datatype="html">
         <source>A referenced item no longer exists. Please refresh and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">255</context>
+          <context context-type="linenumber">256</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7341857771499997147" datatype="html">
         <source>This operation could not be completed. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">260</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4959251015407963492" datatype="html">
         <source>&quot;<x id="identifier" equiv-text="identifier"/>&quot; already exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">264</context>
+          <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6768612675545337474" datatype="html">
         <source>This record already exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">266</context>
+          <context context-type="linenumber">267</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5255013920436999856" datatype="html">
         <source>Equipment <x id="ids" equiv-text="ids.map(String).join(&apos;, &apos;)"/> is out of service and cannot be rented.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">272</context>
+          <context context-type="linenumber">273</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8914090258875845197" datatype="html">
         <source>The selected equipment is out of service.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">274</context>
+          <context context-type="linenumber">275</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7305802196108703495" datatype="html">
         <source>Equipment <x id="ids" equiv-text="ids.map(String).join(&apos;, &apos;)"/> could not be found. Nothing was changed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">280</context>
+          <context context-type="linenumber">281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="669818629456028083" datatype="html">
         <source>One or more equipment items could not be found. Nothing was changed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">282</context>
+          <context context-type="linenumber">283</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5581181399645748202" datatype="html">
         <source>Equipment <x id="ids" equiv-text="ids.map(String).join(&apos;, &apos;)"/> is not part of rental #<x id="rentalId" equiv-text="String(rentalId)"/>. Nothing was changed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">289</context>
+          <context context-type="linenumber">290</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1361636200239389496" datatype="html">
         <source>One or more items are not part of this rental. Nothing was changed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">291</context>
+          <context context-type="linenumber">292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6735860573061975026" datatype="html">
         <source>The selected equipment belongs to several rental points (<x id="pointSlugs" equiv-text="pointSlugs.map(String).join(&apos;, &apos;)"/>). Name the rental, or file a separate report for each point&apos;s equipment.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">297</context>
+          <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4433885498721158237" datatype="html">
         <source>The selected equipment belongs to several rental points. Name the rental, or file a separate report for each point&apos;s equipment.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">299</context>
+          <context context-type="linenumber">300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8498422460538647905" datatype="html">
         <source>A client with the slug <x id="slug" equiv-text="slug"/> already exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">305</context>
+          <context context-type="linenumber">306</context>
         </context-group>
       </trans-unit>
       <trans-unit id="689001104398703218" datatype="html">
         <source>A client with this slug already exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">307</context>
+          <context context-type="linenumber">308</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6366314240470621222" datatype="html">
         <source>The slug <x id="slug" equiv-text="slug"/> is reserved by the platform. Choose another one.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">313</context>
+          <context context-type="linenumber">314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2387465239211409521" datatype="html">
         <source>This slug is reserved by the platform. Choose another one.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">315</context>
+          <context context-type="linenumber">316</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5570491387478975078" datatype="html">
         <source>The currency <x id="currency" equiv-text="currency"/> is not legal tender in <x id="country" equiv-text="country"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">322</context>
+          <context context-type="linenumber">323</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1529527450869218077" datatype="html">
         <source>The currency is not legal tender in the country of the business location.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">324</context>
+          <context context-type="linenumber">325</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4823287336252916657" datatype="html">
         <source>The business location must stay in <x id="country" equiv-text="country"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">330</context>
+          <context context-type="linenumber">331</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6778963237834816398" datatype="html">
         <source>The business location must stay in the client&apos;s country.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">332</context>
+          <context context-type="linenumber">333</context>
         </context-group>
       </trans-unit>
       <trans-unit id="622700775964402325" datatype="html">
         <source>Insufficient balance. Available: <x id="available" equiv-text="available.toFixed(2)"/>, requested: <x id="requested" equiv-text="requested.toFixed(2)"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">339</context>
+          <context context-type="linenumber">340</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2297026795507264944" datatype="html">
         <source>The account balance is insufficient for this operation.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">341</context>
+          <context context-type="linenumber">342</context>
         </context-group>
       </trans-unit>
       <trans-unit id="619721349696800520" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is suspended and cannot receive or pay out money. Choose another point or contact an administrator.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">347</context>
+          <context context-type="linenumber">348</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7420114594367496127" datatype="html">
         <source>This rental point is suspended and cannot receive or pay out money. Choose another point or contact an administrator.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">349</context>
+          <context context-type="linenumber">350</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1919685701575137737" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is permanently closed and cannot receive or pay out money. Choose another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">355</context>
+          <context context-type="linenumber">356</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3195496281573426511" datatype="html">
         <source>This rental point is permanently closed and cannot receive or pay out money. Choose another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">357</context>
+          <context context-type="linenumber">358</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7934048260235926080" datatype="html">
         <source>Not enough cash in the drawer. Available: <x id="available" equiv-text="available.toFixed(2)"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">363</context>
+          <context context-type="linenumber">364</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4468270341817826449" datatype="html">
         <source>There is not enough cash in the drawer for this amount.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">365</context>
+          <context context-type="linenumber">366</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7259637817331310304" datatype="html">
         <source>Not enough funds on the terminal account. Available: <x id="available" equiv-text="available.toFixed(2)"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">371</context>
+          <context context-type="linenumber">372</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3877428384301977297" datatype="html">
         <source>There is not enough money on the terminal account for this amount.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">373</context>
+          <context context-type="linenumber">374</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2034869597484991211" datatype="html">
         <source>The customer has insufficient funds. Available: <x id="available" equiv-text="available.toFixed(2)"/>, required: <x id="required" equiv-text="requested.toFixed(2)"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">380</context>
+          <context context-type="linenumber">381</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3295508387565220025" datatype="html">
         <source>The customer has insufficient funds for this rental.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">382</context>
+          <context context-type="linenumber">383</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6621826824237475142" datatype="html">
         <source>Equipment <x id="ids" equiv-text="ids.map(String).join(&apos;, &apos;)"/> is already rented out.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">388</context>
+          <context context-type="linenumber">389</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4062511727977855826" datatype="html">
         <source>The selected equipment is already rented out.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">390</context>
+          <context context-type="linenumber">391</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2760834162759850002" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is permanently closed. Its equipment cannot be rented.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">396</context>
+          <context context-type="linenumber">397</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6511202023098030516" datatype="html">
         <source>Your working point is permanently closed. Its equipment cannot be rented.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">398</context>
+          <context context-type="linenumber">399</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5020174466799753867" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is suspended and does not accept new rentals or equipment. Switch to another point or contact an administrator.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">404</context>
+          <context context-type="linenumber">405</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6231250062313513490" datatype="html">
         <source>Your working point is suspended and does not accept new rentals or equipment. Switch to another point or contact an administrator.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">406</context>
+          <context context-type="linenumber">407</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8113991354664624446" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is permanently closed and does not accept returns. Switch to another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">414</context>
+          <context context-type="linenumber">415</context>
         </context-group>
       </trans-unit>
       <trans-unit id="421487981152957479" datatype="html">
         <source>Your working point is permanently closed and does not accept returns. Switch to another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">415</context>
+          <context context-type="linenumber">416</context>
         </context-group>
       </trans-unit>
       <trans-unit id="974990409257303248" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is suspended and accepts returns only for its own rentals. Switch to another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">419</context>
+          <context context-type="linenumber">420</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5252290898604645649" datatype="html">
         <source>Your working point is suspended and accepts returns only for its own rentals. Switch to another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">420</context>
+          <context context-type="linenumber">421</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6713042105020424997" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is not accepting returns. Switch to another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">423</context>
+          <context context-type="linenumber">424</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7135983068626177935" datatype="html">
         <source>Your working point is not accepting returns. Switch to another point.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">424</context>
+          <context context-type="linenumber">425</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7896222490018143920" datatype="html">
         <source>This rental is no longer active (current status: <x id="currentStatus" equiv-text="currentStatus"/>).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">430</context>
+          <context context-type="linenumber">431</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3031868606481278376" datatype="html">
         <source>This rental is no longer active.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">432</context>
+          <context context-type="linenumber">433</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2471823645364332364" datatype="html">
         <source>The remaining shortfall of <x id="shortfall" equiv-text="shortfall.toFixed(2)"/> exceeds the automatic write-off limit of <x id="tolerance" equiv-text="tolerance.toFixed(2)"/>. Settle this rental manually first.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">439</context>
+          <context context-type="linenumber">440</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8589560105085256357" datatype="html">
         <source>The remaining shortfall is too large to write off automatically. Settle this rental manually first.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">441</context>
+          <context context-type="linenumber">442</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1175181793770221137" datatype="html">
         <source>This template can no longer be edited (current status: <x id="currentStatus" equiv-text="currentStatus"/>).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">447</context>
+          <context context-type="linenumber">448</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3401307694831000419" datatype="html">
         <source>This template can no longer be edited.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">449</context>
+          <context context-type="linenumber">450</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9052048958862640443" datatype="html">
         <source>This template cannot be activated (current status: <x id="currentStatus" equiv-text="currentStatus"/>).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">455</context>
+          <context context-type="linenumber">456</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3452726221474047637" datatype="html">
         <source>This template cannot be activated.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">457</context>
+          <context context-type="linenumber">458</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5330899780583254047" datatype="html">
         <source>This template cannot be deleted (current status: <x id="currentStatus" equiv-text="currentStatus"/>).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">463</context>
+          <context context-type="linenumber">464</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3256343779835855526" datatype="html">
         <source>This template cannot be deleted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">465</context>
+          <context context-type="linenumber">466</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3306887158709345276" datatype="html">
         <source>The agreement text changed since this screen was loaded (was version <x id="requestedTemplateId" equiv-text="String(requestedTemplateId)"/>, now <x id="activeTemplateId" equiv-text="String(activeTemplateId)"/>). Please review the updated text and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">472</context>
+          <context context-type="linenumber">473</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2232697311037143260" datatype="html">
         <source>The agreement text changed since this screen was loaded. Please review the updated text and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">474</context>
+          <context context-type="linenumber">475</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1003336653085429586" datatype="html">
         <source>The agreement cannot be shown or signed: the value for &quot;<x id="placeholder" equiv-text="placeholder"/>&quot; is not filled in. Ask an administrator to fill it in or remove it from the agreement template.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">480</context>
+          <context context-type="linenumber">481</context>
         </context-group>
       </trans-unit>
       <trans-unit id="399415366733708061" datatype="html">
         <source>The agreement cannot be shown or signed: a value required by the agreement template is not filled in. Ask an administrator to fix it.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">482</context>
+          <context context-type="linenumber">483</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1737748900044723477" datatype="html">
         <source>This rental is no longer awaiting signature (current status: <x id="currentStatus" equiv-text="currentStatus"/>).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">490</context>
+          <context context-type="linenumber">491</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1490760587618202166" datatype="html">
         <source>This rental is no longer awaiting signature.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">492</context>
+          <context context-type="linenumber">493</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3509261384006447972" datatype="html">
         <source>Must be between <x id="min" equiv-text="min"/> and <x id="max" equiv-text="max"/> characters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">505</context>
+          <context context-type="linenumber">506</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3187653239080336256" datatype="html">
         <source>Must be at least <x id="min" equiv-text="min"/> characters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">508</context>
+          <context context-type="linenumber">509</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6253767305505938486" datatype="html">
         <source>Must be at most <x id="max" equiv-text="max"/> characters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">511</context>
+          <context context-type="linenumber">512</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4989596495896446900" datatype="html">
         <source>The value is too short or too long.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">513</context>
+          <context context-type="linenumber">514</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6614500152583811957" datatype="html">
         <source>Must be at least <x id="value" equiv-text="value"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">519</context>
+          <context context-type="linenumber">520</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">538</context>
+          <context context-type="linenumber">539</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2678414666461269694" datatype="html">
         <source>The value is too small.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">521</context>
+          <context context-type="linenumber">522</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">540</context>
+          <context context-type="linenumber">541</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8807016761644874606" datatype="html">
         <source>Must be no more than <x id="value" equiv-text="value"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">527</context>
+          <context context-type="linenumber">528</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3321436561334295760" datatype="html">
         <source>The value is too large.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">529</context>
+          <context context-type="linenumber">530</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">551</context>
+          <context context-type="linenumber">552</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4087807598070624714" datatype="html">
         <source>Must be greater than <x id="value" equiv-text="value"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">537</context>
+          <context context-type="linenumber">538</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7723138161422122017" datatype="html">
         <source>Must be less than <x id="value" equiv-text="value"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">548</context>
+          <context context-type="linenumber">549</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2468907247721102691" datatype="html">
         <source>Must be at most <x id="value" equiv-text="value"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">549</context>
+          <context context-type="linenumber">550</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1117464905470501190" datatype="html">
         <source>Created from</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">555</context>
+          <context context-type="linenumber">556</context>
         </context-group>
       </trans-unit>
       <trans-unit id="458417428882569669" datatype="html">
         <source>Created to</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">556</context>
+          <context context-type="linenumber">557</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5285944139232559594" datatype="html">
         <source>Returned from</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">557</context>
+          <context context-type="linenumber">558</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8855669868346331045" datatype="html">
         <source>Returned to</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">558</context>
+          <context context-type="linenumber">559</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2757206413407736132" datatype="html">
         <source>Active from</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">559</context>
+          <context context-type="linenumber">560</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3108392874292189582" datatype="html">
         <source>Active to</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">560</context>
+          <context context-type="linenumber">561</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4031997703145113181" datatype="html">
         <source>&quot;<x id="from" equiv-text="fromLabel"/>&quot; must be on or before &quot;<x id="to" equiv-text="toLabel"/>&quot;.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">569</context>
+          <context context-type="linenumber">570</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8986867293005123009" datatype="html">
         <source>The start date must be on or before the end date.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">571</context>
+          <context context-type="linenumber">572</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4017807445832107459" datatype="html">
         <source>The selected range must not exceed <x id="maxDays" equiv-text="maxDays"/> days.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">577</context>
+          <context context-type="linenumber">578</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9093093462954371128" datatype="html">
         <source>The selected date range is too large.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">579</context>
+          <context context-type="linenumber">580</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1649335260802503390" datatype="html">
         <source>Must have at most <x id="integer" equiv-text="integer"/> digits.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">587</context>
+          <context context-type="linenumber">588</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5051610533859967163" datatype="html">
         <source>Must have at most <x id="integer" equiv-text="integer"/> digits and <x id="fraction" equiv-text="fraction"/> decimal places.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">588</context>
+          <context context-type="linenumber">589</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9206250774466205518" datatype="html">
         <source>The value has too many digits.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">590</context>
+          <context context-type="linenumber">591</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2217194006643739459" datatype="html">
         <source>Try again in <x id="seconds" equiv-text="Math.ceil(seconds)"/> s.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">596</context>
+          <context context-type="linenumber">597</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4263233961192685752" datatype="html">
         <source>Try again in <x id="minutes" equiv-text="Math.ceil(seconds / 60)"/> min.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">597</context>
+          <context context-type="linenumber">598</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1045314777396400532" datatype="html">
         <source>Try again in <x id="hours" equiv-text="Math.ceil(seconds / 3600)"/> h.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">598</context>
+          <context context-type="linenumber">599</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2681377825053307076" datatype="html">
         <source>Too many sign-up attempts from your network.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">607</context>
+          <context context-type="linenumber">608</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4585293255007327223" datatype="html">
         <source>The daily sign-up limit has been reached.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">611</context>
+          <context context-type="linenumber">612</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8160576722240814166" datatype="html">
         <source>Too many places were added from your network.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
-          <context context-type="linenumber">615</context>
+          <context context-type="linenumber">616</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3942204538286203576" datatype="html">
+        <source>Your business has reached its rental point limit. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">625</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5847560656608402745" datatype="html">
+        <source>Your business has reached its limit of <x id="limit" equiv-text="limit"/> rental points. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">626</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8101405731297764267" datatype="html">
+        <source>Your business has reached its user account limit. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">629</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9011273998578754622" datatype="html">
+        <source>Your business has reached its limit of <x id="limit" equiv-text="limit"/> user accounts. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">630</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4603494451422075605" datatype="html">
+        <source>Your business has reached its equipment unit limit. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">633</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2021221767779407249" datatype="html">
+        <source>Your business has reached its limit of <x id="limit" equiv-text="limit"/> equipment units. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">634</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5929254534285256368" datatype="html">
+        <source>Your business has reached a subscription limit. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">636</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
@@ -9283,11 +9332,19 @@
         </context-group>
         <note priority="1" from="description">limit usage</note>
       </trans-unit>
+      <trans-unit id="5005551945303846288" datatype="html">
+        <source>Limit reached: <x id="usage" equiv-text="usage"/> of <x id="limit" equiv-text="limit"/> in use. Contact the platform to raise it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1324</context>
+        </context-group>
+        <note priority="1" from="description">limit reached hint</note>
+      </trans-unit>
       <trans-unit id="1010318289606617161" datatype="html">
         <source>default (<x id="value" equiv-text="value"/>)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1324</context>
+          <context context-type="linenumber">1328</context>
         </context-group>
         <note priority="1" from="description">limit standing</note>
       </trans-unit>
@@ -9696,14 +9753,14 @@
         <source>Equipment updated</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/admin/src/app/equipment/equipment-dialog.component.ts</context>
-          <context context-type="linenumber">224</context>
+          <context context-type="linenumber">235</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4456363511367633369" datatype="html">
         <source>Equipment created</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/admin/src/app/equipment/equipment-dialog.component.ts</context>
-          <context context-type="linenumber">225</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8125836281039108098" datatype="html">

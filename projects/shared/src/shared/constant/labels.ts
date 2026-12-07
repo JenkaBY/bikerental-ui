@@ -1320,6 +1320,10 @@ export class Labels {
     return $localize`:limit usage:${usage}:usage:, unlimited`;
   }
 
+  static LimitReachedHint(usage: number, limit: number): string {
+    return $localize`:limit reached hint:Limit reached: ${usage}:usage: of ${limit}:limit: in use. Contact the platform to raise it.`;
+  }
+
   static LimitStandingDefaultOf(value: string): string {
     return $localize`:limit standing:default (${value}:value:)`;
   }

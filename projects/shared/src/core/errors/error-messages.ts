@@ -193,6 +193,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.SELF_REGISTRATION_CLOSED]: $localize`Sign-up is closed at the moment. Please try again later.`,
   [ErrorCode.SELF_REGISTRATION_SOURCE_LIMIT]: selfRegistrationSourceLimitMessage,
   [ErrorCode.SELF_REGISTRATION_DAILY_CAP]: selfRegistrationDailyCapMessage,
+  [ErrorCode.SUBSCRIPTIONS_LIMIT_REACHED]: limitReachedMessage,
   [ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT]: geoPublicWritesSourceLimitMessage,
   [ErrorCode.TENANTS_CLIENT_CLOSED]: $localize`Your business is closed. Access is no longer available.`,
 
@@ -613,4 +614,25 @@ function selfRegistrationDailyCapMessage(params: Record<string, unknown>): strin
 
 function geoPublicWritesSourceLimitMessage(params: Record<string, unknown>): string {
   return withRetryAfter($localize`Too many places were added from your network.`, params);
+}
+
+function limitReachedMessage(params: Record<string, unknown>): string {
+  const raw = params['limit'];
+  const limit = typeof raw === 'number' && raw >= 0 ? raw : null;
+  switch (params['dimension']) {
+    case 'RENTAL_POINTS':
+      return limit === null
+        ? $localize`Your business has reached its rental point limit. Contact the platform to raise it.`
+        : $localize`Your business has reached its limit of ${limit}:limit: rental points. Contact the platform to raise it.`;
+    case 'USER_ACCOUNTS':
+      return limit === null
+        ? $localize`Your business has reached its user account limit. Contact the platform to raise it.`
+        : $localize`Your business has reached its limit of ${limit}:limit: user accounts. Contact the platform to raise it.`;
+    case 'EQUIPMENT_UNITS':
+      return limit === null
+        ? $localize`Your business has reached its equipment unit limit. Contact the platform to raise it.`
+        : $localize`Your business has reached its limit of ${limit}:limit: equipment units. Contact the platform to raise it.`;
+    default:
+      return $localize`Your business has reached a subscription limit. Contact the platform to raise it.`;
+  }
 }
