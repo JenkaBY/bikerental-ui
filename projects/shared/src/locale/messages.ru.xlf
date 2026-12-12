@@ -8638,6 +8638,38 @@
           <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3942204538286203576" datatype="html">
+        <source>Your business has reached its rental point limit. Contact the platform to raise it.</source>
+        <target>Ваш бизнес достиг лимита точек проката. Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
+      <trans-unit id="5847560656608402745" datatype="html">
+        <source>Your business has reached its limit of <x id="limit" equiv-text="limit"/> rental points. Contact the platform to raise it.</source>
+        <target>Ваш бизнес достиг лимита точек проката (<x id="limit" equiv-text="limit"/>). Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
+      <trans-unit id="8101405731297764267" datatype="html">
+        <source>Your business has reached its user account limit. Contact the platform to raise it.</source>
+        <target>Ваш бизнес достиг лимита учётных записей пользователей. Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
+      <trans-unit id="9011273998578754622" datatype="html">
+        <source>Your business has reached its limit of <x id="limit" equiv-text="limit"/> user accounts. Contact the platform to raise it.</source>
+        <target>Ваш бизнес достиг лимита учётных записей пользователей (<x id="limit" equiv-text="limit"/>). Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
+      <trans-unit id="4603494451422075605" datatype="html">
+        <source>Your business has reached its equipment unit limit. Contact the platform to raise it.</source>
+        <target>Ваш бизнес достиг лимита единиц оборудования. Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
+      <trans-unit id="2021221767779407249" datatype="html">
+        <source>Your business has reached its limit of <x id="limit" equiv-text="limit"/> equipment units. Contact the platform to raise it.</source>
+        <target>Ваш бизнес достиг лимита единиц оборудования (<x id="limit" equiv-text="limit"/>). Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
+      <trans-unit id="5929254534285256368" datatype="html">
+        <source>Your business has reached a subscription limit. Contact the platform to raise it.</source>
+        <target>Ваш бизнес достиг лимита подписки. Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
+      <trans-unit id="5005551945303846288" datatype="html">
+        <source>Limit reached: <x id="usage" equiv-text="usage"/> of <x id="limit" equiv-text="limit"/> in use. Contact the platform to raise it.</source>
+        <target>Лимит исчерпан: используется <x id="usage" equiv-text="usage"/> из <x id="limit" equiv-text="limit"/>. Обратитесь к платформе, чтобы увеличить лимит.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

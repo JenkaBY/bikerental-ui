@@ -110,9 +110,15 @@ function withRetryAfter(params: UnknownRecord, error: HttpErrorResponse): Unknow
   return Number.isFinite(seconds) ? { ...params, retryAfterSeconds: seconds } : params;
 }
 
+const TOP_LEVEL_PARAM_KEYS = ['dimension', 'limit', 'usage'] as const;
+
 function readParams(body: UnknownRecord): UnknownRecord {
   const params = body['params'];
-  return isRecord(params) ? params : {};
+  const result: UnknownRecord = isRecord(params) ? { ...params } : {};
+  for (const key of TOP_LEVEL_PARAM_KEYS) {
+    if (key in body && !(key in result)) result[key] = body[key];
+  }
+  return result;
 }
 
 function firstString(record: UnknownRecord, keys: string[]): string | undefined {

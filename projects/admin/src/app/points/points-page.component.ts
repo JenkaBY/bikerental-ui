@@ -20,6 +20,7 @@ import {
   PointMoneyOverviewStore,
   pointsClosedHidden,
   TimeStore,
+  UsageStore,
 } from '@bikerental/shared';
 import {
   PointCreateDialogComponent,
@@ -39,11 +40,19 @@ import { PointMoneySummaryCardsComponent } from './point-money-summary-cards.com
     PointListComponent,
     PointMoneySummaryCardsComponent,
   ],
-  providers: [PointAdminStore, PointMoneyOverviewStore, PointListViewStore],
+  providers: [PointAdminStore, PointMoneyOverviewStore, PointListViewStore, UsageStore],
   template: `
     <div class="px-4 md:px-6 pb-4 md:pb-6 flex flex-col gap-4">
-      <div class="flex items-center justify-end">
-        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+      <div class="flex items-center justify-end gap-3">
+        @if (usage.blockReason('RENTAL_POINTS'); as reason) {
+          <span class="text-sm text-amber-700">{{ reason }}</span>
+        }
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="usage.isBlocked('RENTAL_POINTS')"
+          (click)="openCreateDialog()"
+        >
           <mat-icon>add</mat-icon>
           <span>{{ labels.PointNew }}</span>
         </button>
@@ -77,6 +86,7 @@ import { PointMoneySummaryCardsComponent } from './point-money-summary-cards.com
 export class PointsPageComponent implements OnInit {
   protected readonly labels = Labels;
   protected readonly view = inject(PointListViewStore);
+  protected readonly usage = inject(UsageStore);
 
   private readonly time = inject(TimeStore);
   private readonly router = inject(Router);
@@ -89,6 +99,7 @@ export class PointsPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.view.load(this.time.getCurrentDate());
+    this.usage.load();
   }
 
   protected openPoint(slug: string): void {
@@ -104,6 +115,7 @@ export class PointsPageComponent implements OnInit {
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
+        this.usage.load();
         if (result) this.router.navigate(['/points', result.slug, 'profile']);
       });
   }

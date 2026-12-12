@@ -103,6 +103,9 @@ export const ErrorCode = {
   SELF_REGISTRATION_SOURCE_LIMIT: 'tenants.self_registration.source_limit',
   SELF_REGISTRATION_DAILY_CAP: 'tenants.self_registration.daily_cap',
 
+  // subscriptions.*
+  SUBSCRIPTIONS_LIMIT_REACHED: 'subscriptions.limit.reached',
+
   // geo.* — city checks while creating a location
   GEO_CITY_NOT_FOUND: 'geo.city.not_found',
   GEO_CITY_NOT_IN_COUNTRY: 'geo.city.not_in_country',
@@ -232,6 +235,7 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.SELF_REGISTRATION_SOURCE_LIMIT,
   ErrorCode.SELF_REGISTRATION_DAILY_CAP,
   ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT,
+  ErrorCode.SUBSCRIPTIONS_LIMIT_REACHED,
 ]);
 
 const CLIENT_DEFECT_CODES = new Set<string>([

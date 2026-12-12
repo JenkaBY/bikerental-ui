@@ -33,6 +33,7 @@ import type { ManagedUser, Role } from '@ui-models';
 
 export interface UserEditDialogData {
   user: ManagedUser;
+  activationBlockedReason?: string;
 }
 
 function atLeastOneRoleValidator(control: AbstractControl): ValidationErrors | null {
@@ -90,9 +91,14 @@ function atLeastOneRoleValidator(control: AbstractControl): ValidationErrors | n
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.UserStatusLabel }}</mat-label>
           <mat-select formControlName="status">
-            <mat-option value="ACTIVE">{{ Labels.UserStatusActive }}</mat-option>
+            <mat-option value="ACTIVE" [disabled]="activationBlocked">{{
+              Labels.UserStatusActive
+            }}</mat-option>
             <mat-option value="DISABLED">{{ Labels.UserStatusDisabled }}</mat-option>
           </mat-select>
+          @if (activationBlocked) {
+            <mat-hint>{{ data.activationBlockedReason }}</mat-hint>
+          }
         </mat-form-field>
       </form>
     </mat-dialog-content>
@@ -115,6 +121,8 @@ export class UserEditDialogComponent {
   protected readonly assignableRoles = ASSIGNABLE_ROLES;
   protected readonly roleLabels = ROLE_LABELS;
   protected readonly data = inject<UserEditDialogData>(MAT_DIALOG_DATA);
+  protected readonly activationBlocked =
+    this.data.user.status !== 'ACTIVE' && !!this.data.activationBlockedReason;
 
   private readonly dialogRef = inject<MatDialogRef<UserEditDialogComponent>>(MatDialogRef);
   private readonly store = inject(ManagedUserStore);

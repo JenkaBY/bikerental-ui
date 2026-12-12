@@ -40,6 +40,7 @@ export interface EquipmentDialogData {
   equipment?: Equipment;
   types: EquipmentType[];
   points: Point[];
+  reactivationBlockedReason?: string;
 }
 
 const POINT_ERROR_CODES = new Set<string>([
@@ -102,9 +103,16 @@ const POINT_ERROR_CODES = new Set<string>([
           <mat-label>{{ labels.Condition }}</mat-label>
           <mat-select formControlName="conditionSlug">
             @for (cond of conditionOptions; track cond.slug) {
-              <mat-option [value]="cond.slug">{{ cond.name }}</mat-option>
+              <mat-option
+                [value]="cond.slug"
+                [disabled]="reactivationBlocked && cond.slug !== 'DECOMMISSIONED'"
+                >{{ cond.name }}</mat-option
+              >
             }
           </mat-select>
+          @if (reactivationBlocked) {
+            <mat-hint>{{ data.reactivationBlockedReason }}</mat-hint>
+          }
           @if (form.controls.conditionSlug.hasError('required')) {
             <mat-error>{{ errors.conditionIsRequired }}</mat-error>
           }
@@ -193,6 +201,9 @@ export class EquipmentDialogComponent {
   );
 
   readonly conditionOptions = EQUIPMENT_CONDITIONS;
+  readonly reactivationBlocked =
+    this.data?.equipment?.condition?.slug === 'DECOMMISSIONED' &&
+    !!this.data?.reactivationBlockedReason;
 
   save(): void {
     if (this.form.invalid) {
