@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { debounce, distinctUntilChanged, map, of, timer } from 'rxjs';
+import { debounce, distinctUntilChanged, map, timer } from 'rxjs';
 import { rxResource, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { CustomersService } from '../api/generated';
 import { CustomerMapper } from '../mappers';
@@ -27,11 +27,9 @@ export class CustomerListStore {
     params: () => ({ phone: this._debouncedQuery() }),
     stream: (request) => {
       const phone = request.params.phone;
-      if (!phone || phone.length < MIN_SEARCH_LENGTH) {
-        return of([]);
-      }
+      const isSearch = !!phone && phone.length >= MIN_SEARCH_LENGTH;
       return this.customersService
-        .getAll(phone)
+        .getAll(isSearch ? phone : null)
         .pipe(map((res) => res.map(CustomerMapper.fromSearchResponse)));
     },
   });
