@@ -1,11 +1,11 @@
 <mat-card>
   <mat-card-content class="overflow-x-auto !pt-0">
-    @if (rows().length === 0) {
+    @if (figures().length === 0) {
       <p class="text-sm text-slate-400 py-8 text-center">{{ Labels.ClientFiguresEmptyState }}</p>
     } @else {
-      <table mat-table [dataSource]="rows()" class="w-full">
-        <ng-container matColumnDef="g-client">
-          <th mat-header-cell *matHeaderCellDef colspan="2"></th>
+      <table mat-table [dataSource]="figures()" class="w-full">
+        <ng-container matColumnDef="g-currency">
+          <th mat-header-cell *matHeaderCellDef></th>
         </ng-container>
         <ng-container matColumnDef="g-revenue">
           <th
@@ -33,28 +33,11 @@
           </th>
         </ng-container>
 
-        <ng-container matColumnDef="client">
-          <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientFiguresColumnClient }}</th>
-          <td mat-cell *matCellDef="let row" class="!py-2">
-            <a
-              class="font-medium text-slate-800 hover:underline"
-              [routerLink]="['/clients', row.figures.clientSlug]"
-              >{{ row.displayName }}</a
-            >
-            <div class="flex items-center gap-2 mt-1">
-              <span class="font-mono text-xs text-slate-500">{{ row.figures.clientSlug }}</span>
-              @if (row.status) {
-                <app-client-status-badge [status]="row.status" />
-              }
-            </div>
-          </td>
-        </ng-container>
-
         <ng-container matColumnDef="currency">
           <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientFiguresColumnCurrency }}</th>
           <td mat-cell *matCellDef="let row">
             <span class="px-2 py-1 rounded bg-slate-100 font-mono text-xs font-semibold">{{
-              row.figures.currency
+              row.currency
             }}</span>
           </td>
         </ng-container>
@@ -77,10 +60,10 @@
               class="text-right tabular-nums whitespace-nowrap"
               [class.border-l]="col.groupStart"
               [class.border-slate-200]="col.groupStart"
-              [class.text-slate-400]="row.figures.amounts[col.type] === 0"
+              [class.text-slate-400]="row.amounts[col.type] === 0"
             >
-              {{ row.figures.amounts[col.type] | number: '1.2-2' }}
-              <span class="text-xs text-slate-400">{{ row.figures.currency }}</span>
+              {{ row.amounts[col.type] | number: '1.2-2' }}
+              <span class="text-xs text-slate-400">{{ row.currency }}</span>
             </td>
           </ng-container>
         }

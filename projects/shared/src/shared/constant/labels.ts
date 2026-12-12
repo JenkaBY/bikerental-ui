@@ -1217,7 +1217,6 @@ export class Labels {
   static readonly SignUpOperatorAddress = $localize`Operator address`;
   static readonly SignUpGoToAdmin = $localize`Go to admin sign-in`;
 
-  static readonly PlatformAnalyticsNavLabel = $localize`Client figures`;
   static readonly ClientRebuildsTitle = $localize`Reporting data rebuilds`;
   static readonly ClientRebuildsHint = $localize`A rebuild recounts the client's daily report figures from its recorded facts and compares them with the stored ones.`;
   static readonly ClientRebuildStart = $localize`Rebuild reporting data`;
@@ -1266,12 +1265,9 @@ export class Labels {
   static readonly ClientFiguresTitle = $localize`Client figures`;
   static readonly ClientFiguresFrom = $localize`From`;
   static readonly ClientFiguresTo = $localize`To`;
-  static readonly ClientFiguresClients = $localize`Clients`;
-  static readonly ClientFiguresAllClients = $localize`All clients`;
   static readonly ClientFiguresApply = $localize`Show`;
   static readonly ClientFiguresRangeTooLong = $localize`The period can be at most 366 days.`;
   static readonly ClientFiguresRangeInvalid = $localize`The start date must not be after the end date.`;
-  static readonly ClientFiguresColumnClient = $localize`Client`;
   static readonly ClientFiguresColumnCurrency = $localize`Currency`;
   static readonly ClientFiguresGroupRevenue = $localize`Revenue`;
   static readonly ClientFiguresGroupWallet = $localize`Wallet`;
@@ -1284,7 +1280,7 @@ export class Labels {
   static readonly ClientFiguresWithdrawal = $localize`Withdrawals`;
   static readonly ClientFiguresDeferred = $localize`Deferred payments`;
   static readonly ClientFiguresDeferredHint = $localize`Deferred payments dated in the period that are still outstanding today.`;
-  static readonly ClientFiguresEmptyState = $localize`No clients for this period.`;
+  static readonly ClientFiguresEmptyState = $localize`No figures for this period.`;
   static readonly ClientFiguresLoadError = $localize`Could not load the figures.`;
 
   static readonly ClientLimitsTitle = $localize`Limits`;

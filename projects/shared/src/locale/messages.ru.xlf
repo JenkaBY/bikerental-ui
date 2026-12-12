@@ -8156,7 +8156,7 @@
       </trans-unit>
       <trans-unit id="1710773516351374715" datatype="html">
         <source>Client figures</source>
-        <target>Показатели клиентов</target>
+        <target>Показатели клиента</target>
       </trans-unit>
       <trans-unit id="1213751714128102525" datatype="html">
         <source>Reporting data rebuilds</source>
@@ -8310,10 +8310,6 @@
         <source>The comparison is available once the rebuild has succeeded.</source>
         <target>Сравнение будет доступно после успешной пересборки.</target>
       </trans-unit>
-      <trans-unit id="289695748497985592" datatype="html">
-        <source>All clients</source>
-        <target>Все клиенты</target>
-      </trans-unit>
       <trans-unit id="8461842260159597706" datatype="html">
         <source>Show</source>
         <target>Показать</target>
@@ -8366,9 +8362,9 @@
         <source>Deferred payments dated in the period that are still outstanding today.</source>
         <target>Отложенные платежи с датой в периоде, которые на сегодня ещё не погашены.</target>
       </trans-unit>
-      <trans-unit id="5633336142374251056" datatype="html">
-        <source>No clients for this period.</source>
-        <target>За этот период клиентов нет.</target>
+      <trans-unit id="4285993739992860107" datatype="html">
+        <source>No figures for this period.</source>
+        <target>За этот период показателей нет.</target>
       </trans-unit>
       <trans-unit id="4462507310930282192" datatype="html">
         <source>Could not load the figures.</source>

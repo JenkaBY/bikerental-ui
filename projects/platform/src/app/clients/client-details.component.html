@@ -134,6 +134,14 @@
   <mat-accordion multi class="block mt-4">
     <mat-expansion-panel>
       <mat-expansion-panel-header>
+        <mat-panel-title>{{ Labels.ClientFiguresTitle }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <ng-template matExpansionPanelContent>
+        <app-client-figures [slug]="c.slug" />
+      </ng-template>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
         <mat-panel-title>{{ Labels.ClientLimitsTitle }}</mat-panel-title>
       </mat-expansion-panel-header>
       <ng-template matExpansionPanelContent>

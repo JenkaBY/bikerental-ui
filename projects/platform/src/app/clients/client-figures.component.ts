@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -14,7 +22,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import {
   applyServerErrors,
   type ApiError,
@@ -24,7 +31,6 @@ import {
   FormErrorMessages,
   Labels,
   MAX_CLIENT_FIGURES_RANGE_DAYS,
-  PageHeaderComponent,
 } from '@bikerental/shared';
 import { ClientFiguresTableComponent } from './client-figures-table.component';
 
@@ -50,7 +56,7 @@ function today(): Date {
 }
 
 @Component({
-  selector: 'app-client-figures-page',
+  selector: 'app-client-figures',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ClientFiguresStore, provideNativeDateAdapter()],
   imports: [
@@ -61,13 +67,13 @@ function today(): Date {
     MatIconModule,
     MatInputModule,
     MatProgressBarModule,
-    MatSelectModule,
-    PageHeaderComponent,
     ClientFiguresTableComponent,
   ],
-  templateUrl: './client-figures-page.component.html',
+  templateUrl: './client-figures.component.html',
 })
-export class ClientFiguresPageComponent {
+export class ClientFiguresComponent {
+  readonly slug = input.required<string>();
+
   protected readonly Labels = Labels;
   protected readonly FormErrorMessages = FormErrorMessages;
   protected readonly store = inject(ClientFiguresStore);
@@ -75,7 +81,6 @@ export class ClientFiguresPageComponent {
     {
       from: new FormControl<Date | null>(startOfMonth(), Validators.required),
       to: new FormControl<Date | null>(today(), Validators.required),
-      clientSlugs: new FormControl<string[]>([], { nonNullable: true }),
     },
     { validators: periodValidator },
   );
@@ -84,12 +89,14 @@ export class ClientFiguresPageComponent {
   private readonly resolver = inject(ErrorMessageResolver);
 
   constructor() {
-    this.store.loadOptions();
     effect(() => {
       const error = this.store.error();
       this.generalErrors.set(error ? this.serverMessages(error) : []);
     });
-    this.apply();
+    effect(() => {
+      this.slug();
+      untracked(() => this.apply());
+    });
   }
 
   protected apply(): void {
@@ -98,9 +105,9 @@ export class ClientFiguresPageComponent {
       this.form.markAllAsTouched();
       return;
     }
-    const { from, to, clientSlugs } = this.form.getRawValue();
+    const { from, to } = this.form.getRawValue();
     if (!from || !to) return;
-    this.store.load({ from, to, clientSlugs });
+    this.store.load({ from, to, clientSlug: this.slug() });
   }
 
   private serverMessages(error: ApiError): string[] {

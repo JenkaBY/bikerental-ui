@@ -36,6 +36,7 @@ import type { Client, ClientStatusTransition } from '@bikerental/shared';
 import { ClientStatusBadgeComponent } from './client-status-badge.component';
 import { ClientFormDialogComponent } from './client-form-dialog.component';
 import { ClientChangeHistoryComponent } from './client-change-history.component';
+import { ClientFiguresComponent } from './client-figures.component';
 import { ClientLimitsComponent } from './client-limits.component';
 import { ClientNotificationsComponent } from './client-notifications.component';
 import { ClientRebuildsComponent } from './client-rebuilds.component';
@@ -58,6 +59,7 @@ import type { ClientStatusDialogData } from './client-status-dialog.component';
     RouterLink,
     ClientStatusBadgeComponent,
     ClientChangeHistoryComponent,
+    ClientFiguresComponent,
     ClientLimitsComponent,
     ClientNotificationsComponent,
     ClientRebuildsComponent,

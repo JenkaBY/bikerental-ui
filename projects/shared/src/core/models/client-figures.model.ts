@@ -1,5 +1,3 @@
-import type { ClientStatus } from './client.model';
-
 export type ClientRevenueType = 'ACCRUED' | 'PAID' | 'WRITTEN_OFF' | 'PENALTY';
 export type ClientWalletType = 'DEPOSIT' | 'WITHDRAWAL';
 export type ClientOutstandingType = 'DEFERRED_PAYMENT';
@@ -22,26 +20,14 @@ export interface ClientFigures {
   readonly amounts: Readonly<Record<ClientFigureType, number>>;
 }
 
-export interface ClientFiguresRow {
-  readonly figures: ClientFigures;
-  readonly displayName: string;
-  readonly status: ClientStatus | null;
-}
-
 export interface ClientFiguresQuery {
   readonly from: Date;
   readonly to: Date;
-  readonly clientSlugs: readonly string[];
+  readonly clientSlug: string;
 }
 
 export interface ClientFiguresSummary {
   readonly from: Date;
   readonly to: Date;
   readonly clients: readonly ClientFigures[];
-}
-
-export interface ClientOption {
-  readonly slug: string;
-  readonly displayName: string;
-  readonly status: ClientStatus;
 }

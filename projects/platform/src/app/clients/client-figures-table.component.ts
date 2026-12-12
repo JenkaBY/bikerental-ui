@@ -1,12 +1,10 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Labels } from '@bikerental/shared';
-import type { ClientFigureType, ClientFiguresRow } from '@bikerental/shared';
-import { ClientStatusBadgeComponent } from '../clients/client-status-badge.component';
+import type { ClientFigures, ClientFigureType } from '@bikerental/shared';
 
 interface AmountColumn {
   readonly type: ClientFigureType;
@@ -33,14 +31,7 @@ const AMOUNT_COLUMNS: readonly AmountColumn[] = [
 @Component({
   selector: 'app-client-figures-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DecimalPipe,
-    RouterLink,
-    MatCardModule,
-    MatTableModule,
-    MatTooltipModule,
-    ClientStatusBadgeComponent,
-  ],
+  imports: [DecimalPipe, MatCardModule, MatTableModule, MatTooltipModule],
   templateUrl: './client-figures-table.component.html',
   styles: `
     :host {
@@ -51,14 +42,10 @@ const AMOUNT_COLUMNS: readonly AmountColumn[] = [
   `,
 })
 export class ClientFiguresTableComponent {
-  readonly rows = input.required<readonly ClientFiguresRow[]>();
+  readonly figures = input.required<readonly ClientFigures[]>();
 
   protected readonly Labels = Labels;
   protected readonly amountColumns = AMOUNT_COLUMNS;
-  protected readonly groupColumns = ['g-client', 'g-revenue', 'g-wallet', 'g-outstanding'];
-  protected readonly displayedColumns = [
-    'client',
-    'currency',
-    ...AMOUNT_COLUMNS.map((c) => c.type),
-  ];
+  protected readonly groupColumns = ['g-currency', 'g-revenue', 'g-wallet', 'g-outstanding'];
+  protected readonly displayedColumns = ['currency', ...AMOUNT_COLUMNS.map((c) => c.type)];
 }

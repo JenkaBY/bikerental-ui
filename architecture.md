@@ -154,7 +154,7 @@ CONSUMES:
   - PROTOCOL: HTTP
     ENDPOINT_OR_TOPIC: `AnalyticsService` — `POST`/`GET /api/platform/clients/{clientSlug}/analytics-rebuilds`, `GET /api/platform/clients/{clientSlug}/analytics-rebuilds/{rebuildId}`, `GET /api/platform/analytics/client-summaries`
     FROM_SERVICE: bikerental-backend
-    DESCRIPTION: Reporting data rebuilds of one client via component-scoped `ClientRebuildsStore` (list, start; re-polls every 5 s while a run is RUNNING) and `AnalyticsRebuildDetailsStore` (details polled until the status leaves RUNNING); 409 `analytics.rebuild_in_progress` is shown as a warning. Cross-client figures via `ClientFiguresStore`: one row per client in its own currency, keyed by slug and named from the client registry; no total across clients. Author names of rebuilds come from the shared `AccountNameResolver`
+    DESCRIPTION: Reporting data rebuilds of one client via component-scoped `ClientRebuildsStore` (list, start; re-polls every 5 s while a run is RUNNING) and `AnalyticsRebuildDetailsStore` (details polled until the status leaves RUNNING); 409 `analytics.rebuild_in_progress` is shown as a warning. Figures of one client via component-scoped `ClientFiguresStore` (lazily loaded in the client details panel, period ≤ 366 days, filtered to that client's slug; no cross-client page). Author names of rebuilds come from the shared `AccountNameResolver`
   - PROTOCOL: HTTP
     ENDPOINT_OR_TOPIC: OIDC authorization/token/end-session endpoints (client id `bike-rental-platform`)
     FROM_SERVICE: bikerental-backend
