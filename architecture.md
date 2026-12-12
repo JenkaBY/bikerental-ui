@@ -156,6 +156,10 @@ CONSUMES:
     FROM_SERVICE: bikerental-backend
     DESCRIPTION: Reporting data rebuilds of one client via component-scoped `ClientRebuildsStore` (list, start; re-polls every 5 s while a run is RUNNING) and `AnalyticsRebuildDetailsStore` (details polled until the status leaves RUNNING); 409 `analytics.rebuild_in_progress` is shown as a warning. Figures of one client via component-scoped `ClientFiguresStore` (lazily loaded in the client details panel, period ≤ 366 days, filtered to that client's slug; no cross-client page). Author names of rebuilds come from the shared `AccountNameResolver`
   - PROTOCOL: HTTP
+    ENDPOINT_OR_TOPIC: `RestoreRunService` — `GET`/`POST /api/platform/clients/{clientSlug}/restore-runs`, `POST …/restore-runs/{runId}/steps/{stepKey}/complete`, `POST …/restore-runs/{runId}/finish`
+    FROM_SERVICE: bikerental-backend
+    DESCRIPTION: Guided restore runbook of one client via component-scoped `ClientRestoreRunsStore` (start, complete steps in order, finish as COMPLETED / ROLLED_BACK / ABANDONED, past runs with their step log). The SPA only shows console commands (copy button) and records what the manager did; it never runs them. Step titles/instructions are translated by `titleCode`/`instructionCode` (used as $localize custom ids in `restoreStepText()`), falling back to the English text. 409 `tenants.restore_run.*` codes are in the error catalogue. `RestoreRunService` calls `HttpClient` with hand-written raw types (`core/api/restore-run/restore-run-api.model.ts`) until the generated client is regenerated from the backend
+  - PROTOCOL: HTTP
     ENDPOINT_OR_TOPIC: OIDC authorization/token/end-session endpoints (client id `bike-rental-platform`)
     FROM_SERVICE: bikerental-backend
     DESCRIPTION: Login, token refresh and logout via `angular-auth-oidc-client`

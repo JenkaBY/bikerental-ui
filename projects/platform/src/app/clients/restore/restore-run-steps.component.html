@@ -1,0 +1,96 @@
+<ol class="m-0 flex list-none flex-col gap-3 p-0">
+  @for (s of steps(); track s.step.key) {
+    <li
+      class="rounded border p-3"
+      [class]="s.next && actionable() ? 'border-sky-300 bg-sky-50' : 'border-slate-200'"
+    >
+      <div class="flex items-start gap-3">
+        <span
+          class="flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
+          [class]="s.done ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600'"
+        >
+          @if (s.done) {
+            <mat-icon class="!size-5 !text-xl !leading-5">check</mat-icon>
+          } @else {
+            {{ s.position }}
+          }
+        </span>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="m-0 text-sm font-semibold text-slate-800">{{ s.title }}</h3>
+            <span class="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-500">
+              {{
+                s.step.kind === 'CONSOLE' ? Labels.RestoreKindConsole : Labels.RestoreKindPlatform
+              }}
+            </span>
+            @if (s.done) {
+              <span class="text-xs text-green-700">
+                {{ Labels.RestoreStepDone }} · {{ s.step.completedAt | date: 'dd MMM yyyy HH:mm' }}
+              </span>
+            }
+          </div>
+          <p class="m-0 mt-1 text-sm text-slate-600">{{ s.instruction }}</p>
+          @if (s.step.command; as command) {
+            <div class="mt-2 flex items-start gap-2">
+              <pre
+                class="m-0 min-w-0 flex-1 overflow-x-auto rounded bg-slate-900 p-2 text-xs text-slate-100"
+                >{{ command }}</pre
+              >
+              <button
+                mat-icon-button
+                type="button"
+                [attr.aria-label]="Labels.RestoreStepCopyCommand"
+                [title]="Labels.RestoreStepCopyCommand"
+                [cdkCopyToClipboard]="command"
+                (cdkCopyToClipboardCopied)="copied.emit()"
+              >
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </div>
+          }
+          @if (s.step.note) {
+            <p class="m-0 mt-2 text-xs text-slate-500">
+              <span class="font-semibold">{{ Labels.RestoreStepNote }}:</span> {{ s.step.note }}
+            </p>
+          }
+          @if (s.step.output) {
+            <details class="mt-2 text-xs">
+              <summary class="cursor-pointer text-slate-500">
+                {{ Labels.RestoreStepOutput }}
+              </summary>
+              <pre class="m-0 mt-1 max-h-64 overflow-auto rounded bg-slate-100 p-2">{{
+                s.step.output
+              }}</pre>
+            </details>
+          }
+          @if (actionable() && !s.done) {
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              @if (s.step.kind === 'PLATFORM') {
+                <a
+                  mat-stroked-button
+                  [routerLink]="['/clients', slug()]"
+                  [fragment]="s.fragment ?? undefined"
+                >
+                  <mat-icon>open_in_new</mat-icon>
+                  <span>{{ Labels.RestoreStepOpenScreen }}</span>
+                </a>
+              }
+              @if (s.next) {
+                <button
+                  mat-raised-button
+                  color="primary"
+                  type="button"
+                  [disabled]="disabled()"
+                  (click)="complete.emit(s.step)"
+                >
+                  <mat-icon>done</mat-icon>
+                  <span>{{ Labels.RestoreStepMarkDone }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </li>
+  }
+</ol>

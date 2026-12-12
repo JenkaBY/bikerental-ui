@@ -136,6 +136,13 @@ export const ErrorCode = {
   // analytics.* — platform rebuild of client reporting data
   ANALYTICS_REBUILD_IN_PROGRESS: 'analytics.rebuild_in_progress',
 
+  RESTORE_RUN_IN_PROGRESS: 'tenants.restore_run.in_progress',
+  RESTORE_RUN_STEP_OUT_OF_ORDER: 'tenants.restore_run.step_out_of_order',
+  RESTORE_RUN_CLIENT_NOT_SUSPENDED: 'tenants.restore_run.client_not_suspended',
+  RESTORE_RUN_STEPS_INCOMPLETE: 'tenants.restore_run.steps_incomplete',
+  RESTORE_RUN_ABANDON_AFTER_RESTORE: 'tenants.restore_run.abandon_after_restore',
+  RESTORE_RUN_ALREADY_FINISHED: 'tenants.restore_run.already_finished',
+
   // storage.* — signed file download links
   STORAGE_LINK_INVALID: 'storage.link_invalid',
   STORAGE_LINK_EXPIRED: 'storage.link_expired',

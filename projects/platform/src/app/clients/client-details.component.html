@@ -26,6 +26,10 @@
         <mat-icon>storefront</mat-icon>
         <span>{{ Labels.ClientPointsOpen }}</span>
       </a>
+      <a mat-stroked-button [routerLink]="['/clients', c.slug, 'restore']">
+        <mat-icon>settings_backup_restore</mat-icon>
+        <span>{{ Labels.ClientRestoreOpen }}</span>
+      </a>
       @if (!isTerminal(c.status)) {
         <button mat-raised-button color="primary" (click)="edit(c)">
           <mat-icon>edit</mat-icon>
@@ -148,7 +152,7 @@
         <app-client-limits [slug]="c.slug" />
       </ng-template>
     </mat-expansion-panel>
-    <mat-expansion-panel>
+    <mat-expansion-panel id="rebuilds" [expanded]="fragment() === 'rebuilds'">
       <mat-expansion-panel-header>
         <mat-panel-title>{{ Labels.ClientRebuildsTitle }}</mat-panel-title>
       </mat-expansion-panel-header>
@@ -156,7 +160,7 @@
         <app-client-rebuilds [slug]="c.slug" />
       </ng-template>
     </mat-expansion-panel>
-    <mat-expansion-panel>
+    <mat-expansion-panel id="exports" [expanded]="fragment() === 'exports'">
       <mat-expansion-panel-header>
         <mat-panel-title>{{ Labels.ClientExportsTitle }}</mat-panel-title>
       </mat-expansion-panel-header>

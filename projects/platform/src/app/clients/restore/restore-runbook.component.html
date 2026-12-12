@@ -1,0 +1,104 @@
+<app-page-header [title]="Labels.RestoreRunbookTitle" (back)="back()">
+  <div actions class="flex items-center gap-2">
+    @if (!store.activeRun() && !store.error()) {
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="store.loading() || store.saving()"
+        (click)="start()"
+      >
+        <mat-icon>settings_backup_restore</mat-icon>
+        <span>{{ Labels.RestoreRunStart }}</span>
+      </button>
+    }
+  </div>
+</app-page-header>
+
+@if (store.loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<p class="mt-4 text-sm text-slate-500">{{ Labels.RestoreRunbookHint }}</p>
+
+@if (store.error()) {
+  <div class="mt-6 flex flex-col items-center gap-2 text-center" role="alert">
+    <p class="text-slate-500">{{ Labels.RestoreRunsLoadError }}</p>
+    <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
+  </div>
+} @else {
+  @if (store.activeRun(); as run) {
+    <mat-card class="mt-4">
+      <mat-card-content>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <h2 class="m-0 text-base font-semibold text-slate-800">
+              {{ Labels.RestoreRunActiveTitle }}
+            </h2>
+            <span>
+              <span class="text-xs text-slate-500">{{ Labels.RestoreBackupLabel }}</span>
+              <span class="ml-1 font-mono">{{ run.backupName }}</span>
+              <span class="ml-1 text-slate-500"
+                >· {{ run.backupTakenAt | date: 'dd MMM yyyy HH:mm' }}</span
+              >
+            </span>
+            @if (run.incidentRef) {
+              <span>
+                <span class="text-xs text-slate-500">{{ Labels.RestoreIncidentLabel }}</span>
+                <span class="ml-1">{{ run.incidentRef }}</span>
+              </span>
+            }
+            <span>
+              <span class="text-xs text-slate-500">{{ Labels.RestoreStartedAtLabel }}</span>
+              <span class="ml-1">{{ run.startedAt | date: 'dd MMM yyyy HH:mm' }}</span>
+            </span>
+          </div>
+          <button mat-stroked-button [disabled]="store.saving()" (click)="finish(run)">
+            <mat-icon>flag</mat-icon>
+            <span>{{ Labels.RestoreRunFinish }}</span>
+          </button>
+        </div>
+        <app-restore-run-steps
+          [run]="run"
+          [slug]="slug()"
+          [actionable]="true"
+          [disabled]="store.saving()"
+          (complete)="complete(run, $event)"
+          (copied)="copied()"
+        />
+      </mat-card-content>
+    </mat-card>
+  } @else if (!store.loading()) {
+    <p class="mt-4 text-sm text-slate-400">{{ Labels.RestoreRunNoActive }}</p>
+  }
+
+  <h2 class="mb-2 mt-6 text-base font-semibold text-slate-800">
+    {{ Labels.RestoreRunsHistoryTitle }}
+  </h2>
+  @if (store.pastRuns().length === 0) {
+    @if (!store.loading()) {
+      <p class="py-4 text-center text-sm text-slate-400">{{ Labels.RestoreRunsEmpty }}</p>
+    }
+  } @else {
+    <mat-accordion multi>
+      @for (run of store.pastRuns(); track run.id) {
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title class="flex items-center gap-3">
+              <app-restore-run-status-badge [status]="run.status" />
+              <span class="font-mono text-sm">{{ run.backupName }}</span>
+            </mat-panel-title>
+            <mat-panel-description class="text-sm">
+              {{ run.startedAt | date: 'dd MMM yyyy HH:mm' }}
+              @if (run.incidentRef) {
+                · {{ run.incidentRef }}
+              }
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <ng-template matExpansionPanelContent>
+            <app-restore-run-steps [run]="run" [slug]="slug()" (copied)="copied()" />
+          </ng-template>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  }
+}

@@ -7,6 +7,7 @@ export * as api from './core/api/generated';
 export { provideDefaultClient } from './core/api/generated/providers';
 export * from './core/api/point-finance';
 export * from './core/api/geo';
+export * from './core/api/restore-run';
 
 // SSE
 export * from './core/api/event-source';
@@ -86,6 +87,7 @@ export * from './core/state/client-limit-history.store';
 export * from './core/state/usage.store';
 export * from './core/state/account-name.resolver';
 export * from './core/state/client-rebuilds.store';
+export * from './core/state/client-restore-runs.store';
 export * from './core/state/client-exports.store';
 export * from './core/state/stored-file-download.store';
 export * from './core/state/analytics-rebuild-details.store';
@@ -207,6 +209,7 @@ export * from './shared/components/damage-report/damage-report-detail.component'
 export * from './shared/components/damage-report/damage-report.routes';
 // Shared UI — constants
 export * from './shared/constant/labels';
+export * from './shared/constant/restore-step-texts';
 export * from './shared/constant/breakdown-messages';
 export * from './shared/constant/point-money-messages';
 export * from './shared/constant/mobile-form-dialog.config';
