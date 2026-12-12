@@ -33,16 +33,16 @@ import { MatIcon } from '@angular/material/icon';
     MatIcon,
   ],
   template: `
-    <div class="px-4 md:px-6 pb-4 md:pb-6">
-      <div class="flex items-center justify-between mb-4">
-        <h1 class="text-2xl font-semibold text-slate-800">{{ Labels.CustomersTitle }}</h1>
+    <div class="px-3 md:px-4 pt-3 pb-2 md:pb-3">
+      <div class="flex items-center justify-between mb-2">
+        <h1 class="text-xl font-semibold text-slate-800">{{ Labels.CustomersTitle }}</h1>
         <button mat-raised-button color="primary" (click)="openCreateDialog()">
           <mat-icon>add</mat-icon>
           <span>{{ Labels.CustomerNewButton }}</span>
         </button>
       </div>
 
-      <mat-form-field appearance="outline" class="w-full mb-4">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full mb-2">
         <mat-label>{{ Labels.CustomerSearchPlaceholder }}</mat-label>
         <input
           matInput
@@ -86,7 +86,7 @@ import { MatIcon } from '@angular/material/icon';
       <div class="flex flex-col gap-2 md:hidden">
         @for (customer of this.getCustomer(); track customer.id) {
           <mat-card class="cursor-pointer" (click)="navigate(customer)">
-            <mat-card-content class="py-3">
+            <mat-card-content class="py-2">
               <p class="font-medium">{{ customer.phone }}</p>
               <p class="text-sm text-slate-500">{{ customer.firstName }} {{ customer.lastName }}</p>
             </mat-card-content>
