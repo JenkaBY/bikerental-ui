@@ -62,6 +62,13 @@ export const routes: Routes = [
           import('./clients/client-points.component').then((m) => m.ClientPointsComponent),
       },
       {
+        path: 'clients/:slug/restore',
+        loadComponent: () =>
+          import('./clients/restore/restore-runbook.component').then(
+            (m) => m.RestoreRunbookComponent,
+          ),
+      },
+      {
         path: 'clients/:slug/rebuilds/:rebuildId',
         loadComponent: () =>
           import('./clients/rebuild-details.component').then((m) => m.RebuildDetailsComponent),

@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>{{ Labels.RestoreStepDoneTitle }} · {{ data.title }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="submit()" id="restore-step-form" class="flex flex-col">
+    <mat-form-field class="w-full">
+      <mat-label>{{ Labels.RestoreStepNoteOptional }}</mat-label>
+      <textarea matInput formControlName="note" rows="2" [attr.maxlength]="noteMax"></textarea>
+      <mat-hint align="end">{{ form.controls.note.value.length }} / {{ noteMax }}</mat-hint>
+      @if (form.controls.note.hasError('maxlength')) {
+        <mat-error>{{ FormErrorMessages.restoreNoteMaxLength }}</mat-error>
+      }
+      @if (form.controls.note.hasError('server')) {
+        <mat-error>{{ form.controls.note.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+    @if (data.step.kind === 'CONSOLE') {
+      <mat-form-field class="w-full">
+        <mat-label>{{ Labels.RestoreStepOutputOptional }}</mat-label>
+        <textarea
+          matInput
+          formControlName="output"
+          rows="8"
+          class="font-mono !text-xs"
+          [attr.maxlength]="outputMax"
+        ></textarea>
+        <mat-hint align="end">{{ form.controls.output.value.length }} / {{ outputMax }}</mat-hint>
+        @if (form.controls.output.hasError('maxlength')) {
+          <mat-error>{{ FormErrorMessages.restoreOutputMaxLength }}</mat-error>
+        }
+        @if (form.controls.output.hasError('server')) {
+          <mat-error>{{ form.controls.output.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+    }
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>{{ Labels.Cancel }}</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="restore-step-form"
+    [disabled]="data.store.saving()"
+  >
+    {{ Labels.RestoreStepMarkDone }}
+  </button>
+</mat-dialog-actions>

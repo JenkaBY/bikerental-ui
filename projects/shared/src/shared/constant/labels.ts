@@ -1360,4 +1360,44 @@ export class Labels {
   static LimitStandingDefaultOf(value: string): string {
     return $localize`:limit standing:default (${value}:value:)`;
   }
+
+  static readonly ClientRestoreOpen = $localize`Restore runbook`;
+  static readonly RestoreRunbookTitle = $localize`Restore runbook`;
+  static readonly RestoreRunbookHint = $localize`The runbook guides a restore of this client from a nightly backup and records each step. Commands are run on the server console, never from this screen.`;
+  static readonly RestoreRunStart = $localize`Start restore`;
+  static readonly RestoreRunStartTitle = $localize`Start a restore run`;
+  static readonly RestoreBackupName = $localize`Backup file name`;
+  static readonly RestoreBackupTakenAt = $localize`Backup taken at`;
+  static readonly RestoreIncidentRefOptional = $localize`Incident reference (optional)`;
+  static readonly RestoreRunStarted = $localize`Restore run started`;
+  static readonly RestoreRunNoActive = $localize`No restore is in progress for this client.`;
+  static readonly RestoreRunActiveTitle = $localize`Restore in progress`;
+  static readonly RestoreBackupLabel = $localize`Backup`;
+  static readonly RestoreIncidentLabel = $localize`Incident`;
+  static readonly RestoreStartedAtLabel = $localize`Started`;
+  static readonly RestoreStepCopyCommand = $localize`Copy command`;
+  static readonly RestoreStepCommandCopied = $localize`Command copied`;
+  static readonly RestoreStepOpenScreen = $localize`Open on the client page`;
+  static readonly RestoreStepMarkDone = $localize`Mark done`;
+  static readonly RestoreStepDoneTitle = $localize`Mark the step done`;
+  static readonly RestoreStepNoteOptional = $localize`Note (optional)`;
+  static readonly RestoreStepOutputOptional = $localize`Pasted console output (optional)`;
+  static readonly RestoreStepMarked = $localize`Step marked done`;
+  static readonly RestoreStepDone = $localize`Done`;
+  static readonly RestoreStepNote = $localize`Note`;
+  static readonly RestoreStepOutput = $localize`Console output`;
+  static readonly RestoreKindConsole = $localize`Console`;
+  static readonly RestoreKindPlatform = $localize`Platform`;
+  static readonly RestoreRunFinish = $localize`Finish run`;
+  static readonly RestoreRunFinishTitle = $localize`Finish the restore run`;
+  static readonly RestoreOutcomeField = $localize`Outcome`;
+  static readonly RestoreRunFinishHint = $localize`Resume the client from its page after the run is finished.`;
+  static readonly RestoreRunFinished = $localize`Restore run finished`;
+  static readonly RestoreStatusInProgress = $localize`In progress`;
+  static readonly RestoreStatusCompleted = $localize`Completed`;
+  static readonly RestoreStatusRolledBack = $localize`Rolled back`;
+  static readonly RestoreStatusAbandoned = $localize`Abandoned`;
+  static readonly RestoreRunsHistoryTitle = $localize`Past runs`;
+  static readonly RestoreRunsEmpty = $localize`No finished restore runs yet.`;
+  static readonly RestoreRunsLoadError = $localize`Could not load the restore runs.`;
 }

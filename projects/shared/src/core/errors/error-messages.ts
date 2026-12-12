@@ -202,6 +202,13 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.STORAGE_LINK_EXPIRED]: $localize`This download link has expired. Request a new export to get a fresh link.`,
   [ErrorCode.STORAGE_FILE_GONE]: $localize`This file is no longer available. Request a new export to get a fresh file.`,
 
+  [ErrorCode.RESTORE_RUN_IN_PROGRESS]: $localize`A restore of this client is already in progress. Finish it before starting another.`,
+  [ErrorCode.RESTORE_RUN_STEP_OUT_OF_ORDER]: $localize`This step cannot be marked done now: steps are done in order, once each.`,
+  [ErrorCode.RESTORE_RUN_CLIENT_NOT_SUSPENDED]: $localize`The client must be suspended for this step of the restore. Suspend it from the client page first.`,
+  [ErrorCode.RESTORE_RUN_STEPS_INCOMPLETE]: $localize`The restore cannot be completed while a step is not done.`,
+  [ErrorCode.RESTORE_RUN_ABANDON_AFTER_RESTORE]: $localize`The restore cannot be abandoned after the records were replaced. Finish it as completed or rolled back.`,
+  [ErrorCode.RESTORE_RUN_ALREADY_FINISHED]: $localize`This restore is already finished.`,
+
   [ErrorCode.ANALYTICS_REBUILD_IN_PROGRESS]: $localize`A rebuild of this client is already running. Wait for it to finish before starting another.`,
 
   // Geo locations

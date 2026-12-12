@@ -1,0 +1,52 @@
+<h2 mat-dialog-title>{{ Labels.RestoreRunStartTitle }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="submit()" id="restore-start-form" class="flex flex-col">
+    <mat-form-field class="w-full">
+      <mat-label>{{ Labels.RestoreBackupName }}</mat-label>
+      <input matInput formControlName="backupName" maxlength="255" required />
+      @if (form.controls.backupName.hasError('required')) {
+        <mat-error>{{ FormErrorMessages.required }}</mat-error>
+      } @else if (
+        form.controls.backupName.hasError('pattern') ||
+        form.controls.backupName.hasError('maxlength')
+      ) {
+        <mat-error>{{ FormErrorMessages.restoreBackupNameInvalid }}</mat-error>
+      }
+      @if (form.controls.backupName.hasError('server')) {
+        <mat-error>{{ form.controls.backupName.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field class="w-full">
+      <mat-label>{{ Labels.RestoreBackupTakenAt }}</mat-label>
+      <input matInput type="datetime-local" formControlName="backupTakenAt" required />
+      @if (form.controls.backupTakenAt.hasError('required')) {
+        <mat-error>{{ FormErrorMessages.required }}</mat-error>
+      }
+      @if (form.controls.backupTakenAt.hasError('server')) {
+        <mat-error>{{ form.controls.backupTakenAt.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field class="w-full">
+      <mat-label>{{ Labels.RestoreIncidentRefOptional }}</mat-label>
+      <input matInput formControlName="incidentRef" maxlength="100" />
+      @if (form.controls.incidentRef.hasError('maxlength')) {
+        <mat-error>{{ FormErrorMessages.restoreIncidentRefMaxLength }}</mat-error>
+      }
+      @if (form.controls.incidentRef.hasError('server')) {
+        <mat-error>{{ form.controls.incidentRef.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>{{ Labels.Cancel }}</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="restore-start-form"
+    [disabled]="data.store.saving()"
+  >
+    {{ Labels.RestoreRunStart }}
+  </button>
+</mat-dialog-actions>

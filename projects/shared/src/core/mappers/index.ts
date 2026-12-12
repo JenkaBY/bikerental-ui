@@ -35,6 +35,7 @@ export * from './client-point.mapper';
 export * from './business-registration.mapper';
 export * from './platform-setting.mapper';
 export * from './analytics-rebuild.mapper';
+export * from './restore-run.mapper';
 export * from './client-figures.mapper';
 export * from './subscription-limit.mapper';
 export * from './client-export.mapper';

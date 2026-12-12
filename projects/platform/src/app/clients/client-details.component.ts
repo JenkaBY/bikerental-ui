@@ -10,9 +10,9 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { DatePipe, formatDate } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
@@ -78,6 +78,7 @@ export class ClientDetailsComponent {
   protected readonly canSendPasswordLink = canSendPasswordLink;
   protected readonly isTerminal = isTerminalClientStatus;
   protected readonly notificationsVersion = signal(0);
+  protected readonly fragment = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
   protected readonly client = computed(() => {
     const client = this.store.client();
     return client?.slug === this.slug() ? client : null;

@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>{{ Labels.RestoreRunFinishTitle }}</h2>
+<mat-dialog-content>
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    id="restore-finish-form"
+    class="flex flex-col gap-2"
+  >
+    <span class="text-xs text-slate-500">{{ Labels.RestoreOutcomeField }}</span>
+    <mat-radio-group formControlName="outcome" class="flex flex-col">
+      @for (o of outcomes; track o.value) {
+        <mat-radio-button [value]="o.value">{{ o.label }}</mat-radio-button>
+      }
+    </mat-radio-group>
+    <mat-form-field class="mt-2 w-full">
+      <mat-label>{{ Labels.RestoreStepNoteOptional }}</mat-label>
+      <textarea matInput formControlName="note" rows="3" [attr.maxlength]="noteMax"></textarea>
+      <mat-hint align="end">{{ form.controls.note.value.length }} / {{ noteMax }}</mat-hint>
+      @if (form.controls.note.hasError('maxlength')) {
+        <mat-error>{{ FormErrorMessages.restoreNoteMaxLength }}</mat-error>
+      }
+      @if (form.controls.note.hasError('server')) {
+        <mat-error>{{ form.controls.note.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+    <p class="m-0 rounded bg-slate-50 p-3 text-sm text-slate-700">
+      {{ Labels.RestoreRunFinishHint }}
+    </p>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>{{ Labels.Cancel }}</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="restore-finish-form"
+    [disabled]="data.store.saving()"
+  >
+    {{ Labels.RestoreRunFinish }}
+  </button>
+</mat-dialog-actions>
