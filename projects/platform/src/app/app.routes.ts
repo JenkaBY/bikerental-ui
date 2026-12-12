@@ -5,11 +5,13 @@ import {
   ForbiddenComponent,
   mustChangePasswordGuard,
   platformManagerGuard,
+  SignedOutComponent,
 } from '@bikerental/shared';
 import { PlatformLayoutComponent } from './layout/platform-layout.component';
 
 export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
+  { path: 'signed-out', component: SignedOutComponent },
   {
     path: 'client/registration',
     loadComponent: () =>

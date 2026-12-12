@@ -7702,6 +7702,10 @@
         <source>Your business is closed. Access is no longer available.</source>
         <target>Ваш бизнес закрыт. Доступ больше недоступен.</target>
       </trans-unit>
+      <trans-unit id="1664618722409026834" datatype="html">
+        <source>Sign-in was refused. This account cannot be used here, or its business cannot be signed into. Sign in with another account.</source>
+        <target>Вход отклонён. Эта учётная запись не может использоваться здесь, либо в бизнес нельзя войти. Войдите под другой учётной записью.</target>
+      </trans-unit>
       <trans-unit id="3014142150963657456" datatype="html">
         <source>Client</source>
         <target>Клиент</target>
