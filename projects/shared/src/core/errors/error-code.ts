@@ -99,6 +99,7 @@ export const ErrorCode = {
   TENANTS_CLIENT_NOT_YET_ACTIVE: 'tenants.client.not_yet_active',
   TENANTS_CLIENT_SUSPENDED: 'tenants.client.suspended',
   TENANTS_CLIENT_CLOSED: 'tenants.client.closed',
+  AUTH_SIGN_IN_REFUSED: 'identity.sign_in.refused',
   SELF_REGISTRATION_CLOSED: 'tenants.self_registration.closed',
   SELF_REGISTRATION_SOURCE_LIMIT: 'tenants.self_registration.source_limit',
   SELF_REGISTRATION_DAILY_CAP: 'tenants.self_registration.daily_cap',
@@ -134,6 +135,11 @@ export const ErrorCode = {
 
   // analytics.* — platform rebuild of client reporting data
   ANALYTICS_REBUILD_IN_PROGRESS: 'analytics.rebuild_in_progress',
+
+  // storage.* — signed file download links
+  STORAGE_LINK_INVALID: 'storage.link_invalid',
+  STORAGE_LINK_EXPIRED: 'storage.link_expired',
+  STORAGE_FILE_GONE: 'storage.file_gone',
   CLIENT_SLUG_MALFORMED: 'tenants.client.slug_malformed',
   CLIENT_LOCATION_UNKNOWN: 'tenants.client.location_unknown',
   CLIENT_CURRENCY_NOT_LEGAL_TENDER: 'tenants.client.currency_not_legal_tender',
@@ -231,11 +237,15 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE,
   ErrorCode.TENANTS_CLIENT_SUSPENDED,
   ErrorCode.TENANTS_CLIENT_CLOSED,
+  ErrorCode.AUTH_SIGN_IN_REFUSED,
   ErrorCode.SELF_REGISTRATION_CLOSED,
   ErrorCode.SELF_REGISTRATION_SOURCE_LIMIT,
   ErrorCode.SELF_REGISTRATION_DAILY_CAP,
   ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT,
   ErrorCode.SUBSCRIPTIONS_LIMIT_REACHED,
+  ErrorCode.STORAGE_LINK_INVALID,
+  ErrorCode.STORAGE_LINK_EXPIRED,
+  ErrorCode.STORAGE_FILE_GONE,
 ]);
 
 const CLIENT_DEFECT_CODES = new Set<string>([

@@ -1,4 +1,9 @@
-export type ClientNotificationKind = 'BUSINESS_REGISTERED' | 'PASSWORD_SETUP_LINK';
+export type ClientNotificationKind =
+  | 'BUSINESS_REGISTERED'
+  | 'PASSWORD_SETUP_LINK'
+  | 'CLIENT_EXPORT_READY'
+  | 'CLIENT_EXPORT_PASSWORD'
+  | 'CLIENT_EXPORT_FAILED';
 
 export type ClientNotificationChannel = 'EMAIL';
 

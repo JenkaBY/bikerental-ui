@@ -1,4 +1,12 @@
-export type ClientChangeKind = 'REGISTERED' | 'DETAILS_CHANGED' | 'STATUS_CHANGED';
+export type ClientChangeKind =
+  | 'REGISTERED'
+  | 'DETAILS_CHANGED'
+  | 'STATUS_CHANGED'
+  | 'EXPORT_REQUESTED'
+  | 'EXPORT_READY'
+  | 'EXPORT_FAILED'
+  | 'EXPORT_DOWNLOADED'
+  | 'EXPORT_DELETED';
 
 export interface ClientFieldChange {
   readonly field: string;

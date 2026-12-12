@@ -14,6 +14,11 @@ export const routes: Routes = [
   { path: 'signed-out', component: SignedOutComponent },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
   {
+    path: 'downloads/:token',
+    canActivate: [authGuard, mustChangePasswordGuard],
+    loadComponent: () => import('@bikerental/shared').then((m) => m.FileDownloadPageComponent),
+  },
+  {
     path: '',
     component: AdminLayoutComponent,
     canActivate: [authGuard, mustChangePasswordGuard, adminGuard],
@@ -122,6 +127,11 @@ export const routes: Routes = [
         path: 'usage',
         loadComponent: () =>
           import('./usage/usage-page.component').then((m) => m.UsagePageComponent),
+      },
+      {
+        path: 'exports',
+        loadComponent: () =>
+          import('./exports/exports-page.component').then((m) => m.ExportsPageComponent),
       },
       {
         path: 'profile',

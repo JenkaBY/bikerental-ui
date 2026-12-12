@@ -1,0 +1,66 @@
+<mat-card class="w-full max-w-lg">
+  <mat-card-header>
+    <mat-icon mat-card-avatar class="text-slate-500">download</mat-icon>
+    <mat-card-title>{{ Labels.FileDownloadTitle }}</mat-card-title>
+  </mat-card-header>
+
+  @if (store.loading() || store.downloading()) {
+    <mat-progress-bar mode="indeterminate" class="mt-2" />
+  }
+
+  <mat-card-content class="pt-4">
+    @if (errorMessage(); as message) {
+      <div class="flex flex-col items-center gap-3 py-4 text-center" role="alert">
+        <mat-icon class="text-red-500 !size-12 !text-5xl">link_off</mat-icon>
+        <h2 class="m-0 text-base font-semibold text-slate-800">
+          {{ Labels.FileDownloadUnavailableTitle }}
+        </h2>
+        <p class="m-0 text-sm text-slate-600">{{ message }}</p>
+        @if (!linkUnusable()) {
+          <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
+        }
+      </div>
+    } @else if (store.file(); as file) {
+      <dl class="flex flex-col gap-3 text-sm m-0">
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.FileDownloadFileName }}</dt>
+          <dd class="m-0 break-all font-mono">{{ file.fileName }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-slate-500">{{ Labels.FileDownloadSize }}</dt>
+          <dd class="m-0">{{ file.sizeBytes | fileSize }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-slate-500">{{ Labels.FileDownloadExpiresAt }}</dt>
+          <dd class="m-0">
+            {{ file.expiresAt ? (file.expiresAt | date: 'dd MMM yyyy HH:mm') : '—' }}
+          </dd>
+        </div>
+      </dl>
+      <div
+        class="mt-4 flex items-start gap-2 rounded border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-800"
+        role="note"
+      >
+        <mat-icon class="shrink-0 !size-5 !text-xl !leading-5">key</mat-icon>
+        <span>{{ Labels.FileDownloadPasswordHint }}</span>
+      </div>
+    }
+  </mat-card-content>
+
+  <mat-card-actions align="end" class="gap-2">
+    <a mat-button routerLink="/">{{ Labels.BackToHome }}</a>
+    @if (store.file()) {
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="store.downloading()"
+        (click)="download()"
+      >
+        <mat-icon>download</mat-icon>
+        <span>{{
+          store.downloading() ? Labels.FileDownloadInProgress : Labels.FileDownloadAction
+        }}</span>
+      </button>
+    }
+  </mat-card-actions>
+</mat-card>

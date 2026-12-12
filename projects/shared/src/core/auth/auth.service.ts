@@ -20,8 +20,10 @@ import {
   throwError,
 } from 'rxjs';
 import { UsersService } from '../api/generated';
+import { ErrorCode } from '../errors/error-code';
 import { UserProfileMapper, UserSettingsMapper } from '../mappers';
 import { UserStore } from '../state/user.store';
+import { appScopedKey } from './app-scoped-key';
 import { readAccessTokenClaims } from './auth.token-claims';
 import { devLoginRedirect } from './dev-login';
 import { SessionEndReasonStore } from './session-end-reason.store';
@@ -39,6 +41,7 @@ export class AuthService {
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
   private readonly endReason = inject(SessionEndReasonStore);
+  private readonly returnUrlKey = appScopedKey(this.document, RETURN_URL_STORAGE_KEY);
 
   private readonly _roles = signal<string[]>([]);
   private readonly _uid = signal<string | null>(null);
@@ -76,11 +79,15 @@ export class AuthService {
   }
 
   checkAuth(): Observable<LoginResponse> {
+    const callback = this.isAuthorizationCallback();
     return from(devLoginRedirect()).pipe(
       switchMap((redirecting) => (redirecting ? NEVER : this.oidc.checkAuth())),
       switchMap((result) => (result.isAuthenticated ? of(result) : this.recoverSession(result))),
       switchMap((result) => {
         if (!result.isAuthenticated) {
+          if (callback) {
+            this.endReason.record(ErrorCode.AUTH_SIGN_IN_REFUSED);
+          }
           this.resetClaims();
           return of(result);
         }
@@ -163,6 +170,11 @@ export class AuthService {
           this.userStore.applySettings(UserSettingsMapper.fromUserResponse(response));
         },
       });
+  }
+
+  private isAuthorizationCallback(): boolean {
+    const params = new URLSearchParams(this.document.location.search);
+    return params.has('code') && params.has('state');
   }
 
   private recoverSession(fallback: LoginResponse): Observable<LoginResponse> {
@@ -258,7 +270,7 @@ export class AuthService {
       return;
     }
     try {
-      sessionStorage.setItem(RETURN_URL_STORAGE_KEY, url);
+      sessionStorage.setItem(this.returnUrlKey, url);
     } catch {
       // Ignore storage failures (e.g. private browsing) — worst case the user lands on the default route.
     }
@@ -267,8 +279,8 @@ export class AuthService {
   private restoreReturnUrl(): void {
     let returnUrl: string | null;
     try {
-      returnUrl = sessionStorage.getItem(RETURN_URL_STORAGE_KEY);
-      sessionStorage.removeItem(RETURN_URL_STORAGE_KEY);
+      returnUrl = sessionStorage.getItem(this.returnUrlKey);
+      sessionStorage.removeItem(this.returnUrlKey);
     } catch {
       return;
     }

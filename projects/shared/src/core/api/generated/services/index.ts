@@ -10,6 +10,7 @@
 export { AgreementsService } from './agreements.service';
 export { AnalyticsService } from './analytics.service';
 export { BusinessSettingsService } from './businessSettings.service';
+export { ClientExportsService } from './clientExports.service';
 export { ClientsService } from './clients.service';
 export { CustomersService } from './customers.service';
 export { EquipmentsCatalogueService } from './equipmentsCatalogue.service';
@@ -21,6 +22,7 @@ export { MaintenanceService } from './maintenance.service';
 export { PlatformManagersService } from './platformManagers.service';
 export { RentalPointsService } from './rentalPoints.service';
 export { RentalsService } from './rentals.service';
+export { StoredFilesService } from './storedFiles.service';
 export { SubscriptionLimitsService } from './subscriptionLimits.service';
 export { TariffsService } from './tariffs.service';
 export { TimeTravelControllerService } from './timeTravelController.service';

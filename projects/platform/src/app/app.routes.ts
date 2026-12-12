@@ -5,11 +5,13 @@ import {
   ForbiddenComponent,
   mustChangePasswordGuard,
   platformManagerGuard,
+  SignedOutComponent,
 } from '@bikerental/shared';
 import { PlatformLayoutComponent } from './layout/platform-layout.component';
 
 export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
+  { path: 'signed-out', component: SignedOutComponent },
   {
     path: 'client/registration',
     loadComponent: () =>
@@ -18,6 +20,11 @@ export const routes: Routes = [
       ),
   },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
+  {
+    path: 'downloads/:token',
+    canActivate: [authGuard, mustChangePasswordGuard],
+    loadComponent: () => import('@bikerental/shared').then((m) => m.FileDownloadPageComponent),
+  },
   {
     path: 'password',
     loadComponent: () =>
