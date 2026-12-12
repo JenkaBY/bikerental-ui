@@ -31,7 +31,7 @@ export class ClientFiguresMapper {
     return {
       from: toIsoDate(query.from),
       to: toIsoDate(query.to),
-      clientSlugs: query.clientSlugs.length ? [...query.clientSlugs] : undefined,
+      clientSlugs: [query.clientSlug],
     };
   }
 

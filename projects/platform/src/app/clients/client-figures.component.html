@@ -1,6 +1,4 @@
-<app-page-header [title]="Labels.ClientFiguresTitle" />
-
-<form class="mt-4 flex flex-wrap items-start gap-3" [formGroup]="form" (ngSubmit)="apply()">
+<form class="flex flex-wrap items-start gap-3" [formGroup]="form" (ngSubmit)="apply()">
   <mat-form-field appearance="outline" class="w-44">
     <mat-label>{{ Labels.ClientFiguresFrom }}</mat-label>
     <input matInput [matDatepicker]="fromPicker" formControlName="from" />
@@ -27,22 +25,6 @@
     }
   </mat-form-field>
 
-  <mat-form-field appearance="outline" class="min-w-64 flex-1 max-w-md">
-    <mat-label>{{ Labels.ClientFiguresClients }}</mat-label>
-    <mat-select
-      multiple
-      formControlName="clientSlugs"
-      [placeholder]="Labels.ClientFiguresAllClients"
-    >
-      @for (option of store.options(); track option.slug) {
-        <mat-option [value]="option.slug">{{ option.displayName }}</mat-option>
-      }
-    </mat-select>
-    @if (form.controls.clientSlugs.hasError('server')) {
-      <mat-error>{{ form.controls.clientSlugs.getError('server') }}</mat-error>
-    }
-  </mat-form-field>
-
   <button mat-flat-button color="primary" type="submit" class="mt-2" [disabled]="store.loading()">
     <mat-icon>search</mat-icon>
     <span>{{ Labels.ClientFiguresApply }}</span>
@@ -60,9 +42,9 @@
 }
 
 @if (store.loading()) {
-  <mat-progress-bar class="mt-4" mode="indeterminate" />
+  <mat-progress-bar class="mt-2" mode="indeterminate" />
 }
 
-@if (store.summary()) {
-  <app-client-figures-table [rows]="store.rows()" />
+@if (store.summary(); as summary) {
+  <app-client-figures-table [figures]="summary.clients" />
 }
