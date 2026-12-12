@@ -1,5 +1,6 @@
 // App-level tokens (APP_BRAND, BRAND)
 export * from './app.tokens';
+export * from './shared/form-field.provider';
 
 // Core — generated API client (providers, services, models, tokens, utils)
 // Export under the `api` namespace to avoid top-level symbol collisions

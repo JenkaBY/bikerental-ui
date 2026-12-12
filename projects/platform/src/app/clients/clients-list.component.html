@@ -1,6 +1,11 @@
 <mat-card>
   <mat-card-content>
-    <div class="clients-toolbar flex flex-wrap items-center gap-3 mb-2">
+    <div class="page-actions-bar flex-wrap">
+      <button mat-raised-button color="primary" (click)="openRegisterDialog()">
+        <mat-icon>add</mat-icon>
+        <span>{{ Labels.NewClientButton }}</span>
+      </button>
+
       <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-64">
         <mat-label>{{ Labels.Search }}</mat-label>
         <mat-icon matPrefix>search</mat-icon>
@@ -22,17 +27,6 @@
           <mat-button-toggle [value]="status">{{ statusLabels[status] }}</mat-button-toggle>
         }
       </mat-button-toggle-group>
-
-      <span class="flex-1"></span>
-      <button
-        mat-flat-button
-        color="primary"
-        class="toolbar-button whitespace-nowrap"
-        (click)="openRegisterDialog()"
-      >
-        <mat-icon>add</mat-icon>
-        <span>{{ Labels.NewClientButton }}</span>
-      </button>
     </div>
 
     @if (store.loading()) {

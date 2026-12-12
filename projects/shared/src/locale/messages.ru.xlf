@@ -4730,14 +4730,6 @@
           <context context-type="linenumber">537</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8232570424521227292" datatype="html">
-        <source>New template</source>
-        <target>Новый шаблон</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">538</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="2724055831234181057" datatype="html">
         <source>Version</source>
         <target>Версия</target>
@@ -6146,10 +6138,6 @@
         <source>No rental points yet</source>
         <target>Пунктов проката пока нет</target>
       </trans-unit>
-      <trans-unit id="6894541864959780828" datatype="html">
-        <source>New point</source>
-        <target>Новый пункт</target>
-      </trans-unit>
       <trans-unit id="2760834162759850002" datatype="html">
         <source>Rental point <x id="pointSlug" equiv-text="pointSlug"/> is permanently closed. Its equipment cannot be rented.</source>
         <target>Пункт проката <x id="pointSlug" equiv-text="pointSlug"/> закрыт навсегда. Его оборудование нельзя выдать в прокат.</target>
@@ -6314,14 +6302,6 @@
         <source>Terminal</source>
         <target>Терминал</target>
       </trans-unit>
-      <trans-unit id="5856909836302092589" datatype="html">
-        <source>Cash across all drawers</source>
-        <target>Наличные во всех кассах</target>
-      </trans-unit>
-      <trans-unit id="941982614594977700" datatype="html">
-        <source>On terminal accounts</source>
-        <target>На счетах терминалов</target>
-      </trans-unit>
       <trans-unit id="6688169753920753729" datatype="html">
         <source>Show closed points</source>
         <target>Показывать закрытые точки</target>
@@ -6337,10 +6317,6 @@
       <trans-unit id="1994193859935181528" datatype="html">
         <source>Deposited to bank in <x id="month" equiv-text="month"/></source>
         <target>Зачислено в банк за <x id="month" equiv-text="month"/></target>
-      </trans-unit>
-      <trans-unit id="4533444988992617743" datatype="html">
-        <source>Collections <x id="collected" equiv-text="collected"/> · Terminal settlements <x id="terminalSettled" equiv-text="terminalSettled"/></source>
-        <target>Инкассации <x id="collected" equiv-text="collected"/> · Расчёты по терминалам <x id="terminalSettled" equiv-text="terminalSettled"/></target>
       </trans-unit>
       <trans-unit id="1427097341338548333" datatype="html">
         <source>Closed hidden: <x id="count" equiv-text="count"/></source>
@@ -7538,14 +7514,6 @@
           <context context-type="linenumber">1096</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8728501783916372255" datatype="html">
-        <source>ISO 4217 code. Cannot be changed later.</source>
-        <target>Код ISO 4217. Изменить позже нельзя.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1098</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="1435944842223227744" datatype="html">
         <source>The country of this location is the client&apos;s country.</source>
         <target>Страна этого местоположения — страна клиента.</target>
@@ -7602,14 +7570,6 @@
           <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8097698685942431707" datatype="html">
-        <source>Enter a three-letter ISO 4217 code, for example EUR</source>
-        <target>Введите трёхбуквенный код ISO 4217, например EUR</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/validators/form-error-messages.ts</context>
-          <context context-type="linenumber">12</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="7211515737904417205" datatype="html">
         <source>Choose the country and city of the business</source>
         <target>Выберите страну и город бизнеса</target>
@@ -7632,14 +7592,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1100</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="9075636133458121923" datatype="html">
-        <source>Slug, currency and time zone cannot be changed after registration.</source>
-        <target>Код, валюту и часовой пояс нельзя изменить после регистрации.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="29832309535656200" datatype="html">
@@ -8314,14 +8266,6 @@
         <source>Show</source>
         <target>Показать</target>
       </trans-unit>
-      <trans-unit id="1170805418470235797" datatype="html">
-        <source>No total across clients</source>
-        <target>Без общего итога по клиентам</target>
-      </trans-unit>
-      <trans-unit id="205834415039888536" datatype="html">
-        <source>Each client keeps its own books in its own currency, so amounts are never added, averaged, ranked or converted across clients.</source>
-        <target>Каждый клиент ведёт свой учёт в своей валюте, поэтому суммы разных клиентов не складываются, не усредняются, не ранжируются и не конвертируются.</target>
-      </trans-unit>
       <trans-unit id="665180677917221758" datatype="html">
         <source>The period can be at most 366 days.</source>
         <target>Период может быть не длиннее 366 дней.</target>
@@ -8369,10 +8313,6 @@
       <trans-unit id="4462507310930282192" datatype="html">
         <source>Could not load the figures.</source>
         <target>Не удалось загрузить показатели.</target>
-      </trans-unit>
-      <trans-unit id="3343064923415126879" datatype="html">
-        <source>New client</source>
-        <target>Новый клиент</target>
       </trans-unit>
       <trans-unit id="3316151716769013819" datatype="html">
         <source>Filled in from the country, e.g. EUR, USD, BYN. Cannot be changed later.</source>
@@ -8431,15 +8371,6 @@
           <context context-type="linenumber">1286</context>
         </context-group>
         <note priority="1" from="description">limit dimension</note>
-      </trans-unit>
-      <trans-unit id="3493278756250185609" datatype="html">
-        <source>unlimited</source>
-        <target>без ограничений</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1287</context>
-        </context-group>
-        <note priority="1" from="description">limit value</note>
       </trans-unit>
       <trans-unit id="2485969382829178841" datatype="html">
         <source>Limit</source>
@@ -8798,341 +8729,817 @@
         <source>The file cannot be downloaded</source>
         <target>Не удалось скачать файл</target>
       </trans-unit>
+      <trans-unit id="8090378787451401820" datatype="html">
+        <source>No equipment found</source>
+        <target>Оборудование не найдено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6161090508447092770" datatype="html">
+        <source>No equipment types found</source>
+        <target>Типы оборудования не найдены</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6331539017615444091" datatype="html">
+        <source>Money not yet in the bank</source>
+        <target>Деньги, ещё не сданные в банк</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">787</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5379642500198555956" datatype="html">
+        <source>Drawers</source>
+        <target>Кассы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">788</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6034434991656550261" datatype="html">
+        <source>Terminals</source>
+        <target>Терминалы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">789</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4889227936113221518" datatype="html">
+        <source>Settlements</source>
+        <target>Расчёты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">791</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1766020565726566130" datatype="html">
+        <source>New Tariff</source>
+        <target>Новый тариф</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3918413490961882909" datatype="html">
+        <source>New Equipment</source>
+        <target>Новое оборудование</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4869924455288897366" datatype="html">
+        <source>New Equipment Type</source>
+        <target>Новый тип оборудования</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4314061841141617340" datatype="html">
+        <source>New Template</source>
+        <target>Новый шаблон</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">563</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6963498968155014151" datatype="html">
+        <source>New Point</source>
+        <target>Новый пункт</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">750</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9140481637498325609" datatype="html">
+        <source>New Platform Manager</source>
+        <target>Новый менеджер платформы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1076</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3775548265281643435" datatype="html">
+        <source>New Client</source>
+        <target>Новый клиент</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1090</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6854376371344790975" datatype="html">
         <source>A restore of this client is already in progress. Finish it before starting another.</source>
         <target>Восстановление этого клиента уже выполняется. Завершите его, прежде чем начинать новое.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">205</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="6024728419473221509" datatype="html">
         <source>This step cannot be marked done now: steps are done in order, once each.</source>
         <target>Этот шаг сейчас нельзя отметить: шаги выполняются по порядку, по одному разу.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">206</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="727325165519138117" datatype="html">
         <source>The client must be suspended for this step of the restore. Suspend it from the client page first.</source>
         <target>Для этого шага восстановления клиент должен быть приостановлен. Сначала приостановите его на странице клиента.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">207</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="694983620789777989" datatype="html">
         <source>The restore cannot be completed while a step is not done.</source>
         <target>Нельзя завершить восстановление, пока не выполнен каждый шаг.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">208</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="8807041464642087259" datatype="html">
         <source>The restore cannot be abandoned after the records were replaced. Finish it as completed or rolled back.</source>
         <target>Нельзя прервать восстановление после замены записей. Завершите его как выполненное или откаченное.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">209</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="1592219457216753442" datatype="html">
         <source>This restore is already finished.</source>
         <target>Это восстановление уже завершено.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">210</context>
+        </context-group>
       </trans-unit>
-      <trans-unit id="4158297697144342843" datatype="html">
-        <source>Restore runbook</source>
-        <target>Регламент восстановления</target>
-      </trans-unit>
-      <trans-unit id="1303735150225491083" datatype="html">
-        <source>The runbook guides a restore of this client from a nightly backup and records each step. Commands are run on the server console, never from this screen.</source>
-        <target>Регламент ведёт восстановление этого клиента из ночной резервной копии и записывает каждый шаг. Команды выполняются в консоли сервера, а не с этого экрана.</target>
-      </trans-unit>
-      <trans-unit id="6642321796271655532" datatype="html">
-        <source>Start restore</source>
-        <target>Начать восстановление</target>
-      </trans-unit>
-      <trans-unit id="1997295008713661763" datatype="html">
-        <source>Start a restore run</source>
-        <target>Начать восстановление</target>
-      </trans-unit>
-      <trans-unit id="3830879382472709325" datatype="html">
-        <source>Backup file name</source>
-        <target>Имя файла резервной копии</target>
-      </trans-unit>
-      <trans-unit id="6050361518421557381" datatype="html">
-        <source>Backup taken at</source>
-        <target>Время создания копии</target>
-      </trans-unit>
-      <trans-unit id="7181653898872922711" datatype="html">
-        <source>Incident reference (optional)</source>
-        <target>Номер инцидента (необязательно)</target>
-      </trans-unit>
-      <trans-unit id="4535929066895600542" datatype="html">
-        <source>Restore run started</source>
-        <target>Восстановление начато</target>
-      </trans-unit>
-      <trans-unit id="1258058862356484824" datatype="html">
-        <source>No restore is in progress for this client.</source>
-        <target>Для этого клиента восстановление не выполняется.</target>
-      </trans-unit>
-      <trans-unit id="7454239122146686534" datatype="html">
-        <source>Restore in progress</source>
-        <target>Идёт восстановление</target>
-      </trans-unit>
-      <trans-unit id="5621597867547268354" datatype="html">
-        <source>Backup</source>
-        <target>Резервная копия</target>
-      </trans-unit>
-      <trans-unit id="1092246396276485959" datatype="html">
-        <source>Incident</source>
-        <target>Инцидент</target>
-      </trans-unit>
-      <trans-unit id="1000410454127675188" datatype="html">
-        <source>Copy command</source>
-        <target>Скопировать команду</target>
-      </trans-unit>
-      <trans-unit id="118186978858086065" datatype="html">
-        <source>Command copied</source>
-        <target>Команда скопирована</target>
-      </trans-unit>
-      <trans-unit id="4107991192011364514" datatype="html">
-        <source>Open on the client page</source>
-        <target>Открыть на странице клиента</target>
-      </trans-unit>
-      <trans-unit id="157811360913188640" datatype="html">
-        <source>Mark done</source>
-        <target>Отметить выполненным</target>
-      </trans-unit>
-      <trans-unit id="6656165305385655194" datatype="html">
-        <source>Mark the step done</source>
-        <target>Отметить шаг выполненным</target>
-      </trans-unit>
-      <trans-unit id="5250149255644238520" datatype="html">
-        <source>Note (optional)</source>
-        <target>Примечание (необязательно)</target>
-      </trans-unit>
-      <trans-unit id="2120111196334350848" datatype="html">
-        <source>Pasted console output (optional)</source>
-        <target>Вывод консоли (необязательно)</target>
-      </trans-unit>
-      <trans-unit id="8588159129758141421" datatype="html">
-        <source>Step marked done</source>
-        <target>Шаг отмечен выполненным</target>
-      </trans-unit>
-      <trans-unit id="4388879716045736175" datatype="html">
-        <source>Note</source>
-        <target>Примечание</target>
-      </trans-unit>
-      <trans-unit id="8998385679701935580" datatype="html">
-        <source>Console output</source>
-        <target>Вывод консоли</target>
-      </trans-unit>
-      <trans-unit id="4455082220162392793" datatype="html">
-        <source>Console</source>
-        <target>Консоль</target>
-      </trans-unit>
-      <trans-unit id="1809243019568158753" datatype="html">
-        <source>Finish run</source>
-        <target>Завершить</target>
-      </trans-unit>
-      <trans-unit id="4159286904144315709" datatype="html">
-        <source>Finish the restore run</source>
-        <target>Завершить восстановление</target>
-      </trans-unit>
-      <trans-unit id="831314703026690842" datatype="html">
-        <source>Outcome</source>
-        <target>Итог</target>
-      </trans-unit>
-      <trans-unit id="5126821113790705261" datatype="html">
-        <source>Resume the client from its page after the run is finished.</source>
-        <target>Возобновите клиента на его странице после завершения восстановления.</target>
-      </trans-unit>
-      <trans-unit id="6661061320535696018" datatype="html">
-        <source>Restore run finished</source>
-        <target>Восстановление завершено</target>
-      </trans-unit>
-      <trans-unit id="3307214558906712688" datatype="html">
-        <source>In progress</source>
-        <target>Выполняется</target>
-      </trans-unit>
-      <trans-unit id="7022271525067453676" datatype="html">
-        <source>Rolled back</source>
-        <target>Откачено</target>
-      </trans-unit>
-      <trans-unit id="5719338162731205535" datatype="html">
-        <source>Past runs</source>
-        <target>Прошлые восстановления</target>
-      </trans-unit>
-      <trans-unit id="5500392215534645831" datatype="html">
-        <source>No finished restore runs yet.</source>
-        <target>Завершённых восстановлений пока нет.</target>
-      </trans-unit>
-      <trans-unit id="3159936917508570511" datatype="html">
-        <source>Could not load the restore runs.</source>
-        <target>Не удалось загрузить восстановления.</target>
-      </trans-unit>
-      <trans-unit id="7074161310733609056" datatype="html">
-        <source>Use up to 255 letters, numbers, dots, hyphens or underscores, starting with a letter or number</source>
-        <target>До 255 латинских букв, цифр, точек, дефисов или подчёркиваний; начинается с буквы или цифры</target>
-      </trans-unit>
-      <trans-unit id="3842992130254645172" datatype="html">
-        <source>Maximum 100 characters</source>
-        <target>Максимум 100 символов</target>
-      </trans-unit>
-      <trans-unit id="1638329980931246721" datatype="html">
-        <source>Maximum 500 characters</source>
-        <target>Максимум 500 символов</target>
-      </trans-unit>
-      <trans-unit id="8935143264086719567" datatype="html">
-        <source>Maximum 20000 characters</source>
-        <target>Максимум 20000 символов</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.suspend.title" datatype="html">
-        <source>Suspend the business</source>
-        <target>Приостановить бизнес</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.suspend.instruction" datatype="html">
-        <source>Suspend <x id="clientSlug" equiv-text="clientSlug"/> from its page in the platform with a reason that names this restore and the incident. Its people are stopped and their sessions end. Mark this step done only when the business shows SUSPENDED.</source>
-        <target>Приостановите <x id="clientSlug" equiv-text="clientSlug"/> на его странице в платформе, указав причину с этим восстановлением и инцидентом. Его сотрудники отключаются, их сессии завершаются. Отмечайте шаг выполненным, только когда бизнес в статусе SUSPENDED.</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.wait_publications.title" datatype="html">
-        <source>Wait for pending events</source>
-        <target>Дождаться ожидающих событий</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.wait_publications.instruction" datatype="html">
-        <source>Run the command on the server console. It waits until no incomplete event publication mentions the business, so no listener is still writing for it, and stops with an error if that does not happen in time.</source>
-        <target>Выполните команду в консоли сервера. Она ждёт, пока не останется незавершённых публикаций событий, касающихся бизнеса, чтобы никакой обработчик не писал за него, и завершается с ошибкой, если этого не случилось вовремя.</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.safety_export.title" datatype="html">
-        <source>Take a safety export</source>
-        <target>Сделать страховочную выгрузку</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.safety_export.instruction" datatype="html">
-        <source>Request an export of <x id="clientSlug" equiv-text="clientSlug"/> as it is now from its page in the platform and download it before going further. It is the way to recover records created after the backup.</source>
-        <target>Запросите выгрузку <x id="clientSlug" equiv-text="clientSlug"/> в текущем состоянии на его странице в платформе и скачайте её, прежде чем продолжать. Только так можно вернуть записи, созданные после резервной копии.</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.restore_aside.title" datatype="html">
-        <source>Restore the backup aside</source>
-        <target>Восстановить копию в стороне</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.restore_aside.instruction" datatype="html">
-        <source>Load the chosen nightly dump into a new scratch database beside the live one. The live database is not touched.</source>
-        <target>Загрузите выбранный ночной дамп в новую временную базу рядом с рабочей. Рабочая база не затрагивается.</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.dry_run.title" datatype="html">
-        <source>Rehearse the replacement</source>
-        <target>Отрепетировать замену</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.dry_run.instruction" datatype="html">
-        <source>Run the whole replacement with every check and roll it back. Review the report and paste it into this step.</source>
-        <target>Выполните всю замену со всеми проверками и откатите её. Проверьте отчёт и вставьте его в этот шаг.</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.restore_client.title" datatype="html">
-        <source>Replace the records of the business</source>
-        <target>Заменить записи бизнеса</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.restore_client.instruction" datatype="html">
-        <source>Replace every record of the business with its record in the backup, in one transaction. Changes made after the backup are lost. The transaction is rolled back when any check fails. Paste the printed report into this step.</source>
-        <target>Замените каждую запись бизнеса её записью из резервной копии в одной транзакции. Изменения, сделанные после копии, теряются. Транзакция откатывается, если не прошла любая проверка. Вставьте выведенный отчёт в этот шаг.</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.rebuild_analytics.title" datatype="html">
-        <source>Rebuild the reports</source>
-        <target>Пересобрать отчёты</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.rebuild_analytics.instruction" datatype="html">
-        <source>Start the analytics rebuild of <x id="clientSlug" equiv-text="clientSlug"/> from its page in the platform and read its comparison: the rebuilt reports must agree with the restored books.</source>
-        <target>Запустите пересборку аналитики <x id="clientSlug" equiv-text="clientSlug"/> на его странице в платформе и изучите сравнение: пересобранные отчёты должны сходиться с восстановленными данными.</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.drop_scratch_db.title" datatype="html">
-        <source>Drop the scratch database</source>
-        <target>Удалить временную базу</target>
-      </trans-unit>
-      <trans-unit id="tenants.restore_run.step.drop_scratch_db.instruction" datatype="html">
-        <source>Drop the scratch database: it holds a full copy of every business. Resume the business only after the run is finished.</source>
-        <target>Удалите временную базу: в ней полная копия всех бизнесов. Возобновляйте бизнес только после завершения восстановления.</target>
+      <trans-unit id="2614607010577950577" datatype="html">
+        <source>Overview</source>
+        <target>Обзор</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1112</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="8553684603229080299" datatype="html">
         <source>Restored from backup</source>
         <target>Восстановлен из резервной копии</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1193</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4158297697144342843" datatype="html">
+        <source>Restore runbook</source>
+        <target>Регламент восстановления</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1372</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1373</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1303735150225491083" datatype="html">
+        <source>The runbook guides a restore of this client from a nightly backup and records each step. Commands are run on the server console, never from this screen.</source>
+        <target>Регламент ведёт восстановление этого клиента из ночной резервной копии и записывает каждый шаг. Команды выполняются в консоли сервера, а не с этого экрана.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1374</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6642321796271655532" datatype="html">
+        <source>Start restore</source>
+        <target>Начать восстановление</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1375</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1997295008713661763" datatype="html">
+        <source>Start a restore run</source>
+        <target>Начать восстановление</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1376</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3830879382472709325" datatype="html">
+        <source>Backup file name</source>
+        <target>Имя файла резервной копии</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1377</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6050361518421557381" datatype="html">
+        <source>Backup taken at</source>
+        <target>Время создания копии</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1378</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7181653898872922711" datatype="html">
+        <source>Incident reference (optional)</source>
+        <target>Номер инцидента (необязательно)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1379</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4535929066895600542" datatype="html">
+        <source>Restore run started</source>
+        <target>Восстановление начато</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1380</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1258058862356484824" datatype="html">
+        <source>No restore is in progress for this client.</source>
+        <target>Для этого клиента восстановление не выполняется.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1381</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7454239122146686534" datatype="html">
+        <source>Restore in progress</source>
+        <target>Идёт восстановление</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1382</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5621597867547268354" datatype="html">
+        <source>Backup</source>
+        <target>Резервная копия</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1383</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1092246396276485959" datatype="html">
+        <source>Incident</source>
+        <target>Инцидент</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1384</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1000410454127675188" datatype="html">
+        <source>Copy command</source>
+        <target>Скопировать команду</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1386</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="118186978858086065" datatype="html">
+        <source>Command copied</source>
+        <target>Команда скопирована</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1387</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4107991192011364514" datatype="html">
+        <source>Open on the client page</source>
+        <target>Открыть на странице клиента</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1388</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="157811360913188640" datatype="html">
+        <source>Mark done</source>
+        <target>Отметить выполненным</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1389</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6656165305385655194" datatype="html">
+        <source>Mark the step done</source>
+        <target>Отметить шаг выполненным</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1390</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5250149255644238520" datatype="html">
+        <source>Note (optional)</source>
+        <target>Примечание (необязательно)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1391</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2120111196334350848" datatype="html">
+        <source>Pasted console output (optional)</source>
+        <target>Вывод консоли (необязательно)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1392</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8588159129758141421" datatype="html">
+        <source>Step marked done</source>
+        <target>Шаг отмечен выполненным</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1393</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4388879716045736175" datatype="html">
+        <source>Note</source>
+        <target>Примечание</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1395</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8998385679701935580" datatype="html">
+        <source>Console output</source>
+        <target>Вывод консоли</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1396</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4455082220162392793" datatype="html">
+        <source>Console</source>
+        <target>Консоль</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1397</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1809243019568158753" datatype="html">
+        <source>Finish run</source>
+        <target>Завершить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1399</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4159286904144315709" datatype="html">
+        <source>Finish the restore run</source>
+        <target>Завершить восстановление</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1400</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="831314703026690842" datatype="html">
+        <source>Outcome</source>
+        <target>Итог</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1401</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5126821113790705261" datatype="html">
+        <source>Resume the client from its page after the run is finished.</source>
+        <target>Возобновите клиента на его странице после завершения восстановления.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1402</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6661061320535696018" datatype="html">
+        <source>Restore run finished</source>
+        <target>Восстановление завершено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1403</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3307214558906712688" datatype="html">
+        <source>In progress</source>
+        <target>Выполняется</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1404</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7022271525067453676" datatype="html">
+        <source>Rolled back</source>
+        <target>Откачено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1406</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5719338162731205535" datatype="html">
+        <source>Past runs</source>
+        <target>Прошлые восстановления</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1408</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5500392215534645831" datatype="html">
+        <source>No finished restore runs yet.</source>
+        <target>Завершённых восстановлений пока нет.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1409</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3159936917508570511" datatype="html">
+        <source>Could not load the restore runs.</source>
+        <target>Не удалось загрузить восстановления.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1410</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="5864227427136936986" datatype="html">
         <source>Usage recounts</source>
         <target>Пересчёт использования</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1411</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1412</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="4127403696701477696" datatype="html">
         <source>A recount sets the stored usage of rental points, user accounts and equipment units from the businesses&apos; actual records. It changes no limit and is safe to repeat.</source>
         <target>Пересчёт устанавливает сохранённое использование точек проката, учётных записей и единиц инвентаря по фактическим записям бизнесов. Лимиты не меняются, пересчёт можно повторять.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1413</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="6669962584484927953" datatype="html">
         <source>Recount started</source>
         <target>Пересчёт запущен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1414</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="8976119066381959581" datatype="html">
         <source>Could not load the recounts.</source>
         <target>Не удалось загрузить пересчёты.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1415</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="1649539818618516816" datatype="html">
         <source>No recounts yet.</source>
         <target>Пересчётов пока нет.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1416</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="895461110351890069" datatype="html">
         <source>A recount is running. The list updates by itself.</source>
         <target>Идёт пересчёт. Список обновляется сам.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1417</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="5590086849807274701" datatype="html">
         <source>Scope</source>
         <target>Охват</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1420</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="2312617813259092564" datatype="html">
         <source>Recounted</source>
         <target>Пересчитано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1422</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1431</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="2187420908905638676" datatype="html">
         <source>All businesses</source>
         <target>Все бизнесы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1425</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="4665048107050155035" datatype="html">
         <source>Selected businesses</source>
         <target>Выбранные бизнесы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1426</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="7120288982336427340" datatype="html">
         <source>Completed with failures</source>
         <target>Завершён с ошибками</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1429</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="619901852231109941" datatype="html">
         <source>Usage recount</source>
         <target>Пересчёт использования</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1433</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="6365777716742897408" datatype="html">
         <source>Could not load the recount.</source>
         <target>Не удалось загрузить пересчёт.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1434</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="5422410542925327945" datatype="html">
         <source>The recount is running. This page updates by itself when it finishes.</source>
         <target>Идёт пересчёт. Страница обновится сама, когда он завершится.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1435</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="9185647100504652990" datatype="html">
         <source>Unknown slugs, not recounted</source>
         <target>Неизвестные слаги, не пересчитаны</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1436</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="1260706229950830277" datatype="html">
         <source>Outcomes per business</source>
         <target>Результаты по бизнесам</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1437</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="1995013747240102298" datatype="html">
         <source>No businesses to recount.</source>
         <target>Нет бизнесов для пересчёта.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1438</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="801511044046681189" datatype="html">
         <source>Dimension</source>
         <target>Измерение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1440</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="7188402885004512101" datatype="html">
         <source>Usage, old → new</source>
         <target>Использование, было → стало</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1441</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="5152678799445990929" datatype="html">
         <source>Counted</source>
         <target>Подсчитано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1442</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="2462639435940055439" datatype="html">
         <source>Recount usage</source>
         <target>Пересчитать использование</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1443</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="7693943706613447514" datatype="html">
         <source>Recount:</source>
         <target>Пересчёт:</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1444</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="4664158616510971459" datatype="html">
         <source>Open run</source>
         <target>Открыть пересчёт</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1445</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="6178498543315667942" datatype="html">
         <source>Refresh limits and recount status</source>
         <target>Обновить лимиты и статус пересчёта</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1446</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7074161310733609056" datatype="html">
+        <source>Use up to 255 letters, numbers, dots, hyphens or underscores, starting with a letter or number</source>
+        <target>До 255 латинских букв, цифр, точек, дефисов или подчёркиваний; начинается с буквы или цифры</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/validators/form-error-messages.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3842992130254645172" datatype="html">
+        <source>Maximum 100 characters</source>
+        <target>Максимум 100 символов</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/validators/form-error-messages.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1638329980931246721" datatype="html">
+        <source>Maximum 500 characters</source>
+        <target>Максимум 500 символов</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/validators/form-error-messages.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8935143264086719567" datatype="html">
+        <source>Maximum 20000 characters</source>
+        <target>Максимум 20000 символов</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/validators/form-error-messages.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.suspend.title" datatype="html">
+        <source>Suspend the business</source>
+        <target>Приостановить бизнес</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.suspend.instruction" datatype="html">
+        <source>Suspend <x id="clientSlug" equiv-text="clientSlug"/> from its page in the platform with a reason that names this restore and the incident. Its people are stopped and their sessions end. Mark this step done only when the business shows SUSPENDED.</source>
+        <target>Приостановите <x id="clientSlug" equiv-text="clientSlug"/> на его странице в платформе, указав причину с этим восстановлением и инцидентом. Его сотрудники отключаются, их сессии завершаются. Отмечайте шаг выполненным, только когда бизнес в статусе SUSPENDED.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.wait_publications.title" datatype="html">
+        <source>Wait for pending events</source>
+        <target>Дождаться ожидающих событий</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.wait_publications.instruction" datatype="html">
+        <source>Run the command on the server console. It waits until no incomplete event publication mentions the business, so no listener is still writing for it, and stops with an error if that does not happen in time.</source>
+        <target>Выполните команду в консоли сервера. Она ждёт, пока не останется незавершённых публикаций событий, касающихся бизнеса, чтобы никакой обработчик не писал за него, и завершается с ошибкой, если этого не случилось вовремя.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.safety_export.title" datatype="html">
+        <source>Take a safety export</source>
+        <target>Сделать страховочную выгрузку</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.safety_export.instruction" datatype="html">
+        <source>Request an export of <x id="clientSlug" equiv-text="clientSlug"/> as it is now from its page in the platform and download it before going further. It is the way to recover records created after the backup.</source>
+        <target>Запросите выгрузку <x id="clientSlug" equiv-text="clientSlug"/> в текущем состоянии на его странице в платформе и скачайте её, прежде чем продолжать. Только так можно вернуть записи, созданные после резервной копии.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.restore_aside.title" datatype="html">
+        <source>Restore the backup aside</source>
+        <target>Восстановить копию в стороне</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.restore_aside.instruction" datatype="html">
+        <source>Load the chosen nightly dump into a new scratch database beside the live one. The live database is not touched.</source>
+        <target>Загрузите выбранный ночной дамп в новую временную базу рядом с рабочей. Рабочая база не затрагивается.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.dry_run.title" datatype="html">
+        <source>Rehearse the replacement</source>
+        <target>Отрепетировать замену</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.dry_run.instruction" datatype="html">
+        <source>Run the whole replacement with every check and roll it back. Review the report and paste it into this step.</source>
+        <target>Выполните всю замену со всеми проверками и откатите её. Проверьте отчёт и вставьте его в этот шаг.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.restore_client.title" datatype="html">
+        <source>Replace the records of the business</source>
+        <target>Заменить записи бизнеса</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.restore_client.instruction" datatype="html">
+        <source>Replace every record of the business with its record in the backup, in one transaction. Changes made after the backup are lost. The transaction is rolled back when any check fails. Paste the printed report into this step.</source>
+        <target>Замените каждую запись бизнеса её записью из резервной копии в одной транзакции. Изменения, сделанные после копии, теряются. Транзакция откатывается, если не прошла любая проверка. Вставьте выведенный отчёт в этот шаг.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.rebuild_analytics.title" datatype="html">
+        <source>Rebuild the reports</source>
+        <target>Пересобрать отчёты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.rebuild_analytics.instruction" datatype="html">
+        <source>Start the analytics rebuild of <x id="clientSlug" equiv-text="clientSlug"/> from its page in the platform and read its comparison: the rebuilt reports must agree with the restored books.</source>
+        <target>Запустите пересборку аналитики <x id="clientSlug" equiv-text="clientSlug"/> на его странице в платформе и изучите сравнение: пересобранные отчёты должны сходиться с восстановленными данными.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.drop_scratch_db.title" datatype="html">
+        <source>Drop the scratch database</source>
+        <target>Удалить временную базу</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tenants.restore_run.step.drop_scratch_db.instruction" datatype="html">
+        <source>Drop the scratch database: it holds a full copy of every business. Resume the business only after the run is finished.</source>
+        <target>Удалите временную базу: в ней полная копия всех бизнесов. Возобновляйте бизнес только после завершения восстановления.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/restore-step-texts.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8553867667755989650" datatype="html">
+        <source>Rental revenue</source>
+        <target>Выручка от аренды</target>
+      </trans-unit>
+      <trans-unit id="8014710981214178210" datatype="html">
+        <source>Net wallet movement</source>
+        <target>Чистое движение по кошелькам</target>
+      </trans-unit>
+      <trans-unit id="9096838697081269428" datatype="html">
+        <source>Deferred</source>
+        <target>Отложено</target>
+      </trans-unit>
+      <trans-unit id="3559292975107837135" datatype="html">
+        <source>Subscription usage</source>
+        <target>Использование по тарифу</target>
       </trans-unit>
     </body>
   </file>

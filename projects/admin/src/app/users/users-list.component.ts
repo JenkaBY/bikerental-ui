@@ -53,7 +53,7 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
   template: `
     <mat-card>
       <mat-card-content>
-        <div class="flex items-center justify-start gap-3 mb-2">
+        <div class="page-actions-bar">
           <button
             mat-raised-button
             color="primary"

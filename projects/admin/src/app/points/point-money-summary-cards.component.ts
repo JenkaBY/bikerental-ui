@@ -1,18 +1,9 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  LOCALE_ID,
-} from '@angular/core';
-import {
-  BusinessCurrencyStore,
   FixedMoneyPipe,
-  formatFixedMoney,
   Labels,
-  pointDepositedSplit,
   pointDepositedToBankTitle,
+  type Money,
   type PointMoneySummary,
 } from '@bikerental/shared';
 
@@ -21,35 +12,52 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FixedMoneyPipe],
   template: `
-    <div class="grid grid-cols-3 gap-4">
-      <div class="p-4 border border-slate-200 rounded-lg bg-white">
-        <div class="text-sm text-slate-500">{{ labels.PointSummaryCash }}</div>
-        <div class="text-2xl font-semibold text-slate-800 tabular-nums">
-          {{ summary().cash | fixedMoney }}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="md:col-span-2 p-4 border border-slate-200 rounded-lg bg-white">
+        <div class="text-sm text-slate-500">{{ labels.PointSummaryNotInBank }}</div>
+        <div class="text-3xl font-semibold text-slate-800 tabular-nums">
+          {{ notInBank() | fixedMoney }}
+        </div>
+        @if (shares(); as bar) {
+          <div class="flex h-2 rounded-full overflow-hidden mt-3 bg-slate-100">
+            <div class="bg-indigo-600" [style.width.%]="bar.cash"></div>
+            <div class="bg-amber-500" [style.width.%]="bar.terminal"></div>
+          </div>
+        }
+        <div class="flex flex-wrap gap-x-6 gap-y-1 mt-3 text-sm text-slate-600 tabular-nums">
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            {{ labels.PointSummaryDrawers }}
+            <strong class="text-slate-800">{{ summary().cash | fixedMoney }}</strong>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            {{ labels.PointSummaryTerminals }}
+            <strong class="text-slate-800">{{ summary().terminal | fixedMoney }}</strong>
+          </span>
         </div>
       </div>
-      <div class="p-4 border border-slate-200 rounded-lg bg-white">
-        <div class="text-sm text-slate-500">{{ labels.PointSummaryTerminal }}</div>
-        <div class="text-2xl font-semibold text-slate-800 tabular-nums">
-          {{ summary().terminal | fixedMoney }}
-        </div>
-      </div>
-      <div class="p-4 border border-slate-200 rounded-lg bg-white">
-        <div class="text-sm text-slate-500">{{ depositedTitle() }}</div>
-        <div class="text-2xl font-semibold text-slate-800 tabular-nums">
+      <div class="p-4 border border-indigo-100 rounded-lg bg-indigo-50">
+        <div class="text-sm text-slate-600">{{ depositedTitle() }}</div>
+        <div class="text-3xl font-semibold text-slate-800 tabular-nums">
           {{ summary().deposited | fixedMoney }}
         </div>
-        @if (split(); as text) {
-          <div class="text-xs text-slate-500 mt-1 tabular-nums">{{ text }}</div>
-        }
+        <div class="mt-3 text-sm text-slate-600 tabular-nums">
+          <div>
+            {{ labels.PointSummaryCollections }}
+            <span class="text-slate-800">{{ summary().collected | fixedMoney }}</span>
+          </div>
+          <div>
+            {{ labels.PointSummarySettlements }}
+            <span class="text-slate-800">{{ summary().terminalSettled | fixedMoney }}</span>
+          </div>
+        </div>
       </div>
     </div>
   `,
 })
 export class PointMoneySummaryCardsComponent {
   protected readonly labels = Labels;
-  private readonly locale = inject(LOCALE_ID);
-  private readonly currency = inject(BusinessCurrencyStore);
 
   readonly summary = input.required<PointMoneySummary>();
 
@@ -57,12 +65,20 @@ export class PointMoneySummaryCardsComponent {
     pointDepositedToBankTitle(this.summary().monthName),
   );
 
-  protected readonly split = computed(() => {
-    const { collected, terminalSettled } = this.summary();
-    if (!collected || !terminalSettled) return null;
-    return pointDepositedSplit(
-      formatFixedMoney(collected, this.locale, this.currency.symbol()),
-      formatFixedMoney(terminalSettled, this.locale, this.currency.symbol()),
-    );
+  protected readonly notInBank = computed<Money | null>(() => {
+    const { cash, terminal } = this.summary();
+    if (!cash && !terminal) return null;
+    return {
+      amount: (cash?.amount ?? 0) + (terminal?.amount ?? 0),
+      currency: (cash ?? terminal)?.currency ?? '',
+    };
+  });
+
+  protected readonly shares = computed(() => {
+    const cash = Math.max(this.summary().cash?.amount ?? 0, 0);
+    const terminal = Math.max(this.summary().terminal?.amount ?? 0, 0);
+    const total = cash + terminal;
+    if (total <= 0) return null;
+    return { cash: (cash / total) * 100, terminal: (terminal / total) * 100 };
   });
 }

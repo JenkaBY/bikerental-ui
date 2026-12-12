@@ -27,10 +27,10 @@ import {
   template: `
     <mat-card>
       <mat-card-content>
-        <div class="actions-bar">
+        <div class="page-actions-bar">
           <button mat-raised-button color="primary" (click)="openCreateDialog()">
             <mat-icon>add</mat-icon>
-            <span>{{ Labels.Create }}</span>
+            <span>{{ Labels.NewEquipmentTypeButton }}</span>
           </button>
         </div>
 
@@ -38,34 +38,38 @@ import {
           <mat-progress-bar mode="indeterminate" />
         }
 
-        <table mat-table [dataSource]="store.types()" class="w-full">
-          <ng-container matColumnDef="slug">
-            <th mat-header-cell *matHeaderCellDef>{{ Labels.Slug }}</th>
-            <td mat-cell *matCellDef="let row">{{ row.slug }}</td>
-          </ng-container>
+        @if (!store.loading() && store.types().length === 0) {
+          <div class="text-sm text-slate-500 py-6">{{ Labels.EquipmentTypesEmptyState }}</div>
+        } @else {
+          <table mat-table [dataSource]="store.types()" class="w-full">
+            <ng-container matColumnDef="slug">
+              <th mat-header-cell *matHeaderCellDef>{{ Labels.Slug }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.slug }}</td>
+            </ng-container>
 
-          <ng-container matColumnDef="name">
-            <th mat-header-cell *matHeaderCellDef>{{ Labels.Name }}</th>
-            <td mat-cell *matCellDef="let row">{{ row.name }}</td>
-          </ng-container>
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>{{ Labels.Name }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+            </ng-container>
 
-          <ng-container matColumnDef="description">
-            <th mat-header-cell *matHeaderCellDef>{{ Labels.Description }}</th>
-            <td mat-cell *matCellDef="let row">{{ row.description }}</td>
-          </ng-container>
+            <ng-container matColumnDef="description">
+              <th mat-header-cell *matHeaderCellDef>{{ Labels.Description }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.description }}</td>
+            </ng-container>
 
-          <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef></th>
-            <td mat-cell *matCellDef="let row">
-              <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
-                <mat-icon>edit</mat-icon>
-              </button>
-            </td>
-          </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let row">
+                <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </td>
+            </ng-container>
 
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-          <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
-        </table>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
+          </table>
+        }
       </mat-card-content>
     </mat-card>
   `,

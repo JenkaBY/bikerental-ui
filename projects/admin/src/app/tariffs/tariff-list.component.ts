@@ -40,10 +40,10 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
   template: `
     <mat-card>
       <mat-card-content>
-        <div class="flex justify-start mb-2">
+        <div class="page-actions-bar">
           <button mat-raised-button color="primary" (click)="openCreateDialog()">
             <mat-icon>add</mat-icon>
-            <span>{{ Labels.CreateTariff }}</span>
+            <span>{{ Labels.NewTariffButton }}</span>
           </button>
         </div>
         @if (loading()) {

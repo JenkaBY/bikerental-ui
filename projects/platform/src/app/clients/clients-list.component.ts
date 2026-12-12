@@ -51,15 +51,6 @@ const SEARCH_MAX = 100;
       --mat-table-header-container-height: 40px;
       --mat-table-row-item-container-height: 40px;
     }
-    .clients-toolbar {
-      --mat-form-field-container-height: 36px;
-      --mat-form-field-container-vertical-padding: 6px;
-      --mat-standard-button-toggle-height: 32px;
-      --mat-standard-button-toggle-label-text-size: 12px;
-    }
-    .toolbar-button {
-      height: 36px;
-    }
   `,
 })
 export class ClientsListComponent implements OnInit {

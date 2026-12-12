@@ -59,7 +59,7 @@ const DIALOG_SIZE = { width: '80vw', maxWidth: '1000px', height: '85vh' } as con
   template: `
     <mat-card>
       <mat-card-content>
-        <div class="flex justify-start mb-2">
+        <div class="page-actions-bar">
           <button mat-raised-button color="primary" (click)="openCreateDialog()">
             <mat-icon>add</mat-icon>
             <span>{{ Labels.NewTemplateButton }}</span>

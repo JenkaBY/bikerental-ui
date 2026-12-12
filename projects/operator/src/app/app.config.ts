@@ -33,6 +33,7 @@ import {
   SSE_PROVIDER,
   TIME_TRAVEL_STORE_TOKEN,
   TimeTravelStore,
+  provideCompactFormFields,
 } from '@bikerental/shared';
 
 interface EnvWithBrand {
@@ -43,6 +44,7 @@ const envBrand = (environment as EnvWithBrand).brand ?? BRAND;
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideCompactFormFields(),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(
