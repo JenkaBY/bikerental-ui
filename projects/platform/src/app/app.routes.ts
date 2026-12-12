@@ -19,6 +19,11 @@ export const routes: Routes = [
   },
   { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
   {
+    path: 'downloads/:token',
+    canActivate: [authGuard, mustChangePasswordGuard],
+    loadComponent: () => import('@bikerental/shared').then((m) => m.FileDownloadPageComponent),
+  },
+  {
     path: 'password',
     loadComponent: () =>
       import('./link/password-link.component').then((m) => m.PasswordLinkComponent),

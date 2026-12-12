@@ -134,6 +134,11 @@ export const ErrorCode = {
 
   // analytics.* — platform rebuild of client reporting data
   ANALYTICS_REBUILD_IN_PROGRESS: 'analytics.rebuild_in_progress',
+
+  // storage.* — signed file download links
+  STORAGE_LINK_INVALID: 'storage.link_invalid',
+  STORAGE_LINK_EXPIRED: 'storage.link_expired',
+  STORAGE_FILE_GONE: 'storage.file_gone',
   CLIENT_SLUG_MALFORMED: 'tenants.client.slug_malformed',
   CLIENT_LOCATION_UNKNOWN: 'tenants.client.location_unknown',
   CLIENT_CURRENCY_NOT_LEGAL_TENDER: 'tenants.client.currency_not_legal_tender',
@@ -236,6 +241,9 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.SELF_REGISTRATION_DAILY_CAP,
   ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT,
   ErrorCode.SUBSCRIPTIONS_LIMIT_REACHED,
+  ErrorCode.STORAGE_LINK_INVALID,
+  ErrorCode.STORAGE_LINK_EXPIRED,
+  ErrorCode.STORAGE_FILE_GONE,
 ]);
 
 const CLIENT_DEFECT_CODES = new Set<string>([

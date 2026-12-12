@@ -870,6 +870,22 @@ export interface LimitResetRequest {
   reason?: string;
 }
 
+export interface RequestClientExportRequest {
+  /** Channels the link and the password of the export are sent through; EMAIL when absent, at least one when given */
+  channels?: Array<'EMAIL'>;
+}
+
+export interface ClientExportStartedResponse {
+  /** Identifier of the export */
+  exportId?: string;
+  /** Channels the link and the password are sent through */
+  channels?: Array<'EMAIL'>;
+  /** QUEUED for a new request, the current status for a repeated request of the same day */
+  status?: 'QUEUED' | 'RUNNING' | 'READY' | 'FAILED' | 'EXPIRED';
+  /** Moment the export was requested */
+  requestedAt?: string;
+}
+
 export interface AnalyticsRebuildStartedResponse {
   rebuildId?: string;
   clientSlug?: string;
@@ -1509,7 +1525,12 @@ export interface NotificationResponse {
   /** Identifier of the message */
   id: string;
   /** Kind of the message */
-  kind: 'BUSINESS_REGISTERED' | 'PASSWORD_SETUP_LINK';
+  kind:
+    | 'BUSINESS_REGISTERED'
+    | 'PASSWORD_SETUP_LINK'
+    | 'CLIENT_EXPORT_READY'
+    | 'CLIENT_EXPORT_PASSWORD'
+    | 'CLIENT_EXPORT_FAILED';
   /** Channel the message goes through */
   channel: 'EMAIL';
   /** User the message is for */
@@ -1560,10 +1581,44 @@ export interface LimitStandingResponse {
   defaultLimit?: number;
 }
 
+export interface ClientExportListResponse {
+  items?: Array<ClientExportResponse>;
+}
+
+export interface ClientExportResponse {
+  /** Identifier of the export */
+  exportId?: string;
+  /** User who requested the export; filled on the platform routes only */
+  requestedBy?: string;
+  /** Channels the link and the password are sent through */
+  channels?: Array<'EMAIL'>;
+  /** QUEUED, RUNNING, READY, FAILED or EXPIRED */
+  status?: 'QUEUED' | 'RUNNING' | 'READY' | 'FAILED' | 'EXPIRED';
+  /** Moment the export was requested */
+  requestedAt?: string;
+  /** Moment the archive became downloadable */
+  readyAt?: string;
+  /** Moment the archive is deleted */
+  expiresAt?: string;
+  /** Archive size in bytes */
+  sizeBytes?: number;
+  /** Page of the application that downloads the archive after sign-in; present only while the archive is ready and the caller is its requester */
+  downloadUrl?: string;
+}
+
 /** Query parameters narrowing the history of a client; every parameter is optional */
 export interface ClientChangeFilterParams {
   /** Only records of these kinds; repeat the parameter or separate the values by commas */
-  kind?: Array<'REGISTERED' | 'DETAILS_CHANGED' | 'STATUS_CHANGED'>;
+  kind?: Array<
+    | 'REGISTERED'
+    | 'DETAILS_CHANGED'
+    | 'STATUS_CHANGED'
+    | 'EXPORT_REQUESTED'
+    | 'EXPORT_READY'
+    | 'EXPORT_FAILED'
+    | 'EXPORT_DOWNLOADED'
+    | 'EXPORT_DELETED'
+  >;
   /** Start of the period (inclusive), ISO date-time */
   from?: string;
   /** End of the period (exclusive), ISO date-time; not before from */
@@ -1575,7 +1630,15 @@ export interface ClientChangeResponse {
   /** Identifier of the record */
   id: string;
   /** Kind of the change */
-  kind: 'REGISTERED' | 'DETAILS_CHANGED' | 'STATUS_CHANGED';
+  kind:
+    | 'REGISTERED'
+    | 'DETAILS_CHANGED'
+    | 'STATUS_CHANGED'
+    | 'EXPORT_REQUESTED'
+    | 'EXPORT_READY'
+    | 'EXPORT_FAILED'
+    | 'EXPORT_DOWNLOADED'
+    | 'EXPORT_DELETED';
   /** When the change was made */
   changedAt: string;
   /** Identifier of the user account that made the change; null means the system */
@@ -2109,6 +2172,21 @@ export interface CustomerAccountBalancesResponse {
   /** Timestamp of the most recent ledger mutation (UTC ISO-8601) */
   lastUpdatedAt: string;
 }
+
+export interface DownloadDescriptionResponse {
+  /** Name the file is saved under */
+  fileName?: string;
+  /** Size of the file in bytes */
+  sizeBytes?: number;
+  /** Media type of the file */
+  contentType?: string;
+  /** What the file is, e.g. CLIENT_EXPORT_ARCHIVE */
+  kind?: 'CLIENT_EXPORT_ARCHIVE';
+  /** Moment the link stops working */
+  expiresAt?: string;
+}
+
+export type StreamingResponseBody = any;
 
 export interface EquipmentFilterParams {
   /** Type slug filter */

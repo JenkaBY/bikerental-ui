@@ -197,6 +197,10 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.GEO_PUBLIC_WRITES_SOURCE_LIMIT]: geoPublicWritesSourceLimitMessage,
   [ErrorCode.TENANTS_CLIENT_CLOSED]: $localize`Your business is closed. Access is no longer available.`,
 
+  [ErrorCode.STORAGE_LINK_INVALID]: $localize`This download link is not valid for your account. Open the link from your own email, or sign in as the user who requested the file.`,
+  [ErrorCode.STORAGE_LINK_EXPIRED]: $localize`This download link has expired. Request a new export to get a fresh link.`,
+  [ErrorCode.STORAGE_FILE_GONE]: $localize`This file is no longer available. Request a new export to get a fresh file.`,
+
   [ErrorCode.ANALYTICS_REBUILD_IN_PROGRESS]: $localize`A rebuild of this client is already running. Wait for it to finish before starting another.`,
 
   // Geo locations

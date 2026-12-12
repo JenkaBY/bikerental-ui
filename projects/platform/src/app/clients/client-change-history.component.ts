@@ -19,6 +19,11 @@ const KIND_LABELS: Record<ClientChangeKind, string> = {
   REGISTERED: Labels.ClientHistoryKindRegistered,
   DETAILS_CHANGED: Labels.ClientHistoryKindDetailsChanged,
   STATUS_CHANGED: Labels.ClientHistoryKindStatusChanged,
+  EXPORT_REQUESTED: Labels.ClientHistoryKindExportRequested,
+  EXPORT_READY: Labels.ClientHistoryKindExportReady,
+  EXPORT_FAILED: Labels.ClientHistoryKindExportFailed,
+  EXPORT_DOWNLOADED: Labels.ClientHistoryKindExportDownloaded,
+  EXPORT_DELETED: Labels.ClientHistoryKindExportDeleted,
 };
 
 @Component({

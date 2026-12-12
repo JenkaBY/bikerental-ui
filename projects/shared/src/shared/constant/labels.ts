@@ -1140,6 +1140,9 @@ export class Labels {
   static readonly ClientNotificationColumnFailure = $localize`Failure reason`;
   static readonly ClientNotificationKindBusinessRegistered = $localize`Business registered`;
   static readonly ClientNotificationKindPasswordSetupLink = $localize`Password setup link`;
+  static readonly ClientNotificationKindExportReady = $localize`Data export download link`;
+  static readonly ClientNotificationKindExportPassword = $localize`Data export password`;
+  static readonly ClientNotificationKindExportFailed = $localize`Data export failed`;
   static readonly ClientNotificationStatusPending = $localize`:email delivery:Pending`;
   static readonly ClientNotificationStatusSent = $localize`:email delivery:Delivered`;
   static readonly ClientNotificationStatusFailed = $localize`:email delivery:Failed`;
@@ -1174,6 +1177,11 @@ export class Labels {
   static readonly ClientHistoryKindRegistered = $localize`Registered`;
   static readonly ClientHistoryKindDetailsChanged = $localize`Details changed`;
   static readonly ClientHistoryKindStatusChanged = $localize`Status changed`;
+  static readonly ClientHistoryKindExportRequested = $localize`Data export requested`;
+  static readonly ClientHistoryKindExportReady = $localize`Data export ready`;
+  static readonly ClientHistoryKindExportFailed = $localize`Data export failed`;
+  static readonly ClientHistoryKindExportDownloaded = $localize`Data export downloaded`;
+  static readonly ClientHistoryKindExportDeleted = $localize`Data export deleted`;
   static readonly ClientHistoryColumnChangedAt = $localize`:client change column:When`;
   static readonly ClientHistoryColumnKind = $localize`:client change column:Change`;
   static readonly ClientHistoryColumnAuthor = $localize`:client change column:Author`;
@@ -1311,6 +1319,35 @@ export class Labels {
   static readonly UsageTitle = $localize`:usage page title:Usage`;
   static readonly UsageHint = $localize`Limits of your business and how much of each is in use.`;
   static readonly UsageLoadError = $localize`Could not load usage.`;
+  static readonly ClientExportsNavLabel = $localize`:nav:Data export`;
+  static readonly ClientExportsTitle = $localize`:client exports title:Data export`;
+  static readonly ClientExportsHint = $localize`An export packs all the data of the business into a password-protected ZIP archive. It is built overnight, then the requester gets one email with the download link and another with the archive password.`;
+  static readonly ClientExportRequest = $localize`Request export`;
+  static readonly ClientExportRequested = $localize`Export requested. It will be built overnight.`;
+  static readonly ClientExportAlreadyRequested = $localize`An export was already requested today. You can request the next one tomorrow.`;
+  static readonly ClientExportQueuedHint = $localize`Exports are built overnight, so a new request stays queued for several hours. An email with the download link arrives when it is ready.`;
+  static readonly ClientExportsLoadError = $localize`Could not load the exports.`;
+  static readonly ClientExportsEmptyState = $localize`No exports yet.`;
+  static readonly ClientExportColumnRequestedAt = $localize`Requested`;
+  static readonly ClientExportColumnStatus = $localize`Status`;
+  static readonly ClientExportColumnRequestedBy = $localize`Requested by`;
+  static readonly ClientExportColumnReadyAt = $localize`Ready`;
+  static readonly ClientExportColumnExpiresAt = $localize`Available until`;
+  static readonly ClientExportColumnSize = $localize`Size`;
+  static readonly ClientExportDownload = $localize`Download`;
+  static readonly ClientExportStatusQueued = $localize`:export status:Queued`;
+  static readonly ClientExportStatusRunning = $localize`:export status:Being built`;
+  static readonly ClientExportStatusReady = $localize`:export status:Ready`;
+  static readonly ClientExportStatusFailed = $localize`:export status:Failed`;
+  static readonly ClientExportStatusExpired = $localize`:export status:Expired`;
+  static readonly FileDownloadTitle = $localize`Download file`;
+  static readonly FileDownloadFileName = $localize`:download file name:File`;
+  static readonly FileDownloadSize = $localize`Size`;
+  static readonly FileDownloadExpiresAt = $localize`Link valid until`;
+  static readonly FileDownloadPasswordHint = $localize`The archive is protected with a password. The password was sent to you in a separate email and is never shown here.`;
+  static readonly FileDownloadAction = $localize`Download`;
+  static readonly FileDownloadInProgress = $localize`Downloading...`;
+  static readonly FileDownloadUnavailableTitle = $localize`The file cannot be downloaded`;
 
   static LimitUsageOf(usage: number, limit: number): string {
     return $localize`:limit usage:${usage}:usage: of ${limit}:limit:`;

@@ -21,6 +21,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ApiErrorParser,
+  ClientExportsPanelComponent,
   canSendPasswordLink,
   isTerminalClientStatus,
   ClientRegistryStore,
@@ -60,6 +61,7 @@ import type { ClientStatusDialogData } from './client-status-dialog.component';
     ClientLimitsComponent,
     ClientNotificationsComponent,
     ClientRebuildsComponent,
+    ClientExportsPanelComponent,
     ClientStatusActionsComponent,
   ],
   templateUrl: './client-details.component.html',

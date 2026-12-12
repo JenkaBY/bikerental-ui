@@ -18,6 +18,9 @@ import type { ClientNotificationKind, ClientNotificationStatus } from '@bikerent
 const KIND_LABELS: Record<ClientNotificationKind, string> = {
   BUSINESS_REGISTERED: Labels.ClientNotificationKindBusinessRegistered,
   PASSWORD_SETUP_LINK: Labels.ClientNotificationKindPasswordSetupLink,
+  CLIENT_EXPORT_READY: Labels.ClientNotificationKindExportReady,
+  CLIENT_EXPORT_PASSWORD: Labels.ClientNotificationKindExportPassword,
+  CLIENT_EXPORT_FAILED: Labels.ClientNotificationKindExportFailed,
 };
 
 const STATUS_LABELS: Record<ClientNotificationStatus, string> = {
