@@ -15,12 +15,12 @@ describe('CustomerListStore', () => {
   };
 
   const customersService = {
-    searchByPhone: vi.fn(),
+    getAll: vi.fn(),
   };
 
   beforeEach(() => {
-    customersService.searchByPhone.mockReset();
-    customersService.searchByPhone.mockReturnValue(of([mockCustomerSearchResponse]));
+    customersService.getAll.mockReset();
+    customersService.getAll.mockReturnValue(of([mockCustomerSearchResponse]));
 
     TestBed.configureTestingModule({
       providers: [CustomerListStore, { provide: CustomersService, useValue: customersService }],
@@ -35,15 +35,26 @@ describe('CustomerListStore', () => {
     expect(typeof store.loading()).toBe('boolean');
   });
 
-  it('does not call service for short queries (< 4 chars)', async () => {
-    customersService.searchByPhone.mockClear();
+  it('loads the default list on init without a phone filter', async () => {
+    await new Promise((r) => setTimeout(r, 20));
+    expect(customersService.getAll).toHaveBeenCalledWith(null);
+    expect(store.customers()).toHaveLength(1);
+  });
+
+  it('keeps the default list for short queries (< 4 chars)', async () => {
+    await new Promise((r) => setTimeout(r, 20));
+    customersService.getAll.mockClear();
     store.search('123');
-    await new Promise((r) => setTimeout(r, 50));
-    const calls = customersService.searchByPhone.mock.calls as unknown[][];
-    const onlyShortOrNull = calls.every((c: unknown[]) => {
-      const arg = c[0];
-      return arg === null || (typeof arg === 'string' && arg.length < 4);
-    });
-    expect(onlyShortOrNull).toBe(true);
+    await new Promise((r) => setTimeout(r, 400));
+    const calls = customersService.getAll.mock.calls as unknown[][];
+    expect(calls.every((c) => c[0] === null)).toBe(true);
+  });
+
+  it('searches by phone for queries of 4+ digits', async () => {
+    await new Promise((r) => setTimeout(r, 20));
+    customersService.getAll.mockClear();
+    store.search('1234');
+    await new Promise((r) => setTimeout(r, 400));
+    expect(customersService.getAll).toHaveBeenCalledWith('1234');
   });
 });
