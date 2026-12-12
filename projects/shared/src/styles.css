@@ -127,3 +127,52 @@ mat-dialog-actions {
   padding: 0 8px;
   line-height: 32px;
 }
+
+/* Highlighted table header row — neutral slate band. */
+.mat-mdc-table .mat-mdc-header-row {
+  background-color: #f1f5f9;
+}
+
+.mat-mdc-table .mat-mdc-header-row .mat-mdc-header-cell {
+  background-color: inherit;
+  color: #334155;
+  font-weight: 600;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.mat-mdc-table .mat-mdc-header-cell {
+  vertical-align: middle;
+}
+
+.mat-mdc-table .mat-mdc-header-cell .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.mat-mdc-table .mat-mdc-header-cell .mat-mdc-form-field {
+  --mat-form-field-container-height: 36px;
+  --mat-form-field-container-vertical-padding: 6px;
+}
+
+.mat-mdc-table .mat-mdc-header-row {
+  height: 44px;
+}
+
+.mat-mdc-paginator {
+  --mat-paginator-container-size: 40px;
+  --mat-paginator-form-field-container-height: 30px;
+  --mat-paginator-form-field-container-vertical-padding: 3px;
+  --mat-icon-button-state-layer-size: 32px;
+  font-size: 12px;
+}
+
+.mat-mdc-paginator .mat-mdc-icon-button.mat-mdc-button-base {
+  --mat-icon-button-state-layer-size: 32px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+}
+
+.mat-mdc-paginator .mat-mdc-paginator-page-size-select {
+  margin: 0 4px;
+  width: 64px;
+}

@@ -1351,7 +1351,7 @@ export class Labels {
   }
 
   static LimitUsageUnlimited(usage: number): string {
-    return $localize`:limit usage:${usage}:usage:, unlimited`;
+    return $localize`:limit usage:${usage}:usage: of ∞`;
   }
 
   static LimitReachedHint(usage: number, limit: number): string {

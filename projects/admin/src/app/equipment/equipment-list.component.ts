@@ -42,7 +42,7 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
   template: `
     <mat-card>
       <mat-card-content>
-        <div class="filter-bar">
+        <div class="filter-bar mb-2">
           <div class="flex items-center gap-2">
             <button
               mat-raised-button
