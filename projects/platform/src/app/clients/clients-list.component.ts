@@ -5,12 +5,11 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -20,6 +19,7 @@ import {
   ClientRegistryStore,
   ErrorMessageResolver,
   Labels,
+  PaginatorComponent,
 } from '@bikerental/shared';
 import type { Client, ClientStatus, ClientSummary } from '@bikerental/shared';
 import { CLIENT_STATUS_LABELS, ClientStatusBadgeComponent } from './client-status-badge.component';
@@ -34,24 +34,17 @@ const SEARCH_MAX = 100;
   imports: [
     DatePipe,
     ReactiveFormsModule,
-    MatCardModule,
     MatTableModule,
     MatButtonModule,
     MatButtonToggleModule,
     MatFormFieldModule,
     MatInputModule,
     MatIconModule,
-    MatPaginatorModule,
+    PaginatorComponent,
     MatProgressBarModule,
     ClientStatusBadgeComponent,
   ],
   templateUrl: './clients-list.component.html',
-  styles: `
-    :host {
-      --mat-table-header-container-height: 40px;
-      --mat-table-row-item-container-height: 40px;
-    }
-  `,
 })
 export class ClientsListComponent implements OnInit {
   protected readonly Labels = Labels;

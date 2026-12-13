@@ -140,6 +140,7 @@ The `shared/components/` folder contains patterns and reusable UI components:
 - **Buttons**: `button/` (text or icon), `toggle-button/` (menu toggle), `logout-button/`, `cancel-button/`, `save-button/`
 - **Dropdowns & selections**: `equipment-type-dropdown/` (ControlValueAccessor for reactive forms)
 - **Dashboard**: `dashboard-card/` (reusable card component)
+- **Pagination**: `paginator/` (`app-paginator` — `mat-paginator` with the standard `[10, 20, 50]` sizes and first/last buttons; use it for every paged table)
 - **QR scanning**: `qr-scanner/` (html5-qrcode integration stub for equipment UID input)
 - **Health monitoring**: `health-indicator/` (server health status with CDK overlay tooltip)
 - **Navigation**: `sidebar-nav-item/` (NavItem model + dumb component)

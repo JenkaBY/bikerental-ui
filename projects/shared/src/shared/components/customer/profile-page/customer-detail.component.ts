@@ -37,7 +37,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     SegmentedTabsComponent,
   ],
   template: `
-    <div class="flex flex-col h-full -mx-4 -mt-4">
+    <div class="flex flex-col h-full -mx-4">
       <app-page-header [backLabel]="Labels.CustomerBackButton" (back)="goBack()">
         @if (layoutStore.customer() === null && layoutStore.isLoading()) {
           <mat-progress-bar mode="indeterminate" class="flex-1" />
@@ -85,7 +85,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
       <app-segmented-tabs [tabs]="tabs" linkMode />
 
-      <div class="flex-1 overflow-auto">
+      <div class="flex-1 overflow-auto pt-3">
         <router-outlet />
       </div>
     </div>

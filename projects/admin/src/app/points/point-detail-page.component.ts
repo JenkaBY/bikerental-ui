@@ -42,7 +42,7 @@ import { POINT_STATUS_CLASSES, POINT_STATUS_LABELS } from './point-status';
     PointBalancePillComponent,
   ],
   template: `
-    <div class="flex flex-col h-full -mx-4 -mt-4">
+    <div class="flex flex-col h-full -mx-4">
       <app-page-header [backLabel]="labels.PointBackButton" (back)="goBack()">
         @if (point(); as p) {
           <div class="flex flex-col flex-1 min-w-0">
@@ -72,7 +72,7 @@ import { POINT_STATUS_CLASSES, POINT_STATUS_LABELS } from './point-status';
 
       <app-segmented-tabs [tabs]="tabs" linkMode />
 
-      <div class="flex-1 overflow-auto">
+      <div class="flex-1 overflow-auto pt-3">
         <router-outlet />
       </div>
     </div>

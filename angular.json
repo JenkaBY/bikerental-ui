@@ -502,8 +502,7 @@
             ],
             "styles": [
               "@angular/material/prebuilt-themes/indigo-pink.css",
-              "projects/shared/src/styles.css",
-              "projects/platform/src/styles.css"
+              "projects/shared/src/styles.css"
             ],
             "polyfills": ["@angular/localize/init"],
             "localize": ["ru", "en"]

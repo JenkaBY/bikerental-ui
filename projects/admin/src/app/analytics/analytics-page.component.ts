@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from 
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import {
@@ -62,7 +61,6 @@ function defaultRange(): { from: Date; to: Date } {
     },
   ],
   imports: [
-    MatCardModule,
     MatButtonModule,
     MatIconModule,
     SegmentedTabsComponent,
@@ -75,76 +73,74 @@ function defaultRange(): { from: Date; to: Date } {
     CustomerAnalyticsPanelComponent,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="flex items-center justify-between mb-1">
-          <app-segmented-tabs
-            [tabs]="tabs()"
-            [activeId]="reportId()"
-            (tabSelect)="onReportChange($event)"
-          />
-          <button mat-stroked-button (click)="onRefresh()">
-            <mat-icon>refresh</mat-icon>
-            {{ Labels.AnalyticsRefreshButton }}
-          </button>
-        </div>
-        <p class="text-xs text-slate-400 mb-3">{{ Labels.AnalyticsFreshnessNote }}</p>
+    <div class="px-4 pb-4 page-content">
+      <div class="flex items-center justify-between mb-1">
+        <app-segmented-tabs
+          [tabs]="tabs()"
+          [activeId]="reportId()"
+          (tabSelect)="onReportChange($event)"
+        />
+        <button mat-stroked-button (click)="onRefresh()">
+          <mat-icon>refresh</mat-icon>
+          {{ Labels.AnalyticsRefreshButton }}
+        </button>
+      </div>
+      <p class="text-xs text-slate-400 mb-3">{{ Labels.AnalyticsFreshnessNote }}</p>
 
-        <app-revenue-filter [value]="filterValue()" (filterChange)="onFilterChange($event)">
-          <app-point-select
+      <app-revenue-filter [value]="filterValue()" (filterChange)="onFilterChange($event)">
+        <app-point-select
+          dimension-filter
+          [value]="pointSlugs()"
+          (valueChange)="onPointChange($event)"
+        />
+        @if (reportId() === 'operators' || isCustomers()) {
+          <app-operator-select
             dimension-filter
-            [value]="pointSlugs()"
-            (valueChange)="onPointChange($event)"
+            [value]="dimensionId()"
+            (valueChange)="onDimensionChange($event)"
           />
-          @if (reportId() === 'operators' || isCustomers()) {
-            <app-operator-select
-              dimension-filter
-              [value]="dimensionId()"
-              (valueChange)="onDimensionChange($event)"
-            />
-          } @else if (reportId() === 'equipment-types') {
+        } @else if (reportId() === 'equipment-types') {
+          <app-equipment-type-select
+            dimension-filter
+            [value]="dimensionId()"
+            (valueChange)="onDimensionChange($event)"
+          />
+        } @else if (reportId() === 'equipment-units') {
+          <ng-container dimension-filter>
             <app-equipment-type-select
-              dimension-filter
+              [value]="scopeId()"
+              [allowAll]="false"
+              [label]="Labels.AnalyticsEquipmentTypeScopeLabel"
+              (valueChange)="onScopeChange($event)"
+            />
+            <app-equipment-unit-select
+              [typeSlug]="scopeId()"
               [value]="dimensionId()"
               (valueChange)="onDimensionChange($event)"
             />
-          } @else if (reportId() === 'equipment-units') {
-            <ng-container dimension-filter>
-              <app-equipment-type-select
-                [value]="scopeId()"
-                [allowAll]="false"
-                [label]="Labels.AnalyticsEquipmentTypeScopeLabel"
-                (valueChange)="onScopeChange($event)"
-              />
-              <app-equipment-unit-select
-                [typeSlug]="scopeId()"
-                [value]="dimensionId()"
-                (valueChange)="onDimensionChange($event)"
-              />
-            </ng-container>
-          }
-        </app-revenue-filter>
-
-        @if (rangeErrorMessage(); as msg) {
-          <p class="text-sm text-red-600 mt-2">{{ msg }}</p>
-        } @else if (isCustomers()) {
-          <app-customer-analytics-panel
-            [range]="customerRange()"
-            [list]="listState()"
-            [customerId]="customerId()"
-            (pageChange)="onPageChange($event)"
-            (sortChange)="onSortChange($event)"
-            (customerSelect)="onCustomerSelect($event)"
-          />
-        } @else {
-          <app-revenue-report-panel
-            [reportId]="revenueReportId()"
-            [query]="revenueQuery()"
-            (drillDown)="onDrillDown($event)"
-          />
+          </ng-container>
         }
-      </mat-card-content>
-    </mat-card>
+      </app-revenue-filter>
+
+      @if (rangeErrorMessage(); as msg) {
+        <p class="text-sm text-red-600 mt-2">{{ msg }}</p>
+      } @else if (isCustomers()) {
+        <app-customer-analytics-panel
+          [range]="customerRange()"
+          [list]="listState()"
+          [customerId]="customerId()"
+          (pageChange)="onPageChange($event)"
+          (sortChange)="onSortChange($event)"
+          (customerSelect)="onCustomerSelect($event)"
+        />
+      } @else {
+        <app-revenue-report-panel
+          [reportId]="revenueReportId()"
+          [query]="revenueQuery()"
+          (drillDown)="onDrillDown($event)"
+        />
+      }
+    </div>
   `,
 })
 export class AnalyticsPageComponent {

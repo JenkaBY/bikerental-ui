@@ -12,7 +12,6 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
@@ -51,7 +50,6 @@ const SPLIT_BOTTOM_GAP = 96;
     DamageReportStore,
   ],
   imports: [
-    MatCardModule,
     MatPaginatorModule,
     MatProgressBarModule,
     RentalFilterComponent,
@@ -59,50 +57,48 @@ const SPLIT_BOTTOM_GAP = 96;
     RentalDetailPanelComponent,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <app-rental-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
+    <div class="px-4 pb-4 page-content">
+      <app-rental-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
 
-        @if (store.loading()) {
-          <mat-progress-bar mode="indeterminate" />
-        }
+      @if (store.loading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
 
-        @if (!store.loading() && store.items().length === 0) {
-          <p class="text-sm text-slate-400 py-8 text-center">
-            {{ Labels.CustomerRentalsEmptyState }}
-          </p>
-        } @else {
-          <div #split class="flex gap-4 py-3 items-stretch" [style.height.px]="splitHeight()">
-            <div class="flex-1 min-w-0 overflow-auto">
-              <app-rental-table
-                [rows]="store.items()"
-                [selectedId]="selectedId()"
-                [sort]="sort()"
-                (rowSelect)="onRowSelect($event)"
-                (sortChange)="onSortChange($event)"
-              />
-            </div>
-            @if (selectedId() !== null) {
-              <aside class="basis-[38%] shrink-0 min-w-0 overflow-y-auto">
-                <app-rental-detail-panel
-                  [showOpenLink]="true"
-                  (actionCompleted)="onActionCompleted()"
-                />
-              </aside>
-            }
+      @if (!store.loading() && store.items().length === 0) {
+        <p class="text-sm text-slate-400 py-8 text-center">
+          {{ Labels.CustomerRentalsEmptyState }}
+        </p>
+      } @else {
+        <div #split class="flex gap-4 py-3 items-stretch" [style.height.px]="splitHeight()">
+          <div class="flex-1 min-w-0 overflow-auto">
+            <app-rental-table
+              [rows]="store.items()"
+              [selectedId]="selectedId()"
+              [sort]="sort()"
+              (rowSelect)="onRowSelect($event)"
+              (sortChange)="onSortChange($event)"
+            />
           </div>
-        }
+          @if (selectedId() !== null) {
+            <aside class="basis-[38%] shrink-0 min-w-0 overflow-y-auto">
+              <app-rental-detail-panel
+                [showOpenLink]="true"
+                (actionCompleted)="onActionCompleted()"
+              />
+            </aside>
+          }
+        </div>
+      }
 
-        <mat-paginator
-          [length]="store.totalItems()"
-          [pageIndex]="store.pageIndex()"
-          [pageSize]="store.pageSize()"
-          [pageSizeOptions]="[10, 20, 50]"
-          (page)="onPageChange($event)"
-          showFirstLastButtons
-        />
-      </mat-card-content>
-    </mat-card>
+      <mat-paginator
+        [length]="store.totalItems()"
+        [pageIndex]="store.pageIndex()"
+        [pageSize]="store.pageSize()"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      />
+    </div>
   `,
 })
 export class RentalListComponent {

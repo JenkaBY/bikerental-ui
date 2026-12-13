@@ -11,7 +11,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs/operators';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -49,7 +48,6 @@ const DIALOG_SIZE = { width: '80vw', maxWidth: '1000px', height: '85vh' } as con
   providers: [AgreementTemplateStore],
   imports: [
     DatePipe,
-    MatCardModule,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
@@ -57,131 +55,129 @@ const DIALOG_SIZE = { width: '80vw', maxWidth: '1000px', height: '85vh' } as con
     MatProgressBarModule,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="page-actions-bar">
-          <button mat-raised-button color="primary" (click)="openCreateDialog()">
-            <mat-icon>add</mat-icon>
-            <span>{{ Labels.NewTemplateButton }}</span>
-          </button>
-        </div>
+    <div class="px-4 pb-4 page-content">
+      <div class="page-actions-bar">
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          <span>{{ Labels.NewTemplateButton }}</span>
+        </button>
+      </div>
 
-        @if (store.isLoading()) {
-          <mat-progress-bar mode="indeterminate" />
-        }
+      @if (store.isLoading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
 
-        @if (!store.isLoading() && store.sortedTemplates().length > 0) {
-          <table mat-table [dataSource]="store.sortedTemplates()" class="w-full">
-            <ng-container matColumnDef="versionNumber">
-              <th mat-header-cell *matHeaderCellDef>
-                <button class="flex items-center gap-1" (click)="store.toggleSort('versionNumber')">
-                  {{ Labels.AgreementColumnVersion }}
-                  <mat-icon class="!text-base">{{ sortIcon('versionNumber') }}</mat-icon>
-                </button>
-              </th>
-              <td mat-cell *matCellDef="let row">{{ row.versionNumber ?? '—' }}</td>
-            </ng-container>
+      @if (!store.isLoading() && store.sortedTemplates().length > 0) {
+        <table mat-table [dataSource]="store.sortedTemplates()" class="w-full">
+          <ng-container matColumnDef="versionNumber">
+            <th mat-header-cell *matHeaderCellDef>
+              <button class="flex items-center gap-1" (click)="store.toggleSort('versionNumber')">
+                {{ Labels.AgreementColumnVersion }}
+                <mat-icon class="!text-base">{{ sortIcon('versionNumber') }}</mat-icon>
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.versionNumber ?? '—' }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="title">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnTitle }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.title }}</td>
-            </ng-container>
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnTitle }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.title }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="status">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnStatus }}</th>
-              <td mat-cell *matCellDef="let row">
-                <span
-                  class="px-2 py-1 rounded text-xs font-medium"
-                  [class]="statusBadgeClass(row.status)"
-                >
-                  {{ statusLabel(row.status) }}
-                </span>
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnStatus }}</th>
+            <td mat-cell *matCellDef="let row">
+              <span
+                class="px-2 py-1 rounded text-xs font-medium"
+                [class]="statusBadgeClass(row.status)"
+              >
+                {{ statusLabel(row.status) }}
+              </span>
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="createdAt">
-              <th mat-header-cell *matHeaderCellDef>
-                <button class="flex items-center gap-1" (click)="store.toggleSort('createdAt')">
-                  {{ Labels.AgreementColumnCreatedAt }}
-                  <mat-icon class="!text-base">{{ sortIcon('createdAt') }}</mat-icon>
-                </button>
-              </th>
-              <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'short' }}</td>
-            </ng-container>
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>
+              <button class="flex items-center gap-1" (click)="store.toggleSort('createdAt')">
+                {{ Labels.AgreementColumnCreatedAt }}
+                <mat-icon class="!text-base">{{ sortIcon('createdAt') }}</mat-icon>
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'short' }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="activatedAt">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnActivatedAt }}</th>
-              <td mat-cell *matCellDef="let row">
-                {{ row.activatedAt ? (row.activatedAt | date: 'short') : '—' }}
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="activatedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnActivatedAt }}</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.activatedAt ? (row.activatedAt | date: 'short') : '—' }}
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="deactivatedAt">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnDeactivatedAt }}</th>
-              <td mat-cell *matCellDef="let row">
-                {{ row.deactivatedAt ? (row.deactivatedAt | date: 'short') : '—' }}
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="deactivatedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnDeactivatedAt }}</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.deactivatedAt ? (row.deactivatedAt | date: 'short') : '—' }}
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="actions">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnActions }}</th>
-              <td mat-cell *matCellDef="let row">
-                <div class="flex gap-1 items-center">
-                  @if (row.status === 'DRAFT') {
-                    <button
-                      mat-icon-button
-                      [matTooltip]="Labels.AgreementEditTooltip"
-                      (click)="openEditDialog(row)"
-                    >
-                      <mat-icon>edit</mat-icon>
-                    </button>
-                    <button
-                      mat-icon-button
-                      [disabled]="store.busyIds().has(row.id)"
-                      [matTooltip]="Labels.AgreementActivateTooltip"
-                      (click)="onActivate(row)"
-                    >
-                      <mat-icon>check_circle</mat-icon>
-                    </button>
-                    <button
-                      mat-icon-button
-                      [disabled]="store.busyIds().has(row.id)"
-                      [matTooltip]="Labels.AgreementDeleteTooltip"
-                      (click)="onDelete(row)"
-                    >
-                      <mat-icon>delete</mat-icon>
-                    </button>
-                  } @else {
-                    <button
-                      mat-icon-button
-                      [matTooltip]="Labels.AgreementViewTooltip"
-                      (click)="openViewDialog(row)"
-                    >
-                      <mat-icon>visibility</mat-icon>
-                    </button>
-                  }
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnActions }}</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="flex gap-1 items-center">
+                @if (row.status === 'DRAFT') {
                   <button
                     mat-icon-button
-                    [disabled]="copyingIds().has(row.id)"
-                    [matTooltip]="Labels.AgreementCopyTooltip"
-                    (click)="onCopy(row)"
+                    [matTooltip]="Labels.AgreementEditTooltip"
+                    (click)="openEditDialog(row)"
                   >
-                    <mat-icon>content_copy</mat-icon>
+                    <mat-icon>edit</mat-icon>
                   </button>
-                </div>
-              </td>
-            </ng-container>
+                  <button
+                    mat-icon-button
+                    [disabled]="store.busyIds().has(row.id)"
+                    [matTooltip]="Labels.AgreementActivateTooltip"
+                    (click)="onActivate(row)"
+                  >
+                    <mat-icon>check_circle</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    [disabled]="store.busyIds().has(row.id)"
+                    [matTooltip]="Labels.AgreementDeleteTooltip"
+                    (click)="onDelete(row)"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                } @else {
+                  <button
+                    mat-icon-button
+                    [matTooltip]="Labels.AgreementViewTooltip"
+                    (click)="openViewDialog(row)"
+                  >
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                }
+                <button
+                  mat-icon-button
+                  [disabled]="copyingIds().has(row.id)"
+                  [matTooltip]="Labels.AgreementCopyTooltip"
+                  (click)="onCopy(row)"
+                >
+                  <mat-icon>content_copy</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
-          </table>
-        }
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
+        </table>
+      }
 
-        @if (!store.isLoading() && store.sortedTemplates().length === 0) {
-          <div class="text-sm text-slate-500 py-6">{{ Labels.AgreementEmptyState }}</div>
-        }
-      </mat-card-content>
-    </mat-card>
+      @if (!store.isLoading() && store.sortedTemplates().length === 0) {
+        <div class="text-sm text-slate-500 py-6">{{ Labels.AgreementEmptyState }}</div>
+      }
+    </div>
   `,
 })
 export class AgreementListComponent implements OnInit {

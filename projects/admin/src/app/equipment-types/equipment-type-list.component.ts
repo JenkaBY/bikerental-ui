@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -16,62 +15,53 @@ import {
 @Component({
   selector: 'app-equipment-type-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    MatCardModule,
-    MatTableModule,
-    MatButtonModule,
-    MatIconModule,
-    MatTooltipModule,
-    MatProgressBarModule,
-  ],
+  imports: [MatTableModule, MatButtonModule, MatIconModule, MatTooltipModule, MatProgressBarModule],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="page-actions-bar">
-          <button mat-raised-button color="primary" (click)="openCreateDialog()">
-            <mat-icon>add</mat-icon>
-            <span>{{ Labels.NewEquipmentTypeButton }}</span>
-          </button>
-        </div>
+    <div class="px-4 pb-4 page-content">
+      <div class="page-actions-bar">
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          <span>{{ Labels.NewEquipmentTypeButton }}</span>
+        </button>
+      </div>
 
-        @if (store.loading()) {
-          <mat-progress-bar mode="indeterminate" />
-        }
+      @if (store.loading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
 
-        @if (!store.loading() && store.types().length === 0) {
-          <div class="text-sm text-slate-500 py-6">{{ Labels.EquipmentTypesEmptyState }}</div>
-        } @else {
-          <table mat-table [dataSource]="store.types()" class="w-full">
-            <ng-container matColumnDef="slug">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.Slug }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.slug }}</td>
-            </ng-container>
+      @if (!store.loading() && store.types().length === 0) {
+        <div class="text-sm text-slate-500 py-6">{{ Labels.EquipmentTypesEmptyState }}</div>
+      } @else {
+        <table mat-table [dataSource]="store.types()" class="w-full">
+          <ng-container matColumnDef="slug">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.Slug }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.slug }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="name">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.Name }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.name }}</td>
-            </ng-container>
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.Name }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="description">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.Description }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.description }}</td>
-            </ng-container>
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.Description }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.description }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="actions">
-              <th mat-header-cell *matHeaderCellDef></th>
-              <td mat-cell *matCellDef="let row">
-                <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
-                  <mat-icon>edit</mat-icon>
-                </button>
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
-          </table>
-        }
-      </mat-card-content>
-    </mat-card>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
+        </table>
+      }
+    </div>
   `,
 })
 export class EquipmentTypeListComponent {

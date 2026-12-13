@@ -10,7 +10,6 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -42,7 +41,6 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
   providers: [UsageStore],
   imports: [
     DatePipe,
-    MatCardModule,
     MatTableModule,
     MatChipsModule,
     MatButtonModule,
@@ -51,140 +49,134 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
     MatProgressBarModule,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="page-actions-bar">
-          <button
-            mat-raised-button
-            color="primary"
-            [disabled]="usage.isBlocked('USER_ACCOUNTS')"
-            (click)="openCreateDialog()"
-          >
-            <mat-icon>add</mat-icon>
-            <span>{{ Labels.NewUserButton }}</span>
-          </button>
-          @if (usage.blockReason('USER_ACCOUNTS'); as reason) {
-            <span class="text-sm text-amber-700">{{ reason }}</span>
-          }
-        </div>
-
-        @if (store.loading()) {
-          <mat-progress-bar mode="indeterminate" />
+    <div class="px-4 pb-4 page-content">
+      <div class="page-actions-bar">
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="usage.isBlocked('USER_ACCOUNTS')"
+          (click)="openCreateDialog()"
+        >
+          <mat-icon>add</mat-icon>
+          <span>{{ Labels.NewUserButton }}</span>
+        </button>
+        @if (usage.blockReason('USER_ACCOUNTS'); as reason) {
+          <span class="text-sm text-amber-700">{{ reason }}</span>
         }
+      </div>
 
-        @if (!store.loading() && store.users().length > 0) {
-          <table mat-table [dataSource]="store.users()" class="w-full">
-            <ng-container matColumnDef="username">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnUsername }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.username }}</td>
-            </ng-container>
+      @if (store.loading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
 
-            <ng-container matColumnDef="email">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnEmail }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.email }}</td>
-            </ng-container>
+      @if (!store.loading() && store.users().length > 0) {
+        <table mat-table [dataSource]="store.users()" class="w-full">
+          <ng-container matColumnDef="username">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnUsername }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.username }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="phone">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnPhone }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.phone ?? '—' }}</td>
-            </ng-container>
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnEmail }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.email }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="displayName">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnDisplayName }}</th>
-              <td mat-cell *matCellDef="let row">{{ row.displayName }}</td>
-            </ng-container>
+          <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnPhone }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.phone ?? '—' }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="roles">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnRoles }}</th>
-              <td mat-cell *matCellDef="let row">
-                <mat-chip-set>
-                  @for (role of row.roles; track role) {
-                    <mat-chip>{{ getRoleLabel(role) }}</mat-chip>
-                  }
-                </mat-chip-set>
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="displayName">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnDisplayName }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.displayName }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="status">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnStatus }}</th>
-              <td mat-cell *matCellDef="let row">
-                <span
-                  class="px-2 py-1 rounded text-xs font-medium"
-                  [class.bg-green-100]="row.status === 'ACTIVE'"
-                  [class.text-green-800]="row.status === 'ACTIVE'"
-                  [class.bg-red-100]="row.status === 'DISABLED'"
-                  [class.text-red-800]="row.status === 'DISABLED'"
+          <ng-container matColumnDef="roles">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnRoles }}</th>
+            <td mat-cell *matCellDef="let row">
+              <mat-chip-set>
+                @for (role of row.roles; track role) {
+                  <mat-chip>{{ getRoleLabel(role) }}</mat-chip>
+                }
+              </mat-chip-set>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnStatus }}</th>
+            <td mat-cell *matCellDef="let row">
+              <span
+                class="px-2 py-1 rounded text-xs font-medium"
+                [class.bg-green-100]="row.status === 'ACTIVE'"
+                [class.text-green-800]="row.status === 'ACTIVE'"
+                [class.bg-red-100]="row.status === 'DISABLED'"
+                [class.text-red-800]="row.status === 'DISABLED'"
+              >
+                {{ row.status === 'ACTIVE' ? Labels.UserStatusActive : Labels.UserStatusDisabled }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="lastLogin">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnLastLogin }}</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.lastLoginAt ? (row.lastLoginAt | date: 'short') : Labels.UserLastLoginNever }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnActions }}</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="flex gap-1 items-center">
+                <button
+                  mat-icon-button
+                  [disabled]="isRowLocked(row)"
+                  [matTooltip]="
+                    isBootstrapAdmin(row) ? Labels.UserProtectedTooltip : Labels.UserEditTooltip
+                  "
+                  (click)="openEditDialog(row)"
                 >
-                  {{
-                    row.status === 'ACTIVE' ? Labels.UserStatusActive : Labels.UserStatusDisabled
-                  }}
-                </span>
-              </td>
-            </ng-container>
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  [disabled]="isRowLocked(row) || toggling()[row.id]"
+                  [matTooltip]="
+                    isBootstrapAdmin(row)
+                      ? Labels.UserProtectedTooltip
+                      : Labels.UserResetPasswordTooltip
+                  "
+                  (click)="onResetPassword(row)"
+                >
+                  <mat-icon>lock_reset</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  [disabled]="isRowLocked(row) || toggling()[row.id] || isActivationBlocked(row)"
+                  [matTooltip]="
+                    isBootstrapAdmin(row)
+                      ? Labels.UserProtectedTooltip
+                      : row.status === 'ACTIVE'
+                        ? Labels.UserDeactivateTooltip
+                        : Labels.UserActivateTooltip
+                  "
+                  (click)="onToggleStatus(row)"
+                >
+                  <mat-icon>{{ row.status === 'ACTIVE' ? 'block' : 'check_circle' }}</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="lastLogin">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnLastLogin }}</th>
-              <td mat-cell *matCellDef="let row">
-                {{
-                  row.lastLoginAt ? (row.lastLoginAt | date: 'short') : Labels.UserLastLoginNever
-                }}
-              </td>
-            </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
+        </table>
+      }
 
-            <ng-container matColumnDef="actions">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnActions }}</th>
-              <td mat-cell *matCellDef="let row">
-                <div class="flex gap-1 items-center">
-                  <button
-                    mat-icon-button
-                    [disabled]="isRowLocked(row)"
-                    [matTooltip]="
-                      isBootstrapAdmin(row) ? Labels.UserProtectedTooltip : Labels.UserEditTooltip
-                    "
-                    (click)="openEditDialog(row)"
-                  >
-                    <mat-icon>edit</mat-icon>
-                  </button>
-                  <button
-                    mat-icon-button
-                    [disabled]="isRowLocked(row) || toggling()[row.id]"
-                    [matTooltip]="
-                      isBootstrapAdmin(row)
-                        ? Labels.UserProtectedTooltip
-                        : Labels.UserResetPasswordTooltip
-                    "
-                    (click)="onResetPassword(row)"
-                  >
-                    <mat-icon>lock_reset</mat-icon>
-                  </button>
-                  <button
-                    mat-icon-button
-                    [disabled]="isRowLocked(row) || toggling()[row.id] || isActivationBlocked(row)"
-                    [matTooltip]="
-                      isBootstrapAdmin(row)
-                        ? Labels.UserProtectedTooltip
-                        : row.status === 'ACTIVE'
-                          ? Labels.UserDeactivateTooltip
-                          : Labels.UserActivateTooltip
-                    "
-                    (click)="onToggleStatus(row)"
-                  >
-                    <mat-icon>{{ row.status === 'ACTIVE' ? 'block' : 'check_circle' }}</mat-icon>
-                  </button>
-                </div>
-              </td>
-            </ng-container>
-
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let _row; columns: displayedColumns"></tr>
-          </table>
-        }
-
-        @if (!store.loading() && store.users().length === 0) {
-          <div class="text-sm text-slate-500 py-6">{{ Labels.UsersEmptyState }}</div>
-        }
-      </mat-card-content>
-    </mat-card>
+      @if (!store.loading() && store.users().length === 0) {
+        <div class="text-sm text-slate-500 py-6">{{ Labels.UsersEmptyState }}</div>
+      }
+    </div>
   `,
 })
 export class UsersListComponent implements OnInit {

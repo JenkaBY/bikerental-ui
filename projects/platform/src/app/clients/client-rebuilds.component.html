@@ -1,6 +1,16 @@
 <div>
-  <div class="flex items-center justify-between gap-4 pb-2">
+  <div class="flex items-center gap-2 pb-2">
     <p class="m-0 text-sm text-slate-500">{{ Labels.ClientRebuildsHint }}</p>
+    <span class="flex-1"></span>
+    <button
+      mat-icon-button
+      [matTooltip]="Labels.Refresh"
+      [attr.aria-label]="Labels.Refresh"
+      [disabled]="store.loading()"
+      (click)="store.reload()"
+    >
+      <mat-icon>refresh</mat-icon>
+    </button>
     <button
       mat-stroked-button
       class="shrink-0"
@@ -88,11 +98,10 @@
         (keydown.enter)="open(row)"
       ></tr>
     </table>
-    <mat-paginator
+    <app-paginator
       [length]="store.totalItems()"
       [pageIndex]="store.pageIndex()"
       [pageSize]="store.pageSize()"
-      [pageSizeOptions]="[10, 20, 50]"
       (page)="onPageChange($event)"
     />
   }

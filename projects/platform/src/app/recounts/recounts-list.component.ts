@@ -2,12 +2,11 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
-import { Labels, UsageRecountsStore } from '@bikerental/shared';
+import { Labels, UsageRecountsStore, PaginatorComponent } from '@bikerental/shared';
 import type { UsageRecountRow, UsageRecountScope } from '@bikerental/shared';
 import { RecountStatusBadgeComponent } from './recount-status-badge.component';
 import { RECOUNT_SCOPE_LABELS } from './recount-labels';
@@ -19,9 +18,8 @@ import { RECOUNT_SCOPE_LABELS } from './recount-labels';
   imports: [
     DatePipe,
     MatButtonModule,
-    MatCardModule,
     MatIconModule,
-    MatPaginatorModule,
+    PaginatorComponent,
     MatProgressBarModule,
     MatTableModule,
     RecountStatusBadgeComponent,

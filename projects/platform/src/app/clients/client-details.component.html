@@ -5,19 +5,6 @@
     </h1>
     @if (client(); as c) {
       <app-client-status-badge [status]="c.status" />
-      <div class="flex items-center gap-2 ml-2">
-        @if (canSendPasswordLink(c.status)) {
-          <button mat-stroked-button [disabled]="store.saving()" (click)="sendPasswordLink(c)">
-            <mat-icon>forward_to_inbox</mat-icon>
-            <span>{{ Labels.ClientSendPasswordLink }}</span>
-          </button>
-        }
-        <app-client-status-actions
-          [status]="c.status"
-          [disabled]="store.saving()"
-          (transition)="changeStatus(c, $event)"
-        />
-      </div>
     }
   </div>
   <div actions class="flex items-center gap-2">
@@ -26,12 +13,6 @@
         <mat-icon>settings_backup_restore</mat-icon>
         <span>{{ Labels.ClientRestoreOpen }}</span>
       </a>
-      @if (!isTerminal(c.status)) {
-        <button mat-raised-button color="primary" (click)="edit(c)">
-          <mat-icon>edit</mat-icon>
-          <span>{{ Labels.Edit }}</span>
-        </button>
-      }
     }
   </div>
 </app-page-header>
@@ -76,7 +57,13 @@
           <app-client-notifications [slug]="c.slug" [version]="notificationsVersion()" />
         }
         @default {
-          <app-client-overview [client]="c" />
+          <app-client-overview
+            [client]="c"
+            [saving]="store.saving()"
+            (edit)="edit(c)"
+            (sendPasswordLink)="sendPasswordLink(c)"
+            (transition)="changeStatus(c, $event)"
+          />
         }
       }
     </mat-card-content>

@@ -63,11 +63,11 @@
     <dl class="flex flex-col gap-2 text-sm m-0">
       <div class="min-w-0">
         <dt class="text-xs text-slate-500">{{ Labels.ClientCreatedAt }}</dt>
-        <dd class="break-words">{{ client().createdAt | date: 'short' }}</dd>
+        <dd class="break-words">{{ client().createdAt | date: 'dd MMM yyyy HH:mm' }}</dd>
       </div>
       <div class="min-w-0">
         <dt class="text-xs text-slate-500">{{ Labels.ClientUpdatedAt }}</dt>
-        <dd class="break-words">{{ client().updatedAt | date: 'short' }}</dd>
+        <dd class="break-words">{{ client().updatedAt | date: 'dd MMM yyyy HH:mm' }}</dd>
       </div>
     </dl>
   </section>
@@ -77,3 +77,23 @@
 } @else if (client().status === 'INACTIVE') {
   <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientInactiveReadOnlyHint }}</p>
 }
+<div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-2">
+  <app-client-status-actions
+    [status]="client().status"
+    [disabled]="saving()"
+    (transition)="transition.emit($event)"
+  />
+  <span class="flex-1"></span>
+  @if (canSendPasswordLink(client().status)) {
+    <button mat-stroked-button [disabled]="saving()" (click)="sendPasswordLink.emit()">
+      <mat-icon>forward_to_inbox</mat-icon>
+      <span>{{ Labels.ClientSendPasswordLink }}</span>
+    </button>
+  }
+  @if (!isTerminal(client().status)) {
+    <button mat-flat-button color="primary" [disabled]="saving()" (click)="edit.emit()">
+      <mat-icon>edit</mat-icon>
+      <span>{{ Labels.Edit }}</span>
+    </button>
+  }
+</div>

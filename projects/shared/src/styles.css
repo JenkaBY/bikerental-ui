@@ -137,6 +137,28 @@ mat-dialog-actions {
   vertical-align: middle;
 }
 
+/* Compact body rows across all apps: more rows per screen. */
+.mat-mdc-table {
+  --mat-table-row-item-container-height: 36px;
+}
+
+.mat-mdc-table .mat-mdc-cell .mat-mdc-icon-button.mat-mdc-button-base {
+  --mat-icon-button-state-layer-size: 32px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+}
+
+.mat-mdc-table .mat-mdc-header-row:has(.mat-mdc-form-field) {
+  height: auto;
+}
+
+.mat-mdc-table .mat-mdc-header-cell:has(.mat-mdc-form-field) {
+  overflow: visible;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
 /* One control size across all apps: form fields, selects and toggles are 36px high. */
 .mat-mdc-form-field {
   --mat-form-field-container-height: 36px;

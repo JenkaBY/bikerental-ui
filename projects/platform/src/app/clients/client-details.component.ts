@@ -21,8 +21,6 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ApiErrorParser,
   ClientExportsPanelComponent,
-  canSendPasswordLink,
-  isTerminalClientStatus,
   ClientRegistryStore,
   ErrorMessageResolver,
   GeoLocationLookupStore,
@@ -43,7 +41,6 @@ import { ClientPointsComponent } from './client-points.component';
 import { ClientNotificationsComponent } from './client-notifications.component';
 import { ClientRebuildsComponent } from './client-rebuilds.component';
 import type { ClientFormDialogData } from './client-form-dialog.component';
-import { ClientStatusActionsComponent } from './client-status-actions.component';
 import { ClientStatusDialogComponent } from './client-status-dialog.component';
 import type { ClientStatusDialogData } from './client-status-dialog.component';
 
@@ -67,7 +64,6 @@ import type { ClientStatusDialogData } from './client-status-dialog.component';
     ClientNotificationsComponent,
     ClientRebuildsComponent,
     ClientExportsPanelComponent,
-    ClientStatusActionsComponent,
   ],
   templateUrl: './client-details.component.html',
 })
@@ -78,14 +74,12 @@ export class ClientDetailsComponent {
   protected readonly store = inject(ClientRegistryStore);
   protected readonly lookup = inject(GeoLocationLookupStore);
   protected readonly error = signal<string | null>(null);
-  protected readonly canSendPasswordLink = canSendPasswordLink;
-  protected readonly isTerminal = isTerminalClientStatus;
   protected readonly notificationsVersion = signal(0);
   protected readonly tabs: SegmentTab[] = [
     { id: 'overview', label: Labels.ClientOverviewTab, icon: 'info' },
+    { id: 'points', label: Labels.ClientPointsTitle, icon: 'storefront' },
     { id: 'figures', label: Labels.ClientFiguresTitle, icon: 'bar_chart' },
     { id: 'limits', label: Labels.ClientLimitsTitle, icon: 'speed' },
-    { id: 'points', label: Labels.ClientPointsTitle, icon: 'storefront' },
     { id: 'rebuilds', label: Labels.ClientRebuildsTitle, icon: 'autorenew' },
     { id: 'exports', label: Labels.ClientExportsTitle, icon: 'download' },
     { id: 'history', label: Labels.ClientHistoryTitle, icon: 'history' },

@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
@@ -35,7 +34,6 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
   providers: [PointAdminStore, UsageStore],
   imports: [
     TruncatePipe,
-    MatCardModule,
     MatTableModule,
     MatFormFieldModule,
     MatSelectModule,
@@ -47,145 +45,143 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
     EquipmentConditionFilterComponent,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="page-actions-bar">
-          <div class="flex items-center gap-2">
-            <button
-              mat-raised-button
-              color="primary"
-              [disabled]="usage.isBlocked('EQUIPMENT_UNITS')"
-              (click)="openCreateDialog()"
-            >
-              <mat-icon>add</mat-icon>
-              <span>{{ Labels.NewEquipmentButton }}</span>
-            </button>
-            @if (usage.blockReason('EQUIPMENT_UNITS'); as reason) {
-              <span class="text-sm text-amber-700">{{ reason }}</span>
-            }
-          </div>
+    <div class="px-4 pb-4 page-content">
+      <div class="page-actions-bar">
+        <div class="flex items-center gap-2">
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="usage.isBlocked('EQUIPMENT_UNITS')"
+            (click)="openCreateDialog()"
+          >
+            <mat-icon>add</mat-icon>
+            <span>{{ Labels.NewEquipmentButton }}</span>
+          </button>
+          @if (usage.blockReason('EQUIPMENT_UNITS'); as reason) {
+            <span class="text-sm text-amber-700">{{ reason }}</span>
+          }
         </div>
+      </div>
 
-        @if (store.loading()) {
-          <mat-spinner diameter="40"></mat-spinner>
-        }
+      @if (store.loading()) {
+        <mat-spinner diameter="40"></mat-spinner>
+      }
 
-        @if (!store.loading() && store.items().length === 0 && !hasFilters()) {
-          <div class="text-sm text-slate-500 py-6">{{ Labels.EquipmentEmptyState }}</div>
-        } @else {
-          <table mat-table [dataSource]="store.items()" class="w-full">
-            <ng-container matColumnDef="uid">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.Uid }}</th>
-              <td mat-cell *matCellDef="let equipment">{{ equipment.uid }}</td>
-            </ng-container>
+      @if (!store.loading() && store.items().length === 0 && !hasFilters()) {
+        <div class="text-sm text-slate-500 py-6">{{ Labels.EquipmentEmptyState }}</div>
+      } @else {
+        <table mat-table [dataSource]="store.items()" class="w-full">
+          <ng-container matColumnDef="uid">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.Uid }}</th>
+            <td mat-cell *matCellDef="let equipment">{{ equipment.uid }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="type">
-              <th mat-header-cell *matHeaderCellDef>
-                <mat-form-field appearance="outline" class="w-full">
-                  <mat-label>{{ Labels.Type }}</mat-label>
-                  <mat-select
-                    [value]="store.filterType()"
-                    (selectionChange)="onFilterTypeChange($event.value)"
-                  >
-                    <mat-option [value]="undefined">{{ Labels.All }}</mat-option>
-                    @for (t of equipmentTypeStore.typesForEquipment(); track t.slug) {
-                      <mat-option [value]="t.slug">{{ t.name }}</mat-option>
-                    }
-                  </mat-select>
-                </mat-form-field>
-              </th>
-              <td mat-cell *matCellDef="let row">{{ row.type.name }}</td>
-            </ng-container>
-
-            <ng-container matColumnDef="condition">
-              <th mat-header-cell *matHeaderCellDef>
-                <app-equipment-condition-filter
-                  [value]="store.filterConditions()"
-                  (valueChange)="onFilterConditionsChange($event)"
-                />
-              </th>
-              <td mat-cell *matCellDef="let row">
-                <span
-                  [matTooltip]="row.conditionNotes"
-                  [matTooltipDisabled]="!row.conditionNotes"
-                  matTooltipPosition="above"
-                  matTooltipShowDelay="250"
-                  [attr.aria-label]="row.condition?.name ?? ''"
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>{{ Labels.Type }}</mat-label>
+                <mat-select
+                  [value]="store.filterType()"
+                  (selectionChange)="onFilterTypeChange($event.value)"
                 >
-                  {{ row.condition?.name ?? '' }}
-                </span>
-              </td>
-            </ng-container>
+                  <mat-option [value]="undefined">{{ Labels.All }}</mat-option>
+                  @for (t of equipmentTypeStore.typesForEquipment(); track t.slug) {
+                    <mat-option [value]="t.slug">{{ t.name }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.type.name }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="point">
-              <th mat-header-cell *matHeaderCellDef>
-                <mat-form-field appearance="outline" class="w-full">
-                  <mat-label>{{ Labels.EquipmentPoint }}</mat-label>
-                  <mat-select
-                    [value]="store.filterPoint()"
-                    (selectionChange)="onFilterPointChange($event.value)"
-                  >
-                    <mat-option [value]="undefined">{{ Labels.All }}</mat-option>
-                    @for (p of pointStore.points(); track p.slug) {
-                      <mat-option [value]="p.slug">{{ p.name }}</mat-option>
-                    }
-                  </mat-select>
-                </mat-form-field>
-              </th>
-              <td mat-cell *matCellDef="let row">
-                {{ pointStore.nameBySlug().get(row.pointSlug) ?? row.pointSlug ?? '' }}
-                @if (row.locationState === 'IN_TRANSIT') {
-                  <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">
-                    {{ Labels.EquipmentInTransit }}
-                  </span>
-                }
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="condition">
+            <th mat-header-cell *matHeaderCellDef>
+              <app-equipment-condition-filter
+                [value]="store.filterConditions()"
+                (valueChange)="onFilterConditionsChange($event)"
+              />
+            </th>
+            <td mat-cell *matCellDef="let row">
+              <span
+                [matTooltip]="row.conditionNotes"
+                [matTooltipDisabled]="!row.conditionNotes"
+                matTooltipPosition="above"
+                matTooltipShowDelay="250"
+                [attr.aria-label]="row.condition?.name ?? ''"
+              >
+                {{ row.condition?.name ?? '' }}
+              </span>
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="model">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.Model }}</th>
-              <td mat-cell *matCellDef="let equipment">
-                <span
-                  class="inline-block truncate"
-                  [matTooltip]="equipment.model"
-                  [matTooltipDisabled]="!equipment.model"
-                  matTooltipPosition="above"
-                  matTooltipShowDelay="250"
-                  [attr.aria-label]="equipment.model"
+          <ng-container matColumnDef="point">
+            <th mat-header-cell *matHeaderCellDef>
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>{{ Labels.EquipmentPoint }}</mat-label>
+                <mat-select
+                  [value]="store.filterPoint()"
+                  (selectionChange)="onFilterPointChange($event.value)"
                 >
-                  {{ equipment.model | truncate: 20 }}
+                  <mat-option [value]="undefined">{{ Labels.All }}</mat-option>
+                  @for (p of pointStore.points(); track p.slug) {
+                    <mat-option [value]="p.slug">{{ p.name }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </th>
+            <td mat-cell *matCellDef="let row">
+              {{ pointStore.nameBySlug().get(row.pointSlug) ?? row.pointSlug ?? '' }}
+              @if (row.locationState === 'IN_TRANSIT') {
+                <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">
+                  {{ Labels.EquipmentInTransit }}
                 </span>
-              </td>
-            </ng-container>
+              }
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="actions">
-              <th mat-header-cell *matHeaderCellDef></th>
-              <td mat-cell *matCellDef="let row">
-                <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
-                  <mat-icon>edit</mat-icon>
-                </button>
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="model">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.Model }}</th>
+            <td mat-cell *matCellDef="let equipment">
+              <span
+                class="inline-block truncate"
+                [matTooltip]="equipment.model"
+                [matTooltipDisabled]="!equipment.model"
+                matTooltipPosition="above"
+                matTooltipShowDelay="250"
+                [attr.aria-label]="equipment.model"
+              >
+                {{ equipment.model | truncate: 20 }}
+              </span>
+            </td>
+          </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr
-              mat-row
-              *matRowDef="let row; columns: displayedColumns"
-              [attr.data-row-uid]="row?.uid"
-            ></tr>
-          </table>
-        }
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-        <mat-paginator
-          [length]="store.totalItems()"
-          [pageIndex]="store.pageIndex()"
-          [pageSize]="store.pageSize()"
-          [pageSizeOptions]="[10, 20, 50]"
-          (page)="onPageChange($event)"
-          showFirstLastButtons
-        ></mat-paginator>
-      </mat-card-content>
-    </mat-card>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            [attr.data-row-uid]="row?.uid"
+          ></tr>
+        </table>
+      }
+
+      <mat-paginator
+        [length]="store.totalItems()"
+        [pageIndex]="store.pageIndex()"
+        [pageSize]="store.pageSize()"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
   `,
 })
 export class EquipmentListComponent implements OnInit {

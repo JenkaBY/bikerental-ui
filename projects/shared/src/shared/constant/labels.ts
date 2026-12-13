@@ -683,6 +683,13 @@ export class Labels {
   static readonly AnalyticsMetricWalletWithdrawals = $localize`Wallet withdrawals`;
   static readonly AnalyticsMetricWalletWithdrawalsHint = $localize`Cash moved out of customer wallets. Not revenue.`;
 
+  static readonly AnalyticsRentalRevenueCard = $localize`Rental revenue`;
+  static readonly AnalyticsNetWalletMovement = $localize`Net wallet movement`;
+  static readonly AnalyticsBarAccrued = $localize`:revenue bar:Accrued`;
+  static readonly AnalyticsBarPaid = $localize`:revenue bar:Paid`;
+  static readonly AnalyticsBarDeferred = $localize`:revenue bar:Deferred`;
+  static readonly AnalyticsDeposits = $localize`:wallet movement:Deposits`;
+  static readonly AnalyticsWithdrawals = $localize`:wallet movement:Withdrawals`;
   static readonly AnalyticsMetricSelectorLabel = $localize`Chart metric`;
   static readonly AnalyticsBucketColumn = $localize`Period`;
   static readonly AnalyticsExpandBucketTooltip = $localize`Show breakdown`;
@@ -1319,8 +1326,8 @@ export class Labels {
   static readonly LimitsLoadError = $localize`Could not load the limits.`;
   static readonly LimitHistoryLoadError = $localize`Could not load the limit history.`;
   static readonly LimitHistoryEmptyState = $localize`No limit changes yet.`;
-  static readonly UsageNavLabel = $localize`:nav:Usage`;
-  static readonly UsageTitle = $localize`:usage page title:Usage`;
+  static readonly UsageNavLabel = $localize`:nav:Subscription usage`;
+  static readonly UsageTitle = $localize`:usage page title:Subscription usage`;
   static readonly UsageHint = $localize`Limits of your business and how much of each is in use.`;
   static readonly UsageLoadError = $localize`Could not load usage.`;
   static readonly ClientExportsNavLabel = $localize`:nav:Data export`;

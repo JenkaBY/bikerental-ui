@@ -7,7 +7,6 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -28,7 +27,6 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
   standalone: true,
   imports: [
     CommonModule,
-    MatCardModule,
     MatTableModule,
     MatIconModule,
     MatTooltipModule,
@@ -38,149 +36,121 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
     MatProgressSpinnerModule,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="page-actions-bar">
-          <button mat-raised-button color="primary" (click)="openCreateDialog()">
-            <mat-icon>add</mat-icon>
-            <span>{{ Labels.NewTariffButton }}</span>
-          </button>
+    <div class="px-4 pb-4 page-content">
+      <div class="page-actions-bar">
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          <span>{{ Labels.NewTariffButton }}</span>
+        </button>
+      </div>
+      @if (loading()) {
+        <div class="flex justify-center py-6">
+          <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
         </div>
-        @if (loading()) {
-          <div class="flex justify-center py-6">
-            <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
-          </div>
-        }
-        @if (!loading() && items().length > 0) {
-          <table mat-table [dataSource]="items()" class="min-w-full">
-            <!-- Name -->
-            <ng-container matColumnDef="name">
-              <th
-                mat-header-cell
-                *matHeaderCellDef
-                class="bg-slate-50 font-semibold text-slate-700"
-              >
-                {{ Labels.Name }}
-              </th>
-              <td mat-cell *matCellDef="let row">{{ row.name }}</td>
-            </ng-container>
+      }
+      @if (!loading() && items().length > 0) {
+        <table mat-table [dataSource]="items()" class="min-w-full">
+          <!-- Name -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
+              {{ Labels.Name }}
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+          </ng-container>
 
-            <!-- Equipment Type -->
-            <ng-container matColumnDef="equipmentType">
-              <th
-                mat-header-cell
-                *matHeaderCellDef
-                class="bg-slate-50 font-semibold text-slate-700"
-              >
-                {{ Labels.EquipmentType }}
-              </th>
-              <td mat-cell *matCellDef="let row">{{ row.equipmentType.name }}</td>
-            </ng-container>
+          <!-- Equipment Type -->
+          <ng-container matColumnDef="equipmentType">
+            <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
+              {{ Labels.EquipmentType }}
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.equipmentType.name }}</td>
+          </ng-container>
 
-            <!-- Pricing Type -->
-            <ng-container matColumnDef="pricingType">
-              <th
-                mat-header-cell
-                *matHeaderCellDef
-                class="bg-slate-50 font-semibold text-slate-700"
-              >
-                {{ Labels.PricingType }}
-              </th>
-              <td mat-cell *matCellDef="let row">
-                {{ row.pricingType.title }}
-              </td>
-            </ng-container>
+          <!-- Pricing Type -->
+          <ng-container matColumnDef="pricingType">
+            <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
+              {{ Labels.PricingType }}
+            </th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.pricingType.title }}
+            </td>
+          </ng-container>
 
-            <!-- Valid From -->
-            <ng-container matColumnDef="validFrom">
-              <th
-                mat-header-cell
-                *matHeaderCellDef
-                class="bg-slate-50 font-semibold text-slate-700"
-              >
-                {{ Labels.ValidFrom }}
-              </th>
-              <td mat-cell *matCellDef="let row">{{ row.validFrom | date: 'shortDate' }}</td>
-            </ng-container>
+          <!-- Valid From -->
+          <ng-container matColumnDef="validFrom">
+            <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
+              {{ Labels.ValidFrom }}
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.validFrom | date: 'shortDate' }}</td>
+          </ng-container>
 
-            <!-- Valid To -->
-            <ng-container matColumnDef="validTo">
-              <th
-                mat-header-cell
-                *matHeaderCellDef
-                class="bg-slate-50 font-semibold text-slate-700"
-              >
-                {{ Labels.ValidTo }}
-              </th>
-              <td mat-cell *matCellDef="let row">
-                {{ row.validTo ? (row.validTo | date: 'shortDate') : '' }}
-              </td>
-            </ng-container>
+          <!-- Valid To -->
+          <ng-container matColumnDef="validTo">
+            <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
+              {{ Labels.ValidTo }}
+            </th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.validTo ? (row.validTo | date: 'shortDate') : '' }}
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="status">
-              <th
-                mat-header-cell
-                *matHeaderCellDef
-                class="bg-slate-50 font-semibold text-slate-700"
-              >
-                {{ Labels.Status }}
-              </th>
-              <td
-                mat-cell
-                *matCellDef="let row"
-                [ngClass]="row.isActive ? 'bg-green-100' : 'bg-yellow-100'"
-              >
-                <mat-slide-toggle
-                  [checked]="row.isActive"
-                  (change)="toggleStatus(row)"
-                  [disabled]="toggling()[row.id]"
-                  [aria-label]="row.name"
-                  [class.checked-green]="row.isActive"
-                ></mat-slide-toggle>
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
+              {{ Labels.Status }}
+            </th>
+            <td
+              mat-cell
+              *matCellDef="let row"
+              [ngClass]="row.isActive ? 'bg-green-100' : 'bg-yellow-100'"
+            >
+              <mat-slide-toggle
+                [checked]="row.isActive"
+                (change)="toggleStatus(row)"
+                [disabled]="toggling()[row.id]"
+                [aria-label]="row.name"
+                [class.checked-green]="row.isActive"
+              ></mat-slide-toggle>
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="actions">
-              <th
-                mat-header-cell
-                *matHeaderCellDef
-                class="bg-slate-50 font-semibold text-slate-700"
-              ></th>
-              <td mat-cell *matCellDef="let row" class="flex gap-2 items-center">
-                <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
-                  <mat-icon>edit</mat-icon>
-                </button>
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="actions">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              class="bg-slate-50 font-semibold text-slate-700"
+            ></th>
+            <td mat-cell *matCellDef="let row" class="flex gap-2 items-center">
+              <button mat-icon-button (click)="openEditDialog(row)" [matTooltip]="Labels.Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-slate-50"></tr>
-            <tr
-              mat-row
-              *matRowDef="let row; columns: displayedColumns"
-              [attr.data-row-id]="row.id"
-              class="hover:bg-slate-200 transition-colors"
-            ></tr>
-          </table>
-        }
+          <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-slate-50"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            [attr.data-row-id]="row.id"
+            class="hover:bg-slate-200 transition-colors"
+          ></tr>
+        </table>
+      }
 
-        @if (!loading() && items().length === 0) {
-          <div class="text-sm text-slate-500 py-6">
-            {{ Labels.TariffsEmptyState }}
-          </div>
-        }
-      </mat-card-content>
+      @if (!loading() && items().length === 0) {
+        <div class="text-sm text-slate-500 py-6">
+          {{ Labels.TariffsEmptyState }}
+        </div>
+      }
 
-      <mat-card-actions>
-        <mat-paginator
-          [length]="totalItems()"
-          [pageIndex]="page()"
-          [pageSize]="pageSize()"
-          [pageSizeOptions]="pageSizeOptions"
-          (page)="onPage($event)"
-        >
-        </mat-paginator>
-      </mat-card-actions>
-    </mat-card>
+      <mat-paginator
+        [length]="totalItems()"
+        [pageIndex]="page()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="onPage($event)"
+      >
+      </mat-paginator>
+    </div>
   `,
 })
 export class TariffListComponent implements OnInit {

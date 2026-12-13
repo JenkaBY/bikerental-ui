@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
 import {
   Labels,
   PlatformSettingChangesStore,
@@ -18,16 +17,14 @@ import type { SegmentTab } from '@bikerental/shared';
     PlatformSettingChangesStore,
     { provide: SETTING_EDIT_STORE, useExisting: PlatformSettingsStore },
   ],
-  imports: [MatCardModule, RouterOutlet, SegmentedTabsComponent],
+  imports: [RouterOutlet, SegmentedTabsComponent],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="mb-3">
-          <app-segmented-tabs [tabs]="tabs" linkMode />
-        </div>
-        <router-outlet />
-      </mat-card-content>
-    </mat-card>
+    <div class="px-4 pb-4 page-content">
+      <div class="mb-3">
+        <app-segmented-tabs [tabs]="tabs" linkMode />
+      </div>
+      <router-outlet />
+    </div>
   `,
 })
 export class PlatformSettingsPageComponent {

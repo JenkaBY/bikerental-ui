@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import {
@@ -16,6 +16,7 @@ import {
   formatLimit,
   Labels,
   limitDimensionLabel,
+  PaginatorComponent,
 } from '@bikerental/shared';
 import type { LimitStanding } from '@bikerental/shared';
 
@@ -23,7 +24,7 @@ import type { LimitStanding } from '@bikerental/shared';
   selector: 'app-client-limit-history',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ClientLimitHistoryStore],
-  imports: [DatePipe, MatButtonModule, MatPaginatorModule, MatProgressBarModule, MatTableModule],
+  imports: [DatePipe, MatButtonModule, MatProgressBarModule, MatTableModule, PaginatorComponent],
   templateUrl: './client-limit-history.component.html',
 })
 export class ClientLimitHistoryComponent {
