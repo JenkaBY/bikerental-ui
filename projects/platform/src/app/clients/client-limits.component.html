@@ -1,4 +1,9 @@
 <div>
+  <app-client-usage-recount
+    [slug]="slug()"
+    [refreshing]="store.loading()"
+    (refresh)="store.reload()"
+  />
   @if (store.loading()) {
     <mat-progress-bar mode="indeterminate" />
   }

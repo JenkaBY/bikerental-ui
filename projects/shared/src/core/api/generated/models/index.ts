@@ -814,6 +814,24 @@ export interface PointRequest {
   contacts: PointContactsRequest;
 }
 
+/** The businesses whose usage is recounted */
+export interface UsageRecountRequest {
+  /** Slugs of the businesses to recount; an empty list recounts every business, whatever its status */
+  clients: Array<string>;
+}
+
+/** A recount that was started */
+export interface UsageRecountStartedResponse {
+  /** Identifier of the recount run */
+  recountId: string;
+  /** ALL_CLIENTS when no business was named, otherwise SELECTED_CLIENTS */
+  scope: 'ALL_CLIENTS' | 'SELECTED_CLIENTS';
+  /** Slugs of the businesses that will be recounted */
+  clients: Array<string>;
+  /** Named slugs that match no business and are not recounted */
+  unknownClients: Array<string>;
+}
+
 /** Return a platform setting to its default */
 export interface PlatformSettingResetRequest {
   /** Version of the setting the client saw; 0 when it was never stored */
@@ -856,6 +874,86 @@ export interface PlatformManagerResponse {
   createdBy?: AccountRefResponse;
   deactivatedAt?: string;
   deactivatedBy?: AccountRefResponse;
+}
+
+/** Request body for starting a restore run of one client from a nightly backup */
+export interface StartRestoreRunRequest {
+  /** File name of the nightly dump in the backup directory */
+  backupName: string;
+  /** When the backup was taken */
+  backupTakenAt: string;
+  /** Reference of the incident the restore answers */
+  incidentRef?: string;
+}
+
+/** A restore run of one client from a nightly backup */
+export interface ClientRestoreRunResponse {
+  /** Identifier of the run */
+  id: string;
+  /** IN_PROGRESS until the run is finished, then the outcome */
+  status: 'IN_PROGRESS' | 'COMPLETED' | 'ROLLED_BACK' | 'ABANDONED';
+  /** File name of the nightly dump */
+  backupName: string;
+  /** When the backup was taken */
+  backupTakenAt: string;
+  /** Reference of the incident the restore answers */
+  incidentRef?: string;
+  /** Identifier of the manager who started the run */
+  startedBy: string;
+  /** When the run was started */
+  startedAt: string;
+  /** Every step of the runbook in order, with its progress */
+  steps: Array<RestoreStepResponse>;
+}
+
+/** One step of a restore run, with its placeholders already filled */
+export interface RestoreStepResponse {
+  /** Key of the step */
+  key:
+    | 'SUSPEND'
+    | 'WAIT_PUBLICATIONS'
+    | 'SAFETY_EXPORT'
+    | 'RESTORE_ASIDE'
+    | 'DRY_RUN'
+    | 'RESTORE_CLIENT'
+    | 'REBUILD_ANALYTICS'
+    | 'DROP_SCRATCH_DB';
+  /** CONSOLE steps are typed on the server console, PLATFORM steps are done in the platform */
+  kind: 'CONSOLE' | 'PLATFORM';
+  /** Message code the frontend translates the title by */
+  titleCode: string;
+  /** Short English title of the step; fallback when titleCode has no translation */
+  title: string;
+  /** Message code the frontend translates the instruction by; the translation may use {clientSlug} */
+  instructionCode: string;
+  /** English instruction with placeholders filled; fallback when instructionCode has no translation */
+  instruction: string;
+  /** Command to run on the server console; absent for a PLATFORM step */
+  command?: string;
+  /** Identifier of the manager who marked the step done */
+  completedBy?: string;
+  /** When the step was marked done */
+  completedAt?: string;
+  /** Note of the manager */
+  note?: string;
+  /** Console output pasted from the step */
+  output?: string;
+}
+
+/** Request body for marking one step of a restore run done */
+export interface CompleteRestoreStepRequest {
+  /** Free note of the manager */
+  note?: string;
+  /** Console output pasted from the step, e.g. the replacement report */
+  output?: string;
+}
+
+/** Request body for finishing a restore run */
+export interface FinishRestoreRunRequest {
+  /** COMPLETED when every step is done, ROLLED_BACK when the replacement was undone after it ran, ABANDONED when the run stops before the records were replaced */
+  outcome: 'COMPLETED' | 'ROLLED_BACK' | 'ABANDONED';
+  /** Free note of the manager, kept in the history of the client */
+  note?: string;
 }
 
 /** Result of sending the password link of a business */
@@ -1461,6 +1559,62 @@ export interface PagePointResponse {
   pageRequest?: PageRequest;
 }
 
+/** One recount run in the list of runs */
+export interface UsageRecountSummaryResponse {
+  /** Identifier of the recount run */
+  recountId: string;
+  /** Identifier of the platform manager who asked */
+  requestedBy: string;
+  /** When the recount was asked for */
+  requestedAt: string;
+  /** ALL_CLIENTS when no business was named, otherwise SELECTED_CLIENTS */
+  scope: 'ALL_CLIENTS' | 'SELECTED_CLIENTS';
+  /** RUNNING while any outcome is pending, otherwise COMPLETED or COMPLETED_WITH_FAILURES */
+  status: 'RUNNING' | 'COMPLETED' | 'COMPLETED_WITH_FAILURES';
+  /** Outcomes recounted */
+  recounted?: number;
+  /** Outcomes that failed, including those nobody answered */
+  failed?: number;
+  /** Outcomes still pending */
+  pending?: number;
+}
+
+/** The result of recounting one dimension of one business */
+export interface UsageRecountOutcomeResponse {
+  /** Slug of the business */
+  clientSlug: string;
+  /** The recounted dimension */
+  dimension: 'RENTAL_POINTS' | 'USER_ACCOUNTS' | 'EQUIPMENT_UNITS';
+  /** PENDING, RECOUNTED or FAILED */
+  status: 'PENDING' | 'RECOUNTED' | 'FAILED';
+  /** The usage before the recount; set when recounted */
+  oldUsage?: number;
+  /** The usage after the recount; set when recounted */
+  newUsage?: number;
+  /** When the records were counted; set when recounted */
+  countedAt?: string;
+  /** Why the recount failed; set when failed */
+  failureReason?: string;
+}
+
+/** One recount run with the outcome of every business and dimension */
+export interface UsageRecountResponse {
+  /** Identifier of the recount run */
+  recountId: string;
+  /** Identifier of the platform manager who asked */
+  requestedBy: string;
+  /** When the recount was asked for */
+  requestedAt: string;
+  /** ALL_CLIENTS when no business was named, otherwise SELECTED_CLIENTS */
+  scope: 'ALL_CLIENTS' | 'SELECTED_CLIENTS';
+  /** RUNNING while any outcome is pending, otherwise COMPLETED or COMPLETED_WITH_FAILURES */
+  status: 'RUNNING' | 'COMPLETED' | 'COMPLETED_WITH_FAILURES';
+  /** Named slugs that matched no business */
+  unknownClients: Array<string>;
+  /** One entry per business and dimension, by business slug then dimension */
+  outcomes: Array<UsageRecountOutcomeResponse>;
+}
+
 /** One accepted change of a platform setting */
 export interface PlatformSettingChangeResponse {
   /** Key of the setting */
@@ -1618,6 +1772,7 @@ export interface ClientChangeFilterParams {
     | 'EXPORT_FAILED'
     | 'EXPORT_DOWNLOADED'
     | 'EXPORT_DELETED'
+    | 'RESTORED'
   >;
   /** Start of the period (inclusive), ISO date-time */
   from?: string;
@@ -1638,7 +1793,8 @@ export interface ClientChangeResponse {
     | 'EXPORT_READY'
     | 'EXPORT_FAILED'
     | 'EXPORT_DOWNLOADED'
-    | 'EXPORT_DELETED';
+    | 'EXPORT_DELETED'
+    | 'RESTORED';
   /** When the change was made */
   changedAt: string;
   /** Identifier of the user account that made the change; null means the system */

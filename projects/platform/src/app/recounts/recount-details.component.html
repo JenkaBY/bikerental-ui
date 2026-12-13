@@ -1,0 +1,137 @@
+<app-page-header [title]="Labels.UsageRecountDetailsTitle" (back)="back()">
+  @if (store.recount(); as r) {
+    <app-recount-status-badge [status]="r.status" />
+  }
+</app-page-header>
+
+@if (store.loading() || store.running()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (store.error(); as message) {
+  <div class="flex items-center gap-4 p-4 text-sm text-red-700" role="alert">
+    <span>{{ Labels.UsageRecountDetailsLoadError }} {{ message }}</span>
+    <button mat-stroked-button (click)="reload()">{{ Labels.Retry }}</button>
+  </div>
+}
+
+@if (store.recount(); as r) {
+  @if (r.status === 'RUNNING') {
+    <div
+      class="mt-4 flex items-center gap-3 rounded border border-sky-200 bg-sky-50 p-4 text-sm text-sky-800"
+      role="status"
+    >
+      <mat-icon class="shrink-0">autorenew</mat-icon>
+      <span>{{ Labels.UsageRecountRunningNotice }}</span>
+    </div>
+  }
+
+  @if (r.unknownClients.length) {
+    <div
+      class="mt-4 flex items-start gap-3 rounded border border-amber-300 bg-amber-50 p-4 text-amber-900"
+      role="alert"
+    >
+      <mat-icon class="shrink-0">help_outline</mat-icon>
+      <div>
+        <p class="m-0 font-semibold">
+          {{ Labels.UsageRecountUnknownClientsTitle }} · {{ r.unknownClients.length }}
+        </p>
+        <p class="m-0 mt-1 text-sm font-mono break-all">{{ r.unknownClients.join(', ') }}</p>
+      </div>
+    </div>
+  }
+
+  <mat-card class="mt-4">
+    <mat-card-content>
+      <dl class="m-0 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm">
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.UsageRecountColumnStatus }}</dt>
+          <dd class="m-0"><app-recount-status-badge [status]="r.status" /></dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.UsageRecountColumnScope }}</dt>
+          <dd class="m-0">{{ scopeLabels[r.scope] }}</dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.UsageRecountColumnRequestedAt }}</dt>
+          <dd class="m-0">{{ r.requestedAt | date: 'medium' }}</dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-slate-500">{{ Labels.UsageRecountColumnRequestedBy }}</dt>
+          <dd class="m-0">{{ store.requestedByName() ?? r.requestedBy }}</dd>
+        </div>
+      </dl>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mt-4">
+    <mat-card-header>
+      <mat-card-title>{{ Labels.UsageRecountOutcomesTitle }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (r.outcomes.length === 0) {
+        <p class="text-sm text-slate-400 py-8 text-center">
+          {{ Labels.UsageRecountOutcomesEmpty }}
+        </p>
+      } @else {
+        <table mat-table [dataSource]="r.outcomes" class="w-full">
+          <ng-container matColumnDef="clientSlug">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnBusiness }}</th>
+            <td mat-cell *matCellDef="let o" class="font-mono">{{ o.clientSlug }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="dimension">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnDimension }}</th>
+            <td mat-cell *matCellDef="let o">{{ dimensionLabel(o.dimension) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnStatus }}</th>
+            <td mat-cell *matCellDef="let o">
+              <span
+                class="inline-flex px-2 py-1 rounded text-xs font-medium whitespace-nowrap"
+                [class]="outcomeClass(o.status)"
+              >
+                {{ outcomeLabel(o.status) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="usage">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnUsage }}</th>
+            <td mat-cell *matCellDef="let o" class="tabular-nums whitespace-nowrap">
+              @if (o.status === 'RECOUNTED') {
+                {{ o.oldUsage ?? '—' }} → {{ o.newUsage ?? '—' }}
+              } @else {
+                —
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="countedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnCountedAt }}</th>
+            <td mat-cell *matCellDef="let o" class="whitespace-nowrap">
+              {{ o.countedAt ? (o.countedAt | date: 'dd MMM yyyy HH:mm:ss') : '—' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="failureReason">
+            <th mat-header-cell *matHeaderCellDef>
+              {{ Labels.UsageRecountColumnFailureReason }}
+            </th>
+            <td mat-cell *matCellDef="let o" class="text-sm text-red-700">
+              {{ o.failureReason ?? '' }}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let o; columns: displayedColumns"
+            [class.!bg-red-50]="o.status === 'FAILED'"
+          ></tr>
+        </table>
+      }
+    </mat-card-content>
+  </mat-card>
+}

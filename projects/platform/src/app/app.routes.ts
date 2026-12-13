@@ -74,6 +74,16 @@ export const routes: Routes = [
           import('./clients/rebuild-details.component').then((m) => m.RebuildDetailsComponent),
       },
       {
+        path: 'recounts',
+        loadComponent: () =>
+          import('./recounts/recounts-list.component').then((m) => m.RecountsListComponent),
+      },
+      {
+        path: 'recounts/:recountId',
+        loadComponent: () =>
+          import('./recounts/recount-details.component').then((m) => m.RecountDetailsComponent),
+      },
+      {
         path: 'settings',
         loadChildren: () =>
           import('./settings/platform-settings.routes').then((m) => m.PLATFORM_SETTINGS_ROUTES),

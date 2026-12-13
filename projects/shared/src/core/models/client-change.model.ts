@@ -6,7 +6,8 @@ export type ClientChangeKind =
   | 'EXPORT_READY'
   | 'EXPORT_FAILED'
   | 'EXPORT_DOWNLOADED'
-  | 'EXPORT_DELETED';
+  | 'EXPORT_DELETED'
+  | 'RESTORED';
 
 export interface ClientFieldChange {
   readonly field: string;
