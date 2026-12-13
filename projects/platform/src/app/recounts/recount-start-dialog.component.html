@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>{{ Labels.UsageRecountDialogTitle }}</h2>
+<mat-dialog-content>
+  <p class="mb-4 text-sm text-slate-600">{{ Labels.UsageRecountsHint }}</p>
+  <form [formGroup]="form" (ngSubmit)="submit()" id="recount-start-form">
+    <p class="mb-2 text-xs text-slate-500">{{ Labels.UsageRecountSlugsHint }}</p>
+    <mat-form-field class="w-full">
+      <mat-label>{{ Labels.UsageRecountSlugsLabel }}</mat-label>
+      <textarea matInput formControlName="clients" rows="6"></textarea>
+      <mat-hint align="end">{{ Labels.UsageRecountSlugsCount(count(), max) }}</mat-hint>
+      @if (form.controls.clients.hasError('tooManySlugs')) {
+        <mat-error>{{ tooManyMessage }}</mat-error>
+      }
+      @if (form.controls.clients.hasError('server')) {
+        <mat-error>{{ form.controls.clients.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+  </form>
+  @if (serverErrors().length) {
+    <div class="mt-4 rounded bg-red-50 p-3 text-sm text-red-800" role="alert">
+      @for (message of serverErrors(); track $index) {
+        <p class="m-0">{{ message }}</p>
+      }
+    </div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>{{ Labels.Cancel }}</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="recount-start-form"
+    [disabled]="store.starting()"
+  >
+    {{ Labels.UsageRecountStart }}
+  </button>
+</mat-dialog-actions>

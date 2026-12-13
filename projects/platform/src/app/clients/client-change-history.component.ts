@@ -24,6 +24,7 @@ const KIND_LABELS: Record<ClientChangeKind, string> = {
   EXPORT_FAILED: Labels.ClientHistoryKindExportFailed,
   EXPORT_DOWNLOADED: Labels.ClientHistoryKindExportDownloaded,
   EXPORT_DELETED: Labels.ClientHistoryKindExportDeleted,
+  RESTORED: Labels.ClientHistoryKindRestored,
 };
 
 @Component({

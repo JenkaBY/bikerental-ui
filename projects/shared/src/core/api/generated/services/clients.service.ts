@@ -28,6 +28,10 @@ import {
   ClientRegistrationResponse,
   Pageable,
   PageClientSummaryResponse,
+  ClientRestoreRunResponse,
+  StartRestoreRunRequest,
+  CompleteRestoreStepRequest,
+  FinishRestoreRunRequest,
   ClientStatusRequest,
   SlugSuggestionResponse,
   SlugAvailabilityResponse,
@@ -318,6 +322,206 @@ export class ClientsService {
     return this.httpClient.post(url, clientRequest, requestOptions);
   }
 
+  listClientRestoreRuns(
+    clientSlug: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientRestoreRunResponse>;
+  listClientRestoreRuns(
+    clientSlug: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientRestoreRunResponse>>;
+  listClientRestoreRuns(
+    clientSlug: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientRestoreRunResponse>>;
+  /** Returns every restore run of a client, newest first (platform manager only) */
+  listClientRestoreRuns(
+    clientSlug: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/restore-runs`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  startClientRestoreRun(
+    clientSlug: string,
+    startRestoreRunRequest: StartRestoreRunRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientRestoreRunResponse>;
+  startClientRestoreRun(
+    clientSlug: string,
+    startRestoreRunRequest: StartRestoreRunRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientRestoreRunResponse>>;
+  startClientRestoreRun(
+    clientSlug: string,
+    startRestoreRunRequest: StartRestoreRunRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientRestoreRunResponse>>;
+  /** Starts the guided restore of one client from a nightly backup and returns the run with every step of the runbook; console commands come with their placeholders filled. One run may be in progress per client (platform manager only) */
+  startClientRestoreRun(
+    clientSlug: string,
+    startRestoreRunRequest: StartRestoreRunRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/restore-runs`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, startRestoreRunRequest, requestOptions);
+  }
+
+  completeClientRestoreStep(
+    clientSlug: string,
+    runId: string,
+    stepKey: string,
+    completeRestoreStepRequest: CompleteRestoreStepRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientRestoreRunResponse>;
+  completeClientRestoreStep(
+    clientSlug: string,
+    runId: string,
+    stepKey: string,
+    completeRestoreStepRequest: CompleteRestoreStepRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientRestoreRunResponse>>;
+  completeClientRestoreStep(
+    clientSlug: string,
+    runId: string,
+    stepKey: string,
+    completeRestoreStepRequest: CompleteRestoreStepRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientRestoreRunResponse>>;
+  /** Marks the next step of the run done, with an optional note and pasted console output. Steps are done in order, once each; SUSPEND needs the client to be SUSPENDED (platform manager only) */
+  completeClientRestoreStep(
+    clientSlug: string,
+    runId: string,
+    stepKey: string,
+    completeRestoreStepRequest: CompleteRestoreStepRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/restore-runs/${runId}/steps/${stepKey}/complete`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, completeRestoreStepRequest, requestOptions);
+  }
+
+  finishClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    finishRestoreRunRequest: FinishRestoreRunRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientRestoreRunResponse>;
+  finishClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    finishRestoreRunRequest: FinishRestoreRunRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientRestoreRunResponse>>;
+  finishClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    finishRestoreRunRequest: FinishRestoreRunRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientRestoreRunResponse>>;
+  /** Finishes the run. COMPLETED needs every step done and the client SUSPENDED; ABANDONED is refused once the records were replaced. COMPLETED and ROLLED_BACK add a RESTORED entry to the history of the client. The client is not resumed (platform manager only) */
+  finishClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    finishRestoreRunRequest: FinishRestoreRunRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/restore-runs/${runId}/finish`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, finishRestoreRunRequest, requestOptions);
+  }
+
   sendClientPasswordLink(
     clientSlug: string,
     observe?: 'body',
@@ -494,6 +698,51 @@ export class ClientsService {
       observe: observe as any,
       headers,
       params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  getClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientRestoreRunResponse>;
+  getClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientRestoreRunResponse>>;
+  getClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientRestoreRunResponse>>;
+  /** Returns one restore run of a client with every step of the runbook (platform manager only) */
+  getClientRestoreRun(
+    clientSlug: string,
+    runId: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/restore-runs/${runId}`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),

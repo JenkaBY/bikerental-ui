@@ -24,10 +24,13 @@ import {
   LimitChangeRequest,
   RequestOptions,
   ClientLimitResponse,
+  Pageable,
+  UsageRecountSummaryResponse,
+  UsageRecountRequest,
   LimitResetRequest,
   UsageResponse,
+  UsageRecountResponse,
   ClientLimitsResponse,
-  Pageable,
   LimitChangeResponse,
 } from '../models';
 
@@ -93,6 +96,98 @@ export class SubscriptionLimitsService {
     };
 
     return this.httpClient.put(url, limitChangeRequest, requestOptions);
+  }
+
+  listUsageRecounts(
+    pageable: Pageable,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<UsageRecountSummaryResponse>;
+  listUsageRecounts(
+    pageable: Pageable,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<UsageRecountSummaryResponse>>;
+  listUsageRecounts(
+    pageable: Pageable,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<UsageRecountSummaryResponse>>;
+  /** Returns a page of recount runs, newest first, with the derived status and the number of recounted, failed and pending outcomes. The order is fixed; a sort parameter is ignored (platform manager only) */
+  listUsageRecounts(
+    pageable: Pageable,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/usage-recounts`;
+
+    let params = new HttpParams();
+    if (pageable != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  startUsageRecount(
+    usageRecountRequest: UsageRecountRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<any>;
+  startUsageRecount(
+    usageRecountRequest: UsageRecountRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<any>>;
+  startUsageRecount(
+    usageRecountRequest: UsageRecountRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<any>>;
+  /** Replaces the stored usage of every limited dimension - rental points, user accounts and equipment units - with the count of the actual records, for the named businesses or, when the list is empty, for every business of every status. The request is answered at once; the outcome per business is read from the run. An unknown slug is reported and the others are recounted. A recount changes no limit and no record of a business (platform manager only) */
+  startUsageRecount(
+    usageRecountRequest: UsageRecountRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/usage-recounts`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.post(url, usageRecountRequest, requestOptions);
   }
 
   resetClientLimit(
@@ -163,6 +258,47 @@ export class SubscriptionLimitsService {
     options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
   ): Observable<any> {
     const url = `${this.basePath}/api/usage`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    const requestOptions: any = {
+      observe: observe as any,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    };
+
+    return this.httpClient.get(url, requestOptions);
+  }
+
+  getUsageRecount(
+    recountId: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<UsageRecountResponse>;
+  getUsageRecount(
+    recountId: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<UsageRecountResponse>>;
+  getUsageRecount(
+    recountId: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<UsageRecountResponse>>;
+  /** Returns a run with the outcome of every business and dimension: recounted with the old and the new usage, failed with the reason, or still pending. An outcome that nobody answered within ten minutes of the request reads as failed 'no answer'. Counts only, never records (platform manager only) */
+  getUsageRecount(
+    recountId: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/usage-recounts/${recountId}`;
 
     let headers: HttpHeaders;
     if (options?.headers instanceof HttpHeaders) {
