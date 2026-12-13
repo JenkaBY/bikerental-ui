@@ -21,10 +21,6 @@ import type { SegmentTab } from '@bikerental/shared';
   imports: [MatCardModule, RouterOutlet, SegmentedTabsComponent],
   template: `
     <mat-card>
-      <mat-card-header>
-        <mat-card-title>{{ Labels.PlatformSettingsNavLabel }}</mat-card-title>
-        <mat-card-subtitle>{{ Labels.PlatformSettingsSubtitle }}</mat-card-subtitle>
-      </mat-card-header>
       <mat-card-content>
         <div class="mb-3">
           <app-segmented-tabs [tabs]="tabs" linkMode />

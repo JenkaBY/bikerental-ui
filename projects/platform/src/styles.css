@@ -1,0 +1,17 @@
+html {
+  --mat-form-field-container-height: 40px;
+  --mat-form-field-container-vertical-padding: 8px;
+  --mat-form-field-container-text-size: 14px;
+  --mat-select-trigger-text-size: 14px;
+  --mat-option-label-text-size: 14px;
+  --mat-table-header-container-height: 40px;
+  --mat-table-row-item-container-height: 40px;
+}
+
+.mat-mdc-select-panel .mat-mdc-option {
+  min-height: 36px;
+}
+
+.mat-mdc-select-panel .mat-mdc-option:not(:last-of-type) {
+  border-bottom: 1px solid rgba(100, 116, 139, 0.16);
+}

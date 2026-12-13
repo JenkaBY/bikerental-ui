@@ -11,13 +11,12 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { DatePipe, formatDate } from '@angular/common';
+import { formatDate } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatExpansionModule } from '@angular/material/expansion';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ApiErrorParser,
@@ -30,14 +29,17 @@ import {
   Labels,
   NotificationService,
   PageHeaderComponent,
+  SegmentedTabsComponent,
   suppressErrorNotification,
 } from '@bikerental/shared';
-import type { Client, ClientStatusTransition } from '@bikerental/shared';
+import type { Client, ClientStatusTransition, SegmentTab } from '@bikerental/shared';
 import { ClientStatusBadgeComponent } from './client-status-badge.component';
 import { ClientFormDialogComponent } from './client-form-dialog.component';
 import { ClientChangeHistoryComponent } from './client-change-history.component';
 import { ClientFiguresComponent } from './client-figures.component';
 import { ClientLimitsComponent } from './client-limits.component';
+import { ClientOverviewComponent } from './client-overview.component';
+import { ClientPointsComponent } from './client-points.component';
 import { ClientNotificationsComponent } from './client-notifications.component';
 import { ClientRebuildsComponent } from './client-rebuilds.component';
 import type { ClientFormDialogData } from './client-form-dialog.component';
@@ -49,14 +51,15 @@ import type { ClientStatusDialogData } from './client-status-dialog.component';
   selector: 'app-client-details',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    MatExpansionModule,
-    DatePipe,
     MatCardModule,
     MatButtonModule,
     MatIconModule,
     MatProgressBarModule,
     PageHeaderComponent,
     RouterLink,
+    SegmentedTabsComponent,
+    ClientOverviewComponent,
+    ClientPointsComponent,
     ClientStatusBadgeComponent,
     ClientChangeHistoryComponent,
     ClientFiguresComponent,
@@ -78,7 +81,22 @@ export class ClientDetailsComponent {
   protected readonly canSendPasswordLink = canSendPasswordLink;
   protected readonly isTerminal = isTerminalClientStatus;
   protected readonly notificationsVersion = signal(0);
-  protected readonly fragment = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
+  protected readonly tabs: SegmentTab[] = [
+    { id: 'overview', label: Labels.ClientOverviewTab, icon: 'info' },
+    { id: 'figures', label: Labels.ClientFiguresTitle, icon: 'bar_chart' },
+    { id: 'limits', label: Labels.ClientLimitsTitle, icon: 'speed' },
+    { id: 'points', label: Labels.ClientPointsTitle, icon: 'storefront' },
+    { id: 'rebuilds', label: Labels.ClientRebuildsTitle, icon: 'autorenew' },
+    { id: 'exports', label: Labels.ClientExportsTitle, icon: 'download' },
+    { id: 'history', label: Labels.ClientHistoryTitle, icon: 'history' },
+    { id: 'notifications', label: Labels.ClientNotificationsTitle, icon: 'mail' },
+  ];
+  private readonly route = inject(ActivatedRoute);
+  private readonly fragment = toSignal(this.route.fragment, { initialValue: null });
+  protected readonly activeTab = computed(() => {
+    const fragment = this.fragment();
+    return this.tabs.some((t) => t.id === fragment) ? fragment! : 'overview';
+  });
   protected readonly client = computed(() => {
     const client = this.store.client();
     return client?.slug === this.slug() ? client : null;
@@ -104,6 +122,14 @@ export class ClientDetailsComponent {
 
   protected back(): void {
     void this.router.navigate(['clients']);
+  }
+
+  protected selectTab(id: string): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      fragment: id === 'overview' ? undefined : id,
+      replaceUrl: true,
+    });
   }
 
   protected edit(client: Client): void {

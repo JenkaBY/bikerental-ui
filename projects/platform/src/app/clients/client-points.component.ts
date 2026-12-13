@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  booleanAttribute,
   effect,
   inject,
   input,
@@ -65,6 +66,7 @@ const STATUS_CLASSES: Record<PointStatus, string> = {
 })
 export class ClientPointsComponent {
   readonly slug = input.required<string>();
+  readonly embedded = input(false, { transform: booleanAttribute });
 
   protected readonly Labels = Labels;
   protected readonly store = inject(ClientPointsStore);

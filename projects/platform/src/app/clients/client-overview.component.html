@@ -1,0 +1,79 @@
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-4">
+  <section class="min-w-0">
+    <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+      {{ Labels.SignUpBusinessSection }}
+    </h3>
+    <dl class="flex flex-col gap-2 text-sm m-0">
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientSlug }}</dt>
+        <dd class="break-words font-mono">{{ client().slug }}</dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientDisplayName }}</dt>
+        <dd class="break-words">{{ client().displayName }}</dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientLegalName }}</dt>
+        <dd class="break-words">{{ client().legalName }}</dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientRegistrationNumber }}</dt>
+        <dd class="break-words">{{ client().registrationNumber ?? '—' }}</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="min-w-0">
+    <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+      {{ Labels.SignUpContactSection }}
+    </h3>
+    <dl class="flex flex-col gap-2 text-sm m-0">
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientContactEmail }}</dt>
+        <dd class="break-words">{{ client().contactEmail ?? '—' }}</dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientContactPhone }}</dt>
+        <dd class="break-words">{{ client().contactPhone ?? '—' }}</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="min-w-0">
+    <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+      {{ Labels.ClientSettingsSection }}
+    </h3>
+    <dl class="flex flex-col gap-2 text-sm m-0">
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientBusinessLocation }}</dt>
+        <dd class="break-words">{{ lookup.describe(client().businessGeoLocationId) }}</dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientTimeZone }}</dt>
+        <dd class="break-words">{{ client().timeZone }}</dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientCurrency }}</dt>
+        <dd class="break-words">{{ client().currency }}</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="min-w-0">
+    <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+      {{ Labels.ClientRecordSection }}
+    </h3>
+    <dl class="flex flex-col gap-2 text-sm m-0">
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientCreatedAt }}</dt>
+        <dd class="break-words">{{ client().createdAt | date: 'short' }}</dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-xs text-slate-500">{{ Labels.ClientUpdatedAt }}</dt>
+        <dd class="break-words">{{ client().updatedAt | date: 'short' }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>
+@if (client().status === 'CLOSED') {
+  <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientClosedReadOnlyHint }}</p>
+} @else if (client().status === 'INACTIVE') {
+  <p class="mt-4 text-xs text-slate-500">{{ Labels.ClientInactiveReadOnlyHint }}</p>
+}

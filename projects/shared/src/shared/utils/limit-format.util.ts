@@ -11,9 +11,11 @@ export function limitDimensionLabel(dimension: LimitDimension): string {
   return DIMENSION_LABELS[dimension];
 }
 
+const UNLIMITED = '∞';
+
 export function formatLimit(value: LimitValue | undefined): string {
   if (value === undefined) return '—';
-  return value === null ? Labels.LimitUnlimited : String(value);
+  return value === null ? UNLIMITED : String(value);
 }
 
 export function formatUsage(usage: number, limit: LimitValue): string {

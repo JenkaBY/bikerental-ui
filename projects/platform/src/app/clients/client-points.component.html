@@ -1,9 +1,11 @@
-<app-page-header [title]="Labels.ClientPointsTitle" (back)="back()">
-  <span class="font-mono text-sm text-slate-500">{{ slug() }}</span>
-</app-page-header>
+@if (!embedded()) {
+  <app-page-header [title]="Labels.ClientPointsTitle" (back)="back()">
+    <span class="font-mono text-sm text-slate-500">{{ slug() }}</span>
+  </app-page-header>
+}
 
-<mat-card class="mt-2">
-  <mat-card-content class="!pt-3">
+<mat-card [class]="embedded() ? '!shadow-none !bg-transparent' : 'mt-2'">
+  <mat-card-content [class]="embedded() ? '!p-0' : '!pt-3'">
     <mat-form-field appearance="outline" class="points-filter w-56" subscriptSizing="dynamic">
       <mat-label>{{ Labels.ClientPointsStatusFilter }}</mat-label>
       <mat-select

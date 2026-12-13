@@ -1109,7 +1109,7 @@ export class Labels {
   static readonly ClientTimeZone = $localize`:client field:Time zone`;
   static readonly ClientTimeZoneHint = $localize`Chosen from the country; change it if the business works in another zone.`;
   static readonly ClientPointsTitle = $localize`Rental points`;
-  static readonly ClientPointsOpen = $localize`Rental points`;
+  static readonly ClientOverviewTab = $localize`Overview`;
   static readonly ClientPointsStatusFilter = $localize`Status`;
   static readonly ClientPointsAllStatuses = $localize`All statuses`;
   static readonly ClientPointsColumnName = $localize`Name`;
@@ -1297,7 +1297,6 @@ export class Labels {
   static readonly LimitDimensionRentalPoints = $localize`:limit dimension:Rental points`;
   static readonly LimitDimensionUserAccounts = $localize`:limit dimension:User accounts`;
   static readonly LimitDimensionEquipmentUnits = $localize`:limit dimension:Equipment units`;
-  static readonly LimitUnlimited = $localize`:limit value:unlimited`;
   static readonly LimitColumnDimension = $localize`:limit column:Limit`;
   static readonly LimitColumnInForce = $localize`:limit column:In force`;
   static readonly LimitColumnSource = $localize`:limit column:Source`;
