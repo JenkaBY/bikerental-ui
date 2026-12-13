@@ -1,5 +1,5 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
-import { Observable, of, Subscription, timer } from 'rxjs';
+import { Observable, of, Subscription } from 'rxjs';
 import { catchError, finalize, map, switchMap } from 'rxjs/operators';
 import type { AnalyticsRebuildStartedResponse } from '@api-models';
 import { AnalyticsService } from '../api/generated';
@@ -41,7 +41,6 @@ export class ClientRebuildsStore {
   private readonly _error = signal(false);
   private readonly _starting = signal(false);
   private sub?: Subscription;
-  private pollSub?: Subscription;
 
   readonly rows = computed(() => this._page().rows);
   readonly totalItems = computed(() => this._page().totalItems);
@@ -53,25 +52,22 @@ export class ClientRebuildsStore {
   readonly hasRunning = computed(() => this.rows().some((r) => isRebuildRunning(r.rebuild.status)));
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => {
-      this.sub?.unsubscribe();
-      this.pollSub?.unsubscribe();
-    });
+    inject(DestroyRef).onDestroy(() => this.sub?.unsubscribe());
   }
 
   load(slug: string): void {
     if (this._query()?.slug !== slug) this._page.set(EMPTY_PAGE);
-    this.fetch({ slug, pageIndex: 0, pageSize: this.pageSize() }, true);
+    this.fetch({ slug, pageIndex: 0, pageSize: this.pageSize() });
   }
 
   setPage(pageIndex: number, pageSize: number): void {
     const query = this._query();
-    if (query) this.fetch({ ...query, pageIndex, pageSize }, true);
+    if (query) this.fetch({ ...query, pageIndex, pageSize });
   }
 
   reload(): void {
     const query = this._query();
-    if (query) this.fetch(query, true);
+    if (query) this.fetch(query);
   }
 
   start(slug: string): Observable<AnalyticsRebuildStarted> {
@@ -86,11 +82,10 @@ export class ClientRebuildsStore {
       );
   }
 
-  private fetch(query: RebuildQuery, showLoading: boolean): void {
+  private fetch(query: RebuildQuery): void {
     this._query.set(query);
-    if (showLoading) this._loading.set(true);
+    this._loading.set(true);
     this._error.set(false);
-    this.pollSub?.unsubscribe();
     this.sub?.unsubscribe();
     this.sub = this.service
       .listAnalyticsRebuilds(query.slug, { page: query.pageIndex, size: query.pageSize }, 'body', {
@@ -106,14 +101,8 @@ export class ClientRebuildsStore {
         finalize(() => this._loading.set(false)),
       )
       .subscribe((page) => {
-        if (!page) return;
-        this._page.set(page);
-        if (this.hasRunning()) this.schedulePoll(query);
+        if (page) this._page.set(page);
       });
-  }
-
-  private schedulePoll(query: RebuildQuery): void {
-    this.pollSub = timer(REBUILD_POLL_INTERVAL_MS).subscribe(() => this.fetch(query, false));
   }
 
   private withNames(page: Page<AnalyticsRebuildSummary>): Observable<RebuildPage> {

@@ -15,7 +15,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import {
@@ -26,6 +27,7 @@ import {
   ErrorMessageResolver,
   Labels,
   NotificationService,
+  PaginatorComponent,
 } from '@bikerental/shared';
 import type { AnalyticsRebuildRow, ConfirmDialogData } from '@bikerental/shared';
 import { RebuildStatusBadgeComponent } from './rebuild-status-badge.component';
@@ -40,7 +42,8 @@ import { RebuildResultComponent } from './rebuild-result.component';
     MatButtonModule,
     MatCardModule,
     MatIconModule,
-    MatPaginatorModule,
+    MatTooltipModule,
+    PaginatorComponent,
     MatProgressBarModule,
     MatTableModule,
     RebuildStatusBadgeComponent,
@@ -106,9 +109,9 @@ export class ClientRebuildsComponent {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: (started) => {
+        next: () => {
           this.notifications.success(Labels.ClientRebuildStarted);
-          void this.router.navigate(['/clients', slug, 'rebuilds', started.rebuildId]);
+          this.store.setPage(0, this.store.pageSize());
         },
         error: (err: unknown) => {
           const apiError = ApiErrorParser.parse(err);

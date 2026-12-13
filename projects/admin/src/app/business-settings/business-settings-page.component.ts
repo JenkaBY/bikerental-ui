@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
 import {
   BusinessSettingHistoryStore,
   BusinessSettingsStore,
@@ -20,17 +19,15 @@ import type { SegmentTab } from '@bikerental/shared';
     PointAdminStore,
     { provide: SETTING_EDIT_STORE, useExisting: BusinessSettingsStore },
   ],
-  imports: [MatCardModule, RouterOutlet, SegmentedTabsComponent],
+  imports: [RouterOutlet, SegmentedTabsComponent],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <p class="text-sm text-slate-500 mb-3">{{ Labels.BusinessSettingsSubtitle }}</p>
-        <div class="mb-3">
-          <app-segmented-tabs [tabs]="tabs" linkMode />
-        </div>
-        <router-outlet />
-      </mat-card-content>
-    </mat-card>
+    <div class="px-4 pb-4 page-content">
+      <p class="text-sm text-slate-500 mb-3">{{ Labels.BusinessSettingsSubtitle }}</p>
+      <div class="mb-3">
+        <app-segmented-tabs [tabs]="tabs" linkMode />
+      </div>
+      <router-outlet />
+    </div>
   `,
 })
 export class BusinessSettingsPageComponent {

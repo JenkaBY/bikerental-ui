@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -32,7 +31,6 @@ const PAGE_SIZE = 20;
   providers: [DamageReportStore],
   imports: [
     LocalTimestampPipe,
-    MatCardModule,
     MatButtonModule,
     MatIconModule,
     MatPaginatorModule,
@@ -44,123 +42,121 @@ const PAGE_SIZE = 20;
     RouterLink,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <app-damage-report-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
+    <div class="px-4 pb-4 page-content">
+      <app-damage-report-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
 
-        @if (store.loading()) {
-          <mat-progress-bar mode="indeterminate" />
-        }
+      @if (store.loading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
 
-        @if (store.error()) {
-          <div class="text-center mt-6 flex flex-col items-center gap-2">
-            <p class="text-slate-500">{{ Labels.DamageReportsLoadError }}</p>
-            <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
-          </div>
-        } @else if (!store.loading() && store.items().length === 0) {
-          <p class="text-sm text-slate-400 py-8 text-center">
-            {{ Labels.DamageReportsEmptyState }}
-          </p>
-        } @else {
-          <table mat-table [dataSource]="store.items()" class="w-full">
-            <ng-container matColumnDef="id">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnId }}</th>
-              <td mat-cell *matCellDef="let row">#{{ row.id }}</td>
-            </ng-container>
+      @if (store.error()) {
+        <div class="text-center mt-6 flex flex-col items-center gap-2">
+          <p class="text-slate-500">{{ Labels.DamageReportsLoadError }}</p>
+          <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
+        </div>
+      } @else if (!store.loading() && store.items().length === 0) {
+        <p class="text-sm text-slate-400 py-8 text-center">
+          {{ Labels.DamageReportsEmptyState }}
+        </p>
+      } @else {
+        <table mat-table [dataSource]="store.items()" class="w-full">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnId }}</th>
+            <td mat-cell *matCellDef="let row">#{{ row.id }}</td>
+          </ng-container>
 
-            <ng-container matColumnDef="reportedAt">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnReportedAt }}</th>
-              <td mat-cell *matCellDef="let row">
-                {{ row.reportedAt | localTimestamp }}
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="reportedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnReportedAt }}</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.reportedAt | localTimestamp }}
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="rental">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnRental }}</th>
-              <td mat-cell *matCellDef="let row">
-                @if (rentalLink(row.rentalId); as link) {
-                  <a [routerLink]="link" class="text-emerald-700 font-medium no-underline">
-                    #{{ row.rentalId }}
-                  </a>
-                } @else {
-                  <span class="text-slate-400">—</span>
-                }
-              </td>
-            </ng-container>
-
-            <ng-container matColumnDef="point">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnPoint }}</th>
-              <td mat-cell *matCellDef="let row">
-                {{ row.pointSlug ?? '—' }}
-              </td>
-            </ng-container>
-
-            <ng-container matColumnDef="customer">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnCustomer }}</th>
-              <td mat-cell *matCellDef="let row">
-                @if (store.customer(row.customerId); as customer) {
-                  <a
-                    [href]="customerUrl(customer.id)"
-                    class="text-emerald-700 font-medium no-underline"
-                  >
-                    {{ customer.phone }}
-                    @if (customer.name) {
-                      <span class="font-normal text-slate-500">({{ customer.name }})</span>
-                    }
-                  </a>
-                } @else {
-                  <span class="text-slate-400">—</span>
-                }
-              </td>
-            </ng-container>
-
-            <ng-container matColumnDef="description">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnDescription }}</th>
-              <td mat-cell *matCellDef="let row" class="max-w-80 truncate">
-                {{ row.description }}
-              </td>
-            </ng-container>
-
-            <ng-container matColumnDef="penaltyAmount">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnPenalty }}</th>
-              <td mat-cell *matCellDef="let row">
-                {{ row.penalty ? (row.penalty.amount | money) : '—' }}
-              </td>
-            </ng-container>
-
-            <ng-container matColumnDef="penaltyStatus">
-              <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnStatus }}</th>
-              <td mat-cell *matCellDef="let row">
-                @if (row.penalty) {
-                  <app-penalty-status-badge [status]="row.penalty.status" />
-                }
-              </td>
-            </ng-container>
-
-            <ng-container matColumnDef="view">
-              <th mat-header-cell *matHeaderCellDef></th>
-              <td mat-cell *matCellDef="let row">
-                <a mat-icon-button [routerLink]="['/damage-reports', row.id]">
-                  <mat-icon>chevron_right</mat-icon>
+          <ng-container matColumnDef="rental">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnRental }}</th>
+            <td mat-cell *matCellDef="let row">
+              @if (rentalLink(row.rentalId); as link) {
+                <a [routerLink]="link" class="text-emerald-700 font-medium no-underline">
+                  #{{ row.rentalId }}
                 </a>
-              </td>
-            </ng-container>
+              } @else {
+                <span class="text-slate-400">—</span>
+              }
+            </td>
+          </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-          </table>
-        }
+          <ng-container matColumnDef="point">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnPoint }}</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.pointSlug ?? '—' }}
+            </td>
+          </ng-container>
 
-        <mat-paginator
-          [length]="store.totalItems()"
-          [pageIndex]="store.pageIndex()"
-          [pageSize]="store.pageSize()"
-          [pageSizeOptions]="[10, 20, 50]"
-          (page)="onPageChange($event)"
-          showFirstLastButtons
-        />
-      </mat-card-content>
-    </mat-card>
+          <ng-container matColumnDef="customer">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnCustomer }}</th>
+            <td mat-cell *matCellDef="let row">
+              @if (store.customer(row.customerId); as customer) {
+                <a
+                  [href]="customerUrl(customer.id)"
+                  class="text-emerald-700 font-medium no-underline"
+                >
+                  {{ customer.phone }}
+                  @if (customer.name) {
+                    <span class="font-normal text-slate-500">({{ customer.name }})</span>
+                  }
+                </a>
+              } @else {
+                <span class="text-slate-400">—</span>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnDescription }}</th>
+            <td mat-cell *matCellDef="let row" class="max-w-80 truncate">
+              {{ row.description }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="penaltyAmount">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnPenalty }}</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.penalty ? (row.penalty.amount | money) : '—' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="penaltyStatus">
+            <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnStatus }}</th>
+            <td mat-cell *matCellDef="let row">
+              @if (row.penalty) {
+                <app-penalty-status-badge [status]="row.penalty.status" />
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="view">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <a mat-icon-button [routerLink]="['/damage-reports', row.id]">
+                <mat-icon>chevron_right</mat-icon>
+              </a>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      }
+
+      <mat-paginator
+        [length]="store.totalItems()"
+        [pageIndex]="store.pageIndex()"
+        [pageSize]="store.pageSize()"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      />
+    </div>
   `,
 })
 export class DamageReportHistoryComponent {

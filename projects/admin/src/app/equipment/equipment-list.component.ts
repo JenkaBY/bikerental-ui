@@ -1,7 +1,13 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
@@ -28,7 +34,6 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
   providers: [PointAdminStore, UsageStore],
   imports: [
     TruncatePipe,
-    MatCardModule,
     MatTableModule,
     MatFormFieldModule,
     MatSelectModule,
@@ -40,29 +45,31 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
     EquipmentConditionFilterComponent,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <div class="filter-bar">
-          <div class="flex items-center gap-2">
-            <button
-              mat-raised-button
-              color="primary"
-              [disabled]="usage.isBlocked('EQUIPMENT_UNITS')"
-              (click)="openCreateDialog()"
-            >
-              <mat-icon>add</mat-icon>
-              <span>{{ Labels.Create }}</span>
-            </button>
-            @if (usage.blockReason('EQUIPMENT_UNITS'); as reason) {
-              <span class="text-sm text-amber-700">{{ reason }}</span>
-            }
-          </div>
+    <div class="px-4 pb-4 page-content">
+      <div class="page-actions-bar">
+        <div class="flex items-center gap-2">
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="usage.isBlocked('EQUIPMENT_UNITS')"
+            (click)="openCreateDialog()"
+          >
+            <mat-icon>add</mat-icon>
+            <span>{{ Labels.NewEquipmentButton }}</span>
+          </button>
+          @if (usage.blockReason('EQUIPMENT_UNITS'); as reason) {
+            <span class="text-sm text-amber-700">{{ reason }}</span>
+          }
         </div>
+      </div>
 
-        @if (store.loading()) {
-          <mat-spinner diameter="40"></mat-spinner>
-        }
+      @if (store.loading()) {
+        <mat-spinner diameter="40"></mat-spinner>
+      }
 
+      @if (!store.loading() && store.items().length === 0 && !hasFilters()) {
+        <div class="text-sm text-slate-500 py-6">{{ Labels.EquipmentEmptyState }}</div>
+      } @else {
         <table mat-table [dataSource]="store.items()" class="w-full">
           <ng-container matColumnDef="uid">
             <th mat-header-cell *matHeaderCellDef>{{ Labels.Uid }}</th>
@@ -164,17 +171,17 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
             [attr.data-row-uid]="row?.uid"
           ></tr>
         </table>
+      }
 
-        <mat-paginator
-          [length]="store.totalItems()"
-          [pageIndex]="store.pageIndex()"
-          [pageSize]="store.pageSize()"
-          [pageSizeOptions]="[10, 20, 50]"
-          (page)="onPageChange($event)"
-          showFirstLastButtons
-        ></mat-paginator>
-      </mat-card-content>
-    </mat-card>
+      <mat-paginator
+        [length]="store.totalItems()"
+        [pageIndex]="store.pageIndex()"
+        [pageSize]="store.pageSize()"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
   `,
 })
 export class EquipmentListComponent implements OnInit {
@@ -186,6 +193,13 @@ export class EquipmentListComponent implements OnInit {
   readonly usage = inject(UsageStore);
 
   readonly Labels = Labels;
+
+  readonly hasFilters = computed(
+    () =>
+      !!this.store.filterType() ||
+      !!this.store.filterPoint() ||
+      this.store.filterConditions().length > 0,
+  );
 
   readonly displayedColumns = ['uid', 'type', 'model', 'condition', 'point', 'actions'];
 

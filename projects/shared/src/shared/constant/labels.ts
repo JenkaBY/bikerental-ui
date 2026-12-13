@@ -43,7 +43,12 @@ export class Labels {
   static readonly Tariff = $localize`Tariff`;
   static readonly Tariffs = $localize`Tariffs`;
   static readonly TariffsEmptyState = $localize`No tariffs found`;
+  static readonly EquipmentEmptyState = $localize`No equipment found`;
+  static readonly EquipmentTypesEmptyState = $localize`No equipment types found`;
   static readonly CreateTariff = $localize`Create Tariff`;
+  static readonly NewTariffButton = $localize`New Tariff`;
+  static readonly NewEquipmentButton = $localize`New Equipment`;
+  static readonly NewEquipmentTypeButton = $localize`New Equipment Type`;
   static readonly EditTariff = $localize`Edit Tariff`;
   static readonly PricingType = $localize`Pricing Type`;
   static readonly PricingTypeTitles: Record<string, string> = {
@@ -555,7 +560,7 @@ export class Labels {
 
   static readonly AgreementsNavLabel = $localize`Agreements`;
   static readonly AgreementsListTitle = $localize`Agreement Templates`;
-  static readonly NewTemplateButton = $localize`New template`;
+  static readonly NewTemplateButton = $localize`New Template`;
   static readonly AgreementColumnVersion = $localize`Version`;
   static readonly AgreementColumnTitle = $localize`Title`;
   static readonly AgreementColumnStatus = $localize`Status`;
@@ -678,6 +683,13 @@ export class Labels {
   static readonly AnalyticsMetricWalletWithdrawals = $localize`Wallet withdrawals`;
   static readonly AnalyticsMetricWalletWithdrawalsHint = $localize`Cash moved out of customer wallets. Not revenue.`;
 
+  static readonly AnalyticsRentalRevenueCard = $localize`Rental revenue`;
+  static readonly AnalyticsNetWalletMovement = $localize`Net wallet movement`;
+  static readonly AnalyticsBarAccrued = $localize`:revenue bar:Accrued`;
+  static readonly AnalyticsBarPaid = $localize`:revenue bar:Paid`;
+  static readonly AnalyticsBarDeferred = $localize`:revenue bar:Deferred`;
+  static readonly AnalyticsDeposits = $localize`:wallet movement:Deposits`;
+  static readonly AnalyticsWithdrawals = $localize`:wallet movement:Withdrawals`;
   static readonly AnalyticsMetricSelectorLabel = $localize`Chart metric`;
   static readonly AnalyticsBucketColumn = $localize`Period`;
   static readonly AnalyticsExpandBucketTooltip = $localize`Show breakdown`;
@@ -742,7 +754,7 @@ export class Labels {
   static readonly RentalPeriodLabel = $localize`Rental period`;
 
   static readonly Points = $localize`Rental points`;
-  static readonly PointNew = $localize`New point`;
+  static readonly PointNew = $localize`New Point`;
   static readonly PointsEmpty = $localize`No rental points yet`;
   static readonly PointRegisterTitle = $localize`Register rental point`;
   static readonly PointSlugHint = $localize`Cannot be changed after registration`;
@@ -782,8 +794,11 @@ export class Labels {
   static readonly PointColumnCash = $localize`Cash in drawer`;
   static readonly PointColumnTerminal = $localize`Terminal`;
   static readonly PointColumnBank = $localize`Bank`;
-  static readonly PointSummaryCash = $localize`Cash across all drawers`;
-  static readonly PointSummaryTerminal = $localize`On terminal accounts`;
+  static readonly PointSummaryNotInBank = $localize`Money not yet in the bank`;
+  static readonly PointSummaryDrawers = $localize`Drawers`;
+  static readonly PointSummaryTerminals = $localize`Terminals`;
+  static readonly PointSummaryCollections = $localize`Collections`;
+  static readonly PointSummarySettlements = $localize`Settlements`;
   static readonly PointShowClosed = $localize`Show closed points`;
   static readonly PointsLoadFailed = $localize`Rental points could not be loaded`;
   static readonly PointMoneyUnavailable = $localize`Point balances are not available yet`;
@@ -1065,7 +1080,7 @@ export class Labels {
   static readonly PlatformManagersNavLabel = $localize`Platform managers`;
   static readonly PlatformManagersListTitle = $localize`Platform managers`;
   static readonly PlatformManagersEmptyState = $localize`No platform managers yet.`;
-  static readonly NewPlatformManagerButton = $localize`New platform manager`;
+  static readonly NewPlatformManagerButton = $localize`New Platform Manager`;
   static readonly CreatePlatformManagerDialogTitle = $localize`New platform manager`;
   static readonly CreatePlatformManagerConfirmButton = $localize`Create`;
   static readonly CreatePlatformManagerSuccessNoReveal = $localize`Platform manager created. Share the password you set with them securely.`;
@@ -1079,7 +1094,7 @@ export class Labels {
   static readonly ClientsEmptyState = $localize`No clients match the filter.`;
   static readonly ClientsLoadFailed = $localize`The clients could not be loaded.`;
   static readonly ClientSearchPlaceholder = $localize`Name, legal name or slug`;
-  static readonly NewClientButton = $localize`New client`;
+  static readonly NewClientButton = $localize`New Client`;
   static readonly RegisterClientDialogTitle = $localize`Register client`;
   static readonly EditClientDialogTitle = $localize`Edit client`;
   static readonly RegisterClientConfirmButton = $localize`Register`;
@@ -1101,7 +1116,7 @@ export class Labels {
   static readonly ClientTimeZone = $localize`:client field:Time zone`;
   static readonly ClientTimeZoneHint = $localize`Chosen from the country; change it if the business works in another zone.`;
   static readonly ClientPointsTitle = $localize`Rental points`;
-  static readonly ClientPointsOpen = $localize`Rental points`;
+  static readonly ClientOverviewTab = $localize`Overview`;
   static readonly ClientPointsStatusFilter = $localize`Status`;
   static readonly ClientPointsAllStatuses = $localize`All statuses`;
   static readonly ClientPointsColumnName = $localize`Name`;
@@ -1289,7 +1304,6 @@ export class Labels {
   static readonly LimitDimensionRentalPoints = $localize`:limit dimension:Rental points`;
   static readonly LimitDimensionUserAccounts = $localize`:limit dimension:User accounts`;
   static readonly LimitDimensionEquipmentUnits = $localize`:limit dimension:Equipment units`;
-  static readonly LimitUnlimited = $localize`:limit value:unlimited`;
   static readonly LimitColumnDimension = $localize`:limit column:Limit`;
   static readonly LimitColumnInForce = $localize`:limit column:In force`;
   static readonly LimitColumnSource = $localize`:limit column:Source`;
@@ -1312,8 +1326,8 @@ export class Labels {
   static readonly LimitsLoadError = $localize`Could not load the limits.`;
   static readonly LimitHistoryLoadError = $localize`Could not load the limit history.`;
   static readonly LimitHistoryEmptyState = $localize`No limit changes yet.`;
-  static readonly UsageNavLabel = $localize`:nav:Usage`;
-  static readonly UsageTitle = $localize`:usage page title:Usage`;
+  static readonly UsageNavLabel = $localize`:nav:Subscription usage`;
+  static readonly UsageTitle = $localize`:usage page title:Subscription usage`;
   static readonly UsageHint = $localize`Limits of your business and how much of each is in use.`;
   static readonly UsageLoadError = $localize`Could not load usage.`;
   static readonly ClientExportsNavLabel = $localize`:nav:Data export`;
@@ -1351,7 +1365,7 @@ export class Labels {
   }
 
   static LimitUsageUnlimited(usage: number): string {
-    return $localize`:limit usage:${usage}:usage:, unlimited`;
+    return $localize`:limit usage:${usage}:usage: of ∞`;
   }
 
   static LimitReachedHint(usage: number, limit: number): string {

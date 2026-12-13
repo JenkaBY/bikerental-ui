@@ -1,5 +1,6 @@
 // App-level tokens (APP_BRAND, BRAND)
 export * from './app.tokens';
+export * from './shared/form-field.provider';
 
 // Core — generated API client (providers, services, models, tokens, utils)
 // Export under the `api` namespace to avoid top-level symbol collisions
@@ -154,6 +155,7 @@ export * from './shared/components/health-indicator/health-tooltip.component';
 export * from './shared/components/logout-button/logout-button.component';
 export * from './shared/components/page-header/page-header.component';
 export * from './shared/components/segmented-tabs/segmented-tabs.component';
+export * from './shared/components/paginator/paginator.component';
 export * from './shared/components/user-avatar/user-avatar.component';
 export * from './shared/components/account-phone-field/account-phone-field.component';
 export * from './shared/components/profile-menu/profile-menu.component';

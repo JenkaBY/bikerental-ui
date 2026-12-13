@@ -11,7 +11,7 @@ import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
@@ -22,6 +22,7 @@ import {
   PlatformSettingsStore,
   SETTING_CHANGE_KIND_LABELS,
   settingLabel,
+  PaginatorComponent,
 } from '@bikerental/shared';
 import type { PlatformSettingChange, SettingValue } from '@bikerental/shared';
 
@@ -36,7 +37,7 @@ const PAGE_SIZE = 20;
     MatButtonModule,
     MatFormFieldModule,
     MatSelectModule,
-    MatPaginatorModule,
+    PaginatorComponent,
     MatProgressBarModule,
   ],
   templateUrl: './platform-setting-changes.component.html',

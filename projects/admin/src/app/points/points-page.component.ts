@@ -42,11 +42,8 @@ import { PointMoneySummaryCardsComponent } from './point-money-summary-cards.com
   ],
   providers: [PointAdminStore, PointMoneyOverviewStore, PointListViewStore, UsageStore],
   template: `
-    <div class="px-4 md:px-6 pb-4 md:pb-6 flex flex-col gap-4">
-      <div class="flex items-center justify-end gap-3">
-        @if (usage.blockReason('RENTAL_POINTS'); as reason) {
-          <span class="text-sm text-amber-700">{{ reason }}</span>
-        }
+    <div class="px-4 pb-4 page-content flex flex-col gap-4">
+      <div class="page-actions-bar !mb-0">
         <button
           mat-raised-button
           color="primary"
@@ -56,6 +53,9 @@ import { PointMoneySummaryCardsComponent } from './point-money-summary-cards.com
           <mat-icon>add</mat-icon>
           <span>{{ labels.PointNew }}</span>
         </button>
+        @if (usage.blockReason('RENTAL_POINTS'); as reason) {
+          <span class="text-sm text-amber-700">{{ reason }}</span>
+        }
       </div>
 
       <app-point-money-summary-cards [summary]="view.summary()" />

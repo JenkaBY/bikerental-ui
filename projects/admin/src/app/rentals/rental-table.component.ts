@@ -35,7 +35,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
       [attr.aria-label]="Labels.RentalTableLabel"
     >
       <ng-container matColumnDef="id">
-        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-white !z-10">
+        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-slate-100 !z-10">
           {{ Labels.RentalColumnId }}
         </th>
         <td mat-cell *matCellDef="let row">
@@ -46,7 +46,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
       </ng-container>
 
       <ng-container matColumnDef="startedAt">
-        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-white !z-10">
+        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-slate-100 !z-10">
           <button
             type="button"
             class="flex items-center gap-1"
@@ -65,7 +65,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
       </ng-container>
 
       <ng-container matColumnDef="customer">
-        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-white !z-10">
+        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-slate-100 !z-10">
           {{ Labels.RentalColumnCustomer }}
         </th>
         <td mat-cell *matCellDef="let row">
@@ -74,7 +74,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
       </ng-container>
 
       <ng-container matColumnDef="equipment">
-        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-white !z-10">
+        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-slate-100 !z-10">
           {{ Labels.Equipment }}
         </th>
         <td mat-cell *matCellDef="let row">
@@ -83,7 +83,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
       </ng-container>
 
       <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-white !z-10">
+        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-slate-100 !z-10">
           <button
             type="button"
             class="flex items-center gap-1"
@@ -100,7 +100,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
       </ng-container>
 
       <ng-container matColumnDef="amount">
-        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-white !z-10">
+        <th mat-header-cell *matHeaderCellDef class="!sticky !top-0 !bg-slate-100 !z-10">
           {{ Labels.Amount }}
         </th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
@@ -122,7 +122,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
           mat-header-cell
           *matHeaderCellDef
           aria-hidden="true"
-          class="!sticky !top-0 !bg-white !z-10"
+          class="!sticky !top-0 !bg-slate-100 !z-10"
         ></th>
         <td mat-cell *matCellDef="let row" class="w-8">
           <mat-icon class="!text-base text-slate-400" aria-hidden="true">chevron_right</mat-icon>

@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
@@ -22,7 +21,6 @@ const PAGE_SIZE = 20;
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [TransactionSearchStore],
   imports: [
-    MatCardModule,
     MatButtonModule,
     MatPaginatorModule,
     MatProgressBarModule,
@@ -30,46 +28,44 @@ const PAGE_SIZE = 20;
     TransactionFilterComponent,
   ],
   template: `
-    <mat-card>
-      <mat-card-content>
-        <app-transaction-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
+    <div class="px-4 pb-4 page-content">
+      <app-transaction-filter [value]="filterValue()" (filterChange)="onFilterChange($event)" />
 
-        @if (store.loading()) {
-          <mat-progress-bar mode="indeterminate" />
-        }
+      @if (store.loading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
 
-        @if (store.error()) {
-          <div class="text-center mt-6 flex flex-col items-center gap-2">
-            <p class="text-slate-500">{{ Labels.CustomerTransactionsLoadError }}</p>
-            <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
-          </div>
-        } @else if (!store.loading() && store.items().length === 0) {
-          <p class="text-sm text-slate-400 py-8 text-center">
-            {{ Labels.CustomerTransactionsEmptyState }}
-          </p>
-        } @else {
-          <div class="flex flex-col gap-2 py-3">
-            @for (row of store.items(); track row.transaction.id) {
-              <app-transaction-list-item
-                [transaction]="row.transaction"
-                [customer]="row.customer"
-                [showRentalLink]="true"
-                [detailsLink]="['/transactions', row.transaction.id]"
-              />
-            }
-          </div>
-        }
+      @if (store.error()) {
+        <div class="text-center mt-6 flex flex-col items-center gap-2">
+          <p class="text-slate-500">{{ Labels.CustomerTransactionsLoadError }}</p>
+          <button mat-stroked-button (click)="store.reload()">{{ Labels.Retry }}</button>
+        </div>
+      } @else if (!store.loading() && store.items().length === 0) {
+        <p class="text-sm text-slate-400 py-8 text-center">
+          {{ Labels.CustomerTransactionsEmptyState }}
+        </p>
+      } @else {
+        <div class="flex flex-col gap-2 py-3">
+          @for (row of store.items(); track row.transaction.id) {
+            <app-transaction-list-item
+              [transaction]="row.transaction"
+              [customer]="row.customer"
+              [showRentalLink]="true"
+              [detailsLink]="['/transactions', row.transaction.id]"
+            />
+          }
+        </div>
+      }
 
-        <mat-paginator
-          [length]="store.totalItems()"
-          [pageIndex]="store.pageIndex()"
-          [pageSize]="store.pageSize()"
-          [pageSizeOptions]="[10, 20, 50]"
-          (page)="onPageChange($event)"
-          showFirstLastButtons
-        />
-      </mat-card-content>
-    </mat-card>
+      <mat-paginator
+        [length]="store.totalItems()"
+        [pageIndex]="store.pageIndex()"
+        [pageSize]="store.pageSize()"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      />
+    </div>
   `,
 })
 export class TransactionHistoryComponent {

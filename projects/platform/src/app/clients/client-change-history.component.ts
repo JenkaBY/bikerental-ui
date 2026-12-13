@@ -9,10 +9,10 @@ import {
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
-import { ClientChangeHistoryStore, Labels } from '@bikerental/shared';
+import { ClientChangeHistoryStore, Labels, PaginatorComponent } from '@bikerental/shared';
 import type { ClientChangeKind } from '@bikerental/shared';
 
 const KIND_LABELS: Record<ClientChangeKind, string> = {
@@ -35,7 +35,7 @@ const KIND_LABELS: Record<ClientChangeKind, string> = {
     DatePipe,
     MatButtonModule,
     MatCardModule,
-    MatPaginatorModule,
+    PaginatorComponent,
     MatProgressBarModule,
     MatTableModule,
   ],

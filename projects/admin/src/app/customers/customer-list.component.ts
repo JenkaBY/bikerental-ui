@@ -33,9 +33,8 @@ import { MatIcon } from '@angular/material/icon';
     MatIcon,
   ],
   template: `
-    <div class="px-3 md:px-4 pt-3 pb-2 md:pb-3">
-      <div class="flex items-center justify-between mb-2">
-        <h1 class="text-xl font-semibold text-slate-800">{{ Labels.CustomersTitle }}</h1>
+    <div class="px-4 pb-4 page-content">
+      <div class="page-actions-bar">
         <button mat-raised-button color="primary" (click)="openCreateDialog()">
           <mat-icon>add</mat-icon>
           <span>{{ Labels.CustomerNewButton }}</span>
