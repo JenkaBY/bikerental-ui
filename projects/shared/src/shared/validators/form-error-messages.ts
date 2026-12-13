@@ -56,7 +56,4 @@ export class FormErrorMessages {
   static readonly passwordComposition = $localize`Must contain at least one letter and one digit`;
   static readonly passwordsMismatch = $localize`Passwords do not match`;
   static readonly atLeastOneRoleRequired = $localize`At least one role is required`;
-  static usageRecountTooManySlugs(max: number): string {
-    return $localize`Name at most ${max}:max: businesses`;
-  }
 }

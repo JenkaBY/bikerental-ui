@@ -158,7 +158,7 @@ CONSUMES:
   - PROTOCOL: HTTP
     ENDPOINT_OR_TOPIC: `SubscriptionLimitsService` — `POST`/`GET /api/platform/usage-recounts`, `GET /api/platform/usage-recounts/{recountId}`
     FROM_SERVICE: bikerental-backend
-    DESCRIPTION: Usage recounts (rental points, user accounts, equipment units) of every business or of up to 100 named slugs via component-scoped `UsageRecountsStore` (paged list newest first, start; re-polls every 3 s while a run is RUNNING) and `UsageRecountDetailsStore` (outcomes per business and dimension, polled until the status leaves RUNNING). Unknown slugs are not an error: they are listed on the details page. Author names come from the shared `AccountNameResolver`
+    DESCRIPTION: Usage recounts (rental points, user accounts, equipment units) via component-scoped `UsageRecountsStore` (paged list newest first, re-polls every 3 s while a run is RUNNING; `start([slug])` is used by the client limits panel, which recounts one client and reloads its limits when the run finishes) and `UsageRecountDetailsStore` (outcomes per business and dimension, polled until the status leaves RUNNING). Unknown slugs are not an error: they are listed on the details page. Author names come from the shared `AccountNameResolver`
   - PROTOCOL: HTTP
     ENDPOINT_OR_TOPIC: `RestoreRunService` — `GET`/`POST /api/platform/clients/{clientSlug}/restore-runs`, `POST …/restore-runs/{runId}/steps/{stepKey}/complete`, `POST …/restore-runs/{runId}/finish`
     FROM_SERVICE: bikerental-backend

@@ -1,18 +1,6 @@
 <mat-card>
   <mat-card-content>
-    <div class="flex items-center justify-between gap-4 pb-2">
-      <p class="m-0 text-sm text-slate-500">{{ Labels.UsageRecountsHint }}</p>
-      <button
-        mat-flat-button
-        color="primary"
-        class="shrink-0"
-        [disabled]="store.starting()"
-        (click)="start()"
-      >
-        <mat-icon>calculate</mat-icon>
-        <span>{{ Labels.UsageRecountStart }}</span>
-      </button>
-    </div>
+    <p class="m-0 pb-2 text-sm text-slate-500">{{ Labels.UsageRecountsHint }}</p>
 
     @if (store.loading()) {
       <mat-progress-bar mode="indeterminate" />

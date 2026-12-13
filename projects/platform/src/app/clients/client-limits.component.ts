@@ -30,6 +30,7 @@ import {
   ClientLimitDialogMode,
 } from './client-limit-dialog.component';
 import { ClientLimitHistoryComponent } from './client-limit-history.component';
+import { ClientUsageRecountComponent } from './client-usage-recount.component';
 
 @Component({
   selector: 'app-client-limits',
@@ -42,6 +43,7 @@ import { ClientLimitHistoryComponent } from './client-limit-history.component';
     MatTableModule,
     MatTooltipModule,
     ClientLimitHistoryComponent,
+    ClientUsageRecountComponent,
   ],
   templateUrl: './client-limits.component.html',
 })

@@ -1,0 +1,38 @@
+<div class="mb-3 flex flex-wrap items-center gap-3">
+  <button mat-stroked-button [disabled]="starter.starting() || run.running()" (click)="start()">
+    <mat-icon>calculate</mat-icon>
+    <span>{{ Labels.ClientUsageRecountStart }}</span>
+  </button>
+  <button
+    mat-icon-button
+    [matTooltip]="Labels.ClientLimitsRefresh"
+    [attr.aria-label]="Labels.ClientLimitsRefresh"
+    [disabled]="refreshing()"
+    (click)="onRefresh()"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>
+
+  @if (run.recount(); as r) {
+    <div class="flex flex-wrap items-center gap-2 text-sm text-slate-600" role="status">
+      <span>{{ Labels.ClientUsageRecountLast }}</span>
+      <app-recount-status-badge [status]="r.status" />
+      @if (countedAt(); as at) {
+        <span
+          >{{ Labels.UsageRecountColumnCountedAt }} {{ at | date: 'dd MMM yyyy HH:mm:ss' }}</span
+        >
+      }
+      <a class="text-indigo-700 underline" [routerLink]="['/recounts', r.recountId]">
+        {{ Labels.ClientUsageRecountOpen }}
+      </a>
+    </div>
+  } @else if (run.error(); as message) {
+    <span class="text-sm text-red-700" role="alert">{{ message }}</span>
+  }
+</div>
+
+@for (o of failed(); track o.dimension) {
+  <p class="m-0 mb-2 rounded bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+    {{ dimensionLabel(o.dimension) }}: {{ o.failureReason }}
+  </p>
+}

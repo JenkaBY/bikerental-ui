@@ -1404,7 +1404,6 @@ export class Labels {
   static readonly UsageRecountsNavLabel = $localize`Usage recounts`;
   static readonly UsageRecountsTitle = $localize`Usage recounts`;
   static readonly UsageRecountsHint = $localize`A recount sets the stored usage of rental points, user accounts and equipment units from the businesses' actual records. It changes no limit and is safe to repeat.`;
-  static readonly UsageRecountStart = $localize`Start recount`;
   static readonly UsageRecountStarted = $localize`Recount started`;
   static readonly UsageRecountsLoadError = $localize`Could not load the recounts.`;
   static readonly UsageRecountsEmptyState = $localize`No recounts yet.`;
@@ -1424,12 +1423,6 @@ export class Labels {
   static readonly UsageRecountOutcomePending = $localize`Pending`;
   static readonly UsageRecountOutcomeRecounted = $localize`Recounted`;
   static readonly UsageRecountOutcomeFailed = $localize`Failed`;
-  static readonly UsageRecountDialogTitle = $localize`Start a usage recount`;
-  static readonly UsageRecountSlugsLabel = $localize`Business slugs`;
-  static readonly UsageRecountSlugsHint = $localize`One slug per line or separated by commas. Leave empty to recount every business.`;
-  static UsageRecountSlugsCount(count: number, max: number): string {
-    return $localize`${count}:count: of ${max}:max:`;
-  }
   static readonly UsageRecountDetailsTitle = $localize`Usage recount`;
   static readonly UsageRecountDetailsLoadError = $localize`Could not load the recount.`;
   static readonly UsageRecountRunningNotice = $localize`The recount is running. This page updates by itself when it finishes.`;
@@ -1440,5 +1433,9 @@ export class Labels {
   static readonly UsageRecountColumnDimension = $localize`Dimension`;
   static readonly UsageRecountColumnUsage = $localize`Usage, old → new`;
   static readonly UsageRecountColumnCountedAt = $localize`Counted`;
+  static readonly ClientUsageRecountStart = $localize`Recount usage`;
+  static readonly ClientUsageRecountLast = $localize`Recount:`;
+  static readonly ClientUsageRecountOpen = $localize`Open run`;
+  static readonly ClientLimitsRefresh = $localize`Refresh limits and recount status`;
   static readonly UsageRecountColumnFailureReason = $localize`Failure reason`;
 }

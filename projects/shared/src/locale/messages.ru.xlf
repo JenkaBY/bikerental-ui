@@ -9046,10 +9046,6 @@
         <source>A recount sets the stored usage of rental points, user accounts and equipment units from the businesses&apos; actual records. It changes no limit and is safe to repeat.</source>
         <target>Пересчёт устанавливает сохранённое использование точек проката, учётных записей и единиц инвентаря по фактическим записям бизнесов. Лимиты не меняются, пересчёт можно повторять.</target>
       </trans-unit>
-      <trans-unit id="5919479284803490982" datatype="html">
-        <source>Start recount</source>
-        <target>Запустить пересчёт</target>
-      </trans-unit>
       <trans-unit id="6669962584484927953" datatype="html">
         <source>Recount started</source>
         <target>Пересчёт запущен</target>
@@ -9085,22 +9081,6 @@
       <trans-unit id="7120288982336427340" datatype="html">
         <source>Completed with failures</source>
         <target>Завершён с ошибками</target>
-      </trans-unit>
-      <trans-unit id="8398775631267152808" datatype="html">
-        <source>Start a usage recount</source>
-        <target>Запуск пересчёта использования</target>
-      </trans-unit>
-      <trans-unit id="1669236376660896721" datatype="html">
-        <source>Business slugs</source>
-        <target>Слаги бизнесов</target>
-      </trans-unit>
-      <trans-unit id="1218121127191437426" datatype="html">
-        <source>One slug per line or separated by commas. Leave empty to recount every business.</source>
-        <target>По одному слагу в строке или через запятую. Оставьте пустым, чтобы пересчитать все бизнесы.</target>
-      </trans-unit>
-      <trans-unit id="6467884156057916304" datatype="html">
-        <source><x id="count" equiv-text="count"/> of <x id="max" equiv-text="max"/></source>
-        <target><x id="count" equiv-text="count"/> из <x id="max" equiv-text="max"/></target>
       </trans-unit>
       <trans-unit id="619901852231109941" datatype="html">
         <source>Usage recount</source>
@@ -9138,9 +9118,21 @@
         <source>Counted</source>
         <target>Подсчитано</target>
       </trans-unit>
-      <trans-unit id="1730530860866508981" datatype="html">
-        <source>Name at most <x id="max" equiv-text="max"/> businesses</source>
-        <target>Укажите не более <x id="max" equiv-text="max"/> бизнесов</target>
+      <trans-unit id="2462639435940055439" datatype="html">
+        <source>Recount usage</source>
+        <target>Пересчитать использование</target>
+      </trans-unit>
+      <trans-unit id="7693943706613447514" datatype="html">
+        <source>Recount:</source>
+        <target>Пересчёт:</target>
+      </trans-unit>
+      <trans-unit id="4664158616510971459" datatype="html">
+        <source>Open run</source>
+        <target>Открыть пересчёт</target>
+      </trans-unit>
+      <trans-unit id="6178498543315667942" datatype="html">
+        <source>Refresh limits and recount status</source>
+        <target>Обновить лимиты и статус пересчёта</target>
       </trans-unit>
     </body>
   </file>
