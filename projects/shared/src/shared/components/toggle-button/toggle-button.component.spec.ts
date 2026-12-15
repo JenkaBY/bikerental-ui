@@ -5,7 +5,7 @@ import { ToggleButtonComponent } from './toggle-button.component';
 @Component({
   standalone: true,
   imports: [ToggleButtonComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-toggle-button [pressed]="pressed" [customIcon]="customIcon"></app-toggle-button>`,
 })
 class HostToggleComponent {

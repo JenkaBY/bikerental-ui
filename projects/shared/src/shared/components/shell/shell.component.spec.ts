@@ -13,7 +13,7 @@ const NAV_ITEMS: NavItem[] = [
 @Component({
   standalone: true,
   imports: [ShellComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-shell [items]="items" title="Test App">
       <div toolbar-actions>
@@ -29,7 +29,7 @@ class HostWithSidebarComponent {
 @Component({
   standalone: true,
   imports: [ShellComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-shell [items]="items" title="Test App" [sidenavOpened]="opened()">
       <div toolbar-actions>
@@ -46,7 +46,7 @@ class HostWithControlledSidebarComponent {
 @Component({
   standalone: true,
   imports: [ShellComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-shell title="No Sidebar">
       <div toolbar-actions>

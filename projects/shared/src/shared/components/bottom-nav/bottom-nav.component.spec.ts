@@ -13,7 +13,7 @@ const NAV_ITEMS: NavItem[] = [
 @Component({
   standalone: true,
   imports: [BottomNavComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-bottom-nav [items]="items" />`,
 })
 class HostComponent {

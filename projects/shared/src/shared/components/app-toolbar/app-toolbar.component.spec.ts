@@ -4,7 +4,7 @@ import { AppToolbarComponent } from './app-toolbar.component';
 @Component({
   standalone: true,
   imports: [AppToolbarComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-toolbar title="Test Title" [showToggle]="false">
       <button data-testid="action-btn">Action</button>
@@ -16,7 +16,7 @@ class HostComponent {}
 @Component({
   standalone: true,
   imports: [AppToolbarComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-toolbar title="Test Title" [showToggle]="true" [menuOpen]="menuOpen">
       <button data-testid="logout-btn">Logout</button>

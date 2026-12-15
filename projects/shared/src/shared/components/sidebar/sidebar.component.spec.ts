@@ -11,7 +11,7 @@ import { APP_BRAND } from '../../../app.tokens';
   template: ` <app-sidebar [items]="items" [brand]="brand">
     <div sidebar-footer>Footer</div>
   </app-sidebar>`,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SidebarComponent],
 })
 class HostComponent {

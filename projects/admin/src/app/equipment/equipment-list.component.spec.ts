@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { EquipmentListComponent } from './equipment-list.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -51,6 +53,8 @@ describe('EquipmentListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [EquipmentListComponent],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         { provide: EquipmentStore, useValue: store },
         { provide: EquipmentTypeStore, useValue: typeStore },
         { provide: MatDialog, useValue: dialog },

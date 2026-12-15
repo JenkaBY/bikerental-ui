@@ -5,7 +5,7 @@ import { LogoutButtonComponent } from './logout-button.component';
 @Component({
   standalone: true,
   imports: [LogoutButtonComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-logout-button (logout)="onLogout()"></app-logout-button>`,
 })
 class HostComp {

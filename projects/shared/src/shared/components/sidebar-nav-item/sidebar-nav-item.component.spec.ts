@@ -9,7 +9,7 @@ import { NavItem } from './nav-item.model';
 @Component({
   standalone: true,
   template: ` <app-sidebar-nav-item [item]="item"></app-sidebar-nav-item>`,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SidebarNavItemComponent],
 })
 class HostComponent {

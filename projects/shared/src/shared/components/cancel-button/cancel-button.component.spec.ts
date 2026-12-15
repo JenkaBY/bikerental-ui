@@ -6,7 +6,7 @@ import { CancelButtonComponent } from './cancel-button.component';
 @Component({
   standalone: true,
   imports: [CancelButtonComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-form-cancel-button></app-form-cancel-button>`,
 })
 class Host {}

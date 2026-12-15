@@ -6,7 +6,7 @@ import { APP_BRAND } from '../../../app.tokens';
 @Component({
   standalone: true,
   imports: [AppBrandComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-brand [brand]="brand"></app-brand>`,
 })
 class HostWithBrandComponent {

@@ -5,7 +5,7 @@ import { DashboardCardComponent } from './dashboard-card.component';
 @Component({
   standalone: true,
   imports: [DashboardCardComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-dashboard-card
       [title]="title"

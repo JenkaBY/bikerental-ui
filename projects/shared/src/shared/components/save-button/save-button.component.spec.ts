@@ -5,7 +5,7 @@ import { SaveButtonComponent } from './save-button.component';
 @Component({
   standalone: true,
   imports: [SaveButtonComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-form-save-button
     [saving]="saving"
     [disabled]="disabled"
