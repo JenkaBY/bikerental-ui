@@ -22,17 +22,17 @@ import { RevenueTotalsComponent } from './revenue-totals.component';
           <app-customer-count-tile
             [label]="Labels.AnalyticsCountActiveCustomers"
             [hint]="Labels.AnalyticsCountActiveCustomersHint"
-            [value]="counts()?.activeCustomers"
+            [value]="$safeNavigationMigration(counts()?.activeCustomers)"
           />
           <app-customer-count-tile
             [label]="Labels.AnalyticsCountNewCustomers"
             [hint]="Labels.AnalyticsCountNewCustomersHint"
-            [value]="counts()?.newCustomers"
+            [value]="$safeNavigationMigration(counts()?.newCustomers)"
           />
           <app-customer-count-tile
             [label]="Labels.AnalyticsCountRegisteredCustomers"
             [hint]="Labels.AnalyticsCountRegisteredCustomersHint"
-            [value]="counts()?.registeredCustomers"
+            [value]="$safeNavigationMigration(counts()?.registeredCustomers)"
           />
         </div>
         @if (operatorFiltered()) {

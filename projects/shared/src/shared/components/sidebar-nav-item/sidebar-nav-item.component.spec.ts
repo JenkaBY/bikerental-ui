@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,6 +9,7 @@ import { NavItem } from './nav-item.model';
 @Component({
   standalone: true,
   template: ` <app-sidebar-nav-item [item]="item"></app-sidebar-nav-item>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SidebarNavItemComponent],
 })
 class HostComponent {

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HealthService } from './health.service';
 import { HealthResponse, ServerInfo } from './health.model';
 
@@ -13,7 +13,7 @@ describe('HealthService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), HealthService],
+      providers: [provideHttpClient(withXhr()), provideHttpClientTesting(), HealthService],
     });
     service = TestBed.inject(HealthService);
     httpMock = TestBed.inject(HttpTestingController);

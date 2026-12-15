@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ToggleButtonComponent } from './toggle-button.component';
 
 @Component({
   standalone: true,
   imports: [ToggleButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<app-toggle-button [pressed]="pressed" [customIcon]="customIcon"></app-toggle-button>`,
 })
 class HostToggleComponent {

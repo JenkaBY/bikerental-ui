@@ -1,11 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { CancelButtonComponent } from './cancel-button.component';
 
 @Component({
   standalone: true,
   imports: [CancelButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<app-form-cancel-button></app-form-cancel-button>`,
 })
 class Host {}

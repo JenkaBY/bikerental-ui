@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { ShellComponent } from './shell.component';
 import { NavItem } from '../sidebar-nav-item/nav-item.model';
@@ -13,6 +13,7 @@ const NAV_ITEMS: NavItem[] = [
 @Component({
   standalone: true,
   imports: [ShellComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-shell [items]="items" title="Test App">
       <div toolbar-actions>
@@ -28,6 +29,7 @@ class HostWithSidebarComponent {
 @Component({
   standalone: true,
   imports: [ShellComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-shell [items]="items" title="Test App" [sidenavOpened]="opened()">
       <div toolbar-actions>
@@ -44,6 +46,7 @@ class HostWithControlledSidebarComponent {
 @Component({
   standalone: true,
   imports: [ShellComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-shell title="No Sidebar">
       <div toolbar-actions>

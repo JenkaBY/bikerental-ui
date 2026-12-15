@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { SaveButtonComponent } from './save-button.component';
 
 @Component({
   standalone: true,
   imports: [SaveButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<app-form-save-button
     [saving]="saving"
     [disabled]="disabled"

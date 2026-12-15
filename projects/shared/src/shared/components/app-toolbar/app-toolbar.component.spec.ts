@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AppToolbarComponent } from './app-toolbar.component';
 @Component({
   standalone: true,
   imports: [AppToolbarComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-toolbar title="Test Title" [showToggle]="false">
       <button data-testid="action-btn">Action</button>
@@ -15,6 +16,7 @@ class HostComponent {}
 @Component({
   standalone: true,
   imports: [AppToolbarComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-toolbar title="Test Title" [showToggle]="true" [menuOpen]="menuOpen">
       <button data-testid="logout-btn">Logout</button>

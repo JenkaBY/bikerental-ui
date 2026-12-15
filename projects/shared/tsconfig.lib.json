@@ -8,5 +8,13 @@
     "sourceMap": true,
     "types": ["@angular/localize"]
   },
-  "exclude": ["src/test.ts", "src/**/*.spec.ts", "ng-package.json"]
+  "exclude": ["src/test.ts", "src/**/*.spec.ts", "ng-package.json"],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

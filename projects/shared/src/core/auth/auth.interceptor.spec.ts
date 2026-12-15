@@ -3,6 +3,7 @@ import {
   HttpErrorResponse,
   provideHttpClient,
   withInterceptors,
+  withXhr,
 } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -33,7 +34,7 @@ describe('apiAuthInterceptor', () => {
 
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(withInterceptors([apiAuthInterceptor])),
+        provideHttpClient(withXhr(), withInterceptors([apiAuthInterceptor])),
         provideHttpClientTesting(),
         { provide: AuthService, useValue: auth },
         { provide: OidcSecurityService, useValue: oidc },
