@@ -30,12 +30,12 @@ describe('oidcConfig return addresses', () => {
     );
   });
 
-  it('business app returns to {slug}/{app}/login/callback without a locale', () => {
+  it('business app returns to its {slug}/{app}/ base without a locale', () => {
     setBase(`${ORIGIN}/preview_zozhik/admin/en/`);
     const config = oidcConfig('bike-rental-admin');
     expect(config.configId).toBe('oidc-bike-rental-admin-preview_zozhik');
-    expect(config.redirectUrl).toBe(`${ORIGIN}/preview_zozhik/admin/login/callback`);
-    expect(config.postLogoutRedirectUri).toBe(`${ORIGIN}/preview_zozhik/admin`);
+    expect(config.redirectUrl).toBe(`${ORIGIN}/preview_zozhik/admin/`);
+    expect(config.postLogoutRedirectUri).toBe(`${ORIGIN}/preview_zozhik/admin/`);
   });
 
   it('REGRESSION: does not require the page address to equal redirectUrl to detect a callback', () => {
