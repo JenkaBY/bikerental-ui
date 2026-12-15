@@ -42,7 +42,9 @@
     "dev-auth": "node scripts/dev-auth.mjs",
     "start:platform:ru": "ng serve platform --configuration development,ru --port 4203",
     "build:platform": "ng build platform",
-    "build:platform:dev": "ng build platform --configuration production,dev"
+    "build:platform:dev": "ng build platform --configuration production,dev",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install chromium"
   },
   "lint-staged": {
     "{src,projects}/**/*.{ts,html}": [
@@ -81,6 +83,7 @@
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "^4.2.2",
     "@vitest/coverage-v8": "^4.1.4",
     "angular-eslint": "21.3.1",
