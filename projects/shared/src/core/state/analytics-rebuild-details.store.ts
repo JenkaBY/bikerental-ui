@@ -11,8 +11,7 @@ import { AccountNameResolver } from './account-name.resolver';
 import { REBUILD_POLL_INTERVAL_MS } from './client-rebuilds.store';
 
 type DetailsResult =
-  | { kind: 'ok'; rebuild: AnalyticsRebuildDetails }
-  | { kind: 'error'; message: string };
+  { kind: 'ok'; rebuild: AnalyticsRebuildDetails } | { kind: 'error'; message: string };
 
 @Injectable()
 export class AnalyticsRebuildDetailsStore {
@@ -70,12 +69,10 @@ export class AnalyticsRebuildDetailsStore {
     return this.service
       .getAnalyticsRebuild(slug, rebuildId, 'body', { context: suppressErrorNotification() })
       .pipe(
-        map(
-          (r): DetailsResult => ({
-            kind: 'ok',
-            rebuild: AnalyticsRebuildMapper.fromDetailsResponse(r),
-          }),
-        ),
+        map((r): DetailsResult => ({
+          kind: 'ok',
+          rebuild: AnalyticsRebuildMapper.fromDetailsResponse(r),
+        })),
         catchError((err: unknown) =>
           of<DetailsResult>({
             kind: 'error',

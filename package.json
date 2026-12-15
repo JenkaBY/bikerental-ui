@@ -87,7 +87,7 @@
     "@commitlint/config-conventional": "^20.5.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.66.0",
-    "@tailwindcss/postcss": "^4.2.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "@vitest/coverage-v8": "^4.1.4",
     "angular-eslint": "22.8.0",
     "concurrently": "^9.2.1",
@@ -98,10 +98,10 @@
     "lint-staged": "^16.4.0",
     "ng-openapi": "^0.2.18",
     "postcss": "^8.5.10",
-    "prettier": "^3.8.3",
-    "tailwindcss": "^4.2.2",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
-    "typescript-eslint": "8.58.2",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.4",
     "webpack-bundle-analyzer": "^5.3.0"
   }

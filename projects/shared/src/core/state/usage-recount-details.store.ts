@@ -11,8 +11,7 @@ import { AccountNameResolver } from './account-name.resolver';
 import { USAGE_RECOUNT_POLL_INTERVAL_MS } from './usage-recounts.store';
 
 type DetailsResult =
-  | { kind: 'ok'; recount: UsageRecountDetails }
-  | { kind: 'error'; message: string };
+  { kind: 'ok'; recount: UsageRecountDetails } | { kind: 'error'; message: string };
 
 @Injectable()
 export class UsageRecountDetailsStore {

@@ -19,11 +19,7 @@ export interface RunningShift {
 export type RunningShiftState = 'loading' | 'running' | 'none' | 'failed';
 
 export type ActionUnavailableReason =
-  | 'POINT_NOT_ACTIVE'
-  | 'POINT_PERMANENTLY_CLOSED'
-  | 'NOTHING_TO_MOVE'
-  | 'UNKNOWN'
-  | 'HIDDEN';
+  'POINT_NOT_ACTIVE' | 'POINT_PERMANENTLY_CLOSED' | 'NOTHING_TO_MOVE' | 'UNKNOWN' | 'HIDDEN';
 
 export interface ActionAvailability {
   readonly enabled: boolean;

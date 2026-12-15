@@ -22,8 +22,7 @@ export interface FinanceConfirmData<T = unknown> {
 }
 
 export type FinanceConfirmResult<T = unknown> =
-  | { readonly ok: true; readonly result: T }
-  | { readonly ok: false; readonly error: ApiError };
+  { readonly ok: true; readonly result: T } | { readonly ok: false; readonly error: ApiError };
 
 @Component({
   selector: 'app-finance-confirm-dialog',
