@@ -1,0 +1,77 @@
+<update-guide from="9.0" to="10.0">
+  <step id="debug" phase="before">
+    With Angular 9 Ivy is now the default rendering engine, for any compatibility problems that might arise, read the [Ivy compatibility guide](https://v9.angular.io/guide/ivy-compatibility).
+  </step>
+  <step id="ivy i18n" phase="before">
+    Angular 9 introduced a global `$localize()` function that needs to be loaded if you depend on Angular's internationalization (i18n). Run `ng add @angular/localize` to add the necessary packages and code modifications. Consult the [$localize Global Import Migration guide](https://v9.angular.io/guide/migration-localize) to learn more about the changes.
+  </step>
+  <step id="entryComponents" phase="before">
+    In your application projects, you can remove `entryComponents` NgModules and any uses of `ANALYZE_FOR_ENTRY_COMPONENTS`. They are no longer required with the Ivy compiler and runtime. You may need to keep these if building a library that will be consumed by a View Engine application.
+  </step>
+  <step id="testbed-get" phase="before">
+    If you use `TestBed.get`, you should instead use `TestBed.inject`. This new method has the same behavior, but is type safe.
+  </step>
+  <step id="$localize" phase="before">
+    If you use [Angular's i18n support](https://angular.io/guide/i18n), you will need to begin using `@angular/localize`. Learn more about the [$localize Global Import Migration](https://v9.angular.io/guide/migration-localize).
+  </step>
+  <step id="classes-without-decorators" phase="before">
+    In version 10, classes that use Angular features and do not have an Angular decorator are no longer supported.  [Read more](https://v10.angular.io/guide/migration-undecorated-classes).  `ng update` will migrate you automatically.
+  </step>
+  <step id="injectable-definitions" phase="before">
+    As of Angular 9, enforcement of @Injectable decorators for DI is stricter and incomplete provider definitions behave differently. [Read more](https://v9.angular.io/guide/migration-injectable). `ng update` will migrate you automatically.
+  </step>
+  <step id="v10 Node.js 12" phase="during">
+    Make sure you are using [Node 12 or later](https://nodejs.org/dist/latest-v12.x/).
+  </step>
+  <step id="ng update v10" phase="during">
+    Run `npx @angular/cli@10 update @angular/core@10 @angular/cli@10` which should bring you to version 10 of Angular.
+  </step>
+  <step id="update @angular/material" phase="during" material="true">
+    Run `npx @angular/cli@10 update @angular/material@10`.
+  </step>
+  <step id="browserlist" phase="during">
+    New projects use the filename `.browserslistrc` instead of `browserslist`. `ng update` will migrate you automatically.
+  </step>
+  <step id="v10-versions" phase="during">
+    Angular now requires `tslint` v6, `tslib` v2, and [TypeScript 3.9](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html). `ng update` will migrate you automatically.
+  </step>
+  <step id="styleext" phase="during">
+    Stop using `styleext` or `spec` in your Angular schematics. `ng update` will migrate you automatically.
+  </step>
+  <step id="closure-jsdoc-comments" phase="during">
+    Angular's npm packages no longer contain jsdoc comments, which are necessary for use with closure compiler (extremely uncommon). This support was experimental and only worked in some use cases. There will be an alternative recommended path announced shortly.
+  </step>
+  <step id="forms-number-input" phase="during">
+    If you use Angular forms, inputs of type `number` no longer listen to [change events](https://developer.mozilla.org/docs/Web/API/HTMLElement/change_event) (this events are not necessarily fired for each alteration the value), instead listen for an [input events](https://developer.mozilla.org/docs/Web/API/HTMLElement/input_event). 
+  </step>
+  <step id="forms-length-input" phase="during">
+    For Angular forms validation, the `minLength` and `maxLength` validators now verify that the form control's value has a numeric length property, and only validate for length if that's the case.
+  </step>
+  <step id="esm5-bundles" phase="during">
+    The [Angular Package Format](https://angular.dev/tools/libraries/angular-package-format) has been updated to remove `esm5` and `fesm5` formats. These are no longer distributed in our npm packages. If you don't use the CLI, you may need to downlevel Angular code to ES5 yourself.
+  </step>
+  <step id="console-errors" phase="during">
+    Warnings about unknown elements are now logged as errors. This won't break your app, but it may trip up tools that expect nothing to be logged via `console.error`.
+  </step>
+  <step id="router-resolver-empty" phase="during">
+    Any resolver which returns `EMPTY` will cancel navigation. If you want to allow navigation to continue, you will need to update the resolvers to emit some value, (i.e. `defaultIfEmpty(...)`, `of(...)`, etc).
+  </step>
+  <step id="sw-vary-headers" phase="during">
+    If you use the Angular service worker and rely on resources with [Vary](https://developer.mozilla.org/docs/Web/HTTP/Headers/Vary) headers, these headers are now ignored to avoid unpredictable behavior across browsers. To avoid this, [configure](https://angular.io/guide/service-worker-config) your service worker to avoid caching these resources.
+  </step>
+  <step id="expression-changed-after-checked-new" phase="during">
+    You may see `ExpressionChangedAfterItHasBeenChecked` errors that were not detected before when using the `async` pipe. The error could previously have gone undetected because two `WrappedValues` are considered "equal" in all cases for the purposes of the check, even if their respective unwrapped values are not. In version 10, `WrappedValue` has been removed.
+  </step>
+  <step id="property-binding-change-detection" phase="during">
+    If you have a property binding such as `[val]=(observable | async).someProperty`, this will no longer trigger change detection if the value of `someProperty` is identical to the previous emit. If you rely on this, either manually subscribe and call `markForCheck` as needed or update the binding to ensure the reference changes.
+  </step>
+  <step id="day-periods-crossing-midnight" phase="during">
+    If you use either `formatDate()` or `DatePipe` and any of the `b` or `B` format codes, the logic has been updated so that it matches times that are within a day period that spans midnight, so it will now render the correct output, such as at `night` in the case of English.
+  </step>
+  <step id="urlmatcher-null" phase="during">
+    If you use the `UrlMatcher`, the type now reflects that it could always return `null`.
+  </step>
+  <step id="v10-more-details" phase="during">
+    For more details about deprecations, automated migrations, and changes visit the [guide angular.io](https://v10.angular.io/guide/updating-to-version-10)
+  </step>
+</update-guide>
