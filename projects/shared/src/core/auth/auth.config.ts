@@ -40,17 +40,7 @@ interface ReturnAddresses {
 }
 
 function returnAddresses(): ReturnAddresses {
-  const app = DeployedPath.fromBase(document.baseURI);
-
-  if (app.slug) {
-    const businessApp = app.withoutLocale();
-    return {
-      redirectUrl: businessApp.withRoute('login/callback').toString(),
-      postLogoutRedirectUri: stripTrailingSlash(businessApp.toString()),
-    };
-  }
-
-  const baseUrl = app.withoutLocale().toString();
+  const baseUrl = DeployedPath.fromBase(document.baseURI).withoutLocale().toString();
   const appBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   return { redirectUrl: appBaseUrl, postLogoutRedirectUri: appBaseUrl };
 }

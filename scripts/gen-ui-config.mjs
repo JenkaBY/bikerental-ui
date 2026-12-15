@@ -181,7 +181,7 @@ function render(apps, locales) {
 		}
 
 		# The same application with no built locale in the path. The authorization server's return
-		# addresses look like this — /velo-riga/admin/login/callback and /velo-riga/admin — so the shell
+		# addresses look like this — /velo-riga/admin/ — so the shell
 		# is answered in place, never redirected, or the one-time code would have to survive a hop. The
 		# locale is the one the person last used (the application remembers it in a cookie); the
 		# application then writes that locale segment into the address itself.

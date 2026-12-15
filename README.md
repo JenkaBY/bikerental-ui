@@ -215,18 +215,21 @@ and signs the person in to that business only, so each SPA sends its slug back u
 
 | Client                 | `redirect_uri`                                 | `post_logout_redirect_uri`   |
 | ---------------------- | ---------------------------------------------- | ---------------------------- |
-| `bike-rental-admin`    | `{origin}{prefix}/{slug}/admin/login/callback`    | `{origin}{prefix}/{slug}/admin`    |
-| `bike-rental-operator` | `{origin}{prefix}/{slug}/operator/login/callback` | `{origin}{prefix}/{slug}/operator` |
-| `bike-rental-platform` | `{origin}{prefix}/platform/` (no locale; the host redirects it to a locale shell and keeps `?code=…&state=…`) | same |
+| `bike-rental-admin`    | `{origin}{prefix}/{slug}/admin/`    | same |
+| `bike-rental-operator` | `{origin}{prefix}/{slug}/operator/` | same |
+| `bike-rental-platform` | `{origin}{prefix}/platform/` (the host redirects it to a locale shell and keeps `?code=…&state=…`) | same |
+
+Every app returns to its locale-less base address with a trailing slash; the callback is
+recognised by the `code` + `state` query parameters, not by the path.
 
 The backend registers these as **templates** — everything around `{slug}` is matched literally — so
 each environment registers its own:
 
 | Environment      | Admin template (operator: same with `operator`, dev port 4202)                |
 | ---------------- | ------------------------------------------------------------------------------ |
-| local dev        | `http://localhost:4201/{slug}/admin/login/callback`, logout `…/{slug}/admin`   |
-| `pages`          | `https://<user>.github.io/bikerental-ui/{slug}/admin/login/callback`            |
-| `pi` (both hosts) | `https://<host>/{slug}/admin/login/callback`                                   |
+| local dev        | `http://localhost:4201/{slug}/admin/` (sign-in and logout)                     |
+| `pages`          | `https://<user>.github.io/bikerental-ui/{slug}/admin/`                         |
+| `pi` (both hosts) | `https://<host>/{slug}/admin/`                                                |
 
 Neither address carries a locale. The SPA remembers the last locale in the `bikerental_locale`
 cookie; the container (`gen-ui-config.mjs`) and the Pages `404.html` use it to pick the locale
