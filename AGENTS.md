@@ -1,6 +1,6 @@
 # Bike Rental UI — Agent Guide
 
-Angular 21 POS for a bike rental shop. Two lazy-loaded feature modules:
+Angular 22 POS for a bike rental shop. Two lazy-loaded feature modules:
 - **Admin** (`/admin/**`) — desktop-first (≥22" 1080p), CRUD management via `MatDialog` forms
 - **Operator** (`/operator/**`) — mobile-first, multi-step stepper rental flow + QR scanner return
 
@@ -11,6 +11,7 @@ npm start              # dev server → http://localhost:4200
 npm test               # Vitest (watch=false)
 npm run test:watch    # Vitest in watch mode
 npm run test:coverage # coverage report
+npm run e2e           # Playwright smoke suite (needs the dev-profile backend on :8080; `npm run e2e:install` once)
 npm run fix           # ESLint --fix + Prettier (run before committing)
 npm run generate:api  # regenerate Angular API client from OpenAPI spec (http://localhost:8080/v3/api-docs/all)
 npm run i18n:extract  # extract $localize strings to src/locale/messages.xlf

@@ -3,7 +3,7 @@
 [![Build and Deploy](../../actions/workflows/build-and-deploy.yml/badge.svg)](../../actions/workflows/build-and-deploy.yml)
 [![Deploy to GitHub Pages](../../actions/workflows/deploy-pages.yml/badge.svg)](../../actions/workflows/deploy-pages.yml)
 
-A web-based point-of-sale (POS) interface for a bicycle rental shop, built with Angular 21 and Angular Material.
+A web-based point-of-sale (POS) interface for a bicycle rental shop, built with Angular 22 and Angular Material.
 
 The latest stable version is available at: https://jenkaby.github.io/bikerental-ui/
 

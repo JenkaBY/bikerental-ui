@@ -1,8 +1,8 @@
-# bikerental-ui — Angular 21 multi-project Point-of-Sale workspace for a bike rental shop
+# bikerental-ui — Angular 22 multi-project Point-of-Sale workspace for a bike rental shop
 
 ## Summary
 
-- Four independently deployable browser SPAs (`gateway`, `admin`, `operator`, `platform`) plus one shared Angular library (`shared`) in a single Angular 21 workspace; no SSR, no NgModules, no NgRx.
+- Four independently deployable browser SPAs (`gateway`, `admin`, `operator`, `platform`) plus one shared Angular library (`shared`) in a single Angular 22 workspace; no SSR, no NgModules, no NgRx.
 - `gateway` is a static application chooser served at the site root; `admin` is a desktop-first CRUD/analytics back office; `operator` is a mobile-first PWA driving the rental lifecycle (create → sign → active → return).
 - Every runtime component talks to one Spring Boot backend over HTTP through an `ng-openapi`-generated client in `projects/shared/src/core/api/generated/`; there is no local database and no direct `HttpClient` use for spec-covered endpoints.
 - State lives in class-based signal stores under `projects/shared/src/core/state/` — global lookups are `providedIn: 'root'`, feature stores are provided on the parent page component so sibling children share one instance.

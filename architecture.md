@@ -1,4 +1,4 @@
-# bikerental-ui — Angular 21 multi-project workspace, browser front end for a bike rental shop POS
+# bikerental-ui — Angular 22 multi-project workspace, browser front end for a bike rental shop POS
 
 ## Summary
 
@@ -13,11 +13,11 @@
 ## Technology Stack
 
 - CATEGORY: Framework
-  TECHNOLOGY: Angular 21.2.x (standalone components, signals, zoneless-capable, no NgModules)
+  TECHNOLOGY: Angular 22.3.x (standalone components, signals, zoneless-capable, no NgModules)
   USED_BY: gateway, admin, operator, shared
 
 - CATEGORY: UI component library
-  TECHNOLOGY: Angular Material 21.2.x + Angular CDK 21.2.x
+  TECHNOLOGY: Angular Material 22.3.x + Angular CDK 22.3.x
   USED_BY: gateway, admin, operator, shared
 
 - CATEGORY: CSS utility framework
@@ -61,7 +61,7 @@
   USED_BY: root workspace
 
 - CATEGORY: Language
-  TECHNOLOGY: TypeScript 5.9.x (strict mode, `noImplicitOverride`, `isolatedModules`)
+  TECHNOLOGY: TypeScript 6.0.x (strict mode, `noImplicitOverride`, `isolatedModules`)
   USED_BY: gateway, admin, operator, shared
 
 - CATEGORY: Package manager / dev orchestration

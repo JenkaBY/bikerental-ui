@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-This is a high-performance enterprise bike rental management system built with **Angular 21**. The project follows an **Angular Workspace (Monorepo)** pattern to manage two distinct applications (Admin and Operator) while maximizing code reuse through a shared library.
+This is a high-performance enterprise bike rental management system built with **Angular 22**. The project follows an **Angular Workspace (Monorepo)** pattern to manage two distinct applications (Admin and Operator) while maximizing code reuse through a shared library.
 
 - **GitHub Repository:** `jenkaby/bikerental-ui`
 - **Target Audience:** Internal staff (Operators) and Management (Admins).
@@ -11,7 +11,7 @@ This is a high-performance enterprise bike rental management system built with *
 
 ## 2. Tech Stack
 
-- **Framework:** Angular 21 (Standalone Components, Signals, Hydration).
+- **Framework:** Angular 22 (Standalone Components, Signals, Hydration).
 - **UI Framework:** Angular Material + Tailwind CSS (Hybrid approach: Material for components, Tailwind for layout/utilities).
 - **State Management:** Angular Signals (Global and Local stores).
 - **API Generation:** `ng-openapi` (Restful API integration).
