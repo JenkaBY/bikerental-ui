@@ -173,6 +173,7 @@ export class ClientFormDialogComponent {
       this.form.controls.location,
       this.isEdit ? [] : [this.form.controls.timeZone],
     );
+    if (this.isEdit) this.form.controls.location.controls.country.disable({ emitEvent: false });
   }
 
   private locationChoice(): ClientLocationChoice | null {
