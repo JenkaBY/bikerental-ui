@@ -1,4 +1,4 @@
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4">
   <section class="min-w-0">
     <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
       {{ Labels.SignUpBusinessSection }}
@@ -19,21 +19,6 @@
       <div class="min-w-0">
         <dt class="text-xs text-slate-500">{{ Labels.ClientRegistrationNumber }}</dt>
         <dd class="break-words">{{ client().registrationNumber ?? '—' }}</dd>
-      </div>
-    </dl>
-  </section>
-  <section class="min-w-0">
-    <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-      {{ Labels.SignUpContactSection }}
-    </h3>
-    <dl class="flex flex-col gap-2 text-sm m-0">
-      <div class="min-w-0">
-        <dt class="text-xs text-slate-500">{{ Labels.ClientContactEmail }}</dt>
-        <dd class="break-words">{{ client().contactEmail ?? '—' }}</dd>
-      </div>
-      <div class="min-w-0">
-        <dt class="text-xs text-slate-500">{{ Labels.ClientContactPhone }}</dt>
-        <dd class="break-words">{{ client().contactPhone ?? '—' }}</dd>
       </div>
     </dl>
   </section>

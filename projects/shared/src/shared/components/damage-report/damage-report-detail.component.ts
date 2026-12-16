@@ -8,6 +8,7 @@ import { DamageReportDetailStore } from '../../../core/state/damage-report-detai
 import { Labels } from '../../constant/labels';
 import { LocalTimestampPipe } from '../../pipes/local-timestamp.pipe';
 import { MoneyPipe } from '../../pipes/money.pipe';
+import { ValueChangePipe } from '../../pipes/value-change.pipe';
 import { DeployedPath } from '../../utils/deployed-path';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { PenaltyStatusBadgeComponent } from '../penalty-status-badge/penalty-status-badge.component';
@@ -18,6 +19,7 @@ import { PenaltyStatusBadgeComponent } from '../penalty-status-badge/penalty-sta
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DamageReportDetailStore],
   imports: [
+    ValueChangePipe,
     LocalTimestampPipe,
     MatButtonModule,
     MatIconModule,
@@ -99,7 +101,7 @@ import { PenaltyStatusBadgeComponent } from '../penalty-status-badge/penalty-sta
                     </span>
                   </span>
                   <span class="text-xs text-slate-500 shrink-0 whitespace-nowrap">
-                    {{ item.previousCondition?.name ?? '—' }} → {{ item.condition?.name ?? '—' }}
+                    {{ item.previousCondition?.name | valueChange: item.condition?.name }}
                   </span>
                 </div>
               }

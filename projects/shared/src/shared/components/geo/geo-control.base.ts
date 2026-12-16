@@ -4,6 +4,7 @@ import {
   DestroyRef,
   Directive,
   inject,
+  input,
   output,
   signal,
   viewChild,
@@ -20,6 +21,7 @@ export abstract class GeoControlBase<T, P = T> implements ControlValueAccessor, 
   protected readonly labels = Labels;
   protected readonly errors = FormErrorMessages;
 
+  readonly step = input('');
   readonly picked = output<P>();
 
   private readonly ngControl = inject(NgControl, { self: true, optional: true });

@@ -242,6 +242,7 @@ export * from './shared/pipes/duration.pipe';
 export * from './shared/pipes/duration-formatter';
 export * from './shared/pipes/price-prefix.pipe';
 export * from './shared/pipes/file-size.pipe';
+export * from './shared/pipes/value-change.pipe';
 export * from './shared/directives/phone-characters-only.directive';
 export * from './shared/directives/max-decimals.directive';
 

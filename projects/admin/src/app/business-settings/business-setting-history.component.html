@@ -73,8 +73,12 @@
       <td mat-cell *matCellDef="let row">
         <div class="text-xs text-slate-500">{{ kindLabel(row.change) }}</div>
         <div class="font-mono whitespace-nowrap">
-          {{ format(row.change, row.change.previousValue) }} →
-          {{ format(row.change, row.change.newValue) }}
+          {{
+            (row.change.previousValue === null
+              ? null
+              : format(row.change, row.change.previousValue)
+            ) | valueChange: format(row.change, row.change.newValue)
+          }}
         </div>
       </td>
     </ng-container>

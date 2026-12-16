@@ -104,8 +104,6 @@ export class ClientFormDialogComponent {
       displayName: raw.displayName,
       legalName: raw.legalName,
       registrationNumber: raw.registrationNumber,
-      contactEmail: raw.contactEmail,
-      contactPhone: raw.contactPhone,
     };
     const client = this.client();
     const request$ = client
@@ -175,6 +173,7 @@ export class ClientFormDialogComponent {
       this.form.controls.location,
       this.isEdit ? [] : [this.form.controls.timeZone],
     );
+    if (this.isEdit) this.form.controls.location.controls.country.disable({ emitEvent: false });
   }
 
   private locationChoice(): ClientLocationChoice | null {

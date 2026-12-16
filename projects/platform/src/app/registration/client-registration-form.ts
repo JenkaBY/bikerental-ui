@@ -29,12 +29,12 @@ export type ClientRegistrationFormGroup = FormGroup<{
   legalName: FormControl<string>;
   registrationNumber: FormControl<string>;
   slug: FormControl<string>;
-  contactEmail: FormControl<string>;
-  contactPhone: FormControl<string>;
   geo: RegistrationGeoGroup;
   account: FormGroup<{
     displayName: FormControl<string>;
     username: FormControl<string>;
+    email: FormControl<string>;
+    phone: FormControl<string>;
     password: FormControl<string>;
   }>;
 }>;
@@ -49,12 +49,6 @@ export function createClientRegistrationForm(): ClientRegistrationFormGroup {
     legalName: text([Validators.required, Validators.maxLength(300)]),
     registrationNumber: text([Validators.maxLength(50)]),
     slug: text([Validators.required]),
-    contactEmail: text([Validators.required, Validators.email, Validators.maxLength(255)]),
-    contactPhone: text([
-      Validators.required,
-      Validators.maxLength(20),
-      Validators.pattern(CLIENT_PHONE_PATTERN),
-    ]),
     geo: new FormGroup({
       location: createGeoLocationGroup(),
       timeZone: new FormControl<string | null>(null, { validators: [Validators.required] }),
@@ -63,6 +57,12 @@ export function createClientRegistrationForm(): ClientRegistrationFormGroup {
     account: new FormGroup({
       displayName: text([Validators.required]),
       username: text([Validators.required]),
+      email: text([Validators.required, Validators.email, Validators.maxLength(255)]),
+      phone: text([
+        Validators.required,
+        Validators.maxLength(20),
+        Validators.pattern(CLIENT_PHONE_PATTERN),
+      ]),
       password: text([Validators.required, passwordPolicyValidator]),
     }),
   });
@@ -78,8 +78,6 @@ export function toRegistrationWrite(
     displayName: v.displayName,
     legalName: v.legalName,
     registrationNumber: v.registrationNumber,
-    contactEmail: v.contactEmail,
-    contactPhone: v.contactPhone,
     businessGeoLocationId,
     currency: v.geo.currency,
     timeZone: v.geo.timeZone ?? '',
@@ -92,6 +90,8 @@ const CODE_FIELDS: Record<string, string> = {
   [ErrorCode.CLIENT_SLUG_RESERVED]: 'slug',
   [ErrorCode.CLIENT_SLUG_MALFORMED]: 'slug',
   [ErrorCode.USERNAME_DUPLICATE]: 'account.username',
+  [ErrorCode.EMAIL_DUPLICATE]: 'account.email',
+  [ErrorCode.PHONE_DUPLICATE]: 'account.phone',
   [ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER]: 'geo.currency',
   [ErrorCode.CLIENT_LOCATION_UNKNOWN]: 'geo.location.city',
   [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: 'geo.location.country',

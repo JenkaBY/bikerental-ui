@@ -16,7 +16,7 @@
 
   <form
     [formGroup]="form"
-    class="grid grid-cols-2 gap-x-4 gap-y-4 pt-2 min-w-[720px]"
+    class="fixed-subscripts grid grid-cols-2 gap-x-4 gap-y-1 pt-2 min-w-[720px]"
     (ngSubmit)="save()"
   >
     <fieldset class="col-span-2 grid grid-cols-2 gap-x-4">
@@ -64,47 +64,6 @@
       </mat-form-field>
     </fieldset>
 
-    <fieldset class="col-span-2 grid grid-cols-2 gap-x-4">
-      <legend class="col-span-2 text-sm font-medium text-slate-700 mb-2">
-        {{ Labels.SignUpContactSection }}
-      </legend>
-      <mat-form-field appearance="outline">
-        <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
-        <input matInput type="email" formControlName="contactEmail" />
-        @if (!isEdit) {
-          <mat-hint>{{ Labels.ClientContactEmailAccountHint }}</mat-hint>
-        }
-        @if (form.controls.contactEmail.hasError('required')) {
-          <mat-error>{{ errors.required }}</mat-error>
-        }
-        @if (form.controls.contactEmail.hasError('email')) {
-          <mat-error>{{ errors.emailInvalid }}</mat-error>
-        }
-        @if (form.controls.contactEmail.hasError('maxlength')) {
-          <mat-error>{{ errors.emailMaxLength }}</mat-error>
-        }
-        @if (form.controls.contactEmail.hasError('server')) {
-          <mat-error>{{ form.controls.contactEmail.getError('server') }}</mat-error>
-        }
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
-        <input matInput type="tel" formControlName="contactPhone" />
-        @if (form.controls.contactPhone.hasError('required')) {
-          <mat-error>{{ errors.required }}</mat-error>
-        }
-        @if (form.controls.contactPhone.hasError('pattern')) {
-          <mat-error>{{ errors.phonePattern }}</mat-error>
-        }
-        @if (form.controls.contactPhone.hasError('maxlength')) {
-          <mat-error>{{ errors.phoneMaxLength }}</mat-error>
-        }
-        @if (form.controls.contactPhone.hasError('server')) {
-          <mat-error>{{ form.controls.contactPhone.getError('server') }}</mat-error>
-        }
-      </mat-form-field>
-    </fieldset>
-
     <fieldset class="col-span-2">
       <legend class="text-sm font-medium text-slate-700">
         {{ Labels.ClientBusinessLocation }}
@@ -117,16 +76,19 @@
       />
       <div class="grid grid-cols-3 gap-x-4">
         @if (!isEdit) {
-          <app-time-zone-select
-            formControlName="timeZone"
-            [countryCode]="countryCode()"
-            [hint]="Labels.ClientTimeZoneHint"
-          />
+          <app-time-zone-select formControlName="timeZone" [countryCode]="countryCode()" />
+        } @else {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.GeoTimeZone }}</mat-label>
+            <input matInput [value]="client()?.timeZone ?? ''" disabled />
+          </mat-form-field>
         }
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.ClientCurrency }}</mat-label>
           <input matInput formControlName="currency" maxlength="3" class="uppercase" />
-          <mat-hint>{{ Labels.ClientCurrencyHint }}</mat-hint>
+          @if (!isEdit) {
+            <mat-hint>{{ Labels.ClientCurrencyHint }}</mat-hint>
+          }
           @if (form.controls.currency.hasError('required')) {
             <mat-error>{{ errors.required }}</mat-error>
           }
@@ -171,6 +133,39 @@
           }
           @if (form.controls.account.controls.username.hasError('server')) {
             <mat-error>{{ form.controls.account.controls.username.getError('server') }}</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
+          <input matInput type="email" formControlName="email" />
+          <mat-hint>{{ Labels.ClientContactEmailAccountHint }}</mat-hint>
+          @if (form.controls.account.controls.email.hasError('required')) {
+            <mat-error>{{ errors.required }}</mat-error>
+          }
+          @if (form.controls.account.controls.email.hasError('email')) {
+            <mat-error>{{ errors.emailInvalid }}</mat-error>
+          }
+          @if (form.controls.account.controls.email.hasError('maxlength')) {
+            <mat-error>{{ errors.emailMaxLength }}</mat-error>
+          }
+          @if (form.controls.account.controls.email.hasError('server')) {
+            <mat-error>{{ form.controls.account.controls.email.getError('server') }}</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
+          <input matInput type="tel" formControlName="phone" />
+          @if (form.controls.account.controls.phone.hasError('required')) {
+            <mat-error>{{ errors.required }}</mat-error>
+          }
+          @if (form.controls.account.controls.phone.hasError('pattern')) {
+            <mat-error>{{ errors.phonePattern }}</mat-error>
+          }
+          @if (form.controls.account.controls.phone.hasError('maxlength')) {
+            <mat-error>{{ errors.phoneMaxLength }}</mat-error>
+          }
+          @if (form.controls.account.controls.phone.hasError('server')) {
+            <mat-error>{{ form.controls.account.controls.phone.getError('server') }}</mat-error>
           }
         </mat-form-field>
       </fieldset>

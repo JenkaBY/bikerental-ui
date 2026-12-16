@@ -6,7 +6,7 @@
       <h1 class="text-2xl font-medium mb-1">{{ Labels.SignUpTitle }}</h1>
       <p class="text-sm text-slate-600 mb-6">{{ Labels.SignUpSubtitle }}</p>
 
-      <form [formGroup]="form" class="flex flex-col gap-6" (ngSubmit)="submit()">
+      <form [formGroup]="form" class="fixed-subscripts flex flex-col gap-6" (ngSubmit)="submit()">
         <section class="rounded-lg border border-slate-200 p-4 flex flex-col gap-4">
           <h2 class="text-base font-semibold text-slate-800 m-0">
             {{ Labels.SignUpBusinessGroup }}
@@ -30,7 +30,17 @@
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ Labels.SignUpSlug }}</mat-label>
-              <input matInput formControlName="slug" autocomplete="off" (input)="onSlugInput()" />
+              <input matInput formControlName="slug" autocomplete="off" />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                [attr.aria-label]="slugUnlocked() ? Labels.SignUpSlugLock : Labels.SignUpSlugUnlock"
+                [title]="slugUnlocked() ? Labels.SignUpSlugLock : Labels.SignUpSlugUnlock"
+                (click)="toggleSlugLock()"
+              >
+                <mat-icon>{{ slugUnlocked() ? 'lock_open' : 'lock' }}</mat-icon>
+              </button>
               <mat-hint [class]="slugHint().cssClass" [title]="slugHint().text">{{
                 slugHint().text
               }}</mat-hint>
@@ -62,37 +72,18 @@
             </mat-form-field>
           </fieldset>
 
-          <fieldset class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 items-start">
-            <legend class="text-sm font-medium text-slate-600 mb-2">
-              {{ Labels.SignUpContactSection }}
-            </legend>
-            <mat-form-field appearance="outline">
-              <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
-              <input matInput type="email" formControlName="contactEmail" />
-              @if (form.controls.contactEmail.hasError('required')) {
-                <mat-error>{{ errors.required }}</mat-error>
-              } @else if (form.controls.contactEmail.hasError('email')) {
-                <mat-error>{{ errors.emailInvalid }}</mat-error>
-              } @else if (form.controls.contactEmail.hasError('maxlength')) {
-                <mat-error>{{ errors.emailMaxLength }}</mat-error>
-              } @else if (form.controls.contactEmail.hasError('server')) {
-                <mat-error>{{ form.controls.contactEmail.getError('server') }}</mat-error>
-              }
-            </mat-form-field>
-            <mat-form-field appearance="outline">
-              <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
-              <input matInput type="tel" formControlName="contactPhone" />
-              @if (form.controls.contactPhone.hasError('required')) {
-                <mat-error>{{ errors.required }}</mat-error>
-              } @else if (form.controls.contactPhone.hasError('pattern')) {
-                <mat-error>{{ errors.phonePattern }}</mat-error>
-              } @else if (form.controls.contactPhone.hasError('maxlength')) {
-                <mat-error>{{ errors.phoneMaxLength }}</mat-error>
-              } @else if (form.controls.contactPhone.hasError('server')) {
-                <mat-error>{{ form.controls.contactPhone.getError('server') }}</mat-error>
-              }
-            </mat-form-field>
-          </fieldset>
+          <div
+            class="rounded-md bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-700"
+          >
+            <p class="m-0 mb-1">{{ Labels.SignUpAddressesPreview }}</p>
+            <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+              <dt class="text-slate-500">{{ Labels.SignUpAdminAddress }}</dt>
+              <dd class="m-0 font-mono break-all">{{ appAddresses().admin }}</dd>
+              <dt class="text-slate-500">{{ Labels.SignUpOperatorAddress }}</dt>
+              <dd class="m-0 font-mono break-all">{{ appAddresses().operator }}</dd>
+            </dl>
+            <p class="m-0 mt-1 text-xs text-slate-500">{{ Labels.SignUpAddressesFollowSlug }}</p>
+          </div>
 
           <fieldset>
             <legend class="text-sm font-medium text-slate-600 mb-2">
@@ -154,6 +145,32 @@
                 <mat-error>{{
                   form.controls.account.controls.password.getError('server')
                 }}</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
+              <input matInput type="email" formControlName="email" />
+              @if (form.controls.account.controls.email.hasError('required')) {
+                <mat-error>{{ errors.required }}</mat-error>
+              } @else if (form.controls.account.controls.email.hasError('email')) {
+                <mat-error>{{ errors.emailInvalid }}</mat-error>
+              } @else if (form.controls.account.controls.email.hasError('maxlength')) {
+                <mat-error>{{ errors.emailMaxLength }}</mat-error>
+              } @else if (form.controls.account.controls.email.hasError('server')) {
+                <mat-error>{{ form.controls.account.controls.email.getError('server') }}</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
+              <input matInput type="tel" formControlName="phone" />
+              @if (form.controls.account.controls.phone.hasError('required')) {
+                <mat-error>{{ errors.required }}</mat-error>
+              } @else if (form.controls.account.controls.phone.hasError('pattern')) {
+                <mat-error>{{ errors.phonePattern }}</mat-error>
+              } @else if (form.controls.account.controls.phone.hasError('maxlength')) {
+                <mat-error>{{ errors.phoneMaxLength }}</mat-error>
+              } @else if (form.controls.account.controls.phone.hasError('server')) {
+                <mat-error>{{ form.controls.account.controls.phone.getError('server') }}</mat-error>
               }
             </mat-form-field>
           </fieldset>

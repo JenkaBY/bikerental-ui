@@ -71,8 +71,6 @@ export interface ClientSummary {
 
 export interface Client extends ClientSummary {
   readonly registrationNumber?: string;
-  readonly contactEmail?: string;
-  readonly contactPhone?: string;
   readonly businessGeoLocationId: number;
   readonly timeZone: string;
   readonly version: number;
@@ -84,14 +82,14 @@ export interface ClientDetailsWrite {
   displayName: string;
   legalName: string;
   registrationNumber: string;
-  contactEmail: string;
-  contactPhone: string;
   businessGeoLocationId: number;
 }
 
 export interface ClientAccountWrite {
   displayName: string;
   username: string;
+  email: string;
+  phone: string;
 }
 
 export interface ClientRegistrationWrite extends ClientDetailsWrite {

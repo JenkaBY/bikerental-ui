@@ -65,6 +65,7 @@ export const ErrorCode = {
   PASSWORD_INVALID_CURRENT: 'identity.password.invalid_current',
   SETTINGS_WORKING_POINT_NOT_APPLICABLE: 'identity.settings.working_point_not_applicable',
   ROLE_NOT_ASSIGNABLE: 'identity.role.not_assignable',
+  CLIENT_ADMINISTRATOR_PROTECTED: 'identity.client_administrator.protected',
   PLATFORM_MANAGER_SELF_DEACTIVATION: 'identity.platform_manager.self_deactivation',
   PLATFORM_MANAGER_SEEDED_NOT_DEACTIVATABLE: 'identity.platform_manager.seeded_not_deactivatable',
 

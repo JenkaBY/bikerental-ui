@@ -26,14 +26,22 @@ import type { GeoLocationFormGroup } from './geo-location.form';
   ],
   template: `
     <div [formGroup]="group()" class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 items-start">
-      <app-country-autocomplete formControlName="country" (picked)="onCountryPicked($event)" />
+      <app-country-autocomplete
+        formControlName="country"
+        [step]="numbered() ? '1' : ''"
+        (picked)="onCountryPicked($event)"
+      />
       <app-city-autocomplete
         formControlName="city"
+        [step]="numbered() ? '2' : ''"
         [countryCode]="countryCode()"
         (picked)="onCityPicked($event)"
       />
       <mat-form-field appearance="outline">
         <mat-label>{{ labels.GeoStreet }}</mat-label>
+        @if (numbered()) {
+          <span matPrefix class="step-badge">2a</span>
+        }
         <input matInput formControlName="street" />
         @if (group().controls.street.hasError('maxlength')) {
           <mat-error>{{ errors.streetMaxLength }}</mat-error>
@@ -50,6 +58,7 @@ export class GeoLocationFieldsComponent {
   protected readonly errors = FormErrorMessages;
 
   readonly group = input.required<GeoLocationFormGroup>();
+  readonly numbered = input(false);
 
   readonly countryChanged = output<GeoCountry>();
   readonly zoneSuggested = output<string | null>();

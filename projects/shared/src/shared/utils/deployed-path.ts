@@ -1,3 +1,5 @@
+import { environment } from '../../environments/environment';
+
 // Single source of truth for the app's deployed URL shape.
 //
 // Every app lives at `{origin}/{...prefix}/{slug}/{app}/{locale}/{route}`, where each middle
@@ -10,6 +12,14 @@
 // `baseURI` (`<base href>`) already encodes prefix + app + locale correctly in every
 // environment, so parse it once and swap only the segment you mean to change. Never
 // rebuild the prefix by guessing segment positions or hardcoding it.
+
+export function tenantAppAddress(app: 'admin' | 'operator', slug: string, baseURI: string): string {
+  const template =
+    app === 'admin' ? environment.adminAddressTemplate : environment.operatorAddressTemplate;
+  return template
+    ? template.replace('{slug}', slug)
+    : DeployedPath.fromBase(baseURI).withApp(app).withSlug(slug).toString();
+}
 
 const APP_SEGMENTS = new Set(['admin', 'operator', 'platform']);
 

@@ -17,6 +17,7 @@ import {
   Labels,
   limitDimensionLabel,
   PaginatorComponent,
+  ValueChangePipe,
 } from '@bikerental/shared';
 import type { LimitStanding } from '@bikerental/shared';
 
@@ -24,7 +25,14 @@ import type { LimitStanding } from '@bikerental/shared';
   selector: 'app-client-limit-history',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ClientLimitHistoryStore],
-  imports: [DatePipe, MatButtonModule, MatProgressBarModule, MatTableModule, PaginatorComponent],
+  imports: [
+    ValueChangePipe,
+    DatePipe,
+    MatButtonModule,
+    MatProgressBarModule,
+    MatTableModule,
+    PaginatorComponent,
+  ],
   templateUrl: './client-limit-history.component.html',
 })
 export class ClientLimitHistoryComponent {

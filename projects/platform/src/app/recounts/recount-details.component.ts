@@ -18,6 +18,7 @@ import {
   limitDimensionLabel,
   PageHeaderComponent,
   UsageRecountDetailsStore,
+  ValueChangePipe,
 } from '@bikerental/shared';
 import type { UsageRecountOutcomeStatus } from '@bikerental/shared';
 import { RecountStatusBadgeComponent } from './recount-status-badge.component';
@@ -32,6 +33,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [UsageRecountDetailsStore],
   imports: [
+    ValueChangePipe,
     DatePipe,
     MatButtonModule,
     MatCardModule,

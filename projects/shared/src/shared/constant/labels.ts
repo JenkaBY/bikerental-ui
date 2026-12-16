@@ -1114,7 +1114,6 @@ export class Labels {
   static readonly ClientBusinessLocation = $localize`Business location`;
   static readonly ClientBusinessLocationHint = $localize`The country of this location is the client's country.`;
   static readonly ClientTimeZone = $localize`:client field:Time zone`;
-  static readonly ClientTimeZoneHint = $localize`Chosen from the country; change it if the business works in another zone.`;
   static readonly ClientPointsTitle = $localize`Rental points`;
   static readonly ClientOverviewTab = $localize`Overview`;
   static readonly ClientPointsStatusFilter = $localize`Status`;
@@ -1218,6 +1217,10 @@ export class Labels {
   static readonly SignUpAdminGroup = $localize`Business administrator account`;
   static readonly SignUpLocationSection = $localize`Location, currency and time zone`;
   static readonly SignUpSlug = $localize`Business address name`;
+  static readonly SignUpSlugUnlock = $localize`Edit the business address name`;
+  static readonly SignUpSlugLock = $localize`Follow the display name again`;
+  static readonly SignUpAddressesPreview = $localize`Your app addresses will be:`;
+  static readonly SignUpAddressesFollowSlug = $localize`The addresses change automatically with the business address name.`;
   static readonly SignUpSlugHint = $localize`Part of your admin and operator addresses. Suggested from the display name.`;
   static readonly SignUpSlugChecking = $localize`Checking availability…`;
   static readonly SignUpSlugAvailable = $localize`This address name is available`;

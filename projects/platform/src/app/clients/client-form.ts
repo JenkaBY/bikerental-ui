@@ -23,13 +23,13 @@ export type ClientFormGroup = FormGroup<{
   displayName: FormControl<string>;
   legalName: FormControl<string>;
   registrationNumber: FormControl<string>;
-  contactEmail: FormControl<string>;
-  contactPhone: FormControl<string>;
   location: GeoLocationFormGroup;
   timeZone: FormControl<string | null>;
   account: FormGroup<{
     displayName: FormControl<string>;
     username: FormControl<string>;
+    email: FormControl<string>;
+    phone: FormControl<string>;
   }>;
 }>;
 
@@ -53,16 +53,6 @@ export function createClientForm(registering: boolean): ClientFormGroup {
     ]),
     legalName: text([Validators.required, Validators.maxLength(300)]),
     registrationNumber: text([Validators.maxLength(50)]),
-    contactEmail: text([
-      ...(registering ? [Validators.required] : []),
-      Validators.email,
-      Validators.maxLength(255),
-    ]),
-    contactPhone: text([
-      ...(registering ? [Validators.required] : []),
-      Validators.maxLength(20),
-      Validators.pattern(CLIENT_PHONE_PATTERN),
-    ]),
     location: createGeoLocationGroup(),
     timeZone: new FormControl<string | null>(
       { value: null, disabled: !registering },
@@ -71,6 +61,12 @@ export function createClientForm(registering: boolean): ClientFormGroup {
     account: new FormGroup({
       displayName: text([Validators.required, Validators.maxLength(200)]),
       username: text([Validators.required, Validators.maxLength(100)]),
+      email: text([Validators.required, Validators.email, Validators.maxLength(255)]),
+      phone: text([
+        Validators.required,
+        Validators.maxLength(20),
+        Validators.pattern(CLIENT_PHONE_PATTERN),
+      ]),
     }),
   });
   if (!registering) form.controls.account.disable();
@@ -83,6 +79,8 @@ const CODE_FIELDS: Record<string, string> = {
   [ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER]: 'currency',
   [ErrorCode.CLIENT_LOCATION_UNKNOWN]: 'location.city',
   [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: 'location.country',
+  [ErrorCode.EMAIL_DUPLICATE]: 'account.email',
+  [ErrorCode.PHONE_DUPLICATE]: 'account.phone',
 };
 
 const FIELD_ALIASES: Record<string, string> = {
@@ -120,8 +118,6 @@ export function patchClientForm(form: ClientFormGroup, client: Client): void {
     displayName: client.displayName,
     legalName: client.legalName,
     registrationNumber: client.registrationNumber ?? '',
-    contactEmail: client.contactEmail ?? '',
-    contactPhone: client.contactPhone ?? '',
   });
   form.controls.currency.disable();
 }

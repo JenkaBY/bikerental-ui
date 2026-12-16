@@ -16,6 +16,9 @@ import { GeoControlBase } from './geo-control.base';
   template: `
     <mat-form-field appearance="outline" class="w-full">
       <mat-label>{{ label() || labels.GeoTimeZone }}</mat-label>
+      @if (step()) {
+        <span matPrefix class="step-badge">{{ step() }}</span>
+      }
       <mat-select
         [value]="value()"
         [disabled]="disabled()"
