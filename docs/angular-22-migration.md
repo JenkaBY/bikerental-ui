@@ -67,7 +67,8 @@ run adds a few timestamped customers/equipment to the local DB.
 
 | Package | Before | After | Why |
 |---|---|---|---|
-| @angular/* (core, common, forms, router, …, localize, compiler-cli, service-worker, animations) | 21.2.9 | 22.3.3 | target |
+| @angular/* (core, common, forms, router, …, localize, compiler-cli, service-worker) | 21.2.9 | 22.3.3 | target |
+| @angular/animations | 21.2.9 | removed | no imports; only a legacy `provideNoopAnimations()` in one spec, dropped |
 | @angular/cli, @angular/build | 21.2.7 | 22.3.1 | target |
 | @angular/material, @angular/cdk | 21.2.7 | 22.3.3 | target |
 | typescript | ~5.9 | ~6.0.3 | Angular 22 requires `>=6.0 <6.1` (TS 7 latest is **not** supported) |
@@ -87,9 +88,9 @@ run adds a few timestamped customers/equipment to the local DB.
 | rxjs | 7.8.2 | 7.8.2 | already compatible |
 | echarts | 6.1.0 | 6.1.0 | compatible |
 
-Not updated (needs decision): **ng-openapi 0.2 → 0.7** (generator change, would regenerate
-`core/api/generated/**`), **TypeScript 7** (unsupported by Angular 22). `@angular/animations` has no
-imports in the code — candidate for removal.
+Not updated: **TypeScript 7** — Angular 22.3.3 and the current `next` (22.4.0-next.1) both peer
+`typescript >=6.0 <6.1`; no Angular release supports TS 7 yet. **ng-openapi 0.2 → 0.7** — done
+separately after the manual check (see its own commit).
 
 Environment: `engines.node = ^22.22.3 || ^24.15.0 || >=26.0.0`, `.nvmrc = 24`. CI already uses Node 24
 (`actions/setup-node`, `node-version: 24`). The Docker image is `caddy:2-alpine` serving prebuilt
@@ -166,14 +167,24 @@ Docker: image built exactly like CI (prod builds with per-app `--base-href`, sta
 (`/globex/admin/ru/equipment`, `/globex/operator/ru/rentals/new`, `/platform/ru/nonexistent/deep`)
 fall back to the right `index.html` with the correct `<base href>`; hashed assets 200.
 
+Manual browser pass (Claude browser pane, dev servers, real backend, tenant Globex):
+- **admin** (1600×900): all 14 sidebar sections open, no stuck spinners, transaction list → details,
+  analytics tab/granularity switches re-render the ECharts chart, agreement template → **PDF preview**
+  (`POST /api/agreements/preview` 200, blob shown, Download link) — 0 console errors, all API 2xx.
+- **operator** (mobile 375×812): rentals, new rental (phone search autocomplete, customer step),
+  cash (shift summary), return — 0 console errors, all API 2xx.
+- **platform** (EN): managers, clients → client details, recounts, settings — 0 console errors.
+- No dark theme exists in the app; light theme only.
+
 Not verified: the container wired to the backend through docker compose end-to-end (OIDC redirect
-URIs for an ad-hoc port are not registered in the dev backend); a separate manual pass in a browser
-beyond what the Playwright suite does; mobile viewport of operator (the suite runs desktop
-Chromium only).
+URIs for an ad-hoc port are not registered in the dev backend).
 
 ## 9. Known issues and next steps
 
 - Pre-existing: initial bundle ~1.9–2.0 MB exceeds the 1 MB warning budget.
+- Pre-existing (found in the manual pass, not caused by the migration): on operator mobile screens the
+  page content starts 12 px under the sticky toolbar — `main` has `pt-0` while the page wrapper uses
+  `-m-4`, so the page header (e.g. "Rentals") and the new-rental search field are partly hidden.
 - Pre-existing: 5 s access token → `/forbidden` after refresh (fixme #1); dev-login trailing slash (fixme #2).
 - Resolve the three `TODO(ng22)` items above (separate PRs).
 - Extend e2e: mobile viewport for operator, Russian locale, file downloads.
