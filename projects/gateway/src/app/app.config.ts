@@ -8,7 +8,7 @@
 import { registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app.routes';
 import {
   acceptLanguageInterceptor,
@@ -29,7 +29,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(withXhr(), withInterceptors([acceptLanguageInterceptor, errorInterceptor])),
+    provideHttpClient(withInterceptors([acceptLanguageInterceptor, errorInterceptor])),
     provideAppInitializer(() => {
       inject(HealthPollerService);
       registerLocaleData(localeRu, 'ru');

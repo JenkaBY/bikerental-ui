@@ -10,7 +10,7 @@ import { registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { MatNativeDateModule } from '@angular/material/core';
-import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { firstValueFrom, tap } from 'rxjs';
 import { routes } from './app.routes';
 import {
@@ -46,7 +46,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(
-      withXhr(),
       withInterceptors([acceptLanguageInterceptor, apiAuthInterceptor, errorInterceptor]),
     ),
     provideOidcAuth('bike-rental-admin'),

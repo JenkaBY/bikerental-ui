@@ -1,10 +1,4 @@
-import {
-  HttpClient,
-  HttpContext,
-  provideHttpClient,
-  withInterceptors,
-  withXhr,
-} from '@angular/common/http';
+import { HttpClient, HttpContext, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -41,7 +35,7 @@ describe('errorInterceptor', () => {
 
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(withXhr(), withInterceptors([errorInterceptor])),
+        provideHttpClient(withInterceptors([errorInterceptor])),
         provideHttpClientTesting(),
         { provide: NotificationService, useValue: notifications },
         { provide: ErrorMessageResolver, useValue: { resolve: vi.fn(() => 'resolved copy') } },
