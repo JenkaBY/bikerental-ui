@@ -39,9 +39,10 @@ are technology-agnostic; do not edit them per-feature.
   `/create-store`, `/dev-manager-delegator`, `/spec-delegate` (one FR, current checkout, commits),
   `/spec-orchestrate` (every FR of a requirement, one worktree + PR per FR), `/todo`,
   `/update-task`, `/caveman`.
-- **Skills** (`.claude/skills/`): auto-discovered, loaded on demand by description. Angular skills
-  (component, signals, forms, http, routing, di, directives, testing, ssr, tooling,
-  data-flow-orchestrator) plus `typescript-es2022`, `playwright-testing`, `github-actions`, and
+- **Skills** (`.claude/skills/`): auto-discovered, loaded on demand by description: the official
+  `angular-developer` skill (components, signals, forms, HTTP, routing, DI, testing, SSR, tooling —
+  topic files under `references/`), project skills `angular-data-flow-orchestrator`,
+  `angular-rxjs-streams` and `error-handling`, plus `typescript-es2022`, `playwright-testing`, `github-actions`, and
   `skill-authoring` (how to write new skills), and `agent-ui-testing` (verify a change in the browser
   pane as a chosen seeded user via dev auto-login, no manual login).
 - **MCP** (`.mcp.json`): the `angular-cli` server exposes Angular tools (`find_examples`,

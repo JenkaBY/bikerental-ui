@@ -5,8 +5,8 @@ argument-hint: "[service or entity name, e.g. customer]"
 
 Target: `$ARGUMENTS` (the service/entity to migrate, e.g. `customer`). If empty, ask which service.
 
-Apply the project's three-layer data pipeline and signal-store pattern (see the `angular-signals`,
-`angular-http`, and `angular-data-flow-orchestrator` skills, plus CLAUDE.md "Signal Store pattern"):
+Apply the project's three-layer data pipeline and signal-store pattern (see the `angular-developer`
+skill — `references/signals-overview.md`, `references/http-client.md` — and `angular-data-flow-orchestrator`, plus CLAUDE.md "Signal Store pattern"):
 
 1. Migrate usage of models from `src/app/core/api/generated/models` to the UI domain models in
    `src/app/core/models`.

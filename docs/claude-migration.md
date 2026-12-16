@@ -83,6 +83,6 @@ under `requirements/<REQ_ID>/<FR_INDEX>/`. See [`../README-spec-flow.MD`](../REA
 - **Regenerate context files.** `architecture.md` and `overview.md` still list `memory-bank/` in their
   folder maps. Regenerate them with `/project-architecture` and `/component-overview` to reflect the
   new `.claude/` layout and drop the memory-bank entry.
-- **Skill duplication.** The Angular skills now exist in both `.github/skills/` (vendored, tracked via
-  `skills-lock.json`) and `.claude/skills/` (Claude-discovered). Keep them in sync when updating, or
-  consolidate later if Copilot support is fully dropped.
+- **Skill duplication.** The generic analogjs Angular skills were removed from `.claude/skills/` in favour of
+  the official `angular/skills` → `angular-developer` (Angular 22). `.github/skills/` still holds the original
+  copies for Copilot; they are no longer tracked in `skills-lock.json`.

@@ -25,7 +25,7 @@ work only inside the worktree you are given and you leave the result green or re
 4. Never edit `core/api/generated/**` and never run `npm run generate:api` (it needs the backend). Never hand-edit
    `projects/shared/src/locale/messages.xlf` — it is extractor output.
 5. Follow `AGENTS.md` and `CLAUDE.md` for every file you edit, and read the matching skill in `.claude/skills/`
-   before writing code in its area (`angular-component`, `angular-signals`, `angular-forms`,
+   before writing code in its area (`angular-developer` and its matching `references/*.md`,
    `angular-data-flow-orchestrator`, `error-handling`, `angular-rxjs-streams`, `typescript-es2022`). Zero code
    comments. **Never write or update tests** (MVP rule).
 
