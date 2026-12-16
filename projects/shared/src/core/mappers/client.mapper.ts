@@ -31,8 +31,6 @@ export class ClientMapper {
     return {
       ...ClientMapper.fromSummaryResponse(r),
       registrationNumber: r.registrationNumber || undefined,
-      contactEmail: r.contactEmail || undefined,
-      contactPhone: r.contactPhone || undefined,
       businessGeoLocationId: r.businessGeoLocationId,
       timeZone: r.timeZone,
       version: r.version,
@@ -44,13 +42,13 @@ export class ClientMapper {
   static toRequest(w: ClientRegistrationWrite): ClientRequest {
     return {
       ...ClientMapper.details(w),
-      contactEmail: w.contactEmail.trim(),
-      contactPhone: w.contactPhone.trim(),
       currency: w.currency.trim().toUpperCase(),
       timeZone: w.timeZone,
       account: {
         displayName: w.account.displayName.trim(),
         username: w.account.username.trim(),
+        email: w.account.email.trim(),
+        phone: w.account.phone.trim(),
         password: null,
       },
     };
@@ -73,8 +71,6 @@ export class ClientMapper {
       displayName: w.displayName.trim(),
       legalName: w.legalName.trim(),
       registrationNumber: w.registrationNumber.trim() || undefined,
-      contactEmail: w.contactEmail.trim() || undefined,
-      contactPhone: w.contactPhone.trim() || undefined,
       businessGeoLocationId: w.businessGeoLocationId,
     };
   }

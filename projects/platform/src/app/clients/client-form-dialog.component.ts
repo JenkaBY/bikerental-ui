@@ -104,8 +104,6 @@ export class ClientFormDialogComponent {
       displayName: raw.displayName,
       legalName: raw.legalName,
       registrationNumber: raw.registrationNumber,
-      contactEmail: raw.contactEmail,
-      contactPhone: raw.contactPhone,
     };
     const client = this.client();
     const request$ = client

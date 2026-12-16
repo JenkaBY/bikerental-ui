@@ -8,6 +8,8 @@ export interface SlugCheck {
 export interface BusinessAccountWrite {
   displayName: string;
   username: string;
+  email: string;
+  phone: string;
   password: string;
 }
 
@@ -16,8 +18,6 @@ export interface BusinessRegistrationWrite {
   displayName: string;
   legalName: string;
   registrationNumber: string;
-  contactEmail: string;
-  contactPhone: string;
   businessGeoLocationId: number;
   currency: string;
   timeZone: string;

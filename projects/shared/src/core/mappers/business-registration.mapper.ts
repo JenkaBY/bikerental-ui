@@ -16,14 +16,14 @@ export class BusinessRegistrationMapper {
       displayName: w.displayName.trim(),
       legalName: w.legalName.trim(),
       registrationNumber: w.registrationNumber.trim() || undefined,
-      contactEmail: w.contactEmail.trim(),
-      contactPhone: w.contactPhone.trim(),
       businessGeoLocationId: w.businessGeoLocationId,
       currency: w.currency.trim().toUpperCase(),
       timeZone: w.timeZone,
       account: {
         displayName: w.account.displayName.trim(),
         username: w.account.username.trim(),
+        email: w.account.email.trim(),
+        phone: w.account.phone.trim(),
         password: w.account.password,
       },
     };

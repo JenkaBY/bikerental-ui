@@ -332,10 +332,6 @@ export interface ClientUpdateRequest {
   legalName: string;
   /** Registration (tax) number */
   registrationNumber?: string;
-  /** Contact email */
-  contactEmail?: string;
-  /** Contact phone */
-  contactPhone?: string;
   /** Identifier of an existing geo location inside the client's country */
   businessGeoLocationId: number;
 }
@@ -350,10 +346,6 @@ export interface ClientResponse {
   legalName: string;
   /** Registration (tax) number */
   registrationNumber?: string;
-  /** Contact email */
-  contactEmail?: string;
-  /** Contact phone */
-  contactPhone?: string;
   /** Identifier of the business geo location; read it with GET /api/geo/locations/{id} */
   businessGeoLocationId: number;
   /** ISO 4217 currency; never changes */
@@ -762,6 +754,10 @@ export interface Account {
   displayName: string;
   /** User name the person signs in with, unique within the business */
   username: string;
+  /** Email of the administrator; the password link and the sign-in addresses are sent here */
+  email: string;
+  /** Phone of the administrator */
+  phone: string;
   /** Password chosen by the visitor (8-20 characters, at least one letter and one digit); required on the public route, refused on the platform route */
   password: string | null;
 }
@@ -776,10 +772,6 @@ export interface ClientRequest {
   legalName: string;
   /** Registration (tax) number */
   registrationNumber?: string;
-  /** Contact email of the business; the account created with the client receives the password link and the sign-in addresses here */
-  contactEmail: string;
-  /** Contact phone */
-  contactPhone: string;
   /** Identifier of an existing geo location; its country is the business country */
   businessGeoLocationId: number;
   /** ISO 4217 currency of the client's books; it must be legal tender in the country of the business location and never changes */
