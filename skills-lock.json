@@ -57,13 +57,6 @@
       "skillPath": "angular-developer/SKILL.md",
       "source": "angular/skills",
       "sourceType": "github"
-    },
-    "angular-update-guide": {
-      "commit": "80da420709320430909e045bdc22fde4c81e025c",
-      "computedHash": "3cf84a8b90bbb48669d7dc8ba5aee0548595b23fc1472db50eebb30d4c144b5a",
-      "skillPath": "skills/angular-update-guide/SKILL.md",
-      "source": "lacolaco/angular-skills",
-      "sourceType": "github"
     }
   }
 }
