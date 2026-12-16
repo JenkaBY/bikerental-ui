@@ -84,13 +84,22 @@ run adds a few timestamped customers/equipment to the local DB.
 | tailwindcss, @tailwindcss/postcss | 4.2.2 | 4.3.5 | minor |
 | prettier | 3.8.3 | 3.10.3 | minor (reformatted 11 files) |
 | @playwright/test | — | 1.66.0 | new e2e safety net |
-| tslib, uuid, barcode-detector, eslint-*prettier, webpack-bundle-analyzer, ng-openapi | — | latest in range | lockfile refresh |
+| tslib, uuid, barcode-detector, eslint-*prettier, webpack-bundle-analyzer | — | latest in range | lockfile refresh |
+| ng-openapi | 0.2.18 | 0.7.0 | major; done after the manual pass, client regenerated (see below) |
 | rxjs | 7.8.2 | 7.8.2 | already compatible |
 | echarts | 6.1.0 | 6.1.0 | compatible |
 
 Not updated: **TypeScript 7** — Angular 22.3.3 and the current `next` (22.4.0-next.1) both peer
-`typescript >=6.0 <6.1`; no Angular release supports TS 7 yet. **ng-openapi 0.2 → 0.7** — done
-separately after the manual check (see its own commit).
+`typescript >=6.0 <6.1`; no Angular release supports TS 7 yet. **ng-openapi 0.2 → 0.7** — done after the manual check in two commits:
+1. `chore(api): regenerate client from current backend spec` — same generator, live spec drift only
+   (`SetPasswordActionRequest` became a `oneOf` member of `LinkActionRequest`; new stored-file kinds).
+   `password-link.store.ts` now types its body as `LinkActionRequest & SetPasswordActionRequest`
+   (the wire payload is unchanged).
+2. `build(deps): ng-openapi 0.2.22 -> 0.7.0` — breaking changes 0.3–0.7 reviewed. A before/after
+   dump of every generated method signature shows a single change: the unused dev-only
+   `streamTime` SSE method (now streaming, no `observe`), so no silent positional-argument shift.
+   Runtime differences: requests send the spec's `Accept` header; `Content-Type` only with a body.
+   ng-openapi bundles its own TypeScript 5.9.3 for code generation; the app builds with 6.0.3.
 
 Environment: `engines.node = ^22.22.3 || ^24.15.0 || >=26.0.0`, `.nvmrc = 24`. CI already uses Node 24
 (`actions/setup-node`, `node-version: 24`). The Docker image is `caddy:2-alpine` serving prebuilt
@@ -179,7 +188,14 @@ Manual browser pass (Claude browser pane, dev servers, real backend, tenant Glob
 Not verified: the container wired to the backend through docker compose end-to-end (OIDC redirect
 URIs for an ad-hoc port are not registered in the dev backend).
 
-## 9. Known issues and next steps
+## 9. When the e2e suite runs
+
+Only locally (`npm run e2e`). CI (`build-and-deploy.yml`) runs lint, `tsc` and unit tests only:
+the e2e suite needs the backend with the `dev` profile and seeded data, which lives in the other
+repository and is not available to the UI pipeline. Running it in CI needs a backend image + seed in a
+GitHub Actions service container — a follow-up.
+
+## 10. Known issues and next steps
 
 - Pre-existing: initial bundle ~1.9–2.0 MB exceeds the 1 MB warning budget.
 - Pre-existing (found in the manual pass, not caused by the migration): on operator mobile screens the
@@ -193,7 +209,7 @@ URIs for an ad-hoc port are not registered in the dev backend).
   (its own commit was rejected by commitlint and the staged change rolled into the next one); the
   `ng update` core commit was made with `--no-verify` to keep the raw migration output unformatted.
 
-## 10. Rollback
+## 11. Rollback
 
 Each stage is its own commit on `feature/migrate-to-angular-22`:
 
