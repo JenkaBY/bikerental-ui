@@ -10,13 +10,13 @@ import { FixedMoneyPipe, Labels, type PointPeriodResults } from '@bikerental/sha
       <div class="flex flex-col">
         <span class="text-sm text-slate-500">{{ labels.PointResultCollections }}</span>
         <span class="text-xl font-semibold tabular-nums">
-          {{ $safeNavigationMigration(results()?.collected) | fixedMoney }}
+          {{ results()?.collected | fixedMoney }}
         </span>
       </div>
       <div class="flex flex-col">
         <span class="text-sm text-slate-500">{{ labels.PointResultTerminalSettlements }}</span>
         <span class="text-xl font-semibold tabular-nums">
-          {{ $safeNavigationMigration(results()?.terminalSettled) | fixedMoney }}
+          {{ results()?.terminalSettled | fixedMoney }}
         </span>
       </div>
     </div>
