@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -89,20 +89,23 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: recordWithdrawalRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, recordWithdrawalRequest, requestOptions);
+    });
   }
 
   recordTerminalSettlement(
@@ -133,20 +136,23 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: terminalSettlementRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, terminalSettlementRequest, requestOptions);
+    });
   }
 
   closeShift(
@@ -177,20 +183,23 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: closeShiftRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, closeShiftRequest, requestOptions);
+    });
   }
 
   recordDeposit(
@@ -221,20 +230,23 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: recordDepositRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, recordDepositRequest, requestOptions);
+    });
   }
 
   recordCollection(
@@ -265,20 +277,23 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: collectionRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, collectionRequest, requestOptions);
+    });
   }
 
   applyAdjustment(
@@ -309,20 +324,23 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: adjustmentRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, adjustmentRequest, requestOptions);
+    });
   }
 
   findTransactions(
@@ -366,17 +384,19 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getTransactionDetails(
@@ -408,16 +428,18 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getShiftHistory(
@@ -460,17 +482,19 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getRunningShift(
@@ -497,16 +521,18 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getPointResult(
@@ -546,17 +572,19 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getPointLedger(
@@ -587,16 +615,18 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getPointMovements(
@@ -648,17 +678,19 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getPointResults(
@@ -695,17 +727,19 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getPointPositions(
@@ -733,16 +767,18 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getTransactionHistory(
@@ -789,17 +825,19 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getBalances(
@@ -830,15 +868,17 @@ export class FinanceService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 }

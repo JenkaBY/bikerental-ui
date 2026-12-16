@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -62,16 +62,18 @@ export class StoredFilesService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   downloadStoredFile(
@@ -103,16 +105,18 @@ export class StoredFilesService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', '*/*');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
-      responseType: 'blob' as 'blob',
+      responseType: 'blob',
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 }

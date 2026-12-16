@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -72,16 +72,18 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   updateTariff(
@@ -116,20 +118,23 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('put', url, {
+      body: tariffV2Request,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.put(url, tariffV2Request, requestOptions);
+    });
   }
 
   costCalculations(
@@ -161,20 +166,23 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('put', url, {
+      body: costCalculationV2Request,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.put(url, costCalculationV2Request, requestOptions);
+    });
   }
 
   getAllTariffs(
@@ -210,17 +218,19 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   createTariff(
@@ -251,20 +261,23 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: tariffV2Request,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, tariffV2Request, requestOptions);
+    });
   }
 
   createQuote(
@@ -296,20 +309,23 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: costCalculationV2Request,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, costCalculationV2Request, requestOptions);
+    });
   }
 
   deactivateTariff(
@@ -340,16 +356,19 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('patch', url, {
+      body: null,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.patch(url, null, requestOptions);
+    });
   }
 
   activateTariff(
@@ -380,16 +399,19 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('patch', url, {
+      body: null,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.patch(url, null, requestOptions);
+    });
   }
 
   selectTariff(
@@ -439,17 +461,19 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getPricingTypes(
@@ -476,16 +500,18 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getActiveTariffs(
@@ -521,17 +547,19 @@ export class TariffsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   deleteQuote(id: string, observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
@@ -560,14 +588,12 @@ export class TariffsService {
       headers = new HttpHeaders(options?.headers);
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('delete', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.delete(url, requestOptions);
+    });
   }
 }

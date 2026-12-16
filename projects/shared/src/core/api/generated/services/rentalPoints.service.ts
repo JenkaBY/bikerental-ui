@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -70,16 +70,18 @@ export class RentalPointsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   updatePoint(
@@ -115,20 +117,23 @@ export class RentalPointsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('put', url, {
+      body: pointUpdateRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.put(url, pointUpdateRequest, requestOptions);
+    });
   }
 
   searchPoints(
@@ -172,17 +177,19 @@ export class RentalPointsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   registerPoint(
@@ -214,20 +221,23 @@ export class RentalPointsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: pointRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, pointRequest, requestOptions);
+    });
   }
 
   changeStatus(
@@ -263,19 +273,22 @@ export class RentalPointsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('patch', url, {
+      body: pointStatusChangeRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.patch(url, pointStatusChangeRequest, requestOptions);
+    });
   }
 }

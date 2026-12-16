@@ -95,7 +95,7 @@
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.0",
-    "ng-openapi": "^0.2.18",
+    "ng-openapi": "^0.7.0",
     "postcss": "^8.5.10",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
