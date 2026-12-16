@@ -685,10 +685,12 @@ export interface LinkActionRequest {
 }
 
 /** Sets the password of the account the link was sent to */
-export type SetPasswordActionRequest = LinkActionRequest & {
-  newPassword?: string;
-  confirmPassword?: string;
-};
+export interface SetPasswordActionRequest {
+  /** The new password (8-20 characters, at least one letter and one digit) */
+  newPassword: string;
+  /** The new password typed again; must equal newPassword */
+  confirmPassword: string;
+}
 
 /** Request body for creating a location */
 export interface LocationRequest {
@@ -2337,7 +2339,7 @@ export interface DownloadDescriptionResponse {
   /** Media type of the file */
   contentType?: string;
   /** What the file is, e.g. CLIENT_EXPORT_ARCHIVE */
-  kind?: 'CLIENT_EXPORT_ARCHIVE';
+  kind?: 'CLIENT_EXPORT_ARCHIVE' | 'AGREEMENT_DOCUMENT' | 'AGREEMENT_SIGNATURE_IMAGE';
   /** Moment the link stops working */
   expiresAt?: string;
 }
