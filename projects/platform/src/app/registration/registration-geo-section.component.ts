@@ -36,6 +36,7 @@ import type { RegistrationGeoGroup } from './client-registration-form';
     <div [formGroup]="group()">
       <app-geo-location-fields
         [group]="group().controls.location"
+        [numbered]="true"
         (zoneSuggested)="group().controls.timeZone.setValue($event)"
       />
       @if (group().controls.location.controls.country.hasError('server')) {
@@ -44,13 +45,10 @@ import type { RegistrationGeoGroup } from './client-registration-form';
         </div>
       }
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 items-start">
-        <app-time-zone-select
-          formControlName="timeZone"
-          [countryCode]="countryCode()"
-          [hint]="Labels.ClientTimeZoneHint"
-        />
+        <app-time-zone-select formControlName="timeZone" [countryCode]="countryCode()" step="3a" />
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.ClientCurrency }}</mat-label>
+          <span matPrefix class="step-badge">3b</span>
           <mat-select formControlName="currency">
             @for (code of currencies(); track code) {
               <mat-option [value]="code">{{ code }}</mat-option>
@@ -99,12 +97,20 @@ export class RegistrationGeoSectionComponent implements OnInit {
   );
 
   private readonly currencies$ = toObservable(this.currencies);
+  private readonly countryCode$ = toObservable(this.countryCode);
 
   ngOnInit(): void {
     syncGeoLocationEnabled(this.group().controls.location);
     this.group()
       .events.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.cdr.markForCheck());
+    this.countryCode$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((code) => {
+      const { timeZone, currency } = this.group().controls;
+      for (const control of [timeZone, currency]) {
+        if (code) control.enable();
+        else control.disable();
+      }
+    });
     this.currencies$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((list) => {
       const currency = this.group().controls.currency;
       currency.setValue(

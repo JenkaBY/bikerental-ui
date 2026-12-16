@@ -21,6 +21,9 @@ export interface GeoCountryPick {
   template: `
     <mat-form-field appearance="outline" class="w-full">
       <mat-label>{{ labels.GeoCountry }}</mat-label>
+      @if (step()) {
+        <span matPrefix class="step-badge">{{ step() }}</span>
+      }
       <input
         matInput
         autocomplete="off"

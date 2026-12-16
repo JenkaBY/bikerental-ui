@@ -76,11 +76,7 @@
       />
       <div class="grid grid-cols-3 gap-x-4">
         @if (!isEdit) {
-          <app-time-zone-select
-            formControlName="timeZone"
-            [countryCode]="countryCode()"
-            [hint]="Labels.ClientTimeZoneHint"
-          />
+          <app-time-zone-select formControlName="timeZone" [countryCode]="countryCode()" />
         }
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.ClientCurrency }}</mat-label>

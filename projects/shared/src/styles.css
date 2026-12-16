@@ -272,3 +272,18 @@ mat-dialog-actions {
   text-overflow: clip;
   white-space: normal;
 }
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 0.25rem 0 0.75rem;
+  padding: 0 0.25rem;
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 600;
+}

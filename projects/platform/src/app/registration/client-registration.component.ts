@@ -9,7 +9,9 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
+import { DOCUMENT } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { debounceTime, distinctUntilChanged, filter, of, startWith, switchMap, tap } from 'rxjs';
@@ -26,6 +28,7 @@ import {
   NotificationService,
   PublicGeoService,
   suppressErrorNotification,
+  tenantAppAddress,
   toGeoLocationWrite,
 } from '@bikerental/shared';
 import type { GeoLocation } from '@bikerental/shared';
@@ -45,6 +48,7 @@ const INPUT_DEBOUNCE_MS = 400;
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
+    MatIconModule,
     MatFormFieldModule,
     MatInputModule,
     RegistrationGeoSectionComponent,
@@ -62,18 +66,27 @@ export class ClientRegistrationComponent implements OnInit {
   private readonly geo = inject(PublicGeoService);
   private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
 
   protected readonly Labels = Labels;
   protected readonly errors = FormErrorMessages;
   protected readonly form = createClientRegistrationForm();
 
-  private readonly slugEdited = signal(false);
+  protected readonly slugUnlocked = signal(false);
   private readonly savedLocation = signal<GeoLocation | null>(null);
   private readonly status = toSignal(this.form.statusChanges.pipe(startWith(this.form.status)), {
     initialValue: this.form.status,
   });
   private readonly slugValue = toSignal(this.form.controls.slug.valueChanges, {
     initialValue: '',
+  });
+
+  protected readonly appAddresses = computed(() => {
+    const slug = this.slugValue().trim().toLowerCase() || '…';
+    return {
+      admin: tenantAppAddress('admin', slug, this.document.baseURI),
+      operator: tenantAppAddress('operator', slug, this.document.baseURI),
+    };
   });
 
   protected readonly slugVerdict = computed(() => {
@@ -108,12 +121,12 @@ export class ClientRegistrationComponent implements OnInit {
       .pipe(
         debounceTime(INPUT_DEBOUNCE_MS),
         distinctUntilChanged(),
-        filter((name) => !this.slugEdited() && name.trim().length > 0),
+        filter((name) => !this.slugUnlocked() && name.trim().length > 0),
         switchMap((name) => this.store.suggestSlug(name.trim())),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((slug) => {
-        if (slug && !this.slugEdited()) this.form.controls.slug.setValue(slug);
+        if (slug && !this.slugUnlocked()) this.form.controls.slug.setValue(slug);
       });
 
     this.form.controls.slug.valueChanges
@@ -133,8 +146,17 @@ export class ClientRegistrationComponent implements OnInit {
       .subscribe();
   }
 
-  protected onSlugInput(): void {
-    this.slugEdited.set(true);
+  protected toggleSlugLock(): void {
+    const unlocked = !this.slugUnlocked();
+    this.slugUnlocked.set(unlocked);
+    const name = this.form.controls.displayName.value.trim();
+    if (unlocked || !name) return;
+    this.store
+      .suggestSlug(name)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((slug) => {
+        if (slug && !this.slugUnlocked()) this.form.controls.slug.setValue(slug);
+      });
   }
 
   protected submit(): void {

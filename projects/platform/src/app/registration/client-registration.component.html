@@ -30,7 +30,23 @@
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ Labels.SignUpSlug }}</mat-label>
-              <input matInput formControlName="slug" autocomplete="off" (input)="onSlugInput()" />
+              <input
+                matInput
+                formControlName="slug"
+                autocomplete="off"
+                [readonly]="!slugUnlocked()"
+                [class.text-slate-500]="!slugUnlocked()"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                [attr.aria-label]="slugUnlocked() ? Labels.SignUpSlugLock : Labels.SignUpSlugUnlock"
+                [title]="slugUnlocked() ? Labels.SignUpSlugLock : Labels.SignUpSlugUnlock"
+                (click)="toggleSlugLock()"
+              >
+                <mat-icon>{{ slugUnlocked() ? 'lock_open' : 'lock' }}</mat-icon>
+              </button>
               <mat-hint [class]="slugHint().cssClass" [title]="slugHint().text">{{
                 slugHint().text
               }}</mat-hint>
@@ -61,6 +77,19 @@
               }
             </mat-form-field>
           </fieldset>
+
+          <div
+            class="rounded-md bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-700"
+          >
+            <p class="m-0 mb-1">{{ Labels.SignUpAddressesPreview }}</p>
+            <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+              <dt class="text-slate-500">{{ Labels.SignUpAdminAddress }}</dt>
+              <dd class="m-0 font-mono break-all">{{ appAddresses().admin }}</dd>
+              <dt class="text-slate-500">{{ Labels.SignUpOperatorAddress }}</dt>
+              <dd class="m-0 font-mono break-all">{{ appAddresses().operator }}</dd>
+            </dl>
+            <p class="m-0 mt-1 text-xs text-slate-500">{{ Labels.SignUpAddressesFollowSlug }}</p>
+          </div>
 
           <fieldset>
             <legend class="text-sm font-medium text-slate-600 mb-2">

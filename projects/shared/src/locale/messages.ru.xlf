@@ -7590,14 +7590,6 @@
           <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8880400484798192971" datatype="html">
-        <source>Chosen from the country; change it if the business works in another zone.</source>
-        <target>Выбирается по стране; измените, если бизнес работает в другом поясе.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1100</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="29832309535656200" datatype="html">
         <source>System</source>
         <target>Система</target>
@@ -9544,6 +9536,22 @@
       <trans-unit id="3559292975107837135" datatype="html">
         <source>Subscription usage</source>
         <target>Использование по тарифу</target>
+      </trans-unit>
+      <trans-unit id="5354083459561574722" datatype="html">
+        <source>Edit the business address name</source>
+        <target>Изменить имя адреса бизнеса</target>
+      </trans-unit>
+      <trans-unit id="5975425366691271228" datatype="html">
+        <source>Follow the display name again</source>
+        <target>Снова брать из названия</target>
+      </trans-unit>
+      <trans-unit id="7991389212809529332" datatype="html">
+        <source>Your app addresses will be:</source>
+        <target>Адреса ваших приложений будут такими:</target>
+      </trans-unit>
+      <trans-unit id="3978928570129764577" datatype="html">
+        <source>The addresses change automatically with the business address name.</source>
+        <target>Адреса меняются автоматически вместе с именем адреса бизнеса.</target>
       </trans-unit>
     </body>
   </file>
