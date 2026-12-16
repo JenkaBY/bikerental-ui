@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { CancelButtonComponent } from './cancel-button.component';
 
 @Component({
@@ -15,7 +14,7 @@ describe('CancelButtonComponent', () => {
   it('renders cancel button with localized text', async () => {
     await TestBed.configureTestingModule({
       imports: [Host],
-      providers: [provideNoopAnimations()],
+      providers: [],
     }).compileComponents();
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
