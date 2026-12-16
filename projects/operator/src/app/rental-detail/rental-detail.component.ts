@@ -80,7 +80,7 @@ import { RentalEquipmentSectionComponent } from './rental-equipment-section.comp
     MoneyPipe,
   ],
   template: `
-    <div class="flex flex-col h-[calc(100%+2rem)] -m-4">
+    <div class="flex flex-col h-[calc(100%+1rem)] -mx-4 -mb-4">
       @if (returnMode()) {
         <app-return-equipment-screen
           (completed)="onReturnCompleted()"
