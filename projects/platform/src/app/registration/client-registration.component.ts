@@ -117,6 +117,7 @@ export class ClientRegistrationComponent implements OnInit {
   );
 
   ngOnInit(): void {
+    this.form.controls.slug.disable();
     this.form.controls.displayName.valueChanges
       .pipe(
         debounceTime(INPUT_DEBOUNCE_MS),
@@ -149,6 +150,8 @@ export class ClientRegistrationComponent implements OnInit {
   protected toggleSlugLock(): void {
     const unlocked = !this.slugUnlocked();
     this.slugUnlocked.set(unlocked);
+    if (unlocked) this.form.controls.slug.enable();
+    else this.form.controls.slug.disable();
     const name = this.form.controls.displayName.value.trim();
     if (unlocked || !name) return;
     this.store
