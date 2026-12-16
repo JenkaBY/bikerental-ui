@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -92,17 +92,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   startAnalyticsRebuild(
@@ -134,16 +136,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: null,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, null, requestOptions);
+    });
   }
 
   getAnalyticsRebuild(
@@ -179,16 +184,18 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getClientSummaries(
@@ -225,17 +232,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getPointRevenue(
@@ -272,17 +281,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getOperatorRevenue(
@@ -319,17 +330,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getEquipmentRevenue(
@@ -366,17 +379,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getEquipmentTypeRevenue(
@@ -413,17 +428,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getRankedCustomers(
@@ -460,17 +477,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getCustomerEquipmentBreakdown(
@@ -511,17 +530,19 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getCustomerSummary(
@@ -558,16 +579,18 @@ export class AnalyticsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 }

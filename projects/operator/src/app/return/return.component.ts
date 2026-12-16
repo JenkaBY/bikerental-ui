@@ -12,7 +12,7 @@ type ReturnTab = 'home' | 'other';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [HomeReturnTabComponent, OtherPointReturnTabComponent, SegmentedTabsComponent],
   template: `
-    <div class="flex flex-col h-[calc(100%+2rem)] -m-4">
+    <div class="flex flex-col h-[calc(100%+1rem)] -mx-4 -mb-4">
       <h1 class="px-4 pt-4 pb-2 text-xl font-semibold text-slate-800 text-center">
         {{ Labels.EquipmentReturnPageTitle }}
       </h1>

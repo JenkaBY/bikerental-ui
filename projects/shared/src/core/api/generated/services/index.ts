@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -13,11 +13,10 @@ export { BusinessSettingsService } from './businessSettings.service';
 export { ClientExportsService } from './clientExports.service';
 export { ClientsService } from './clients.service';
 export { CustomersService } from './customers.service';
-export { EquipmentsCatalogueService } from './equipmentsCatalogue.service';
 export { EquipmentTypesService } from './equipmentTypes.service';
+export { EquipmentsCatalogueService } from './equipmentsCatalogue.service';
 export { FinanceService } from './finance.service';
 export { GeographyService } from './geography.service';
-export { IdentityService } from './identity.service';
 export { MaintenanceService } from './maintenance.service';
 export { PlatformManagersService } from './platformManagers.service';
 export { RentalPointsService } from './rentalPoints.service';

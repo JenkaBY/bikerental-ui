@@ -5,7 +5,7 @@ description: Keep RxJS chains flat, cancellable, and lifecycle-safe in this Angu
 
 # RxJS: Flat, Cancellable, Lifecycle-Safe Streams
 
-`signal()`/`computed()` own component state (see `angular-signals`). RxJS only appears at
+`signal()`/`computed()` own component state (see `angular-developer` → `references/signals-overview.md`). RxJS only appears at
 boundaries — `MatDialog.afterClosed()`, `HttpClient`/generated API services, router events,
 `signingFlow`-style observables. Keep those chains flat.
 

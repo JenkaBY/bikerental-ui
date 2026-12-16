@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { LogoutButtonComponent } from './logout-button.component';
 
 @Component({
   standalone: true,
   imports: [LogoutButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-logout-button (logout)="onLogout()"></app-logout-button>`,
 })
 class HostComp {

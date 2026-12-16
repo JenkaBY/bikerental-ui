@@ -63,7 +63,7 @@ import { CancelRentalDialogComponent } from '../rental-detail/cancel-rental-dial
   template: `
     <div class="flex flex-col gap-4">
       <app-page-header
-        class="block -mx-4 -mt-4"
+        class="block -mx-4"
         [title]="Labels.SigningDialogTitle"
         [backLabel]="Labels.Back"
         (back)="onBack()"

@@ -1,4 +1,4 @@
-# bikerental-ui — Angular 21 multi-project workspace, browser front end for a bike rental shop POS
+# bikerental-ui — Angular 22 multi-project workspace, browser front end for a bike rental shop POS
 
 ## Summary
 
@@ -13,11 +13,11 @@
 ## Technology Stack
 
 - CATEGORY: Framework
-  TECHNOLOGY: Angular 21.2.x (standalone components, signals, zoneless-capable, no NgModules)
+  TECHNOLOGY: Angular 22.3.x (standalone components, signals, zoneless-capable, no NgModules)
   USED_BY: gateway, admin, operator, shared
 
 - CATEGORY: UI component library
-  TECHNOLOGY: Angular Material 21.2.x + Angular CDK 21.2.x
+  TECHNOLOGY: Angular Material 22.3.x + Angular CDK 22.3.x
   USED_BY: gateway, admin, operator, shared
 
 - CATEGORY: CSS utility framework
@@ -61,7 +61,7 @@
   USED_BY: root workspace
 
 - CATEGORY: Language
-  TECHNOLOGY: TypeScript 5.9.x (strict mode, `noImplicitOverride`, `isolatedModules`)
+  TECHNOLOGY: TypeScript 6.0.x (strict mode, `noImplicitOverride`, `isolatedModules`)
   USED_BY: gateway, admin, operator, shared
 
 - CATEGORY: Package manager / dev orchestration
@@ -472,11 +472,7 @@ CONFIG_REF: `projects/shared/src/shared/utils/deployed-path.ts`
 
 - PATH: `docs/`
   ROLE: Tool
-  PURPOSE: Hand-written developer notes (agreement review notes, breakdown codes, Copilot/Cursor→Claude migration record, a store-architecture review, a todo list); not consumed by any agent workflow
-
-- PATH: `memory-bank/`
-  ROLE: Tool
-  PURPOSE: Deprecated legacy Cline/Cursor-style memory bank, superseded by `architecture.md` + `overview.md` + `requirements/`; excluded from Claude's context via `permissions.deny`, but still tracked in git for historical reference
+  PURPOSE: Hand-written developer notes (architecture notes, breakdown codes, GHCR retention, main flow); not consumed by any agent workflow
 
 - PATH: `public/`
   ROLE: Config

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { provideRouter } from '@angular/router';
@@ -11,6 +11,7 @@ import { APP_BRAND } from '../../../app.tokens';
   template: ` <app-sidebar [items]="items" [brand]="brand">
     <div sidebar-footer>Footer</div>
   </app-sidebar>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SidebarComponent],
 })
 class HostComponent {

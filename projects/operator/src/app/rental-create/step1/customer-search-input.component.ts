@@ -41,7 +41,7 @@ const CREATE_SENTINEL = '__create__';
     MatIcon,
   ],
   template: `
-    <mat-form-field appearance="outline" class="w-full">
+    <mat-form-field appearance="outline" class="w-full pt-2">
       <mat-label>{{ Labels.SearchByPhone }}</mat-label>
       <input
         matInput

@@ -1,11 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AppBrandComponent } from './app-brand.component';
 import { APP_BRAND } from '../../../app.tokens';
 
 @Component({
   standalone: true,
   imports: [AppBrandComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-brand [brand]="brand"></app-brand>`,
 })
 class HostWithBrandComponent {

@@ -28,14 +28,12 @@ export class AnalyticsCustomerMapper {
         newCustomers: r.customerCounts?.newCustomers ?? 0,
         registeredCustomers: r.customerCounts?.registeredCustomers ?? 0,
       },
-      buckets: (r.buckets ?? []).map(
-        (bucket): CustomerSummaryBucket => ({
-          start: parseDate(bucket.bucketStart) ?? new Date(0),
-          end: parseDate(bucket.bucketEnd) ?? new Date(0),
-          activeCustomers: bucket.activeCustomers ?? 0,
-          totals: AnalyticsRevenueMapper.metricsFromResponse(bucket.bucketTotals),
-        }),
-      ),
+      buckets: (r.buckets ?? []).map((bucket): CustomerSummaryBucket => ({
+        start: parseDate(bucket.bucketStart) ?? new Date(0),
+        end: parseDate(bucket.bucketEnd) ?? new Date(0),
+        activeCustomers: bucket.activeCustomers ?? 0,
+        totals: AnalyticsRevenueMapper.metricsFromResponse(bucket.bucketTotals),
+      })),
       totals: AnalyticsRevenueMapper.metricsFromResponse(r.totals),
     };
   }
@@ -61,13 +59,11 @@ export class AnalyticsCustomerMapper {
       customerId: r.customerId ?? '',
       from: parseDate(r.from) ?? new Date(0),
       to: parseDate(r.to) ?? new Date(0),
-      types: (r.types ?? []).map(
-        (type): CustomerEquipmentTypeRow => ({
-          equipmentTypeSlug: type.equipmentTypeSlug ?? '',
-          metrics: AnalyticsRevenueMapper.metricsFromResponse(type.metrics),
-          units: unitsBySlug.get(type.equipmentTypeSlug ?? '') ?? [],
-        }),
-      ),
+      types: (r.types ?? []).map((type): CustomerEquipmentTypeRow => ({
+        equipmentTypeSlug: type.equipmentTypeSlug ?? '',
+        metrics: AnalyticsRevenueMapper.metricsFromResponse(type.metrics),
+        units: unitsBySlug.get(type.equipmentTypeSlug ?? '') ?? [],
+      })),
       totals: AnalyticsRevenueMapper.metricsFromResponse(r.totals),
     };
   }

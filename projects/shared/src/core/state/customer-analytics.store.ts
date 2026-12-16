@@ -91,12 +91,10 @@ export class CustomerAnalyticsStore {
           { context: suppressErrorNotification() },
         )
         .pipe(
-          map(
-            (response): SummaryLoad => ({
-              summary: AnalyticsCustomerMapper.summaryFromResponse(response),
-              error: null,
-            }),
-          ),
+          map((response): SummaryLoad => ({
+            summary: AnalyticsCustomerMapper.summaryFromResponse(response),
+            error: null,
+          })),
           catchError((err: unknown) =>
             of<SummaryLoad>({ summary: null, error: ApiErrorParser.parse(err) }),
           ),

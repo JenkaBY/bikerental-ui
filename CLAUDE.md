@@ -39,9 +39,10 @@ are technology-agnostic; do not edit them per-feature.
   `/create-store`, `/dev-manager-delegator`, `/spec-delegate` (one FR, current checkout, commits),
   `/spec-orchestrate` (every FR of a requirement, one worktree + PR per FR), `/todo`,
   `/update-task`, `/caveman`.
-- **Skills** (`.claude/skills/`): auto-discovered, loaded on demand by description. Angular skills
-  (component, signals, forms, http, routing, di, directives, testing, ssr, tooling,
-  data-flow-orchestrator) plus `typescript-es2022`, `playwright-testing`, `github-actions`, and
+- **Skills** (`.claude/skills/`): auto-discovered, loaded on demand by description: the official
+  `angular-developer` skill (components, signals, forms, HTTP, routing, DI, testing, SSR, tooling —
+  topic files under `references/`), project skills `angular-data-flow-orchestrator`,
+  `angular-rxjs-streams` and `error-handling`, plus `typescript-es2022`, `playwright-testing`, `github-actions`, and
   `skill-authoring` (how to write new skills), and `agent-ui-testing` (verify a change in the browser
   pane as a chosen seeded user via dev auto-login, no manual login).
 - **MCP** (`.mcp.json`): the `angular-cli` server exposes Angular tools (`find_examples`,
@@ -76,14 +77,3 @@ are technology-agnostic; do not edit them per-feature.
 When a change adds/alters features, public APIs, CLI commands, config, or setup steps, update the
 matching docs in the same change: `README.md`, `requirements/` specs, and the context files
 (`architecture.md` / `overview.md`). Don't leave stale examples or undocumented breaking changes.
-
-## Deprecated: `memory-bank/`
-
-The legacy `memory-bank/` directory (Cline/Cursor-style "Memory Bank") is **obsolete** — see
-[memory-bank/DEPRECATED.md](memory-bank/DEPRECATED.md). Do **not** read or update it. Its role is
-replaced by `architecture.md` + `overview.md` (machine-readable context), the `requirements/` SDD
-specs, and Claude's own persistent memory. The folder **remains tracked in git** for historical
-reference but is excluded from Claude's context via `permissions.deny` in `.claude/settings.json`.
-
-See [docs/claude-migration.md](docs/claude-migration.md) for the full Copilot/Cursor → Claude
-migration record.

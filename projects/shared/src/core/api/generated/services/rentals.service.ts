@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -85,20 +85,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('put', url, {
+      body: rentalRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.put(url, rentalRequest, requestOptions);
+    });
   }
 
   getRentals(
@@ -142,17 +145,19 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   initDraft(
@@ -184,20 +189,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: rentalRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, rentalRequest, requestOptions);
+    });
   }
 
   confirmReturn(
@@ -233,20 +241,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: confirmReturnRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, confirmReturnRequest, requestOptions);
+    });
   }
 
   addEquipment(
@@ -282,20 +293,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: addRentalEquipmentRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, addRentalEquipmentRequest, requestOptions);
+    });
   }
 
   writeOffDebt(
@@ -331,20 +345,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: debtWriteOffRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, debtWriteOffRequest, requestOptions);
+    });
   }
 
   returnEquipment(
@@ -376,20 +393,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: returnEquipmentRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, returnEquipmentRequest, requestOptions);
+    });
   }
 
   initForSigning(
@@ -421,20 +441,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('post', url, {
+      body: rentalForSigningRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.post(url, rentalForSigningRequest, requestOptions);
+    });
   }
 
   updatePricing(
@@ -470,20 +493,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('patch', url, {
+      body: rentalPricingRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.patch(url, rentalPricingRequest, requestOptions);
+    });
   }
 
   updateLifecycle(
@@ -519,20 +545,23 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('patch', url, {
+      body: rentalLifecycleRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.patch(url, rentalLifecycleRequest, requestOptions);
+    });
   }
 
   getRentalById(
@@ -564,16 +593,18 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getReturnableRentals(
@@ -610,17 +641,19 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 
   getAvailableEquipments(
@@ -664,16 +697,18 @@ export class RentalsService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('get', url, {
+      observe,
       headers,
       params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    });
   }
 }

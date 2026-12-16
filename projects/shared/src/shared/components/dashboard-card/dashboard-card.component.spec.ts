@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { DashboardCardComponent } from './dashboard-card.component';
 
 @Component({
   standalone: true,
   imports: [DashboardCardComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-dashboard-card
       [title]="title"

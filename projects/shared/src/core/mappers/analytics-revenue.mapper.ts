@@ -62,14 +62,12 @@ export class AnalyticsRevenueMapper {
       from: parseDate(r.from) ?? new Date(0),
       to: parseDate(r.to) ?? new Date(0),
       granularity: r.granularity ?? 'DAY',
-      buckets: (r.buckets ?? []).map(
-        (bucket): RevenueBucket => ({
-          start: parseDate(bucket.bucketStart) ?? new Date(0),
-          end: parseDate(bucket.bucketEnd) ?? new Date(0),
-          rows: extractRows(bucket),
-          totals: AnalyticsRevenueMapper.metricsFromResponse(bucket.bucketTotals),
-        }),
-      ),
+      buckets: (r.buckets ?? []).map((bucket): RevenueBucket => ({
+        start: parseDate(bucket.bucketStart) ?? new Date(0),
+        end: parseDate(bucket.bucketEnd) ?? new Date(0),
+        rows: extractRows(bucket),
+        totals: AnalyticsRevenueMapper.metricsFromResponse(bucket.bucketTotals),
+      })),
       totals: AnalyticsRevenueMapper.metricsFromResponse(r.totals),
     };
   }

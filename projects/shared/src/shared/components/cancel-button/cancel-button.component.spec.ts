@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CancelButtonComponent } from './cancel-button.component';
 
 @Component({
   standalone: true,
   imports: [CancelButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-form-cancel-button></app-form-cancel-button>`,
 })
 class Host {}
@@ -14,7 +14,7 @@ describe('CancelButtonComponent', () => {
   it('renders cancel button with localized text', async () => {
     await TestBed.configureTestingModule({
       imports: [Host],
-      providers: [provideNoopAnimations()],
+      providers: [],
     }).compileComponents();
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();

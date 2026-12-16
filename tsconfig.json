@@ -14,12 +14,11 @@
     "importHelpers": true,
     "target": "ES2022",
     "module": "preserve",
-    "baseUrl": "./",
     "paths": {
-      "@bikerental/shared": ["projects/shared/src/public-api.ts"],
-      "@api-models": ["projects/shared/src/core/api/generated/models/index.ts"],
-      "@ui-models": ["projects/shared/src/core/models/index.ts"],
-      "@store.*": ["projects/shared/src/core/state/*"]
+      "@bikerental/shared": ["./projects/shared/src/public-api.ts"],
+      "@api-models": ["./projects/shared/src/core/api/generated/models/index.ts"],
+      "@ui-models": ["./projects/shared/src/core/models/index.ts"],
+      "@store.*": ["./projects/shared/src/core/state/*"]
     }
   },
   "angularCompilerOptions": {

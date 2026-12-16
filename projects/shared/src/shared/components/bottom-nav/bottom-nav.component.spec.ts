@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { BottomNavComponent } from './bottom-nav.component';
 import { NavItem } from '../sidebar-nav-item/nav-item.model';
@@ -13,6 +13,7 @@ const NAV_ITEMS: NavItem[] = [
 @Component({
   standalone: true,
   imports: [BottomNavComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-bottom-nav [items]="items" />`,
 })
 class HostComponent {

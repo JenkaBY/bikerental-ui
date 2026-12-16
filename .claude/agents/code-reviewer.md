@@ -22,9 +22,9 @@ carries only questions a human must decide. You never edit files and never run g
 2. `git -C <worktree> diff --stat <base ref>` then the diff per file. Read surrounding code where the diff alone is not
    enough to judge. Skip `core/api/generated/**` content (generated) but flag it if it changed without a matching
    `generate:api` task.
-3. Read `AGENTS.md` and `CLAUDE.md` of the worktree, and the skills for the areas touched (`angular-component`,
-   `angular-signals`, `angular-forms`, `angular-routing`, `angular-di`, `angular-http`, `angular-rxjs-streams`,
-   `angular-data-flow-orchestrator`, `error-handling`, `typescript-es2022`).
+3. Read `AGENTS.md` and `CLAUDE.md` of the worktree, and the skills for the areas touched (`angular-developer`
+   and its matching `references/*.md`, `angular-rxjs-streams`, `angular-data-flow-orchestrator`, `error-handling`,
+   `typescript-es2022`).
 4. Check, for every change:
   - **Requirement fit** — each business rule and BDD scenario of `fr.md` is implemented and reachable in the UI;
     nothing beyond the FR is added; the design's models, store shape, routes, component contracts, error codes and

@@ -18,7 +18,6 @@
       "Bash(npm run build:all)"
     ],
     "deny": [
-      "Read(./memory-bank/**)",
       "Read(./.github/copilot-instructions.md)",
       "Read(./.github/instructions/**)",
       "Read(./.github/prompts/**)",

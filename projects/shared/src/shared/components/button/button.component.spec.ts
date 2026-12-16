@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonComponent } from './button.component';
 
 @Component({
   standalone: true,
   imports: [ButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-button [title]="title" [icon]="icon" [showText]="showText"></app-button>`,
 })
 class HostTextComponent {
@@ -16,6 +17,7 @@ class HostTextComponent {
 @Component({
   standalone: true,
   imports: [ButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<app-button [title]="title" [showText]="showText" [icon]="icon"></app-button>`,
 })
 class HostIconFallbackComponent {

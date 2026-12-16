@@ -3,12 +3,7 @@ export type SettingValue = number | string;
 export type SettingValueKind = 'minutes' | 'money' | 'integer' | 'boolean' | 'text' | 'unknown';
 
 export type SettingSource =
-  | 'POINT'
-  | 'BUSINESS'
-  | 'PLATFORM'
-  | 'DERIVED'
-  | 'INSTALLATION_DEFAULT'
-  | 'NOT_DECLARED';
+  'POINT' | 'BUSINESS' | 'PLATFORM' | 'DERIVED' | 'INSTALLATION_DEFAULT' | 'NOT_DECLARED';
 
 export type SettingLevel = 'POINT' | 'BUSINESS';
 

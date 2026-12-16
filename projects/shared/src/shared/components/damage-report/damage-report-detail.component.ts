@@ -28,7 +28,7 @@ import { PenaltyStatusBadgeComponent } from '../penalty-status-badge/penalty-sta
     PenaltyStatusBadgeComponent,
   ],
   template: `
-    <div class="flex flex-col h-full -m-4">
+    <div class="flex flex-col h-full -mx-4 -mb-4">
       <app-page-header [title]="Labels.DamageReportDetailTitle" (back)="location.back()" />
 
       @if (store.loading()) {

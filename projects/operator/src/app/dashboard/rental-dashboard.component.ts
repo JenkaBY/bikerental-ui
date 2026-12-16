@@ -36,7 +36,7 @@ import { REFRESHABLE_TAB } from './refreshable-tab';
     RentalHistoryTabComponent,
   ],
   template: `
-    <div class="-m-4">
+    <div class="-mx-4 -mb-4">
       <app-page-header [title]="Labels.Rentals" [showBack]="false">
         <button
           actions

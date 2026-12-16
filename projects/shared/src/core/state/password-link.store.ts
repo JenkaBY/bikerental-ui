@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { finalize, map } from 'rxjs/operators';
-import type { SetPasswordActionRequest } from '@api-models';
+import type { LinkActionRequest, SetPasswordActionRequest } from '@api-models';
 import { UsersService } from '../api/generated';
 import { suppressErrorNotification } from '../errors/http-error-context';
 
@@ -18,7 +18,10 @@ export class PasswordLinkStore {
   readonly saving = computed(() => this._saving());
 
   setPassword(token: string, write: SetPasswordWrite): Observable<void> {
-    const request: SetPasswordActionRequest = { action: 'SET_PASSWORD', ...write };
+    const request: LinkActionRequest & SetPasswordActionRequest = {
+      action: 'SET_PASSWORD',
+      ...write,
+    };
     this._saving.set(true);
     return this.users
       .useLink(token, request, 'response', { context: suppressErrorNotification() })

@@ -7,11 +7,7 @@ export enum TariffStatus {
 }
 
 export type PricingTypeSlug =
-  | 'DEGRESSIVE_HOURLY'
-  | 'FLAT_HOURLY'
-  | 'DAILY'
-  | 'FLAT_FEE'
-  | 'SPECIAL';
+  'DEGRESSIVE_HOURLY' | 'FLAT_HOURLY' | 'DAILY' | 'FLAT_FEE' | 'SPECIAL';
 
 export interface PricingType {
   slug: PricingTypeSlug;

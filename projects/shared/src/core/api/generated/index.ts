@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -13,3 +13,4 @@ export * from './providers';
 export * from './services';
 export * from './utils/file-download';
 export * from './utils/http-params-builder';
+export * from './utils/http-stream';

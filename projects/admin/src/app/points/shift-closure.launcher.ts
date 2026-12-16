@@ -15,11 +15,10 @@ export class ShiftClosureLauncher {
 
   open(data: ShiftClosureDialogData): Observable<ShiftClosureDialogResult | undefined> {
     return this.dialog
-      .open<
+      .open<ShiftClosureDialogComponent, ShiftClosureDialogData, ShiftClosureDialogResult>(
         ShiftClosureDialogComponent,
-        ShiftClosureDialogData,
-        ShiftClosureDialogResult
-      >(ShiftClosureDialogComponent, { data, width: DIALOG_WIDTH })
+        { data, width: DIALOG_WIDTH },
+      )
       .afterClosed();
   }
 }

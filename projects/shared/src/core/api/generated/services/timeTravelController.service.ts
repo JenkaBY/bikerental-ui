@@ -1,4 +1,4 @@
-/* @ts-nocheck */
+// @ts-nocheck
 /* eslint-disable */
 /* @noformat */
 /* @formatter:off */
@@ -20,7 +20,8 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from '../tokens';
 import { HttpParamsBuilder } from '../utils/http-params-builder';
-import { RequestOptions, SseEmitter, SetTimeRequest, TimeResponse } from '../models';
+import { ServerSentEvent, streamServerSentEvents } from '../utils/http-stream';
+import { RequestOptions, SetTimeRequest, TimeResponse } from '../models';
 
 @Injectable({ providedIn: 'root' })
 export class TimeTravelControllerService {
@@ -33,19 +34,7 @@ export class TimeTravelControllerService {
     return context.set(this.clientContextToken, 'default');
   }
 
-  streamTime(observe?: 'body', options?: RequestOptions<'text'>): Observable<SseEmitter>;
-  streamTime(
-    observe?: 'response',
-    options?: RequestOptions<'text'>,
-  ): Observable<HttpResponse<SseEmitter>>;
-  streamTime(
-    observe?: 'events',
-    options?: RequestOptions<'text'>,
-  ): Observable<HttpEvent<SseEmitter>>;
-  streamTime(
-    observe?: 'body' | 'events' | 'response',
-    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
-  ): Observable<any> {
+  streamTime(options?: RequestOptions<'text'>): Observable<ServerSentEvent> {
     const url = `${this.basePath}/api/dev/time`;
 
     let headers: HttpHeaders;
@@ -54,17 +43,21 @@ export class TimeTravelControllerService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'text/event-stream');
+    }
 
-    const requestOptions: any = {
-      observe: observe as any,
-      headers,
-      responseType: 'text' as 'text',
-      reportProgress: options?.reportProgress,
-      withCredentials: options?.withCredentials,
-      context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.get(url, requestOptions);
+    return this.httpClient
+      .request('get', url, {
+        observe: 'events',
+        headers,
+        responseType: 'text',
+        reportProgress: true,
+        withCredentials: options?.withCredentials,
+        context: this.createContextWithClientId(options?.context),
+      })
+      .pipe(streamServerSentEvents<ServerSentEvent>());
   }
 
   setTime(
@@ -95,20 +88,23 @@ export class TimeTravelControllerService {
     } else {
       headers = new HttpHeaders(options?.headers);
     }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
     // Set Content-Type for JSON requests if not already set
     if (!headers.has('Content-Type')) {
       headers = headers.set('Content-Type', 'application/json');
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('put', url, {
+      body: setTimeRequest,
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.put(url, setTimeRequest, requestOptions);
+    });
   }
 
   resetTime(observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
@@ -127,14 +123,12 @@ export class TimeTravelControllerService {
       headers = new HttpHeaders(options?.headers);
     }
 
-    const requestOptions: any = {
-      observe: observe as any,
+    return this.httpClient.request('delete', url, {
+      observe,
       headers,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
-    };
-
-    return this.httpClient.delete(url, requestOptions);
+    });
   }
 }
