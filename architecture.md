@@ -472,11 +472,7 @@ CONFIG_REF: `projects/shared/src/shared/utils/deployed-path.ts`
 
 - PATH: `docs/`
   ROLE: Tool
-  PURPOSE: Hand-written developer notes (agreement review notes, breakdown codes, Copilot/Cursor→Claude migration record, a store-architecture review, a todo list); not consumed by any agent workflow
-
-- PATH: `memory-bank/`
-  ROLE: Tool
-  PURPOSE: Deprecated legacy Cline/Cursor-style memory bank, superseded by `architecture.md` + `overview.md` + `requirements/`; excluded from Claude's context via `permissions.deny`, but still tracked in git for historical reference
+  PURPOSE: Hand-written developer notes (architecture notes, breakdown codes, GHCR retention, main flow); not consumed by any agent workflow
 
 - PATH: `public/`
   ROLE: Config

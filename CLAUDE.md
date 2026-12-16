@@ -77,14 +77,3 @@ are technology-agnostic; do not edit them per-feature.
 When a change adds/alters features, public APIs, CLI commands, config, or setup steps, update the
 matching docs in the same change: `README.md`, `requirements/` specs, and the context files
 (`architecture.md` / `overview.md`). Don't leave stale examples or undocumented breaking changes.
-
-## Deprecated: `memory-bank/`
-
-The legacy `memory-bank/` directory (Cline/Cursor-style "Memory Bank") is **obsolete** — see
-[memory-bank/DEPRECATED.md](memory-bank/DEPRECATED.md). Do **not** read or update it. Its role is
-replaced by `architecture.md` + `overview.md` (machine-readable context), the `requirements/` SDD
-specs, and Claude's own persistent memory. The folder **remains tracked in git** for historical
-reference but is excluded from Claude's context via `permissions.deny` in `.claude/settings.json`.
-
-See [docs/claude-migration.md](docs/claude-migration.md) for the full Copilot/Cursor → Claude
-migration record.
