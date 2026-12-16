@@ -28,6 +28,7 @@ import {
   SETTING_CHANGE_KIND_LABELS,
   settingLabel,
   toIsoDate,
+  ValueChangePipe,
 } from '@bikerental/shared';
 import type { BusinessSettingChange, SettingValue } from '@ui-models';
 
@@ -38,6 +39,7 @@ const PAGE_SIZE = 20;
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideNativeDateAdapter()],
   imports: [
+    ValueChangePipe,
     DatePipe,
     MatTableModule,
     MatButtonModule,

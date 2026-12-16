@@ -43,12 +43,7 @@
             @for (f of row.change.changes; track f.field) {
               <li>
                 <span class="font-mono text-xs text-slate-500">{{ f.field }}</span>
-                <span class="ml-2">
-                  @if (f.previousValue !== null && f.previousValue !== undefined) {
-                    {{ f.previousValue }}
-                  }
-                  → {{ f.newValue ?? '—' }}</span
-                >
+                <span class="ml-2">{{ f.previousValue | valueChange: f.newValue }}</span>
               </li>
             }
           </ul>

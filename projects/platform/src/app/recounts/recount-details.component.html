@@ -101,7 +101,7 @@
             <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnUsage }}</th>
             <td mat-cell *matCellDef="let o" class="tabular-nums whitespace-nowrap">
               @if (o.status === 'RECOUNTED') {
-                {{ o.oldUsage ?? '—' }} → {{ o.newUsage ?? '—' }}
+                {{ o.oldUsage | valueChange: o.newUsage }}
               } @else {
                 —
               }

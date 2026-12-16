@@ -12,7 +12,12 @@ import { MatCardModule } from '@angular/material/card';
 import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
-import { ClientChangeHistoryStore, Labels, PaginatorComponent } from '@bikerental/shared';
+import {
+  ClientChangeHistoryStore,
+  Labels,
+  PaginatorComponent,
+  ValueChangePipe,
+} from '@bikerental/shared';
 import type { ClientChangeKind } from '@bikerental/shared';
 
 const KIND_LABELS: Record<ClientChangeKind, string> = {
@@ -32,6 +37,7 @@ const KIND_LABELS: Record<ClientChangeKind, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ClientChangeHistoryStore],
   imports: [
+    ValueChangePipe,
     DatePipe,
     MatButtonModule,
     MatCardModule,

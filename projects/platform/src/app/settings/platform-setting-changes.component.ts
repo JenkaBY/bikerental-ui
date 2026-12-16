@@ -23,6 +23,7 @@ import {
   SETTING_CHANGE_KIND_LABELS,
   settingLabel,
   PaginatorComponent,
+  ValueChangePipe,
 } from '@bikerental/shared';
 import type { PlatformSettingChange, SettingValue } from '@bikerental/shared';
 
@@ -32,6 +33,7 @@ const PAGE_SIZE = 20;
   selector: 'app-platform-setting-changes',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ValueChangePipe,
     DatePipe,
     MatTableModule,
     MatButtonModule,
