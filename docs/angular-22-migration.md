@@ -113,9 +113,9 @@ command — its 21.x peers `@angular/cli <22`):
 | Migration | Effect here | Kept? |
 |---|---|---|
 | `ChangeDetectionStrategy.Eager` for components without a strategy | 15 **spec host** components only (all 266 app components already had explicit `OnPush`) | replaced with `OnPush` (lint rule `prefer-on-push-component-change-detection` is now in `recommended`); tests still green |
-| `withXhr()` added to `provideHttpClient` | all 4 app configs + 4 specs | **kept** — preserves pre-v22 XHR backend, see TODO |
-| `$safeNavigationMigration()` around `?.` in templates | 5 expressions: `customer-summary-panel.component.ts`, `point-results-strip.component.ts` | **kept** — preserves `null` result, see TODO |
-| suppress `nullishCoalescingNotNullable` / `optionalChainNotNullable` | all 10 project tsconfigs | **kept**, see TODO |
+| `withXhr()` added to `provideHttpClient` | all 4 app configs + 4 specs | kept at first, **removed later** (see §7) |
+| `$safeNavigationMigration()` around `?.` in templates | 5 expressions: `customer-summary-panel.component.ts`, `point-results-strip.component.ts` | kept at first, **removed later** (see §7) |
+| suppress `nullishCoalescingNotNullable` / `optionalChainNotNullable` | all 10 project tsconfigs | kept at first, **removed later** (see §7) |
 | `strictTemplates: false` when not set | no change — root tsconfig already has `strictTemplates: true` | — |
 | canMatch 3rd arg, duplicate outputs, incremental hydration opt-out | no change | — |
 | Material/CDK `ng update` | no source changes | — |
@@ -145,15 +145,22 @@ Breaking changes checked, **no action needed**:
 - ESLint: flat config with the `angular-eslint` umbrella package already; works unchanged on 22.8.
 - SSR/hydration: not used.
 
-## 7. Temporary decisions — `TODO(ng22)`
+## 7. Temporary decisions — `TODO(ng22)` (all resolved)
 
-1. **`withXhr()`** in `projects/{gateway,admin,operator,platform}/src/app/app.config.ts` — remove it to
-   adopt the fetch backend after verifying PDF/file downloads and the 401→refresh flow with fetch.
-2. **`$safeNavigationMigration(...)`** in 5 template expressions — remove once `fixedMoney` pipe and
-   the `[value]` inputs accept `undefined`.
-3. **Suppressed extended diagnostics** (`nullishCoalescingNotNullable`, `optionalChainNotNullable`)
-   in project tsconfigs — enable and fix the warnings.
-4. `strictTemplates` — already `true`, nothing to do. No `Eager` components remain.
+The three migration stop-gaps were removed in follow-up commits on this branch:
+
+1. **`withXhr()` removed** from the 4 app configs and 4 specs — HttpClient now uses the Angular 22
+   default fetch backend. Verified: every API request in the browser has `initiatorType: fetch`;
+   agreement PDF preview (`POST /api/agreements/preview` → Blob → iframe + Download link) works; e2e
+   token refresh (`POST /oauth2/token` then retried API call), 401 handling and logout pass.
+2. **`$safeNavigationMigration()` removed** from 5 template expressions — the consumers already accept
+   `undefined` (`customer-count-tile` `value: number | undefined`, `fixedMoney`
+   `Money | null | undefined`).
+3. **`nullishCoalescingNotNullable` / `optionalChainNotNullable` re-enabled** — the suppression was
+   removed from all 10 project tsconfigs (they are now identical to pre-migration). All four production
+   builds and the spec builds report zero NG8102/NG8107 diagnostics, so nothing needed fixing.
+
+No `Eager` components and no `strictTemplates: false` remain.
 
 ## 8. Test results by module
 
@@ -202,7 +209,6 @@ GitHub Actions service container — a follow-up.
   page content starts 12 px under the sticky toolbar — `main` has `pt-0` while the page wrapper uses
   `-m-4`, so the page header (e.g. "Rentals") and the new-rental search field are partly hidden.
 - Pre-existing: 5 s access token → `/forbidden` after refresh (fixme #1); dev-login trailing slash (fixme #2).
-- Resolve the three `TODO(ng22)` items above (separate PRs).
 - Extend e2e: mobile viewport for operator, Russian locale, file downloads.
 - ng-openapi 0.7 upgrade with regeneration, as its own change.
 - History notes: the `angular-auth-oidc-client` bump landed inside the `commitlint 20 -> 21` commit
