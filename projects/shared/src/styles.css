@@ -254,3 +254,21 @@ mat-dialog-actions {
   margin: 0 4px;
   width: 64px;
 }
+
+.fixed-subscripts .mat-mdc-form-field-subscript-wrapper {
+  min-height: 2.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.fixed-subscripts .mat-mdc-form-field-hint-wrapper,
+.fixed-subscripts .mat-mdc-form-field-error-wrapper {
+  padding-top: 4px;
+}
+
+.fixed-subscripts .mat-mdc-form-field-hint-wrapper .mat-mdc-form-field-hint,
+.fixed-subscripts .mat-mdc-form-field-error {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
