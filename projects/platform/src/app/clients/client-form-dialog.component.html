@@ -77,11 +77,18 @@
       <div class="grid grid-cols-3 gap-x-4">
         @if (!isEdit) {
           <app-time-zone-select formControlName="timeZone" [countryCode]="countryCode()" />
+        } @else {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ Labels.GeoTimeZone }}</mat-label>
+            <input matInput [value]="client()?.timeZone ?? ''" disabled />
+          </mat-form-field>
         }
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.ClientCurrency }}</mat-label>
           <input matInput formControlName="currency" maxlength="3" class="uppercase" />
-          <mat-hint>{{ Labels.ClientCurrencyHint }}</mat-hint>
+          @if (!isEdit) {
+            <mat-hint>{{ Labels.ClientCurrencyHint }}</mat-hint>
+          }
           @if (form.controls.currency.hasError('required')) {
             <mat-error>{{ errors.required }}</mat-error>
           }
