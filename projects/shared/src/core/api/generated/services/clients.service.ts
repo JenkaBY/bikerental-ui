@@ -24,6 +24,7 @@ import {
   RequestOptions,
   ClientResponse,
   ClientUpdateRequest,
+  OwnClientUpdateRequest,
   ClientRequest,
   ClientRegistrationResponse,
   Pageable,
@@ -140,6 +141,90 @@ export class ClientsService {
 
     return this.httpClient.request('put', url, {
       body: clientUpdateRequest,
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  getOwnClient(observe?: 'body', options?: RequestOptions<'json'>): Observable<ClientResponse>;
+  getOwnClient(
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientResponse>>;
+  getOwnClient(
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientResponse>>;
+  /** Returns the business of the acting account (administrator only) */
+  getOwnClient(
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/business`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+
+    return this.httpClient.request('get', url, {
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  editOwnClient(
+    ownClientUpdateRequest: OwnClientUpdateRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientResponse>;
+  editOwnClient(
+    ownClientUpdateRequest: OwnClientUpdateRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientResponse>>;
+  editOwnClient(
+    ownClientUpdateRequest: OwnClientUpdateRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientResponse>>;
+  /** Replaces the changeable details, the business location (within the country originally chosen) and optionally the administrator of the acting account's business. The slug and the currency never change. An edit that changes nothing is accepted and writes nothing (administrator only) */
+  editOwnClient(
+    ownClientUpdateRequest: OwnClientUpdateRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/business`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    return this.httpClient.request('put', url, {
+      body: ownClientUpdateRequest,
       observe,
       headers,
       reportProgress: options?.reportProgress,

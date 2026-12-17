@@ -107,7 +107,7 @@ CONSUMES:
 
 SERVICE_NAME: admin
 TYPE: Frontend
-PURPOSE: Authenticated, desktop-first SPA for equipment/tariff/agreement/customer/rental/transaction/damage-report/user/rental-point CRUD, business-settings management (value + change history) and revenue/customer analytics.
+PURPOSE: Authenticated, desktop-first SPA for equipment/tariff/agreement/customer/rental/transaction/damage-report/user/rental-point CRUD, own business page (profile edit, administrator handover, business-settings values + change history) and revenue/customer analytics.
 OVERVIEW_REF: `overview.md` (see "Components" → admin feature components, and "Dependency Registration and Wiring" for its OIDC client id)
 ENTRY_POINT: `projects/admin/src/main.ts`
 EXPOSES:

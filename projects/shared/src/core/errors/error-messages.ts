@@ -234,6 +234,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: clientLocationOutsideCountryMessage,
   [ErrorCode.CLIENT_STATUS_TRANSITION_FORBIDDEN]: $localize`This status change is not allowed for the client in its current status. A closed client cannot be reopened.`,
   [ErrorCode.CLIENT_CLOSED_NOT_EDITABLE]: $localize`A closed client cannot be edited.`,
+  [ErrorCode.CLIENT_ADMINISTRATOR_INVALID]: $localize`This user can't be the administrator. They must be an active user with the Admin role.`,
   'validation.iso_currency': $localize`Enter a valid ISO 4217 currency code, for example EUR.`,
   'validation.setting_scope_consistency': $localize`A rental point must be given exactly when the level is a rental point.`,
 

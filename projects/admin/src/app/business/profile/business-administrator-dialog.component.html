@@ -1,0 +1,56 @@
+<h2 mat-dialog-title>{{ Labels.BusinessChangeAdministrator }}</h2>
+<mat-dialog-content>
+  @if (stale()) {
+    <div
+      class="flex items-center justify-between gap-4 mb-3 p-3 rounded bg-amber-50 text-amber-900 text-sm"
+      role="alert"
+    >
+      <span>{{ Labels.BusinessStaleVersion }}</span>
+      <button mat-stroked-button type="button" (click)="reload()">
+        {{ Labels.ClientReload }}
+      </button>
+    </div>
+  }
+
+  @if (confirming()) {
+    <p class="text-sm text-slate-700">{{ confirmText() }}</p>
+  } @else if (candidates().length === 0) {
+    <p class="text-sm text-slate-600">{{ Labels.BusinessAdminNoCandidates }}</p>
+    <a mat-button routerLink="/users" mat-dialog-close>
+      {{ Labels.BusinessAdminGoToUsers }}
+    </a>
+  } @else {
+    <mat-form-field appearance="outline" class="w-full pt-2">
+      <mat-label>{{ Labels.BusinessAdminSelectLabel }}</mat-label>
+      <mat-select [value]="selected()" (selectionChange)="select($event.value)">
+        @for (user of candidates(); track user.id) {
+          <mat-option [value]="user">{{ nameOf(user) }} · {{ user.email }}</mat-option>
+        }
+      </mat-select>
+      <mat-hint>{{ Labels.BusinessAdminSelectHint }}</mat-hint>
+    </mat-form-field>
+  }
+  @if (serverError(); as message) {
+    <p class="text-xs text-red-700 mt-2" role="alert">{{ message }}</p>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  @if (confirming()) {
+    <button mat-button type="button" [disabled]="store.saving()" (click)="back()">
+      {{ Labels.Back }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="store.saving() || stale()"
+      (click)="confirm()"
+    >
+      {{ Labels.BusinessChangeAdministrator }}
+    </button>
+  } @else {
+    <app-form-cancel-button />
+    <button mat-flat-button color="primary" [disabled]="!selected()" (click)="proceed()">
+      {{ Labels.BusinessAdminContinue }}
+    </button>
+  }
+</mat-dialog-actions>

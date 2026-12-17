@@ -15,14 +15,15 @@ import { MatTableModule } from '@angular/material/table';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import {
   ApiErrorParser,
+  CLIENT_STATUS_LABELS,
   CLIENT_STATUSES,
   ClientRegistryStore,
+  ClientStatusBadgeComponent,
   ErrorMessageResolver,
   Labels,
   PaginatorComponent,
 } from '@bikerental/shared';
 import type { Client, ClientStatus, ClientSummary } from '@bikerental/shared';
-import { CLIENT_STATUS_LABELS, ClientStatusBadgeComponent } from './client-status-badge.component';
 import { ClientFormDialogComponent } from './client-form-dialog.component';
 import type { ClientFormDialogData } from './client-form-dialog.component';
 

@@ -1,18 +1,16 @@
 import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import {
   applyServerErrors,
+  CLIENT_CURRENCY_PATTERN,
+  CLIENT_PHONE_PATTERN,
   createGeoLocationGroup,
   ErrorCode,
+  noConsecutiveSpacesValidator,
   passwordPolicyValidator,
   resolveErrorMessage,
   SERVER_ERROR_KEY,
 } from '@bikerental/shared';
 import type { ApiError, BusinessRegistrationWrite, GeoLocationFormGroup } from '@bikerental/shared';
-import {
-  CLIENT_CURRENCY_PATTERN,
-  CLIENT_PHONE_PATTERN,
-  noConsecutiveSpacesValidator,
-} from '../clients/client-form';
 
 function text(validators: ValidatorFn[] = []): FormControl<string> {
   return new FormControl('', { nonNullable: true, validators });

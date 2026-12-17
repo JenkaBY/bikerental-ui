@@ -4,6 +4,7 @@ import type {
   ClientStatusRequest,
   ClientSummaryResponse,
   ClientUpdateRequest,
+  OwnClientUpdateRequest,
   PasswordLinkSentResponse,
 } from '@api-models';
 import type {
@@ -12,6 +13,7 @@ import type {
   ClientRegistrationWrite,
   ClientStatusWrite,
   ClientSummary,
+  OwnBusinessWrite,
   PasswordLinkSent,
 } from '../models/client.model';
 
@@ -35,6 +37,7 @@ export class ClientMapper {
       timeZone: r.timeZone,
       version: r.version,
       createdBy: r.createdBy || undefined,
+      administratorId: r.administrator || undefined,
       updatedAt: ClientMapper.toDate(r.updatedAt),
     };
   }
@@ -56,6 +59,10 @@ export class ClientMapper {
 
   static toUpdateRequest(w: ClientDetailsWrite, expectedVersion: number): ClientUpdateRequest {
     return { ...ClientMapper.details(w), expectedVersion };
+  }
+
+  static toOwnUpdateRequest(w: OwnBusinessWrite, expectedVersion: number): OwnClientUpdateRequest {
+    return { ...ClientMapper.details(w), administratorId: w.administratorId, expectedVersion };
   }
 
   static toStatusRequest(w: ClientStatusWrite, expectedVersion: number): ClientStatusRequest {

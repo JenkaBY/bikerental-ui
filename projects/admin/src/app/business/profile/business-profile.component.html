@@ -1,0 +1,97 @@
+@if (store.business(); as business) {
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-4">
+    <section class="min-w-0">
+      <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        {{ Labels.SignUpBusinessSection }}
+      </h3>
+      <dl class="flex flex-col gap-2 text-sm m-0">
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientDisplayName }}</dt>
+          <dd class="break-words">{{ business.displayName }}</dd>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientLegalName }}</dt>
+          <dd class="break-words">{{ business.legalName }}</dd>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientRegistrationNumber }}</dt>
+          <dd class="break-words">{{ business.registrationNumber ?? '—' }}</dd>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientSlug }}</dt>
+          <dd class="break-words font-mono">{{ business.slug }}</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="min-w-0">
+      <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        {{ Labels.ClientSettingsSection }}
+      </h3>
+      <dl class="flex flex-col gap-2 text-sm m-0">
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientBusinessLocation }}</dt>
+          <dd class="break-words">{{ lookup.describe(business.businessGeoLocationId) }}</dd>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientTimeZone }}</dt>
+          <dd class="break-words">{{ business.timeZone }}</dd>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientCurrency }}</dt>
+          <dd class="break-words">{{ business.currency }}</dd>
+        </div>
+      </dl>
+      <p class="mt-2 mb-0 text-xs text-slate-500">{{ Labels.BusinessReadOnlyFieldsHint }}</p>
+    </section>
+    <section class="min-w-0">
+      <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        {{ Labels.BusinessSectionAdministrator }}
+      </h3>
+      <p class="m-0 text-sm break-words">{{ administratorName() }}</p>
+    </section>
+    <section class="min-w-0">
+      <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        {{ Labels.ClientRecordSection }}
+      </h3>
+      <dl class="flex flex-col gap-2 text-sm m-0">
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientCreatedAt }}</dt>
+          <dd class="break-words">{{ business.createdAt | date: 'dd MMM yyyy HH:mm' }}</dd>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-xs text-slate-500">{{ Labels.ClientUpdatedAt }}</dt>
+          <dd class="break-words">{{ business.updatedAt | date: 'dd MMM yyyy HH:mm' }}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+  @if (store.closed()) {
+    <p class="mt-4 text-xs text-slate-500">{{ Labels.BusinessClosedReadOnly }}</p>
+  } @else {
+    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-2">
+      <span class="flex-1"></span>
+      <button
+        mat-stroked-button
+        [disabled]="store.saving()"
+        (click)="changeAdministrator(business)"
+      >
+        <mat-icon>manage_accounts</mat-icon>
+        <span>{{ Labels.BusinessChangeAdministrator }}</span>
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        [disabled]="store.saving()"
+        (click)="editDetails(business)"
+      >
+        <mat-icon>edit</mat-icon>
+        <span>{{ Labels.BusinessEditDetails }}</span>
+      </button>
+    </div>
+  }
+} @else if (store.loadError()) {
+  <div class="flex flex-col items-center gap-3 py-10 text-sm text-slate-600">
+    <span>{{ Labels.BusinessLoadError }}</span>
+    <button mat-stroked-button (click)="retry()">{{ Labels.Retry }}</button>
+  </div>
+}

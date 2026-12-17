@@ -1,14 +1,18 @@
 import { Routes } from '@angular/router';
 
-export const BUSINESS_SETTINGS_ROUTES: Routes = [
+export const BUSINESS_ROUTES: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./business-settings-page.component').then((m) => m.BusinessSettingsPageComponent),
+    loadComponent: () => import('./business-page.component').then((m) => m.BusinessPageComponent),
     children: [
-      { path: '', redirectTo: 'values', pathMatch: 'full' },
+      { path: '', redirectTo: 'profile', pathMatch: 'full' },
       {
-        path: 'values',
+        path: 'profile',
+        loadComponent: () =>
+          import('./profile/business-profile.component').then((m) => m.BusinessProfileComponent),
+      },
+      {
+        path: 'settings',
         loadComponent: () =>
           import('./business-setting-list.component').then((m) => m.BusinessSettingListComponent),
       },

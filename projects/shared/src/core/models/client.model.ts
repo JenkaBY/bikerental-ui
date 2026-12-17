@@ -75,7 +75,12 @@ export interface Client extends ClientSummary {
   readonly timeZone: string;
   readonly version: number;
   readonly createdBy?: string;
+  readonly administratorId?: string;
   readonly updatedAt?: Date;
+}
+
+export interface OwnBusinessWrite extends ClientDetailsWrite {
+  administratorId: string;
 }
 
 export interface ClientDetailsWrite {

@@ -9,31 +9,29 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import {
   ApiErrorParser,
+  applyClientErrors,
   applyGeoLocationErrors,
   CancelButtonComponent,
   clearServerErrors,
   ClientRegistryStore,
+  createClientForm,
   FormErrorMessages,
   GeoLocationFieldsComponent,
   geoLocationFormValue,
-  GeoService,
   GeoLocationLookupStore,
   GeoLocationSaveError,
+  GeoService,
   isSameGeoLocation,
+  isStaleClientVersion,
   Labels,
   NotificationService,
+  patchClientForm,
   suppressErrorNotification,
   syncGeoLocationEnabled,
   TimeZoneSelectComponent,
   toGeoLocationWrite,
 } from '@bikerental/shared';
 import type { Client, ClientLocationChoice } from '@bikerental/shared';
-import {
-  applyClientErrors,
-  createClientForm,
-  isStaleClientVersion,
-  patchClientForm,
-} from './client-form';
 
 export interface ClientFormDialogData {
   client?: Client;

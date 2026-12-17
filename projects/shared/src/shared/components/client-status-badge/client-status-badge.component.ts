@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Labels } from '@bikerental/shared';
-import type { ClientStatus } from '@bikerental/shared';
+import { Labels } from '../../constant/labels';
+import type { ClientStatus } from '../../../core/models/client.model';
 
 export const CLIENT_STATUS_LABELS: Record<ClientStatus, string> = {
   DRAFT: Labels.ClientStatusDraft,

@@ -1426,7 +1426,7 @@ RESPONSIBILITIES:
 
 COMPONENT_NAME: BusinessSettingsStore
 TYPE: Store
-PURPOSE: Feature store for the business-settings catalogue (BUSINESS level only), provided by `BusinessSettingsPageComponent` so both tabs share it.
+PURPOSE: Feature store for the business-settings catalogue (BUSINESS level only), provided by `BusinessPageComponent` so both tabs share it.
 RESPONSIBILITIES:
 
 - Load the whole list once (there is no single-setting read); expose loading / error / saving / per-key busy flags.
@@ -1441,6 +1441,20 @@ RESPONSIBILITIES:
 - BusinessSettingListComponent
 - BusinessSettingDialogComponent
 - BusinessSettingHistoryComponent — setting filter options
+
+COMPONENT_NAME: OwnBusinessStore
+TYPE: Store
+PURPOSE: Root store for the administrator's own business (`GET`/`PUT /api/business`; the business comes from the access token).
+RESPONSIBILITIES:
+
+- `load()` keeps the business and its `version`; `updateDetails()` resolves/creates the geo location then sends a full replace with the current administrator; `changeAdministrator()` sends the unchanged details with a new `administratorId`. Every PUT sends `expectedVersion` with `SUPPRESS_ERROR_NOTIFICATION`.
+  SOURCE: `projects/shared/src/core/state/own-business.store.ts`
+  CALLS:
+- ClientsService — `getOwnClient`, `editOwnClient`.
+- ClientMapper — `fromResponse`, `toOwnUpdateRequest`.
+- GeoService / GeoLocationLookupStore — location save and lookup.
+  CALLED_BY:
+- BusinessPageComponent, BusinessProfileComponent, BusinessEditDialogComponent, BusinessAdministratorDialogComponent
 
 COMPONENT_NAME: BusinessCurrencyStore
 TYPE: Store
@@ -2757,17 +2771,55 @@ RESPONSIBILITIES:
   CALLED_BY:
 - AdminRoutes
 
-COMPONENT_NAME: BusinessSettingsPageComponent
+COMPONENT_NAME: BusinessPageComponent
 TYPE: Gateway
-PURPOSE: `/business-settings` shell — title, subtitle and the "Settings" / "Change history" segmented tabs (child routes `values`, `history`).
+PURPOSE: `/business` shell — the administrator's own business as one page: identity header (display name, status badge, legal name), subtitle and the "Profile" / "Settings" / "Change history" segmented tabs (child routes `profile`, `settings`, `history`). Legacy `/business-settings[/values|/history]` URLs redirect here.
 RESPONSIBILITIES:
 
-- Provide `BusinessSettingsStore` and `BusinessSettingHistoryStore` for both tabs.
-  SOURCE: `projects/admin/src/app/business-settings/business-settings-page.component.ts`
+- Load the own business through `OwnBusinessStore.load()` (error toast suppressed; the Profile tab shows Retry).
+- Provide `BusinessSettingsStore` and `BusinessSettingHistoryStore` for the settings tabs.
+  SOURCE: `projects/admin/src/app/business/business-page.component.ts`
   CALLS:
+- OwnBusinessStore — `load()`.
 - SegmentedTabsComponent — link-mode tabs.
+- ClientStatusBadgeComponent — status chip.
   CALLED_BY:
-- AdminRoutes (`BUSINESS_SETTINGS_ROUTES`)
+- AdminRoutes (`BUSINESS_ROUTES`)
+
+COMPONENT_NAME: BusinessProfileComponent
+TYPE: Gateway
+PURPOSE: Profile tab — read view of the own business (business, location and settings, administrator, record) with "Edit details" and "Change administrator"; a closed business is read-only.
+RESPONSIBILITIES:
+
+- Resolve the administrator name from `ManagedUserStore`; show the location via `GeoLocationLookupStore.describe()`.
+- Time zone and currency are read-only (not part of `PUT /api/business`).
+  SOURCE: `projects/admin/src/app/business/profile/business-profile.component.ts`
+  CALLS:
+- OwnBusinessStore, ManagedUserStore, GeoLocationLookupStore.
+- BusinessEditDialogComponent, BusinessAdministratorDialogComponent.
+  CALLED_BY:
+- BusinessPageComponent
+
+COMPONENT_NAME: BusinessEditDialogComponent
+TYPE: Gateway
+PURPOSE: Edit display name, legal name, registration number and location (country locked to the registration country) using the shared client form helpers.
+RESPONSIBILITIES:
+
+- Save through `OwnBusinessStore.updateDetails()` (keeps the current administrator); `409 shared.resource.optimistic_lock` shows a Reload banner; `tenants.client.business_location_outside_country` binds to the location; other field errors via `applyClientErrors`.
+  SOURCE: `projects/admin/src/app/business/profile/business-edit-dialog.component.ts`
+  CALLED_BY:
+- BusinessProfileComponent
+
+COMPONENT_NAME: BusinessAdministratorDialogComponent
+TYPE: Gateway
+PURPOSE: Hand the designated administrator role to another active ADMIN user of the business — select, then confirm naming both people.
+RESPONSIBILITIES:
+
+- Candidates: `ManagedUserStore` users that are ACTIVE with role ADMIN, minus the current administrator; empty state links to Users.
+- `tenants.client.administrator_invalid` shows inline and reloads the users; 409 shows the Reload banner.
+  SOURCE: `projects/admin/src/app/business/profile/business-administrator-dialog.component.ts`
+  CALLED_BY:
+- BusinessProfileComponent
 
 COMPONENT_NAME: BusinessSettingListComponent
 TYPE: Gateway
@@ -2777,14 +2829,14 @@ RESPONSIBILITIES:
 - Format values per kind (minutes, money with the `unit` currency, text); unknown kinds are read-only.
 - Confirm a reset; on `settings.version.conflict` / `settings.key.not_editable` warn and reload the list.
 - "History" opens the history tab filtered to the setting (`?settingKey=`).
-  SOURCE: `projects/admin/src/app/business-settings/business-setting-list.component.ts`
+  SOURCE: `projects/admin/src/app/business/business-setting-list.component.ts`
   CALLS:
 - BusinessSettingsStore — `load()`, `reset()`.
 - BusinessSettingDialogComponent — change a value.
 - ConfirmDialogComponent — reset confirmation.
 - NotificationService / ErrorMessageResolver — success and failure reporting.
   CALLED_BY:
-- BusinessSettingsPageComponent
+- BusinessPageComponent
 
 COMPONENT_NAME: BusinessSettingDialogComponent
 TYPE: Gateway
@@ -2794,7 +2846,7 @@ RESPONSIBILITIES:
 - Validate on the client with `businessSettingValueValidator` (range, scale, length, single_line; whole minutes for `MINUTES`); `pattern_parts` is checked by the server only.
 - Show `settings.value.invalid` `params.violations[]` inline on the field; bind `validation.*` field errors via `applyServerErrors`.
 - On `409 settings.version.conflict` warn, reload the list and close.
-  SOURCE: `projects/admin/src/app/business-settings/business-setting-dialog.component.ts`
+  SOURCE: `projects/admin/src/app/business/business-setting-dialog.component.ts`
   CALLS:
 - BusinessSettingsStore — `change()`, `load()`.
 - describeSettingRule / describeSettingViolation / formatSettingValue / settingLabel / settingHint / datePatternSymbols — `shared/business-setting.meta.ts`.
@@ -2805,7 +2857,7 @@ RESPONSIBILITIES:
 COMPONENT_NAME: DatePatternLegendComponent
 TYPE: UI
 PURPOSE: Dumb legend of Java `DateTimeFormatter` symbols (yyyy, MM, dd, HH, mm, …) with localized explanations, shown in the change dialog of date and date-time pattern settings.
-  SOURCE: `projects/admin/src/app/business-settings/date-pattern-legend.component.ts`
+  SOURCE: `projects/admin/src/app/business/date-pattern-legend.component.ts`
   CALLED_BY:
 - BusinessSettingDialogComponent
 
@@ -2815,12 +2867,12 @@ PURPOSE: Change-history tab — filter by setting and from/to day, paged table (
 RESPONSIBILITIES:
 
 - Keep `settingKey`, `from`, `to`, `page`, `size` in the URL query and search on every change.
-  SOURCE: `projects/admin/src/app/business-settings/business-setting-history.component.ts`
+  SOURCE: `projects/admin/src/app/business/business-setting-history.component.ts`
   CALLS:
 - BusinessSettingHistoryStore — `search()`, `reload()`.
 - BusinessSettingsStore — `ensureLoaded()` for the setting filter.
   CALLED_BY:
-- BusinessSettingsPageComponent
+- BusinessPageComponent
 
 COMPONENT_NAME: UserCreateDialogComponent
 TYPE: Gateway

@@ -117,12 +117,12 @@ export const routes: Routes = [
           import('./analytics/analytics-page.component').then((m) => m.AnalyticsPageComponent),
       },
       {
-        path: 'business-settings',
-        loadChildren: () =>
-          import('./business-settings/business-settings.routes').then(
-            (m) => m.BUSINESS_SETTINGS_ROUTES,
-          ),
+        path: 'business',
+        loadChildren: () => import('./business/business.routes').then((m) => m.BUSINESS_ROUTES),
       },
+      { path: 'business-settings/history', redirectTo: 'business/history' },
+      { path: 'business-settings', redirectTo: 'business/settings', pathMatch: 'full' },
+      { path: 'business-settings/values', redirectTo: 'business/settings' },
       {
         path: 'usage',
         loadComponent: () =>

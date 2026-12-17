@@ -217,7 +217,7 @@ export class BusinessSettingListComponent implements OnInit {
   }
 
   openHistory(setting: BusinessSetting): void {
-    void this.router.navigate(['/business-settings/history'], {
+    void this.router.navigate(['/business/history'], {
       queryParams: { settingKey: setting.key },
     });
   }

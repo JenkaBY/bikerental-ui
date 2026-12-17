@@ -6,14 +6,13 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import {
-  applyServerErrors,
-  createGeoLocationGroup,
-  ErrorCode,
-  resolveErrorMessage,
-  SERVER_ERROR_KEY,
-} from '@bikerental/shared';
-import type { ApiError, Client, GeoLocationFormGroup } from '@bikerental/shared';
+import { createGeoLocationGroup } from '../components/geo/geo-location.form';
+import type { GeoLocationFormGroup } from '../components/geo/geo-location.form';
+import { ErrorCode } from '../../core/errors/error-code';
+import { resolveErrorMessage } from '../../core/errors/error-message.resolver';
+import { applyServerErrors, SERVER_ERROR_KEY } from '../../core/errors/server-errors.util';
+import type { ApiError } from '../../core/errors/api-error.model';
+import type { Client } from '../../core/models/client.model';
 
 export const CLIENT_CURRENCY_PATTERN = /^[A-Za-z]{3}$/;
 export const CLIENT_PHONE_PATTERN = /^\+?[0-9\-\s()]+$/;
