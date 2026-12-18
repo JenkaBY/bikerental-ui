@@ -9573,9 +9573,9 @@
         <source>The location must stay in the country this business was registered in.</source>
         <target>Местоположение должно оставаться в стране, в которой зарегистрирован бизнес.</target>
       </trans-unit>
-      <trans-unit id="164805590894073637" datatype="html">
-        <source>Time zone and currency are set when the business is registered. Contact support to change them.</source>
-        <target>Часовой пояс и валюта задаются при регистрации бизнеса. Чтобы их изменить, обратитесь в поддержку.</target>
+      <trans-unit id="3694708218227803769" datatype="html">
+        <source>Time zone and currency are set when the business is registered.</source>
+        <target>Часовой пояс и валюта задаются при регистрации бизнеса.</target>
       </trans-unit>
       <trans-unit id="6509708078817451603" datatype="html">
         <source>Someone else changed these details. Reload to see the latest version. Your changes are not saved yet.</source>

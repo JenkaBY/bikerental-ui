@@ -33,15 +33,14 @@
           <dd class="break-words">{{ lookup.describe(business.businessGeoLocationId) }}</dd>
         </div>
         <div class="min-w-0">
-          <dt class="text-xs text-slate-500">{{ Labels.ClientTimeZone }}</dt>
+          <dt class="text-xs text-slate-500">{{ Labels.ClientTimeZone }} *</dt>
           <dd class="break-words">{{ business.timeZone }}</dd>
         </div>
         <div class="min-w-0">
-          <dt class="text-xs text-slate-500">{{ Labels.ClientCurrency }}</dt>
+          <dt class="text-xs text-slate-500">{{ Labels.ClientCurrency }} *</dt>
           <dd class="break-words">{{ business.currency }}</dd>
         </div>
       </dl>
-      <p class="mt-2 mb-0 text-xs text-slate-500">{{ Labels.BusinessReadOnlyFieldsHint }}</p>
     </section>
     <section class="min-w-0">
       <h3 class="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
@@ -65,6 +64,11 @@
       </dl>
     </section>
   </div>
+  <p
+    class="mt-4 mb-0 rounded border-l-4 border-amber-400 bg-amber-50 px-3 py-2 text-sm text-slate-700"
+  >
+    * {{ Labels.BusinessReadOnlyFieldsHint }}
+  </p>
   @if (store.closed()) {
     <p class="mt-4 text-xs text-slate-500">{{ Labels.BusinessClosedReadOnly }}</p>
   } @else {

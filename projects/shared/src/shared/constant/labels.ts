@@ -900,7 +900,7 @@ export class Labels {
   static readonly BusinessEditDetails = $localize`Edit details`;
   static readonly BusinessEditDialogTitle = $localize`Edit business details`;
   static readonly BusinessLocationCountryLocked = $localize`The location must stay in the country this business was registered in.`;
-  static readonly BusinessReadOnlyFieldsHint = $localize`Time zone and currency are set when the business is registered. Contact support to change them.`;
+  static readonly BusinessReadOnlyFieldsHint = $localize`Time zone and currency are set when the business is registered.`;
   static readonly BusinessStaleVersion = $localize`Someone else changed these details. Reload to see the latest version. Your changes are not saved yet.`;
   static readonly BusinessDetailsSaved = $localize`Business details saved`;
   static readonly BusinessClosedReadOnly = $localize`This business is closed. Its details can no longer be changed.`;

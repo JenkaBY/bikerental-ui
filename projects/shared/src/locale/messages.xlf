@@ -7270,8 +7270,8 @@
           <context context-type="linenumber">902</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="164805590894073637" datatype="html">
-        <source>Time zone and currency are set when the business is registered. Contact support to change them.</source>
+      <trans-unit id="3694708218227803769" datatype="html">
+        <source>Time zone and currency are set when the business is registered.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">903</context>
