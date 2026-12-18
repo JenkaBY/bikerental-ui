@@ -893,6 +893,29 @@ export class Labels {
   static readonly EquipmentInTransit = $localize`In transit`;
 
   static readonly BusinessSettingsNavLabel = $localize`Business settings`;
+  static readonly BusinessNavLabel = $localize`:admin nav business page:Business`;
+  static readonly BusinessPageSubtitle = $localize`Your business details, how it operates, and every change made.`;
+  static readonly BusinessTabProfile = $localize`:business page tab:Profile`;
+  static readonly BusinessSectionAdministrator = $localize`:business profile section:Administrator`;
+  static readonly BusinessEditDetails = $localize`Edit details`;
+  static readonly BusinessEditDialogTitle = $localize`Edit business details`;
+  static readonly BusinessLocationCountryLocked = $localize`The location must stay in the country this business was registered in.`;
+  static readonly BusinessReadOnlyFieldsHint = $localize`Time zone and currency are set when the business is registered.`;
+  static readonly BusinessStaleVersion = $localize`Someone else changed these details. Reload to see the latest version. Your changes are not saved yet.`;
+  static readonly BusinessDetailsSaved = $localize`Business details saved`;
+  static readonly BusinessClosedReadOnly = $localize`This business is closed. Its details can no longer be changed.`;
+  static readonly BusinessLoadError = $localize`Couldn't load your business details.`;
+  static readonly BusinessUnknownUser = $localize`Unknown user`;
+  static readonly BusinessChangeAdministrator = $localize`Change administrator`;
+  static readonly BusinessAdminSelectLabel = $localize`New administrator`;
+  static readonly BusinessAdminSelectHint = $localize`Only active users with the Admin role can be chosen.`;
+  static readonly BusinessAdminNoCandidates = $localize`There is no other active admin user. Give someone the Admin role in Users first.`;
+  static readonly BusinessAdminGoToUsers = $localize`Go to Users`;
+  static readonly BusinessAdminContinue = $localize`Continue`;
+  static readonly BusinessAdminConfirmText = (name: string, business: string) =>
+    $localize`${name}:name: will become the designated administrator of ${business}:business:. You keep your Admin role and access.`;
+  static readonly BusinessAdminChanged = (name: string) =>
+    $localize`${name}:name: is now the administrator`;
   static readonly BusinessSettingsSubtitle = $localize`Rules and defaults that apply to the whole rental network`;
   static readonly BusinessSettingsTabSettings = $localize`:business settings tab:Settings`;
   static readonly BusinessSettingsTabHistory = $localize`Change history`;

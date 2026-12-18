@@ -154,6 +154,7 @@ export const ErrorCode = {
   CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY: 'tenants.client.business_location_outside_country',
   CLIENT_STATUS_TRANSITION_FORBIDDEN: 'tenants.client.status_transition_forbidden',
   CLIENT_CLOSED_NOT_EDITABLE: 'tenants.client.closed_not_editable',
+  CLIENT_ADMINISTRATOR_INVALID: 'tenants.client.administrator_invalid',
 
   // users.* — emailed links
   USERS_LINK_UNUSABLE: 'users.link.unusable',

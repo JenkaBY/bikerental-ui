@@ -499,6 +499,22 @@ export interface CustomerResponse {
   comments?: string;
 }
 
+/** Request body for the administrator editing the own business */
+export interface OwnClientUpdateRequest {
+  /** Version of the business the edit is based on; an outdated version is refused with 409 */
+  expectedVersion: number;
+  /** Name the business is known by */
+  displayName: string;
+  /** Name of the legal entity */
+  legalName: string;
+  /** Registration (tax) number */
+  registrationNumber?: string;
+  /** Identifier of an existing geo location inside the country of the business */
+  businessGeoLocationId: number;
+  /** Account that is the business administrator: an active account of this business with the ADMIN role. Send the current administrator to keep it */
+  administratorId: string;
+}
+
 /** Set a business setting at a level */
 export interface SettingChangeRequest {
   /** Level the value is set at */

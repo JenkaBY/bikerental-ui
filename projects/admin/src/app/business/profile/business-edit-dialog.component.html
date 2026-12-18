@@ -1,0 +1,89 @@
+<h2 mat-dialog-title>{{ Labels.BusinessEditDialogTitle }}</h2>
+<mat-dialog-content>
+  @if (stale()) {
+    <div
+      class="flex items-center justify-between gap-4 mb-3 p-3 rounded bg-amber-50 text-amber-900 text-sm"
+      role="alert"
+    >
+      <span>{{ Labels.BusinessStaleVersion }}</span>
+      <button mat-stroked-button type="button" (click)="reload()">
+        {{ Labels.ClientReload }}
+      </button>
+    </div>
+  }
+
+  <form
+    [formGroup]="form"
+    class="fixed-subscripts grid grid-cols-2 gap-x-4 gap-y-1 pt-2 min-w-[720px]"
+    (ngSubmit)="save()"
+  >
+    <fieldset class="col-span-2 grid grid-cols-2 gap-x-4">
+      <legend class="col-span-2 text-sm font-medium text-slate-700 mb-2">
+        {{ Labels.SignUpBusinessSection }}
+      </legend>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ Labels.ClientDisplayName }}</mat-label>
+        <input matInput formControlName="displayName" />
+        @if (form.controls.displayName.hasError('required')) {
+          <mat-error>{{ errors.nameRequired }}</mat-error>
+        }
+        @if (form.controls.displayName.hasError('maxlength')) {
+          <mat-error>{{ errors.nameMaxLength }}</mat-error>
+        }
+        @if (form.controls.displayName.hasError('consecutiveSpaces')) {
+          <mat-error>{{ errors.consecutiveSpaces }}</mat-error>
+        }
+        @if (form.controls.displayName.hasError('server')) {
+          <mat-error>{{ form.controls.displayName.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ Labels.ClientLegalName }}</mat-label>
+        <input matInput formControlName="legalName" />
+        @if (form.controls.legalName.hasError('required')) {
+          <mat-error>{{ errors.required }}</mat-error>
+        }
+        @if (form.controls.legalName.hasError('maxlength')) {
+          <mat-error>{{ errors.legalNameMaxLength }}</mat-error>
+        }
+        @if (form.controls.legalName.hasError('server')) {
+          <mat-error>{{ form.controls.legalName.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ Labels.ClientRegistrationNumber }}</mat-label>
+        <input matInput formControlName="registrationNumber" />
+        @if (form.controls.registrationNumber.hasError('maxlength')) {
+          <mat-error>{{ errors.serialNumberMaxLength }}</mat-error>
+        }
+        @if (form.controls.registrationNumber.hasError('server')) {
+          <mat-error>{{ form.controls.registrationNumber.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+    </fieldset>
+
+    <fieldset class="col-span-2">
+      <legend class="text-sm font-medium text-slate-700">
+        {{ Labels.ClientBusinessLocation }}
+      </legend>
+      <div class="text-xs text-slate-500 mb-2">{{ Labels.BusinessLocationCountryLocked }}</div>
+      <app-geo-location-fields [group]="form.controls.location" />
+      @if (form.controls.location.controls.country.hasError('server')) {
+        <div class="text-xs text-red-700">
+          {{ form.controls.location.controls.country.getError('server') }}
+        </div>
+      }
+    </fieldset>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <app-form-cancel-button />
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="form.invalid || store.saving() || stale()"
+    (click)="save()"
+  >
+    {{ Labels.Save }}
+  </button>
+</mat-dialog-actions>

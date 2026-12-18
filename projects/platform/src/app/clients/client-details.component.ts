@@ -22,6 +22,7 @@ import {
   ApiErrorParser,
   ClientExportsPanelComponent,
   ClientRegistryStore,
+  ClientStatusBadgeComponent,
   ErrorMessageResolver,
   GeoLocationLookupStore,
   Labels,
@@ -31,7 +32,6 @@ import {
   suppressErrorNotification,
 } from '@bikerental/shared';
 import type { Client, ClientStatusTransition, SegmentTab } from '@bikerental/shared';
-import { ClientStatusBadgeComponent } from './client-status-badge.component';
 import { ClientFormDialogComponent } from './client-form-dialog.component';
 import { ClientChangeHistoryComponent } from './client-change-history.component';
 import { ClientFiguresComponent } from './client-figures.component';

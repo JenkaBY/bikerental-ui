@@ -9553,6 +9553,74 @@
         <source>The addresses change automatically with the business address name.</source>
         <target>Адреса меняются автоматически вместе с именем адреса бизнеса.</target>
       </trans-unit>
+      <trans-unit id="4521589295669926621" datatype="html">
+        <source>This user can&apos;t be the administrator. They must be an active user with the Admin role.</source>
+        <target>Этот пользователь не может быть администратором. Нужен активный пользователь с ролью «Администратор».</target>
+      </trans-unit>
+      <trans-unit id="7315858193149022127" datatype="html">
+        <source>Your business details, how it operates, and every change made.</source>
+        <target>Данные вашего бизнеса, правила его работы и все изменения.</target>
+      </trans-unit>
+      <trans-unit id="2758141335411811281" datatype="html">
+        <source>Edit details</source>
+        <target>Изменить данные</target>
+      </trans-unit>
+      <trans-unit id="3551358088947666733" datatype="html">
+        <source>Edit business details</source>
+        <target>Изменение данных бизнеса</target>
+      </trans-unit>
+      <trans-unit id="4695383800226249548" datatype="html">
+        <source>The location must stay in the country this business was registered in.</source>
+        <target>Местоположение должно оставаться в стране, в которой зарегистрирован бизнес.</target>
+      </trans-unit>
+      <trans-unit id="3694708218227803769" datatype="html">
+        <source>Time zone and currency are set when the business is registered.</source>
+        <target>Часовой пояс и валюта задаются при регистрации бизнеса.</target>
+      </trans-unit>
+      <trans-unit id="6509708078817451603" datatype="html">
+        <source>Someone else changed these details. Reload to see the latest version. Your changes are not saved yet.</source>
+        <target>Кто-то другой изменил эти данные. Обновите, чтобы увидеть последнюю версию. Ваши изменения ещё не сохранены.</target>
+      </trans-unit>
+      <trans-unit id="6551263130957716281" datatype="html">
+        <source>Business details saved</source>
+        <target>Данные бизнеса сохранены</target>
+      </trans-unit>
+      <trans-unit id="8237754312648275008" datatype="html">
+        <source>This business is closed. Its details can no longer be changed.</source>
+        <target>Этот бизнес закрыт. Его данные больше нельзя изменить.</target>
+      </trans-unit>
+      <trans-unit id="92248053429824182" datatype="html">
+        <source>Couldn&apos;t load your business details.</source>
+        <target>Не удалось загрузить данные вашего бизнеса.</target>
+      </trans-unit>
+      <trans-unit id="428131454717867559" datatype="html">
+        <source>Change administrator</source>
+        <target>Сменить администратора</target>
+      </trans-unit>
+      <trans-unit id="7650794535022836796" datatype="html">
+        <source>New administrator</source>
+        <target>Новый администратор</target>
+      </trans-unit>
+      <trans-unit id="8988516363873622766" datatype="html">
+        <source>Only active users with the Admin role can be chosen.</source>
+        <target>Можно выбрать только активных пользователей с ролью «Администратор».</target>
+      </trans-unit>
+      <trans-unit id="3005942333230227535" datatype="html">
+        <source>There is no other active admin user. Give someone the Admin role in Users first.</source>
+        <target>Других активных администраторов нет. Сначала назначьте кому-нибудь роль «Администратор» в разделе «Пользователи».</target>
+      </trans-unit>
+      <trans-unit id="2117590223216089367" datatype="html">
+        <source>Go to Users</source>
+        <target>Перейти к пользователям</target>
+      </trans-unit>
+      <trans-unit id="7801926411143787855" datatype="html">
+        <source><x id="name" equiv-text="name"/> will become the designated administrator of <x id="business" equiv-text="business"/>. You keep your Admin role and access.</source>
+        <target><x id="name" equiv-text="name"/> станет назначенным администратором бизнеса <x id="business" equiv-text="business"/>. Ваша роль «Администратор» и доступ сохранятся.</target>
+      </trans-unit>
+      <trans-unit id="4594891730559455603" datatype="html">
+        <source><x id="name" equiv-text="name"/> is now the administrator</source>
+        <target><x id="name" equiv-text="name"/> теперь администратор</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -66,7 +66,12 @@ const ROUTES: readonly AdminRoute[] = [
     ready: (page) => main(page).getByRole('heading', { name: 'Rental revenue' }),
   },
   {
-    path: 'business-settings',
+    path: 'business/profile',
+    dataRequest: /\/api\/business$/,
+    ready: (page) => main(page).getByRole('button', { name: 'Edit details' }),
+  },
+  {
+    path: 'business/settings',
     dataRequest: /\/api\/business-settings$/,
     ready: (page) => main(page).getByRole('table'),
   },

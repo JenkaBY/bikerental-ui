@@ -8,7 +8,7 @@ import {
 } from 'angular-auth-oidc-client';
 import { environment } from '../../environments/environment';
 import { DeployedPath } from '../../shared/utils/deployed-path';
-import { startDevLoginIfRequested } from './dev-login';
+import { appBaseAddress, startDevLoginIfRequested } from './dev-login';
 
 interface StoredOidcState {
   authWellKnownEndPoints?: { issuer?: string };
@@ -40,8 +40,7 @@ interface ReturnAddresses {
 }
 
 function returnAddresses(): ReturnAddresses {
-  const baseUrl = DeployedPath.fromBase(document.baseURI).withoutLocale().toString();
-  const appBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const appBaseUrl = appBaseAddress();
   return { redirectUrl: appBaseUrl, postLogoutRedirectUri: appBaseUrl };
 }
 

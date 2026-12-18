@@ -32,6 +32,12 @@
       "port": 4201
     },
     {
+      "name": "platform-dev-ru",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:platform:ru"],
+      "port": 4203
+    },
+    {
       "name": "operator-dev-ru",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start:operator:ru"],
