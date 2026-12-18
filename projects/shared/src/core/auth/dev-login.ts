@@ -40,7 +40,7 @@ async function requestDevSession(clientId: string, configId: string): Promise<bo
     }
   }
 
-  session.searchParams.set('redirect', devLoginReturnAddress());
+  session.searchParams.set('redirect', appBaseAddress());
 
   const available = await fetch(new URL('/api/dev/auth/users', environment.apiUrl))
     .then((response) => response.ok)
@@ -58,7 +58,7 @@ async function requestDevSession(clientId: string, configId: string): Promise<bo
   return true;
 }
 
-function devLoginReturnAddress(): string {
-  const app = DeployedPath.fromBase(document.baseURI);
-  return app.slug ? app.withoutLocale().toString().replace(/\/+$/, '') : app.toString();
+export function appBaseAddress(): string {
+  const baseUrl = DeployedPath.fromBase(document.baseURI).withoutLocale().toString();
+  return baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
 }
