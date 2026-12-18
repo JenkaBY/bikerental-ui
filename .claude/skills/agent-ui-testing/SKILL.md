@@ -37,11 +37,14 @@ cross-tenant or two-role scenario needs two users.
 
 ### Browser pane (session)
 
-Navigate the app tab to its base URL with `devLogin`:
+Navigate the app tab to its business-slug base URL (trailing slash included) with `devLogin`:
 
 ```
-http://localhost:4201/?devLogin=ADMIN&user=dev.admin.acme
+http://localhost:4201/acme/admin/?devLogin=ADMIN&user=dev.admin.acme
 ```
+
+Admin and operator live under `/{slug}/{app}/`; the seeded user's tenant decides the slug
+(`dev.admin.acme` → `acme`). A slug-less URL (`http://localhost:4201/?devLogin=…`) lands on the gateway.
 
 | Param      | Maps to                   | Example                   |
 | ---------- | ------------------------- | ------------------------- |
