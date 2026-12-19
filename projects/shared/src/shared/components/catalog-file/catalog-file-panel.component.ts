@@ -56,6 +56,12 @@ type ResultTab = 'changes' | 'errors';
   ],
   host: { class: 'flex w-full max-w-[1100px] flex-col gap-4 p-4' },
   templateUrl: './catalog-file-panel.component.html',
+  styles: `
+    .load-ready {
+      --mat-button-protected-container-color: #059669;
+      --mat-button-protected-label-text-color: #fff;
+    }
+  `,
 })
 export class CatalogFilePanelComponent {
   readonly config = input.required<CatalogFileConfig>();

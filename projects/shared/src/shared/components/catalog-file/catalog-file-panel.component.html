@@ -40,13 +40,20 @@
       (fileChange)="store.chooseFile($event)"
     />
     <div class="mt-2 flex flex-wrap items-center gap-3">
-      <button mat-flat-button type="button" [disabled]="!store.canCheck()" (click)="store.check()">
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        [disabled]="!store.canCheck()"
+        (click)="store.check()"
+      >
         {{ Labels.ImpexCheck }}
       </button>
       <span [matTooltip]="store.canLoad() ? '' : Labels.ImpexLoadDisabledHint">
         <button
-          mat-flat-button
+          mat-raised-button
           type="button"
+          [class.load-ready]="store.canLoad() && !store.busy()"
           [disabled]="!store.canLoad() || store.busy()"
           (click)="confirmLoad()"
         >
@@ -60,11 +67,14 @@
         {{ store.phase() === 'checking' ? Labels.ImpexChecking : Labels.ImpexLoading }}
       </span>
     }
-    <app-catalog-import-status-banner
-      [status]="store.banner()"
-      (retry)="store.retry()"
-      (dismiss)="store.dismissBanner()"
-    />
+    @if (store.banner()) {
+      <app-catalog-import-status-banner
+        class="mt-2"
+        [status]="store.banner()"
+        (retry)="store.retry()"
+        (dismiss)="store.dismissBanner()"
+      />
+    }
   </mat-card-content>
 </mat-card>
 
