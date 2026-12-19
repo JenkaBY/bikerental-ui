@@ -1,0 +1,96 @@
+<mat-card appearance="outlined">
+  <mat-card-content class="flex flex-col gap-3 pt-4">
+    <h2 class="m-0 text-base font-semibold">{{ Labels.ImpexGetFileTitle }}</h2>
+    <p class="m-0 text-sm text-slate-600">{{ Labels.ImpexGetFileHint }}</p>
+    <div class="flex flex-wrap gap-3">
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="store.downloading().includes('template')"
+        (click)="store.download('template')"
+      >
+        <mat-icon>{{
+          store.downloading().includes('template') ? 'hourglass_empty' : 'download'
+        }}</mat-icon>
+        {{ Labels.ImpexDownloadTemplate }}
+      </button>
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="store.downloading().includes('export')"
+        (click)="store.download('export')"
+      >
+        <mat-icon>{{
+          store.downloading().includes('export') ? 'hourglass_empty' : 'download'
+        }}</mat-icon>
+        {{ Labels.ImpexDownloadExport }}
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card appearance="outlined" [attr.aria-busy]="store.busy()">
+  <mat-card-content class="flex flex-col gap-3 pt-4">
+    <h2 class="m-0 text-base font-semibold">{{ Labels.ImpexUploadTitle }}</h2>
+    <p class="m-0 text-sm text-slate-600">{{ Labels.ImpexStepsHint }}</p>
+    <app-catalog-file-dropzone
+      [file]="store.file()"
+      [maxBytes]="maxBytes"
+      [disabled]="store.busy()"
+      (fileChange)="store.chooseFile($event)"
+    />
+    <div class="flex flex-wrap items-center gap-3">
+      <button mat-flat-button type="button" [disabled]="!store.canCheck()" (click)="store.check()">
+        {{ Labels.ImpexCheck }}
+      </button>
+      <span [matTooltip]="store.canLoad() ? '' : Labels.ImpexLoadDisabledHint">
+        <button
+          mat-flat-button
+          type="button"
+          [disabled]="!store.canLoad() || store.busy()"
+          (click)="confirmLoad()"
+        >
+          {{ Labels.ImpexLoad }}
+        </button>
+      </span>
+    </div>
+    @if (store.busy()) {
+      <mat-progress-bar mode="indeterminate" />
+      <span class="text-sm text-slate-600">
+        {{ store.phase() === 'checking' ? Labels.ImpexChecking : Labels.ImpexLoading }}
+      </span>
+    }
+    <app-catalog-import-status-banner
+      [status]="store.banner()"
+      (retry)="store.retry()"
+      (dismiss)="store.dismissBanner()"
+    />
+  </mat-card-content>
+</mat-card>
+
+@if (store.report(); as report) {
+  <mat-card appearance="outlined">
+    <mat-card-content class="flex flex-col gap-3 pt-4">
+      <h2 #resultHeading tabindex="-1" class="m-0 text-base font-semibold outline-none">
+        {{ report.mode === 'COMMIT' ? Labels.ImpexLoadResultTitle : Labels.ImpexCheckResultTitle }}
+      </h2>
+      <app-catalog-import-totals [report]="report" [mode]="report.mode" />
+      <app-segmented-tabs
+        [tabs]="tabs()"
+        [activeId]="activeTab()"
+        (tabSelect)="activeTab.set($event === 'errors' ? 'errors' : 'changes')"
+      />
+      @if (activeTab() === 'errors') {
+        <app-catalog-import-errors-table
+          [errors]="report.errors"
+          [fieldLabels]="config().fieldLabels"
+        />
+      } @else {
+        <app-catalog-import-changes-table
+          [rows]="report.rows"
+          [fieldLabels]="config().fieldLabels"
+        />
+      }
+    </mat-card-content>
+  </mat-card>
+}

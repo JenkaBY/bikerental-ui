@@ -3,6 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { RouterLink } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { EquipmentTypeStore, Labels } from '@bikerental/shared';
@@ -15,7 +16,14 @@ import {
 @Component({
   selector: 'app-equipment-type-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatTableModule, MatButtonModule, MatIconModule, MatTooltipModule, MatProgressBarModule],
+  imports: [
+    RouterLink,
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    MatTooltipModule,
+    MatProgressBarModule,
+  ],
   template: `
     <div class="px-4 pb-4 page-content">
       <div class="page-actions-bar">
@@ -23,6 +31,10 @@ import {
           <mat-icon>add</mat-icon>
           <span>{{ Labels.NewEquipmentTypeButton }}</span>
         </button>
+        <a mat-stroked-button routerLink="file">
+          <mat-icon>upload_file</mat-icon>
+          <span>{{ Labels.ImpexEntryButton }}</span>
+        </a>
       </div>
 
       @if (store.loading()) {

@@ -1478,4 +1478,91 @@ export class Labels {
   static readonly ClientUsageRecountOpen = $localize`Open run`;
   static readonly ClientLimitsRefresh = $localize`Refresh limits and recount status`;
   static readonly UsageRecountColumnFailureReason = $localize`Failure reason`;
+
+  static readonly ImpexEntryButton = $localize`Import / export`;
+  static readonly ImpexPageTitle = $localize`Equipment types — spreadsheet`;
+  static readonly ImpexEquipmentTypesCatalog = $localize`equipment types`;
+  static readonly ImpexGetFileTitle = $localize`Get a file`;
+  static readonly ImpexGetFileHint = $localize`Start from the template, or export the current catalog to edit it.`;
+  static readonly ImpexDownloadTemplate = $localize`Download template`;
+  static readonly ImpexDownloadExport = $localize`Export catalog`;
+  static readonly ImpexUploadTitle = $localize`Upload a file`;
+  static readonly ImpexStepsHint = $localize`First check the file. If the check is clean, load the same file into the catalog.`;
+  static readonly ImpexDropHint = $localize`Drop an .xlsx file here or`;
+  static readonly ImpexChooseFile = $localize`Choose file`;
+  static readonly ImpexReplaceFile = $localize`Replace`;
+  static readonly ImpexRemoveFile = $localize`Remove file`;
+  static readonly ImpexCheck = $localize`Check file`;
+  static readonly ImpexChecking = $localize`Checking the file…`;
+  static readonly ImpexLoad = $localize`Load into catalog`;
+  static readonly ImpexLoading = $localize`Loading into the catalog…`;
+  static readonly ImpexLoadDisabledHint = $localize`Check this file first. Load is available after a clean check.`;
+  static readonly ImpexConfirmTitle = $localize`Load into catalog?`;
+  static readonly ImpexConfirmOk = $localize`Load`;
+  static readonly ImpexCheckResultTitle = $localize`Check result`;
+  static readonly ImpexLoadResultTitle = $localize`Load result`;
+  static readonly ImpexTotalRows = $localize`Rows`;
+  static readonly ImpexTotalNew = $localize`New`;
+  static readonly ImpexTotalChanged = $localize`Changed`;
+  static readonly ImpexTotalUnchanged = $localize`Unchanged`;
+  static readonly ImpexTotalRemoved = $localize`Removed`;
+  static readonly ImpexTotalErrors = $localize`Errors`;
+  static readonly ImpexColRow = $localize`Row`;
+  static readonly ImpexColAction = $localize`Action`;
+  static readonly ImpexColKey = $localize`Key`;
+  static readonly ImpexColChanges = $localize`Changes`;
+  static readonly ImpexColCell = $localize`Cell`;
+  static readonly ImpexColColumn = $localize`Column`;
+  static readonly ImpexColProblem = $localize`Problem`;
+  static readonly ImpexEmptyValue = $localize`(empty)`;
+  static readonly ImpexShowUnchanged = $localize`Show unchanged rows`;
+  static readonly ImpexErrorsHelp = $localize`Fix these cells in your file, save it and check it again.`;
+  static readonly ImpexCopyCell = $localize`Copy cell address`;
+  static readonly ImpexCellCopied = $localize`Cell address copied`;
+  static readonly ImpexNoChanges = $localize`The file matches the catalog. Nothing to change.`;
+  static readonly ImpexTryAgain = $localize`Try again`;
+  static readonly ImpexDismiss = $localize`Dismiss`;
+  static readonly ImpexBannerCleanNone = $localize`The file is valid and matches the catalog. Nothing to load.`;
+  static readonly ImpexBannerInvalidAfterLoad = $localize`The catalog changed since the check. Fix the rows below and check again.`;
+  static readonly ImpexBannerBusy = $localize`Another import is running. Try again in a minute.`;
+  static readonly ImpexActionNew = $localize`New`;
+  static readonly ImpexActionChanged = $localize`Changed`;
+  static readonly ImpexActionUnchanged = $localize`Unchanged`;
+  static readonly ImpexActionRemoved = $localize`Removed`;
+
+  static impexSizeLimit(maxSize: string): string {
+    return $localize`.xlsx, up to ${maxSize}:maxSize:`;
+  }
+
+  static impexConfirmBody(created: number, updated: number): string {
+    return $localize`${created}:created: new, ${updated}:updated: changed. This changes the live catalog.`;
+  }
+
+  static impexConfirmBodyWithRemoved(created: number, updated: number, removed: number): string {
+    return $localize`${created}:created: new, ${updated}:updated: changed, ${removed}:removed: removed. This changes the live catalog.`;
+  }
+
+  static impexTabChanges(count: number): string {
+    return $localize`Changes (${count}:count:)`;
+  }
+
+  static impexTabErrors(count: number): string {
+    return $localize`Errors (${count}:count:)`;
+  }
+
+  static impexBannerClean(changes: number): string {
+    return $localize`The file is valid. ${changes}:changes: rows will change. Review the changes, then load the file.`;
+  }
+
+  static impexBannerInvalid(count: number): string {
+    return $localize`${count}:count: cells need fixing. Nothing was changed.`;
+  }
+
+  static impexBannerCommitted(created: number, updated: number): string {
+    return $localize`Catalog updated: ${created}:created: new, ${updated}:updated: changed.`;
+  }
+
+  static impexWrongCatalog(catalog: string): string {
+    return $localize`This file is for a different catalog. Download the ${catalog}:catalog: template and use it instead.`;
+  }
 }

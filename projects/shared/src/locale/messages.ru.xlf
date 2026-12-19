@@ -9621,6 +9621,334 @@
         <source><x id="name" equiv-text="name"/> is now the administrator</source>
         <target><x id="name" equiv-text="name"/> теперь администратор</target>
       </trans-unit>
+      <trans-unit id="7607797010623796149" datatype="html">
+        <source>The file couldn&apos;t be processed. Try again. If it keeps failing, contact support.</source>
+        <target>Не удалось обработать файл. Повторите попытку. Если ошибка повторяется, обратитесь в поддержку.</target>
+      </trans-unit>
+      <trans-unit id="6467525800816055332" datatype="html">
+        <source>This value isn&apos;t valid.</source>
+        <target>Недопустимое значение.</target>
+      </trans-unit>
+      <trans-unit id="9087841027095315644" datatype="html">
+        <source>This file type isn&apos;t supported. Upload an .xlsx file saved from Excel or a compatible app.</source>
+        <target>Этот тип файла не поддерживается. Загрузите файл .xlsx, сохранённый в Excel или совместимом приложении.</target>
+      </trans-unit>
+      <trans-unit id="536761420271194878" datatype="html">
+        <source>We couldn&apos;t read this file. Open it in Excel, save it again as .xlsx and retry.</source>
+        <target>Не удалось прочитать файл. Откройте его в Excel, сохраните снова как .xlsx и повторите попытку.</target>
+      </trans-unit>
+      <trans-unit id="4523761896500799922" datatype="html">
+        <source>This file can&apos;t be accepted because it contains macros, links or other unsafe content. Save a plain .xlsx copy and retry.</source>
+        <target>Файл не может быть принят: он содержит макросы, ссылки или другое небезопасное содержимое. Сохраните обычную копию .xlsx и повторите попытку.</target>
+      </trans-unit>
+      <trans-unit id="8570291277165195607" datatype="html">
+        <source>This file is for a different catalog. Download the template of this catalog and use it instead.</source>
+        <target>Этот файл предназначен для другого каталога. Скачайте шаблон этого каталога и используйте его.</target>
+      </trans-unit>
+      <trans-unit id="4206289906747791681" datatype="html">
+        <source>This file was made from an old template. Download a new template or export, and copy your rows into it.</source>
+        <target>Файл создан по устаревшему шаблону. Скачайте новый шаблон или выгрузку и перенесите в неё свои строки.</target>
+      </trans-unit>
+      <trans-unit id="646007321526323938" datatype="html">
+        <source>The column headers don&apos;t match the template. Don&apos;t rename, move or delete header cells.</source>
+        <target>Заголовки столбцов не совпадают с шаблоном. Не переименовывайте, не перемещайте и не удаляйте ячейки заголовков.</target>
+      </trans-unit>
+      <trans-unit id="4263280180851079212" datatype="html">
+        <source>Another import is running. Try again in a minute.</source>
+        <target>Сейчас выполняется другой импорт. Повторите через минуту.</target>
+      </trans-unit>
+      <trans-unit id="8665389874448596096" datatype="html">
+        <source>This cell holds a formula. Replace it with a plain value.</source>
+        <target>В этой ячейке формула. Замените её обычным значением.</target>
+      </trans-unit>
+      <trans-unit id="4140663263545591691" datatype="html">
+        <source>Enter a date in this cell.</source>
+        <target>Введите в эту ячейку дату.</target>
+      </trans-unit>
+      <trans-unit id="336011971460035738" datatype="html">
+        <source>Enter a date without a time.</source>
+        <target>Введите дату без времени.</target>
+      </trans-unit>
+      <trans-unit id="2672612246499001456" datatype="html">
+        <source>Enter a number in this cell.</source>
+        <target>Введите в эту ячейку число.</target>
+      </trans-unit>
+      <trans-unit id="4566961565163010946" datatype="html">
+        <source>Enter a whole number without a fraction.</source>
+        <target>Введите целое число без дробной части.</target>
+      </trans-unit>
+      <trans-unit id="3933116902206263402" datatype="html">
+        <source>This cell holds an unsupported kind of value. Enter plain text, a number or a date.</source>
+        <target>В этой ячейке значение неподдерживаемого вида. Введите обычный текст, число или дату.</target>
+      </trans-unit>
+      <trans-unit id="7822159754461282742" datatype="html">
+        <source>The item this cell refers to doesn&apos;t exist.</source>
+        <target>Элемент, на который ссылается эта ячейка, не существует.</target>
+      </trans-unit>
+      <trans-unit id="980988161637136590" datatype="html">
+        <source>The file is too large. The limit is <x id="size" equiv-text="size"/>.</source>
+        <target>Файл слишком большой. Ограничение: <x id="size" equiv-text="size"/>.</target>
+      </trans-unit>
+      <trans-unit id="1866400817432586466" datatype="html">
+        <source>The file is too large.</source>
+        <target>Файл слишком большой.</target>
+      </trans-unit>
+      <trans-unit id="4527093585612656932" datatype="html">
+        <source>The file has too many rows. The limit is <x id="maxRows" equiv-text="maxRows"/> rows. Split it into smaller files.</source>
+        <target>В файле слишком много строк. Ограничение: <x id="maxRows" equiv-text="maxRows"/> строк. Разделите его на несколько файлов.</target>
+      </trans-unit>
+      <trans-unit id="5808531147507610895" datatype="html">
+        <source>The file has too many rows. Split it into smaller files.</source>
+        <target>В файле слишком много строк. Разделите его на несколько файлов.</target>
+      </trans-unit>
+      <trans-unit id="1865440638966009369" datatype="html">
+        <source><x id="count" equiv-text="count"/> cells need fixing. Nothing was changed.</source>
+        <target>Нужно исправить ячеек: <x id="count" equiv-text="count"/>. Ничего не изменено.</target>
+      </trans-unit>
+      <trans-unit id="63798414573490060" datatype="html">
+        <source>Some cells need fixing. Nothing was changed.</source>
+        <target>Нужно исправить некоторые ячейки. Ничего не изменено.</target>
+      </trans-unit>
+      <trans-unit id="838497001727289434" datatype="html">
+        <source>The date is out of range. The earliest allowed date is <x id="min" equiv-text="min"/>.</source>
+        <target>Дата вне допустимого диапазона. Самая ранняя допустимая дата: <x id="min" equiv-text="min"/>.</target>
+      </trans-unit>
+      <trans-unit id="3120165162763910756" datatype="html">
+        <source>The date is out of range.</source>
+        <target>Дата вне допустимого диапазона.</target>
+      </trans-unit>
+      <trans-unit id="8484415618452681720" datatype="html">
+        <source>Too many decimal places.</source>
+        <target>Слишком много знаков после запятой.</target>
+      </trans-unit>
+      <trans-unit id="5310411929329310381" datatype="html">
+        <source>This value isn&apos;t allowed. Allowed values: <x id="allowed" equiv-text="allowed.map(String).join(&apos;, &apos;)"/>.</source>
+        <target>Это значение недопустимо. Допустимые значения: <x id="allowed" equiv-text="allowed.map(String).join(&apos;, &apos;)"/>.</target>
+      </trans-unit>
+      <trans-unit id="3611266114922882453" datatype="html">
+        <source>This value isn&apos;t allowed.</source>
+        <target>Это значение недопустимо.</target>
+      </trans-unit>
+      <trans-unit id="2479613115322485787" datatype="html">
+        <source>Duplicate key <x id="key" equiv-text="key"/> in rows <x id="rows" equiv-text="rows.map(String).join(&apos;, &apos;)"/>. Keep one of them.</source>
+        <target>Повторяющийся ключ <x id="key" equiv-text="key"/> в строках <x id="rows" equiv-text="rows.map(String).join(&apos;, &apos;)"/>. Оставьте только одну из них.</target>
+      </trans-unit>
+      <trans-unit id="653582230718483174" datatype="html">
+        <source>This key is used in several rows. Keep one of them.</source>
+        <target>Этот ключ используется в нескольких строках. Оставьте только одну из них.</target>
+      </trans-unit>
+      <trans-unit id="3482489761412987112" datatype="html">
+        <source>Import / export</source>
+        <target>Импорт / экспорт</target>
+      </trans-unit>
+      <trans-unit id="4519083348443758959" datatype="html">
+        <source>Equipment types — spreadsheet</source>
+        <target>Типы оборудования — таблица</target>
+      </trans-unit>
+      <trans-unit id="634151446853846356" datatype="html">
+        <source>equipment types</source>
+        <target>типов оборудования</target>
+      </trans-unit>
+      <trans-unit id="1336308232627536457" datatype="html">
+        <source>Get a file</source>
+        <target>Получить файл</target>
+      </trans-unit>
+      <trans-unit id="1643296342537236274" datatype="html">
+        <source>Start from the template, or export the current catalog to edit it.</source>
+        <target>Начните с шаблона или выгрузите текущий каталог, чтобы отредактировать его.</target>
+      </trans-unit>
+      <trans-unit id="8671794833785544870" datatype="html">
+        <source>Download template</source>
+        <target>Скачать шаблон</target>
+      </trans-unit>
+      <trans-unit id="1072799521663850421" datatype="html">
+        <source>Export catalog</source>
+        <target>Выгрузить каталог</target>
+      </trans-unit>
+      <trans-unit id="7003826819757856838" datatype="html">
+        <source>Upload a file</source>
+        <target>Загрузить файл</target>
+      </trans-unit>
+      <trans-unit id="1343016753837978029" datatype="html">
+        <source>First check the file. If the check is clean, load the same file into the catalog.</source>
+        <target>Сначала проверьте файл. Если проверка прошла чисто, загрузите этот же файл в каталог.</target>
+      </trans-unit>
+      <trans-unit id="5842539519732658552" datatype="html">
+        <source>Drop an .xlsx file here or</source>
+        <target>Перетащите сюда файл .xlsx или</target>
+      </trans-unit>
+      <trans-unit id="3142649024295180156" datatype="html">
+        <source>Choose file</source>
+        <target>Выбрать файл</target>
+      </trans-unit>
+      <trans-unit id="6254459922754143568" datatype="html">
+        <source>Replace</source>
+        <target>Заменить</target>
+      </trans-unit>
+      <trans-unit id="6281284727431074654" datatype="html">
+        <source>Remove file</source>
+        <target>Убрать файл</target>
+      </trans-unit>
+      <trans-unit id="6987722778724014457" datatype="html">
+        <source>Check file</source>
+        <target>Проверить файл</target>
+      </trans-unit>
+      <trans-unit id="1503327696393744760" datatype="html">
+        <source>Checking the file…</source>
+        <target>Проверяем файл…</target>
+      </trans-unit>
+      <trans-unit id="9071213777082954806" datatype="html">
+        <source>Load into catalog</source>
+        <target>Загрузить в каталог</target>
+      </trans-unit>
+      <trans-unit id="1396362512301252805" datatype="html">
+        <source>Loading into the catalog…</source>
+        <target>Загружаем в каталог…</target>
+      </trans-unit>
+      <trans-unit id="6706256470895169559" datatype="html">
+        <source>Check this file first. Load is available after a clean check.</source>
+        <target>Сначала проверьте этот файл. Загрузка доступна после чистой проверки.</target>
+      </trans-unit>
+      <trans-unit id="8802830021457790066" datatype="html">
+        <source>Load into catalog?</source>
+        <target>Загрузить в каталог?</target>
+      </trans-unit>
+      <trans-unit id="9131913350495870905" datatype="html">
+        <source>Load</source>
+        <target>Загрузить</target>
+      </trans-unit>
+      <trans-unit id="4691064838760851520" datatype="html">
+        <source>Check result</source>
+        <target>Результат проверки</target>
+      </trans-unit>
+      <trans-unit id="8745388422608550523" datatype="html">
+        <source>Load result</source>
+        <target>Результат загрузки</target>
+      </trans-unit>
+      <trans-unit id="5727110993298059160" datatype="html">
+        <source>Rows</source>
+        <target>Строк</target>
+      </trans-unit>
+      <trans-unit id="5280218112746407598" datatype="html">
+        <source>New</source>
+        <target>Новых</target>
+      </trans-unit>
+      <trans-unit id="4202788523463485576" datatype="html">
+        <source>Changed</source>
+        <target>Изменено</target>
+      </trans-unit>
+      <trans-unit id="158483839636441408" datatype="html">
+        <source>Unchanged</source>
+        <target>Без изменений</target>
+      </trans-unit>
+      <trans-unit id="5406093358072761930" datatype="html">
+        <source>Removed</source>
+        <target>Удалено</target>
+      </trans-unit>
+      <trans-unit id="8157372473189397040" datatype="html">
+        <source>Errors</source>
+        <target>Ошибок</target>
+      </trans-unit>
+      <trans-unit id="2099926152201934495" datatype="html">
+        <source>Row</source>
+        <target>Строка</target>
+      </trans-unit>
+      <trans-unit id="9216117865911519658" datatype="html">
+        <source>Action</source>
+        <target>Действие</target>
+      </trans-unit>
+      <trans-unit id="2176659033176029418" datatype="html">
+        <source>Key</source>
+        <target>Ключ</target>
+      </trans-unit>
+      <trans-unit id="3713756119624581044" datatype="html">
+        <source>Changes</source>
+        <target>Изменения</target>
+      </trans-unit>
+      <trans-unit id="7535645862736277850" datatype="html">
+        <source>Cell</source>
+        <target>Ячейка</target>
+      </trans-unit>
+      <trans-unit id="763982378603811482" datatype="html">
+        <source>Column</source>
+        <target>Столбец</target>
+      </trans-unit>
+      <trans-unit id="8567992300546355012" datatype="html">
+        <source>Problem</source>
+        <target>Проблема</target>
+      </trans-unit>
+      <trans-unit id="6137649443564269922" datatype="html">
+        <source>(empty)</source>
+        <target>(пусто)</target>
+      </trans-unit>
+      <trans-unit id="3337177329887911709" datatype="html">
+        <source>Show unchanged rows</source>
+        <target>Показывать строки без изменений</target>
+      </trans-unit>
+      <trans-unit id="910100200400592305" datatype="html">
+        <source>Fix these cells in your file, save it and check it again.</source>
+        <target>Исправьте эти ячейки в файле, сохраните его и проверьте снова.</target>
+      </trans-unit>
+      <trans-unit id="2469939462232098107" datatype="html">
+        <source>Copy cell address</source>
+        <target>Копировать адрес ячейки</target>
+      </trans-unit>
+      <trans-unit id="4824610941902015345" datatype="html">
+        <source>Cell address copied</source>
+        <target>Адрес ячейки скопирован</target>
+      </trans-unit>
+      <trans-unit id="6716280501783009122" datatype="html">
+        <source>The file matches the catalog. Nothing to change.</source>
+        <target>Файл совпадает с каталогом. Менять нечего.</target>
+      </trans-unit>
+      <trans-unit id="6650633628037596693" datatype="html">
+        <source>Try again</source>
+        <target>Повторить</target>
+      </trans-unit>
+      <trans-unit id="1536087519743707362" datatype="html">
+        <source>Dismiss</source>
+        <target>Скрыть</target>
+      </trans-unit>
+      <trans-unit id="3884315404762187405" datatype="html">
+        <source>The file is valid and matches the catalog. Nothing to load.</source>
+        <target>Файл корректен и совпадает с каталогом. Загружать нечего.</target>
+      </trans-unit>
+      <trans-unit id="3427202258174575234" datatype="html">
+        <source>The catalog changed since the check. Fix the rows below and check again.</source>
+        <target>Каталог изменился после проверки. Исправьте строки ниже и проверьте снова.</target>
+      </trans-unit>
+      <trans-unit id="6904556047570629719" datatype="html">
+        <source>.xlsx, up to <x id="maxSize" equiv-text="maxSize"/></source>
+        <target>.xlsx, до <x id="maxSize" equiv-text="maxSize"/></target>
+      </trans-unit>
+      <trans-unit id="4948249065019345423" datatype="html">
+        <source><x id="created" equiv-text="created"/> new, <x id="updated" equiv-text="updated"/> changed. This changes the live catalog.</source>
+        <target>Новых: <x id="created" equiv-text="created"/>, изменено: <x id="updated" equiv-text="updated"/>. Это изменит действующий каталог.</target>
+      </trans-unit>
+      <trans-unit id="7905596893639395940" datatype="html">
+        <source><x id="created" equiv-text="created"/> new, <x id="updated" equiv-text="updated"/> changed, <x id="removed" equiv-text="removed"/> removed. This changes the live catalog.</source>
+        <target>Новых: <x id="created" equiv-text="created"/>, изменено: <x id="updated" equiv-text="updated"/>, удалено: <x id="removed" equiv-text="removed"/>. Это изменит действующий каталог.</target>
+      </trans-unit>
+      <trans-unit id="1120773643843348182" datatype="html">
+        <source>Changes (<x id="count" equiv-text="count"/>)</source>
+        <target>Изменения (<x id="count" equiv-text="count"/>)</target>
+      </trans-unit>
+      <trans-unit id="3132951973454170039" datatype="html">
+        <source>Errors (<x id="count" equiv-text="count"/>)</source>
+        <target>Ошибки (<x id="count" equiv-text="count"/>)</target>
+      </trans-unit>
+      <trans-unit id="8640158724871457578" datatype="html">
+        <source>The file is valid. <x id="changes" equiv-text="changes"/> rows will change. Review the changes, then load the file.</source>
+        <target>Файл корректен. Будет изменено строк: <x id="changes" equiv-text="changes"/>. Просмотрите изменения, затем загрузите файл.</target>
+      </trans-unit>
+      <trans-unit id="6211117184817979864" datatype="html">
+        <source>Catalog updated: <x id="created" equiv-text="created"/> new, <x id="updated" equiv-text="updated"/> changed.</source>
+        <target>Каталог обновлён: новых — <x id="created" equiv-text="created"/>, изменено — <x id="updated" equiv-text="updated"/>.</target>
+      </trans-unit>
+      <trans-unit id="905028563291542064" datatype="html">
+        <source>This file is for a different catalog. Download the <x id="catalog" equiv-text="catalog"/> template and use it instead.</source>
+        <target>Этот файл предназначен для другого каталога. Скачайте шаблон для <x id="catalog" equiv-text="catalog"/> и используйте его.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

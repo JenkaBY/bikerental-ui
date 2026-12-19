@@ -156,6 +156,29 @@ export const ErrorCode = {
   CLIENT_CLOSED_NOT_EDITABLE: 'tenants.client.closed_not_editable',
   CLIENT_ADMINISTRATOR_INVALID: 'tenants.client.administrator_invalid',
 
+  // catalog_file.* — catalog spreadsheets
+  CATALOG_FILE_TOO_LARGE: 'catalog_file.too_large',
+  CATALOG_FILE_UNSUPPORTED_FORMAT: 'catalog_file.unsupported_format',
+  CATALOG_FILE_UNREADABLE: 'catalog_file.unreadable',
+  CATALOG_FILE_UNSAFE: 'catalog_file.unsafe',
+  CATALOG_FILE_TOO_MANY_ROWS: 'catalog_file.too_many_rows',
+  CATALOG_FILE_WRONG_CATALOG: 'catalog_file.wrong_catalog',
+  CATALOG_FILE_TEMPLATE_OUTDATED: 'catalog_file.template_outdated',
+  CATALOG_FILE_HEADERS_INVALID: 'catalog_file.headers_invalid',
+  CATALOG_FILE_ROWS_INVALID: 'catalog_file.rows_invalid',
+  CATALOG_FILE_BUSY: 'catalog_file.busy',
+  CATALOG_CELL_FORMULA_NOT_ALLOWED: 'catalog_file.cell.formula_not_allowed',
+  CATALOG_CELL_DATE_EXPECTED: 'catalog_file.cell.date_expected',
+  CATALOG_CELL_DATE_HAS_TIME: 'catalog_file.cell.date_has_time',
+  CATALOG_CELL_DATE_OUT_OF_RANGE: 'catalog_file.cell.date_out_of_range',
+  CATALOG_CELL_NUMBER_EXPECTED: 'catalog_file.cell.number_expected',
+  CATALOG_CELL_FRACTION_NOT_ALLOWED: 'catalog_file.cell.fraction_not_allowed',
+  CATALOG_CELL_SCALE_EXCEEDED: 'catalog_file.cell.scale_exceeded',
+  CATALOG_CELL_VALUE_NOT_ALLOWED: 'catalog_file.cell.value_not_allowed',
+  CATALOG_CELL_UNEXPECTED_TYPE: 'catalog_file.cell.unexpected_type',
+  CATALOG_ROW_DUPLICATE_KEY: 'catalog_file.row.duplicate_key',
+  CATALOG_REFERENCE_NOT_FOUND: 'catalog_file.reference.not_found',
+
   // users.* — emailed links
   USERS_LINK_UNUSABLE: 'users.link.unusable',
 } as const;
@@ -255,6 +278,16 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.STORAGE_LINK_INVALID,
   ErrorCode.STORAGE_LINK_EXPIRED,
   ErrorCode.STORAGE_FILE_GONE,
+  ErrorCode.CATALOG_FILE_TOO_LARGE,
+  ErrorCode.CATALOG_FILE_UNSUPPORTED_FORMAT,
+  ErrorCode.CATALOG_FILE_UNREADABLE,
+  ErrorCode.CATALOG_FILE_UNSAFE,
+  ErrorCode.CATALOG_FILE_TOO_MANY_ROWS,
+  ErrorCode.CATALOG_FILE_WRONG_CATALOG,
+  ErrorCode.CATALOG_FILE_TEMPLATE_OUTDATED,
+  ErrorCode.CATALOG_FILE_HEADERS_INVALID,
+  ErrorCode.CATALOG_FILE_ROWS_INVALID,
+  ErrorCode.CATALOG_FILE_BUSY,
 ]);
 
 const CLIENT_DEFECT_CODES = new Set<string>([

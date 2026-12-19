@@ -37,6 +37,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'equipment-types/file',
+        loadComponent: () =>
+          import('./equipment-types/equipment-type-file-page.component').then(
+            (m) => m.EquipmentTypeFilePageComponent,
+          ),
+      },
+      {
         path: 'tariffs',
         loadComponent: () =>
           import('./tariffs/tariff-list.component').then((m) => m.TariffListComponent),

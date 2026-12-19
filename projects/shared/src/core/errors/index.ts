@@ -7,3 +7,4 @@ export * from './notification.service';
 export * from './rental-action-error.notifier';
 export * from './server-errors.util';
 export * from './http-error-context';
+export * from './blob-error.util';

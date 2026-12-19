@@ -1,10 +1,10 @@
 import { computed, DestroyRef, DOCUMENT, inject, Injectable, signal } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
-import { from, Observable, of, Subscription, throwError } from 'rxjs';
+import { from, Observable, of, Subscription } from 'rxjs';
 import { catchError, finalize, map, switchMap } from 'rxjs/operators';
 import { StoredFilesService } from '../api/generated';
 import type { ApiError } from '../errors/api-error.model';
 import { ApiErrorParser } from '../errors/api-error.parser';
+import { readBlobError, rethrow } from '../errors/blob-error.util';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import { ClientExportMapper } from '../mappers/client-export.mapper';
 import type { StoredFileDownload } from '../models/client-export.model';
@@ -76,24 +76,4 @@ export class StoredFileDownloadStore {
     anchor.click();
     URL.revokeObjectURL(url);
   }
-}
-
-async function readBlobError(err: unknown): Promise<unknown> {
-  if (!(err instanceof HttpErrorResponse) || !(err.error instanceof Blob)) return err;
-  try {
-    const body: unknown = JSON.parse(await err.error.text());
-    return new HttpErrorResponse({
-      error: body,
-      headers: err.headers,
-      status: err.status,
-      statusText: err.statusText,
-      url: err.url ?? undefined,
-    });
-  } catch {
-    return err;
-  }
-}
-
-function rethrow(err: unknown): Observable<never> {
-  return throwError(() => err);
 }
