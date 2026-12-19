@@ -18,7 +18,9 @@
           class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
           [class]="outcome(row).classes"
         >
-          <mat-icon class="!h-4 !w-4 !text-base">{{ outcome(row).icon }}</mat-icon>
+          <mat-icon class="!h-4 !w-4 !text-base !leading-4 shrink-0">{{
+            outcome(row).icon
+          }}</mat-icon>
           {{ outcome(row).label }}
         </span>
       </td>

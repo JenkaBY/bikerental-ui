@@ -30,6 +30,13 @@ export const routes: Routes = [
           import('./equipment/equipment-list.component').then((m) => m.EquipmentListComponent),
       },
       {
+        path: 'equipment/file',
+        loadComponent: () =>
+          import('./equipment/equipment-file-page.component').then(
+            (m) => m.EquipmentFilePageComponent,
+          ),
+      },
+      {
         path: 'equipment-types',
         loadComponent: () =>
           import('./equipment-types/equipment-type-list.component').then(
@@ -112,6 +119,11 @@ export const routes: Routes = [
         path: 'points',
         loadComponent: () =>
           import('./points/points-page.component').then((m) => m.PointsPageComponent),
+      },
+      {
+        path: 'points/file',
+        loadComponent: () =>
+          import('./points/point-file-page.component').then((m) => m.PointFilePageComponent),
       },
       {
         path: 'points/:slug',

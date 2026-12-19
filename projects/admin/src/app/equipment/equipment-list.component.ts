@@ -16,6 +16,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { RouterLink } from '@angular/router';
 import { EquipmentDialogComponent, EquipmentDialogData } from './equipment-dialog.component';
 import {
   EquipmentConditionFilterComponent,
@@ -33,6 +34,7 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [PointAdminStore, UsageStore],
   imports: [
+    RouterLink,
     TruncatePipe,
     MatTableModule,
     MatFormFieldModule,
@@ -57,6 +59,10 @@ import { Equipment, EquipmentConditionSlug } from '@ui-models';
             <mat-icon>add</mat-icon>
             <span>{{ Labels.NewEquipmentButton }}</span>
           </button>
+          <a mat-stroked-button routerLink="file">
+            <mat-icon>upload_file</mat-icon>
+            <span>{{ Labels.ImpexEntryButton }}</span>
+          </a>
           @if (usage.blockReason('EQUIPMENT_UNITS'); as reason) {
             <span class="text-sm text-amber-700">{{ reason }}</span>
           }

@@ -9949,6 +9949,94 @@
         <source>This file is for a different catalog. Download the <x id="catalog" equiv-text="catalog"/> template and use it instead.</source>
         <target>Этот файл предназначен для другого каталога. Скачайте шаблон для <x id="catalog" equiv-text="catalog"/> и используйте его.</target>
       </trans-unit>
+      <trans-unit id="2650999248157721426" datatype="html">
+        <source>Enter a valid two-letter country code, for example DE.</source>
+        <target>Введите корректный двухбуквенный код страны, например DE.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="355904962794595199" datatype="html">
+        <source>A new rental point can&apos;t be added as permanently closed. Choose another status.</source>
+        <target>Новый пункт проката нельзя добавить как закрытый навсегда. Выберите другой статус.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">195</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1834642132188769688" datatype="html">
+        <source>In use now: <x id="usage" equiv-text="usage"/>. This file adds <x id="requested" equiv-text="requested"/> and frees <x id="released" equiv-text="released"/>. Remove rows, or decommission or permanently close others in the same file.</source>
+        <target>Сейчас используется: <x id="usage" equiv-text="usage"/>. Файл добавляет <x id="requested" equiv-text="requested"/> и освобождает <x id="released" equiv-text="released"/>. Удалите строки или выведите из эксплуатации либо закройте навсегда другие записи в этом же файле.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">688</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7082629002865159598" datatype="html">
+        <source>Rental points — spreadsheet</source>
+        <target>Пункты проката — таблица</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1485</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8230498458223678992" datatype="html">
+        <source>rental points</source>
+        <target>пункты проката</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1486</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="471672886971725706" datatype="html">
+        <source>Equipment — spreadsheet</source>
+        <target>Оборудование — таблица</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1487</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7878497021286218209" datatype="html">
+        <source>equipment</source>
+        <target>оборудование</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1488</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1847047605496409443" datatype="html">
+        <source>Street</source>
+        <target>Улица</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1491</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2954488923152496547" datatype="html">
+        <source>Type slug</source>
+        <target>Slug типа</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1495</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1158019860879323170" datatype="html">
+        <source>Condition slug</source>
+        <target>Slug состояния</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1496</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6278212315716501786" datatype="html">
+        <source>Rental point slug</source>
+        <target>Slug пункта проката</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1497</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

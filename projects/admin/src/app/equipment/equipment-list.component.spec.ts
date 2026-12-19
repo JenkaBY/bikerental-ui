@@ -3,6 +3,7 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 
 import { EquipmentListComponent } from './equipment-list.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -53,6 +54,7 @@ describe('EquipmentListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [EquipmentListComponent],
       providers: [
+        provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: EquipmentStore, useValue: store },
