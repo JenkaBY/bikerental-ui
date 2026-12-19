@@ -54,7 +54,7 @@ type ResultTab = 'changes' | 'errors';
     CatalogImportStatusBannerComponent,
     CatalogImportTotalsComponent,
   ],
-  host: { class: 'mx-auto flex w-full max-w-[1100px] flex-col gap-4 p-4' },
+  host: { class: 'flex w-full max-w-[1100px] flex-col gap-4 p-4' },
   templateUrl: './catalog-file-panel.component.html',
 })
 export class CatalogFilePanelComponent {
