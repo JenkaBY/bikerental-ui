@@ -110,7 +110,14 @@ function withRetryAfter(params: UnknownRecord, error: HttpErrorResponse): Unknow
   return Number.isFinite(seconds) ? { ...params, retryAfterSeconds: seconds } : params;
 }
 
-const TOP_LEVEL_PARAM_KEYS = ['dimension', 'limit', 'usage'] as const;
+const TOP_LEVEL_PARAM_KEYS = [
+  'dimension',
+  'limit',
+  'usage',
+  'maxBytes',
+  'maxRows',
+  'catalog',
+] as const;
 
 function readParams(body: UnknownRecord): UnknownRecord {
   const params = body['params'];

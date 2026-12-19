@@ -1,3 +1,4 @@
+import { formatFileSize } from '../../shared/pipes/file-size.pipe';
 import { ErrorCode } from './error-code';
 
 export type MessageTemplate = string | ((params: Record<string, unknown>) => string);
@@ -9,6 +10,8 @@ export type MessageTemplate = string | ((params: Record<string, unknown>) => str
 export class ErrorMessages {
   static readonly generic = $localize`Something went wrong. Please try again.`;
   static readonly pointFilterNotFound = $localize`One of the selected rental points was not found. Change the point selection and try again.`;
+  static readonly catalogFileFailed = $localize`The file couldn't be processed. Try again. If it keeps failing, contact support.`;
+  static readonly catalogCellUnknown = $localize`This value isn't valid.`;
   static readonly network = $localize`No connection to the server. Check your network and try again.`;
 
   static withReference(message: string, traceId: string): string {
@@ -246,6 +249,29 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.RENTAL_POINT_PERMANENTLY_CLOSED]: rentalPointPermanentlyClosedMessage,
   [ErrorCode.RENTAL_POINT_INACTIVE]: rentalPointInactiveMessage,
   [ErrorCode.RENTAL_RETURN_POINT_NOT_ACCEPTING]: rentalReturnPointNotAcceptingMessage,
+
+  [ErrorCode.CATALOG_FILE_TOO_LARGE]: catalogFileTooLargeMessage,
+  [ErrorCode.CATALOG_FILE_UNSUPPORTED_FORMAT]: $localize`This file type isn't supported. Upload an .xlsx file saved from Excel or a compatible app.`,
+  [ErrorCode.CATALOG_FILE_UNREADABLE]: $localize`We couldn't read this file. Open it in Excel, save it again as .xlsx and retry.`,
+  [ErrorCode.CATALOG_FILE_UNSAFE]: $localize`This file can't be accepted because it contains macros, links or other unsafe content. Save a plain .xlsx copy and retry.`,
+  [ErrorCode.CATALOG_FILE_TOO_MANY_ROWS]: catalogFileTooManyRowsMessage,
+  [ErrorCode.CATALOG_FILE_WRONG_CATALOG]: $localize`This file is for a different catalog. Download the template of this catalog and use it instead.`,
+  [ErrorCode.CATALOG_FILE_TEMPLATE_OUTDATED]: $localize`This file was made from an old template. Download a new template or export, and copy your rows into it.`,
+  [ErrorCode.CATALOG_FILE_HEADERS_INVALID]: $localize`The column headers don't match the template. Don't rename, move or delete header cells.`,
+  [ErrorCode.CATALOG_FILE_ROWS_INVALID]: catalogFileRowsInvalidMessage,
+  [ErrorCode.CATALOG_FILE_BUSY]: $localize`Another import is running. Try again in a minute.`,
+
+  [ErrorCode.CATALOG_CELL_FORMULA_NOT_ALLOWED]: $localize`This cell holds a formula. Replace it with a plain value.`,
+  [ErrorCode.CATALOG_CELL_DATE_EXPECTED]: $localize`Enter a date in this cell.`,
+  [ErrorCode.CATALOG_CELL_DATE_HAS_TIME]: $localize`Enter a date without a time.`,
+  [ErrorCode.CATALOG_CELL_DATE_OUT_OF_RANGE]: catalogCellDateOutOfRangeMessage,
+  [ErrorCode.CATALOG_CELL_NUMBER_EXPECTED]: $localize`Enter a number in this cell.`,
+  [ErrorCode.CATALOG_CELL_FRACTION_NOT_ALLOWED]: $localize`Enter a whole number without a fraction.`,
+  [ErrorCode.CATALOG_CELL_SCALE_EXCEEDED]: catalogCellScaleExceededMessage,
+  [ErrorCode.CATALOG_CELL_VALUE_NOT_ALLOWED]: catalogCellValueNotAllowedMessage,
+  [ErrorCode.CATALOG_CELL_UNEXPECTED_TYPE]: $localize`This cell holds an unsupported kind of value. Enter plain text, a number or a date.`,
+  [ErrorCode.CATALOG_ROW_DUPLICATE_KEY]: catalogRowDuplicateKeyMessage,
+  [ErrorCode.CATALOG_REFERENCE_NOT_FOUND]: $localize`The item this cell refers to doesn't exist.`,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -649,4 +675,62 @@ function limitReachedMessage(params: Record<string, unknown>): string {
     default:
       return $localize`Your business has reached a subscription limit. Contact the platform to raise it.`;
   }
+}
+
+function catalogFileTooLargeMessage(params: Record<string, unknown>): string {
+  const maxBytes = params['maxBytes'];
+  if (typeof maxBytes === 'number') {
+    const size = formatFileSize(maxBytes, $localize.locale ?? 'en-US');
+    return $localize`The file is too large. The limit is ${size}:size:.`;
+  }
+  return $localize`The file is too large.`;
+}
+
+function catalogFileTooManyRowsMessage(params: Record<string, unknown>): string {
+  const maxRows = params['maxRows'];
+  if (typeof maxRows === 'number') {
+    return $localize`The file has too many rows. The limit is ${maxRows}:maxRows: rows. Split it into smaller files.`;
+  }
+  return $localize`The file has too many rows. Split it into smaller files.`;
+}
+
+function catalogFileRowsInvalidMessage(params: Record<string, unknown>): string {
+  const count = params['count'];
+  if (typeof count === 'number') {
+    return $localize`${count}:count: cells need fixing. Nothing was changed.`;
+  }
+  return $localize`Some cells need fixing. Nothing was changed.`;
+}
+
+function catalogCellDateOutOfRangeMessage(params: Record<string, unknown>): string {
+  const min = params['min'];
+  if (typeof min === 'string' && min.length > 0) {
+    return $localize`The date is out of range. The earliest allowed date is ${min}:min:.`;
+  }
+  return $localize`The date is out of range.`;
+}
+
+function catalogCellScaleExceededMessage(params: Record<string, unknown>): string {
+  const maxScale = params['maxScale'];
+  if (typeof maxScale === 'number') {
+    return $localize`Use at most ${maxScale}:maxScale: decimal places.`;
+  }
+  return $localize`Too many decimal places.`;
+}
+
+function catalogCellValueNotAllowedMessage(params: Record<string, unknown>): string {
+  const allowed = params['allowed'];
+  if (Array.isArray(allowed) && allowed.length > 0) {
+    return $localize`This value isn't allowed. Allowed values: ${allowed.map(String).join(', ')}:allowed:.`;
+  }
+  return $localize`This value isn't allowed.`;
+}
+
+function catalogRowDuplicateKeyMessage(params: Record<string, unknown>): string {
+  const key = params['key'];
+  const rows = params['rows'];
+  if (typeof key === 'string' && Array.isArray(rows) && rows.length > 0) {
+    return $localize`Duplicate key ${key}:key: in rows ${rows.map(String).join(', ')}:rows:. Keep one of them.`;
+  }
+  return $localize`This key is used in several rows. Keep one of them.`;
 }

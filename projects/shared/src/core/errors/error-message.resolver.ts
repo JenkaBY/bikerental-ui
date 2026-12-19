@@ -10,6 +10,21 @@ export function resolveErrorMessage(error: ApiError): string {
     : message;
 }
 
+export function resolveCatalogFileErrorMessage(error: ApiError): string {
+  if (error.code === NETWORK_ERROR_CODE) return ErrorMessages.network;
+  return ErrorMessageCatalog[error.code]
+    ? resolveErrorMessage(error)
+    : ErrorMessages.catalogFileFailed;
+}
+
+export function resolveCatalogCellErrorMessage(
+  code: string,
+  params: Record<string, unknown>,
+): string {
+  const template = ErrorMessageCatalog[code];
+  return template ? render(template, params) : ErrorMessages.catalogCellUnknown;
+}
+
 export function resolvePointFilterErrorMessage(
   error: ApiError,
   pointFilterActive: boolean,
@@ -44,6 +59,14 @@ export function resolveFieldErrorMessage(field: FieldError): string {
 export class ErrorMessageResolver {
   resolve(error: ApiError): string {
     return resolveErrorMessage(error);
+  }
+
+  resolveCatalogFile(error: ApiError): string {
+    return resolveCatalogFileErrorMessage(error);
+  }
+
+  resolveCatalogCell(code: string, params: Record<string, unknown>): string {
+    return resolveCatalogCellErrorMessage(code, params);
   }
 
   resolveField(field: FieldError): string {

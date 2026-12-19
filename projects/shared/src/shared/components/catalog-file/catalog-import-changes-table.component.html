@@ -1,0 +1,64 @@
+<div class="mb-2">
+  <mat-slide-toggle [checked]="showUnchanged()" (change)="toggleUnchanged($event.checked)">
+    {{ Labels.ImpexShowUnchanged }}
+  </mat-slide-toggle>
+</div>
+@if (visible().length === 0) {
+  <p class="py-4 text-sm text-slate-500">{{ Labels.ImpexNoChanges }}</p>
+} @else {
+  <table mat-table [dataSource]="page()" class="w-full">
+    <ng-container matColumnDef="row">
+      <th mat-header-cell *matHeaderCellDef class="text-right">{{ Labels.ImpexColRow }}</th>
+      <td mat-cell *matCellDef="let row" class="text-right font-mono">{{ row.row }}</td>
+    </ng-container>
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>{{ Labels.ImpexColAction }}</th>
+      <td mat-cell *matCellDef="let row">
+        <span
+          class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
+          [class]="outcome(row).classes"
+        >
+          <mat-icon class="!h-4 !w-4 !text-base">{{ outcome(row).icon }}</mat-icon>
+          {{ outcome(row).label }}
+        </span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="key">
+      <th mat-header-cell *matHeaderCellDef>{{ Labels.ImpexColKey }}</th>
+      <td mat-cell *matCellDef="let row" class="font-mono">{{ row.key }}</td>
+    </ng-container>
+    <ng-container matColumnDef="changes">
+      <th mat-header-cell *matHeaderCellDef>{{ Labels.ImpexColChanges }}</th>
+      <td mat-cell *matCellDef="let row" class="py-1">
+        @for (change of row.changes; track change.column) {
+          <div class="text-sm">
+            <span class="text-slate-600">{{ label(change.column) }}:</span>
+            @if (row.outcome !== 'CREATE') {
+              <s>
+                @if (change.oldValue) {
+                  {{ change.oldValue }}
+                } @else {
+                  <i class="text-slate-500">{{ Labels.ImpexEmptyValue }}</i>
+                }
+              </s>
+              →
+            }
+            @if (change.newValue) {
+              <b>{{ change.newValue }}</b>
+            } @else {
+              <i class="text-slate-500">{{ Labels.ImpexEmptyValue }}</i>
+            }
+          </div>
+        }
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let _row; columns: columns"></tr>
+  </table>
+  <app-paginator
+    [length]="visible().length"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    (page)="onPage($event)"
+  />
+}
