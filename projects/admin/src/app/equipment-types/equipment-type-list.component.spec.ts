@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { EquipmentTypeStore } from '@bikerental/shared';
 import { EquipmentType } from '@ui-models';
@@ -35,6 +36,7 @@ describe('EquipmentTypeListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [EquipmentTypeListComponent],
       providers: [
+        provideRouter([]),
         { provide: EquipmentTypeStore, useValue: store },
         { provide: MatDialog, useValue: dialog },
       ],
@@ -63,6 +65,7 @@ describe('EquipmentTypeListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [EquipmentTypeListComponent],
       providers: [
+        provideRouter([]),
         { provide: EquipmentTypeStore, useValue: store },
         { provide: MatDialog, useValue: dialog },
       ],
