@@ -24,6 +24,7 @@ import {
   RequestOptions,
   PointResponse,
   PointUpdateRequest,
+  CatalogImportReport,
   Pageable,
   PagePointResponse,
   PointRequest,
@@ -130,6 +131,66 @@ export class RentalPointsService {
       body: pointUpdateRequest,
       observe,
       headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  importFile(
+    file: Blob,
+    mode: 'DRY_RUN' | 'COMMIT',
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<CatalogImportReport>;
+  importFile(
+    file: Blob,
+    mode: 'DRY_RUN' | 'COMMIT',
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<CatalogImportReport>>;
+  importFile(
+    file: Blob,
+    mode: 'DRY_RUN' | 'COMMIT',
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<CatalogImportReport>>;
+  importFile(
+    file: Blob,
+    mode: 'DRY_RUN' | 'COMMIT',
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/rental-points/imports`;
+
+    let params = new HttpParams();
+    if (mode != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, mode, 'mode');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+    // Remove Content-Type for multipart (browser will set it with boundary)
+    headers = headers.delete('Content-Type');
+
+    const formData = new FormData();
+    if (file !== undefined) {
+      formData.append('file', file);
+    }
+
+    return this.httpClient.request('post', url, {
+      body: formData,
+      observe,
+      headers,
+      params,
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       context: this.createContextWithClientId(options?.context),
@@ -284,6 +345,56 @@ export class RentalPointsService {
 
     return this.httpClient.request('patch', url, {
       body: pointStatusChangeRequest,
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  template(observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
+  template(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<any>>;
+  template(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<any>>;
+  template(
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/rental-points/templates`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    return this.httpClient.request('get', url, {
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  export(observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
+  export(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<any>>;
+  export(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<any>>;
+  export(
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/rental-points/exports`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+
+    return this.httpClient.request('get', url, {
       observe,
       headers,
       reportProgress: options?.reportProgress,

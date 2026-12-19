@@ -7,7 +7,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
@@ -33,6 +33,7 @@ import { PointMoneySummaryCardsComponent } from './point-money-summary-cards.com
   selector: 'app-points-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    RouterLink,
     MatButtonModule,
     MatCheckboxModule,
     MatIconModule,
@@ -53,6 +54,10 @@ import { PointMoneySummaryCardsComponent } from './point-money-summary-cards.com
           <mat-icon>add</mat-icon>
           <span>{{ labels.PointNew }}</span>
         </button>
+        <a mat-stroked-button routerLink="file">
+          <mat-icon>upload_file</mat-icon>
+          <span>{{ labels.ImpexEntryButton }}</span>
+        </a>
         @if (usage.blockReason('RENTAL_POINTS'); as reason) {
           <span class="text-sm text-amber-700">{{ reason }}</span>
         }

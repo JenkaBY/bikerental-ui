@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { ApiError, FieldError, NETWORK_ERROR_CODE } from './api-error.model';
-import { isClientDefectCode } from './error-code';
-import { ErrorMessageCatalog, MessageTemplate, ErrorMessages } from './error-messages';
+import { ErrorCode, isClientDefectCode } from './error-code';
+import {
+  catalogFileLimitReachedMessage,
+  ErrorMessageCatalog,
+  MessageTemplate,
+  ErrorMessages,
+} from './error-messages';
 
 export function resolveErrorMessage(error: ApiError): string {
   const message = resolveBaseMessage(error);
@@ -12,6 +17,9 @@ export function resolveErrorMessage(error: ApiError): string {
 
 export function resolveCatalogFileErrorMessage(error: ApiError): string {
   if (error.code === NETWORK_ERROR_CODE) return ErrorMessages.network;
+  if (error.code === ErrorCode.SUBSCRIPTIONS_LIMIT_REACHED) {
+    return catalogFileLimitReachedMessage(error.params);
+  }
   return ErrorMessageCatalog[error.code]
     ? resolveErrorMessage(error)
     : ErrorMessages.catalogFileFailed;

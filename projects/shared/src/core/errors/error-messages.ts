@@ -162,6 +162,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   'validation.pattern': $localize`The value does not match the required format.`,
   'validation.past': $localize`Must be a date in the past.`,
   'validation.past_or_present': $localize`Must be today or earlier.`,
+  'validation.country_code': $localize`Enter a valid two-letter country code, for example DE.`,
   'validation.future': $localize`Must be a date in the future.`,
   'validation.future_or_present': $localize`Must be today or later.`,
   'validation.assert_true': $localize`Must be accepted.`,
@@ -191,6 +192,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.POINT_SLUG_DUPLICATE]: $localize`A rental point with this slug already exists.`,
   [ErrorCode.POINT_STATUS_TRANSITION_FORBIDDEN]: $localize`This status change is not allowed for the rental point. A permanently closed point cannot be edited.`,
   [ErrorCode.POINT_LOCATION_CURRENCY_MISMATCH]: $localize`The currency of the chosen country does not match the business currency. Choose a location in a country that uses the business currency.`,
+  [ErrorCode.POINT_CATALOG_NEW_POINT_CLOSED]: $localize`A new rental point can't be added as permanently closed. Choose another status.`,
   [ErrorCode.TENANTS_CLIENT_NOT_ESTABLISHED]: $localize`Your account is not linked to a business yet. Ask a platform manager to set it up.`,
   [ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE]: $localize`Your business is not active yet. Ask a platform manager to activate it.`,
   [ErrorCode.TENANTS_CLIENT_SUSPENDED]: $localize`Your business is suspended. Contact a platform manager to restore access.`,
@@ -675,6 +677,16 @@ function limitReachedMessage(params: Record<string, unknown>): string {
     default:
       return $localize`Your business has reached a subscription limit. Contact the platform to raise it.`;
   }
+}
+
+export function catalogFileLimitReachedMessage(params: Record<string, unknown>): string {
+  const base = limitReachedMessage(params);
+  const usage = params['usage'];
+  const requested = params['requested'];
+  const released = typeof params['released'] === 'number' ? params['released'] : 0;
+  if (typeof usage !== 'number' || typeof requested !== 'number') return base;
+  const detail = $localize`In use now: ${usage}:usage:. This file adds ${requested}:requested: and frees ${released}:released:. Remove rows, or decommission or permanently close others in the same file.`;
+  return `${base} ${detail}`;
 }
 
 function catalogFileTooLargeMessage(params: Record<string, unknown>): string {

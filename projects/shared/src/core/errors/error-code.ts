@@ -94,6 +94,7 @@ export const ErrorCode = {
   POINT_SLUG_DUPLICATE: 'point.slug.duplicate',
   POINT_STATUS_TRANSITION_FORBIDDEN: 'point.status.transition_forbidden',
   POINT_LOCATION_CURRENCY_MISMATCH: 'point.location.currency_mismatch',
+  POINT_CATALOG_NEW_POINT_CLOSED: 'point.catalog.new_point_closed',
 
   // tenants.* — acting client
   TENANTS_CLIENT_NOT_ESTABLISHED: 'tenants.client.not_established',
@@ -265,6 +266,7 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.USERS_LINK_UNUSABLE,
   ErrorCode.POINT_STATUS_TRANSITION_FORBIDDEN,
   ErrorCode.POINT_LOCATION_CURRENCY_MISMATCH,
+  ErrorCode.POINT_CATALOG_NEW_POINT_CLOSED,
   ErrorCode.TENANTS_CLIENT_NOT_ESTABLISHED,
   ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE,
   ErrorCode.TENANTS_CLIENT_SUSPENDED,
