@@ -97,6 +97,7 @@ export * from './core/state/catalog-file.store';
 export * from './core/state/analytics-rebuild-details.store';
 export * from './core/state/usage-recounts.store';
 export * from './core/state/usage-recount-details.store';
+export * from './core/state/catalog-transfers.store';
 export * from './core/state/client-figures.store';
 export * from './core/state/client-notifications.store';
 export * from './core/state/password-link.store';

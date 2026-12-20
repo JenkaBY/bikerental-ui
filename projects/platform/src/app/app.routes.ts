@@ -84,6 +84,13 @@ export const routes: Routes = [
           import('./recounts/recount-details.component').then((m) => m.RecountDetailsComponent),
       },
       {
+        path: 'catalog-transfers',
+        loadComponent: () =>
+          import('./catalog-transfers/catalog-transfers-list.component').then(
+            (m) => m.CatalogTransfersListComponent,
+          ),
+      },
+      {
         path: 'settings',
         loadChildren: () =>
           import('./settings/platform-settings.routes').then((m) => m.PLATFORM_SETTINGS_ROUTES),

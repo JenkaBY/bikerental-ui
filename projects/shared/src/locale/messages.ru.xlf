@@ -10073,6 +10073,106 @@
         <source><x id="created" equiv-text="created"/> new, <x id="updated" equiv-text="updated"/> changed, <x id="removed" equiv-text="removed"/> deactivated. This changes the live catalog.</source>
         <target>Новых: <x id="created" equiv-text="created"/>, изменено: <x id="updated" equiv-text="updated"/>, деактивировано: <x id="removed" equiv-text="removed"/>. Это изменит действующий каталог.</target>
       </trans-unit>
+      <trans-unit id="661902070951758627" datatype="html">
+        <source>Catalog transfers</source>
+        <target>Перенос каталогов</target>
+      </trans-unit>
+      <trans-unit id="1328333507285149069" datatype="html">
+        <source>Every template download, export, trial check and load of a catalog spreadsheet by every business, newest first. A new entry appears a few seconds after the transfer.</source>
+        <target>Все скачивания шаблонов, выгрузки, пробные проверки и загрузки таблиц каталогов всех бизнесов, сначала новые. Новая запись появляется через несколько секунд после операции.</target>
+      </trans-unit>
+      <trans-unit id="7493162780053502687" datatype="html">
+        <source>Could not load the catalog transfer history.</source>
+        <target>Не удалось загрузить историю переноса каталогов.</target>
+      </trans-unit>
+      <trans-unit id="920342704081678348" datatype="html">
+        <source>No catalog transfers match the filters.</source>
+        <target>Нет операций с каталогами, подходящих под фильтры.</target>
+      </trans-unit>
+      <trans-unit id="6849725902312323996" datatype="html">
+        <source>Reset filters</source>
+        <target>Сбросить фильтры</target>
+      </trans-unit>
+      <trans-unit id="4588618843305891254" datatype="html">
+        <source>Catalog</source>
+        <target>Каталог</target>
+      </trans-unit>
+      <trans-unit id="2392488717875840729" datatype="html">
+        <source>User</source>
+        <target>Пользователь</target>
+      </trans-unit>
+      <trans-unit id="5610425955750546094" datatype="html">
+        <source>Template</source>
+        <target>Шаблон</target>
+      </trans-unit>
+      <trans-unit id="7462301153729425254" datatype="html">
+        <source>Export</source>
+        <target>Выгрузка</target>
+      </trans-unit>
+      <trans-unit id="6234485896280027457" datatype="html">
+        <source>Trial check</source>
+        <target>Пробная проверка</target>
+      </trans-unit>
+      <trans-unit id="6459496991878633918" datatype="html">
+        <source>Refused</source>
+        <target>Отклонено</target>
+      </trans-unit>
+      <trans-unit id="7239750919884229270" datatype="html">
+        <source>Updated</source>
+        <target>Изменено</target>
+      </trans-unit>
+      <trans-unit id="7304948312686053217" datatype="html">
+        <source>Rows with errors</source>
+        <target>Строк с ошибками</target>
+      </trans-unit>
+      <trans-unit id="3493177290519833460" datatype="html">
+        <source>Exported rows</source>
+        <target>Выгружено строк</target>
+      </trans-unit>
+      <trans-unit id="9051845103484303680" datatype="html">
+        <source>Remove old entries</source>
+        <target>Удалить старые записи</target>
+      </trans-unit>
+      <trans-unit id="4822110868056334055" datatype="html">
+        <source>Remove old catalog transfer entries</source>
+        <target>Удаление старых записей о переносе каталогов</target>
+      </trans-unit>
+      <trans-unit id="7367670762429309667" datatype="html">
+        <source>Removes the entries of every business that occurred before the chosen date. This cannot be undone.</source>
+        <target>Удаляет записи всех бизнесов, сделанные до выбранной даты. Это действие нельзя отменить.</target>
+      </trans-unit>
+      <trans-unit id="37903298336550019" datatype="html">
+        <source>Remove entries before</source>
+        <target>Удалить записи до</target>
+      </trans-unit>
+      <trans-unit id="2974224736027638921" datatype="html">
+        <source>I understand that removed entries cannot be restored</source>
+        <target>Я понимаю, что удалённые записи нельзя восстановить</target>
+      </trans-unit>
+      <trans-unit id="4814285799071780083" datatype="html">
+        <source>Remove</source>
+        <target>Удалить</target>
+      </trans-unit>
+      <trans-unit id="189111528530031397" datatype="html">
+        <source>Removed <x id="count" equiv-text="count"/> entries.</source>
+        <target>Удалено записей: <x id="count" equiv-text="count"/>.</target>
+      </trans-unit>
+      <trans-unit id="6954423838971155901" datatype="html">
+        <source><x id="value" equiv-text="value"/> B</source>
+        <target><x id="value" equiv-text="value"/> Б</target>
+      </trans-unit>
+      <trans-unit id="6755963751318589443" datatype="html">
+        <source><x id="value" equiv-text="value"/> KB</source>
+        <target><x id="value" equiv-text="value"/> КБ</target>
+      </trans-unit>
+      <trans-unit id="5877522591293735669" datatype="html">
+        <source><x id="value" equiv-text="value"/> MB</source>
+        <target><x id="value" equiv-text="value"/> МБ</target>
+      </trans-unit>
+      <trans-unit id="3024352918195545398" datatype="html">
+        <source><x id="seconds" equiv-text="seconds"/> s</source>
+        <target><x id="seconds" equiv-text="seconds"/> с</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

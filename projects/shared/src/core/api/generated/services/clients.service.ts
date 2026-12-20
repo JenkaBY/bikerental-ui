@@ -41,6 +41,9 @@ import {
   ClientChangeFilterParams,
   ClientChangeResponse,
   SlugCheckResponse,
+  CatalogTransferFilterParams,
+  CatalogTransferResponse,
+  CatalogTransfersPurgedResponse,
 } from '../models';
 
 @Injectable({ providedIn: 'root' })
@@ -1134,6 +1137,111 @@ export class ClientsService {
     }
 
     return this.httpClient.request('get', url, {
+      observe,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  listCatalogTransfers(
+    filterParams: CatalogTransferFilterParams,
+    pageable: Pageable,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<CatalogTransferResponse>;
+  listCatalogTransfers(
+    filterParams: CatalogTransferFilterParams,
+    pageable: Pageable,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<CatalogTransferResponse>>;
+  listCatalogTransfers(
+    filterParams: CatalogTransferFilterParams,
+    pageable: Pageable,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<CatalogTransferResponse>>;
+  /** A page of every template download, export, trial check and real load of every business, newest first, optionally filtered by business, catalog, action, outcome and time range (from inclusive, to exclusive). The entries hold counts, codes and ids only, never row values or file names. The order is fixed; a sort parameter is ignored (platform manager only) */
+  listCatalogTransfers(
+    filterParams: CatalogTransferFilterParams,
+    pageable: Pageable,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/catalog-transfers`;
+
+    let params = new HttpParams();
+    if (filterParams != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, filterParams, 'filterParams');
+    }
+    if (pageable != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+
+    return this.httpClient.request('get', url, {
+      observe,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  purgeCatalogTransfers(
+    before: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<CatalogTransfersPurgedResponse>;
+  purgeCatalogTransfers(
+    before: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<CatalogTransfersPurgedResponse>>;
+  purgeCatalogTransfers(
+    before: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<CatalogTransfersPurgedResponse>>;
+  /** Removes every entry of every business that occurred before the given instant and answers how many were removed (platform manager only) */
+  purgeCatalogTransfers(
+    before: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/catalog-transfers`;
+
+    let params = new HttpParams();
+    if (before != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, before, 'before');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+
+    return this.httpClient.request('delete', url, {
       observe,
       headers,
       params,

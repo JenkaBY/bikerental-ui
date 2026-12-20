@@ -40,3 +40,4 @@ export * from './client-figures.mapper';
 export * from './subscription-limit.mapper';
 export * from './client-export.mapper';
 export * from './catalog-file.mapper';
+export * from './catalog-transfer.mapper';

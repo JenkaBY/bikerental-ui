@@ -1,0 +1,77 @@
+<div class="flex flex-wrap items-start gap-3 mb-2">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-48">
+    <mat-label>{{ Labels.CatalogTransferFilterBusiness }}</mat-label>
+    <input
+      #business
+      matInput
+      [value]="filter().business"
+      (keydown.enter)="onBusiness(business.value)"
+      (blur)="onBusiness(business.value)"
+    />
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-48">
+    <mat-label>{{ Labels.CatalogTransferColumnCatalog }}</mat-label>
+    <mat-select
+      [value]="filter().catalog"
+      (selectionChange)="filterChange.emit({ catalog: $event.value })"
+    >
+      <mat-option value="">{{ Labels.CatalogTransferFilterAll }}</mat-option>
+      @for (c of catalogs; track c) {
+        <mat-option [value]="c">{{ catalogLabel(c) }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-40">
+    <mat-label>{{ Labels.CatalogTransferColumnAction }}</mat-label>
+    <mat-select
+      [value]="filter().action"
+      (selectionChange)="filterChange.emit({ action: $event.value })"
+    >
+      <mat-option value="">{{ Labels.CatalogTransferFilterAll }}</mat-option>
+      @for (a of actions; track a) {
+        <mat-option [value]="a">{{ actionLabels[a] }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-40">
+    <mat-label>{{ Labels.CatalogTransferColumnOutcome }}</mat-label>
+    <mat-select
+      [value]="filter().outcome"
+      (selectionChange)="filterChange.emit({ outcome: $event.value })"
+    >
+      <mat-option value="">{{ Labels.CatalogTransferFilterAll }}</mat-option>
+      @for (o of outcomes; track o) {
+        <mat-option [value]="o">{{ outcomeLabels[o] }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-40">
+    <mat-label>{{ Labels.PointPeriodFrom }}</mat-label>
+    <input
+      matInput
+      [matDatepicker]="fromPicker"
+      [value]="filter().from"
+      [max]="filter().to"
+      (dateChange)="filterChange.emit({ from: $event.value })"
+    />
+    <mat-datepicker-toggle matIconSuffix [for]="fromPicker" />
+    <mat-datepicker #fromPicker />
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-40">
+    <mat-label>{{ Labels.PointPeriodTo }}</mat-label>
+    <input
+      matInput
+      [matDatepicker]="toPicker"
+      [value]="filter().to"
+      [min]="filter().from"
+      (dateChange)="filterChange.emit({ to: $event.value })"
+    />
+    <mat-datepicker-toggle matIconSuffix [for]="toPicker" />
+    <mat-datepicker #toPicker />
+  </mat-form-field>
+  @if (hasFilter()) {
+    <button mat-button class="!mt-2" (click)="resetFilters.emit()">
+      {{ Labels.CatalogTransferResetFilters }}
+    </button>
+  }
+</div>

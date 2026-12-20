@@ -1585,4 +1585,60 @@ export class Labels {
   static impexWrongCatalog(catalog: string): string {
     return $localize`This file is for a different catalog. Download the ${catalog}:catalog: template and use it instead.`;
   }
+  static readonly CatalogTransfersNavLabel = $localize`Catalog transfers`;
+  static readonly CatalogTransfersHint = $localize`Every template download, export, trial check and load of a catalog spreadsheet by every business, newest first. A new entry appears a few seconds after the transfer.`;
+  static readonly CatalogTransfersLoadError = $localize`Could not load the catalog transfer history.`;
+  static readonly CatalogTransfersEmptyState = $localize`No catalog transfers match the filters.`;
+  static readonly CatalogTransferFilterBusiness = $localize`Business slug`;
+  static readonly CatalogTransferFilterAll = $localize`All`;
+  static readonly CatalogTransferResetFilters = $localize`Reset filters`;
+  static readonly CatalogTransferColumnTime = $localize`Time`;
+  static readonly CatalogTransferColumnBusiness = $localize`Business`;
+  static readonly CatalogTransferColumnCatalog = $localize`Catalog`;
+  static readonly CatalogTransferColumnAction = $localize`Action`;
+  static readonly CatalogTransferColumnOutcome = $localize`Outcome`;
+  static readonly CatalogTransferColumnCounts = $localize`Rows`;
+  static readonly CatalogTransferColumnReason = $localize`Reason`;
+  static readonly CatalogTransferColumnSize = $localize`Size`;
+  static readonly CatalogTransferColumnDuration = $localize`Duration`;
+  static readonly CatalogTransferColumnUser = $localize`User`;
+  static readonly CatalogTransferActionTemplate = $localize`Template`;
+  static readonly CatalogTransferActionExport = $localize`Export`;
+  static readonly CatalogTransferActionDryRun = $localize`Trial check`;
+  static readonly CatalogTransferActionCommit = $localize`Load`;
+  static readonly CatalogTransferOutcomeSucceeded = $localize`Succeeded`;
+  static readonly CatalogTransferOutcomeRefused = $localize`Refused`;
+  static readonly CatalogTransferOutcomeFailed = $localize`Failed`;
+  static readonly CatalogTransferCountCreated = $localize`Created`;
+  static readonly CatalogTransferCountUpdated = $localize`Updated`;
+  static readonly CatalogTransferCountUnchanged = $localize`Unchanged`;
+  static readonly CatalogTransferCountDeactivated = $localize`Deactivated`;
+  static readonly CatalogTransferCountRowsWithErrors = $localize`Rows with errors`;
+  static readonly CatalogTransferCountExportedRows = $localize`Exported rows`;
+  static readonly CatalogTransferPurgeButton = $localize`Remove old entries`;
+  static readonly CatalogTransferPurgeTitle = $localize`Remove old catalog transfer entries`;
+  static readonly CatalogTransferPurgeHint = $localize`Removes the entries of every business that occurred before the chosen date. This cannot be undone.`;
+  static readonly CatalogTransferPurgeBefore = $localize`Remove entries before`;
+  static readonly CatalogTransferPurgeConfirm = $localize`I understand that removed entries cannot be restored`;
+  static readonly CatalogTransferPurgeSubmit = $localize`Remove`;
+
+  static catalogTransfersPurged(count: number): string {
+    return $localize`Removed ${count}:count: entries.`;
+  }
+
+  static fileSizeBytes(value: string): string {
+    return $localize`${value}:value: B`;
+  }
+
+  static fileSizeKilobytes(value: string): string {
+    return $localize`${value}:value: KB`;
+  }
+
+  static fileSizeMegabytes(value: string): string {
+    return $localize`${value}:value: MB`;
+  }
+
+  static durationSeconds(seconds: string): string {
+    return $localize`${seconds}:seconds: s`;
+  }
 }
