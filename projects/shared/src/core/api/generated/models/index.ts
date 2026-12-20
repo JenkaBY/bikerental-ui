@@ -607,6 +607,56 @@ export interface CostQuoteResponse {
   calculation: CostCalculationResponse;
 }
 
+export interface CatalogCellError {
+  sheet?: string;
+  row?: number;
+  column?: string;
+  columnLetter?: string;
+  code?: string;
+  params?: Record<string, any>;
+  message?: string;
+}
+
+export interface CatalogImportReport {
+  catalog?: string;
+  mode?: 'DRY_RUN' | 'COMMIT';
+  applied?: boolean;
+  templateVersion?: number;
+  totals?: ReportTotals;
+  rows?: Array<RowResult>;
+  extraOutcomes?: Array<ExtraOutcome>;
+  errors?: Array<CatalogCellError>;
+}
+
+export interface ExtraOutcome {
+  outcome?: 'CREATE' | 'UPDATE' | 'UNCHANGED' | 'DEACTIVATE';
+  key?: string;
+  label?: string;
+}
+
+export interface FieldChange {
+  column?: string;
+  oldValue?: string;
+  newValue?: string;
+}
+
+export interface ReportTotals {
+  create?: number;
+  update?: number;
+  unchanged?: number;
+  deactivate?: number;
+  rowsWithErrors?: number;
+  rows?: number;
+}
+
+export interface RowResult {
+  sheet?: string;
+  row?: number;
+  key?: string;
+  outcome?: 'CREATE' | 'UPDATE' | 'UNCHANGED' | 'DEACTIVATE';
+  changes?: Array<FieldChange>;
+}
+
 export interface SignAgreementRequest {
   signaturePng: string;
   rentalVersion: number;
@@ -685,56 +735,6 @@ export interface RentalForSigningRequest {
   specialPrice?: number;
   /** Discount percentage applied to the non-special subtotal (0-100); ignored when specialTariffId is set */
   discountPercent?: number;
-}
-
-export interface CatalogCellError {
-  sheet?: string;
-  row?: number;
-  column?: string;
-  columnLetter?: string;
-  code?: string;
-  params?: Record<string, any>;
-  message?: string;
-}
-
-export interface CatalogImportReport {
-  catalog?: string;
-  mode?: 'DRY_RUN' | 'COMMIT';
-  applied?: boolean;
-  templateVersion?: number;
-  totals?: ReportTotals;
-  rows?: Array<RowResult>;
-  extraOutcomes?: Array<ExtraOutcome>;
-  errors?: Array<CatalogCellError>;
-}
-
-export interface ExtraOutcome {
-  outcome?: 'CREATE' | 'UPDATE' | 'UNCHANGED' | 'DEACTIVATE';
-  key?: string;
-  label?: string;
-}
-
-export interface FieldChange {
-  column?: string;
-  oldValue?: string;
-  newValue?: string;
-}
-
-export interface ReportTotals {
-  create?: number;
-  update?: number;
-  unchanged?: number;
-  deactivate?: number;
-  rowsWithErrors?: number;
-  rows?: number;
-}
-
-export interface RowResult {
-  sheet?: string;
-  row?: number;
-  key?: string;
-  outcome?: 'CREATE' | 'UPDATE' | 'UNCHANGED' | 'DEACTIVATE';
-  changes?: Array<FieldChange>;
 }
 
 /** The action to perform through an emailed link; the action must match what the link was issued for */

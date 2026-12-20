@@ -5,6 +5,7 @@
     <div class="flex flex-wrap gap-3">
       <button
         mat-stroked-button
+        class="get-file"
         type="button"
         [disabled]="store.downloading().includes('template')"
         (click)="store.download('template')"
@@ -16,6 +17,7 @@
       </button>
       <button
         mat-stroked-button
+        class="get-file"
         type="button"
         [disabled]="store.downloading().includes('export')"
         (click)="store.download('export')"
@@ -39,6 +41,7 @@
       [disabled]="store.busy()"
       (fileChange)="store.chooseFile($event)"
     />
+    <ng-content select="[catalogOptions]" />
     <div class="mt-2 flex flex-wrap items-center gap-3">
       <button
         mat-raised-button

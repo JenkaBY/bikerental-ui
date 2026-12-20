@@ -9693,14 +9693,6 @@
         <source>The file is too large.</source>
         <target>Файл слишком большой.</target>
       </trans-unit>
-      <trans-unit id="4527093585612656932" datatype="html">
-        <source>The file has too many rows. The limit is <x id="maxRows" equiv-text="maxRows"/> rows. Split it into smaller files.</source>
-        <target>В файле слишком много строк. Ограничение: <x id="maxRows" equiv-text="maxRows"/> строк. Разделите его на несколько файлов.</target>
-      </trans-unit>
-      <trans-unit id="5808531147507610895" datatype="html">
-        <source>The file has too many rows. Split it into smaller files.</source>
-        <target>В файле слишком много строк. Разделите его на несколько файлов.</target>
-      </trans-unit>
       <trans-unit id="1865440638966009369" datatype="html">
         <source><x id="count" equiv-text="count"/> cells need fixing. Nothing was changed.</source>
         <target>Нужно исправить ячеек: <x id="count" equiv-text="count"/>. Ничего не изменено.</target>
@@ -9841,10 +9833,6 @@
         <source>Unchanged</source>
         <target>Без изменений</target>
       </trans-unit>
-      <trans-unit id="5406093358072761930" datatype="html">
-        <source>Removed</source>
-        <target>Удалено</target>
-      </trans-unit>
       <trans-unit id="8157372473189397040" datatype="html">
         <source>Errors</source>
         <target>Ошибок</target>
@@ -9924,10 +9912,6 @@
       <trans-unit id="4948249065019345423" datatype="html">
         <source><x id="created" equiv-text="created"/> new, <x id="updated" equiv-text="updated"/> changed. This changes the live catalog.</source>
         <target>Новых: <x id="created" equiv-text="created"/>, изменено: <x id="updated" equiv-text="updated"/>. Это изменит действующий каталог.</target>
-      </trans-unit>
-      <trans-unit id="7905596893639395940" datatype="html">
-        <source><x id="created" equiv-text="created"/> new, <x id="updated" equiv-text="updated"/> changed, <x id="removed" equiv-text="removed"/> removed. This changes the live catalog.</source>
-        <target>Новых: <x id="created" equiv-text="created"/>, изменено: <x id="updated" equiv-text="updated"/>, удалено: <x id="removed" equiv-text="removed"/>. Это изменит действующий каталог.</target>
       </trans-unit>
       <trans-unit id="1120773643843348182" datatype="html">
         <source>Changes (<x id="count" equiv-text="count"/>)</source>
@@ -10036,6 +10020,58 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1497</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="8113304199292057474" datatype="html">
+        <source>Must be on or after <x id="value" equiv-text="value"/>.</source>
+        <target>Дата должна быть не раньше <x id="value" equiv-text="value"/>.</target>
+      </trans-unit>
+      <trans-unit id="3766791890840191533" datatype="html">
+        <source>The date is too early.</source>
+        <target>Слишком ранняя дата.</target>
+      </trans-unit>
+      <trans-unit id="1645220999608153627" datatype="html">
+        <source>Too many rows: the limit is <x id="maxRows" equiv-text="maxRows"/> rows. Split the file into smaller files, or ask the platform to raise the limit if the catalog itself is larger.</source>
+        <target>Слишком много строк: ограничение — <x id="maxRows" equiv-text="maxRows"/> строк. Разделите файл на несколько файлов или попросите платформу повысить ограничение, если сам каталог больше.</target>
+      </trans-unit>
+      <trans-unit id="1373527808925574613" datatype="html">
+        <source>Too many rows. Split the file into smaller files, or ask the platform to raise the limit if the catalog itself is larger.</source>
+        <target>Слишком много строк. Разделите файл на несколько файлов или попросите платформу повысить ограничение, если сам каталог больше.</target>
+      </trans-unit>
+      <trans-unit id="2432185753898225661" datatype="html">
+        <source>Customers — spreadsheet</source>
+        <target>Клиенты — таблица</target>
+      </trans-unit>
+      <trans-unit id="2578744719348507171" datatype="html">
+        <source>customers</source>
+        <target>клиентов</target>
+      </trans-unit>
+      <trans-unit id="7549806216973995681" datatype="html">
+        <source>Tariffs — spreadsheet</source>
+        <target>Тарифы — таблица</target>
+      </trans-unit>
+      <trans-unit id="1184957465063904621" datatype="html">
+        <source>tariffs</source>
+        <target>тарифов</target>
+      </trans-unit>
+      <trans-unit id="2470785638844199674" datatype="html">
+        <source>Active tariffs that are not in the file</source>
+        <target>Активные тарифы, которых нет в файле</target>
+      </trans-unit>
+      <trans-unit id="3911308183167241673" datatype="html">
+        <source>Keep them active</source>
+        <target>Оставить активными</target>
+      </trans-unit>
+      <trans-unit id="2555657334370461372" datatype="html">
+        <source>Deactivate them</source>
+        <target>Деактивировать</target>
+      </trans-unit>
+      <trans-unit id="4793744310973281176" datatype="html">
+        <source>Deactivated</source>
+        <target>Деактивировано</target>
+      </trans-unit>
+      <trans-unit id="6260169725586745021" datatype="html">
+        <source><x id="created" equiv-text="created"/> new, <x id="updated" equiv-text="updated"/> changed, <x id="removed" equiv-text="removed"/> deactivated. This changes the live catalog.</source>
+        <target>Новых: <x id="created" equiv-text="created"/>, изменено: <x id="updated" equiv-text="updated"/>, деактивировано: <x id="removed" equiv-text="removed"/>. Это изменит действующий каталог.</target>
       </trans-unit>
     </body>
   </file>

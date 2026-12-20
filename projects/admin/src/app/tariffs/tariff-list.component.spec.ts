@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -116,6 +117,7 @@ describe('TariffListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [TariffListComponent],
       providers: [
+        provideRouter([]),
         { provide: TariffStore, useValue: tariffStore },
         { provide: MatDialog, useValue: dialog },
         { provide: MatSnackBar, useValue: snackBar },

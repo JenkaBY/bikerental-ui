@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -22,6 +22,7 @@ import { MatIcon } from '@angular/material/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CustomerListStore],
   imports: [
+    RouterLink,
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
@@ -39,6 +40,10 @@ import { MatIcon } from '@angular/material/icon';
           <mat-icon>add</mat-icon>
           <span>{{ Labels.CustomerNewButton }}</span>
         </button>
+        <a mat-stroked-button routerLink="file">
+          <mat-icon>upload_file</mat-icon>
+          <span>{{ Labels.ImpexEntryButton }}</span>
+        </a>
       </div>
 
       <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full mb-2">

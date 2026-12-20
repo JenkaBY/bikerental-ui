@@ -39,6 +39,7 @@ export class CatalogFileStore {
   private readonly _downloading = signal<readonly CatalogDownloadKind[]>([]);
   private readonly _commitCount = signal(0);
   private lastMode: CatalogImportMode = 'DRY_RUN';
+  private runId = 0;
 
   readonly file = this._file.asReadonly();
   readonly phase = this._phase.asReadonly();
@@ -63,7 +64,11 @@ export class CatalogFileStore {
   });
 
   configure(config: CatalogFileConfig): void {
+    const previous = this._config();
     this._config.set(config);
+    if (previous && previous !== config && this._file() && this._phase() !== 'committing') {
+      this.run('DRY_RUN', true);
+    }
   }
 
   chooseFile(file: File | null): void {
@@ -105,10 +110,10 @@ export class CatalogFileStore {
       });
   }
 
-  private run(mode: CatalogImportMode): void {
+  private run(mode: CatalogImportMode, restart = false): void {
     const file = this._file();
     const config = this._config();
-    if (!file || !config || this.busy()) return;
+    if (!file || !config || (this.busy() && !restart)) return;
     this.lastMode = mode;
     const refusal = precheck(file);
     if (refusal) {
@@ -121,9 +126,14 @@ export class CatalogFileStore {
       this._checkedFile.set(null);
     }
     this._phase.set(mode === 'DRY_RUN' ? 'checking' : 'committing');
+    const id = ++this.runId;
     config.import(file, mode).subscribe({
-      next: (report) => this.onReport(report, file, mode),
-      error: (err: unknown) => this.onError(ApiErrorParser.parse(err), mode),
+      next: (report) => {
+        if (id === this.runId) this.onReport(report, file, mode);
+      },
+      error: (err: unknown) => {
+        if (id === this.runId) this.onError(ApiErrorParser.parse(err), mode);
+      },
     });
   }
 

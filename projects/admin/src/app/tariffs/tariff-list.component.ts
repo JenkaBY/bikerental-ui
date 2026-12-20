@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -26,6 +27,7 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
+    RouterLink,
     CommonModule,
     MatTableModule,
     MatIconModule,
@@ -42,6 +44,10 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
           <mat-icon>add</mat-icon>
           <span>{{ Labels.NewTariffButton }}</span>
         </button>
+        <a mat-stroked-button routerLink="file">
+          <mat-icon>upload_file</mat-icon>
+          <span>{{ Labels.ImpexEntryButton }}</span>
+        </a>
       </div>
       @if (loading()) {
         <div class="flex justify-center py-6">
