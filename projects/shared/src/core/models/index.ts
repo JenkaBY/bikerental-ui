@@ -39,3 +39,4 @@ export * from './client-figures.model';
 export * from './subscription-limit.model';
 export * from './client-export.model';
 export * from './catalog-file.model';
+export * from './catalog-transfer.model';

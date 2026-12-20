@@ -1934,6 +1934,58 @@ export interface SlugCheckResponse {
   verdict: 'AVAILABLE' | 'RESERVED' | 'TAKEN' | 'MALFORMED';
 }
 
+export interface CatalogTransferFilterParams {
+  /** Only the entries of this business; an unknown slug is answered 404 shared.resource.not_found */
+  business?: string;
+  /** Only the entries of this catalog */
+  catalog?: string;
+  /** Only this action: TEMPLATE, EXPORT, DRY_RUN or COMMIT */
+  action?: 'TEMPLATE' | 'EXPORT' | 'DRY_RUN' | 'COMMIT';
+  /** Only this outcome: SUCCEEDED, REFUSED or FAILED */
+  outcome?: 'SUCCEEDED' | 'REFUSED' | 'FAILED';
+  /** Only entries at or after this instant, ISO-8601 with offset */
+  from?: string;
+  /** Only entries before this instant, ISO-8601 with offset */
+  to?: string;
+}
+
+/** Rows of one kind in a transfer; kinds with no rows are not listed */
+export interface CatalogTransferCountResponse {
+  /** CREATED, UPDATED, UNCHANGED, DEACTIVATED, ROWS_WITH_ERRORS or EXPORTED_ROWS */
+  type: 'CREATED' | 'UPDATED' | 'UNCHANGED' | 'DEACTIVATED' | 'ROWS_WITH_ERRORS' | 'EXPORTED_ROWS';
+  /** Number of rows of this kind */
+  amount?: number;
+}
+
+/** One recorded template download, export, trial check or real load of a catalog */
+export interface CatalogTransferResponse {
+  /** Id of the entry */
+  id: string;
+  /** Slug of the business */
+  clientSlug?: string;
+  /** Display name of the business */
+  clientName?: string;
+  /** Id of the user account that acted */
+  accountId: string;
+  /** Catalog, e.g. equipment-types, rental-points, equipment, customers, tariffs */
+  catalog: string;
+  /** TEMPLATE, EXPORT, DRY_RUN (trial check) or COMMIT (real load) */
+  action: 'TEMPLATE' | 'EXPORT' | 'DRY_RUN' | 'COMMIT';
+  /** Chosen option as key and code, e.g. existingTariffs -> KEEP; empty when none */
+  options: Record<string, string>;
+  /** SUCCEEDED, REFUSED or FAILED */
+  outcome: 'SUCCEEDED' | 'REFUSED' | 'FAILED';
+  /** Error code of a refusal; null for SUCCEEDED and FAILED */
+  reasonCode?: string;
+  counts: Array<CatalogTransferCountResponse>;
+  /** Size of the uploaded or downloaded file in bytes; null for a template */
+  fileSize?: number;
+  /** Duration of the action in milliseconds */
+  durationMillis?: number;
+  /** Time the action finished */
+  occurredAt: string;
+}
+
 export interface ClientSummaryFilterParams {
   /** Range start (inclusive), format yyyy-MM-dd */
   from: string;
@@ -2807,6 +2859,12 @@ export interface AgreementTemplateVariableResponse {
   key?: string;
   description?: string;
   example?: string;
+}
+
+/** Result of removing old catalog transfer history entries */
+export interface CatalogTransfersPurgedResponse {
+  /** Number of entries removed */
+  deleted?: number;
 }
 
 /** Request Options for Angular HttpClient requests */

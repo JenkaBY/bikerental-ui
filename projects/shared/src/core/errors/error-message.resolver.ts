@@ -77,6 +77,11 @@ export class ErrorMessageResolver {
     return resolveCatalogCellErrorMessage(code, params);
   }
 
+  resolveCode(code: string): string {
+    const template = ErrorMessageCatalog[code];
+    return template ? render(template, {}) : code;
+  }
+
   resolveField(field: FieldError): string {
     return resolveFieldErrorMessage(field);
   }

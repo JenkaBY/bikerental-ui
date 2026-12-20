@@ -2157,6 +2157,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">17</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1592</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="2552936269218722860" datatype="html">
         <source>The short name of your business, e.g. velo-riga</source>
@@ -2358,6 +2362,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">38</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1593</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4759723562137600498" datatype="html">
@@ -3863,6 +3871,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1227</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1601</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="6057340707792186331" datatype="html">
         <source>Money movement</source>
@@ -3945,6 +3957,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">277</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1603</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5892429938798161501" datatype="html">
@@ -5614,6 +5630,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1171</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1612</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="7195017997146645546" datatype="html">
         <source>Activated</source>
@@ -5631,6 +5651,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">573</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1615</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8628075147440184719" datatype="html">
@@ -7327,6 +7351,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">862</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1595</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="156983938817494093" datatype="html">
         <source>Remaining in drawer</source>
@@ -7516,6 +7544,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1472</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1596</context>
         </context-group>
         <note priority="1" from="description">admin nav business page</note>
       </trans-unit>
@@ -9063,6 +9095,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1465</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1611</context>
+        </context-group>
         <note priority="1" from="description">email delivery</note>
       </trans-unit>
       <trans-unit id="9209117027036326781" datatype="html">
@@ -9627,6 +9663,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1278</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1609</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="8562778474158270448" datatype="html">
         <source>Abandoned</source>
@@ -10145,6 +10185,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1382</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1602</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="383181061702648553" datatype="html">
         <source>Queued</source>
@@ -10429,6 +10473,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1434</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1599</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5126821113790705261" datatype="html">
@@ -10900,6 +10948,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1521</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1608</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="4691064838760851520" datatype="html">
         <source>Check result</source>
@@ -10920,6 +10972,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1524</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1600</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5280218112746407598" datatype="html">
@@ -10954,6 +11010,10 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1550</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1614</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="4793744310973281176" datatype="html">
         <source>Deactivated</source>
@@ -10986,6 +11046,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1531</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1598</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2176659033176029418" datatype="html">
@@ -11147,6 +11211,181 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1586</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="661902070951758627" datatype="html">
+        <source>Catalog transfers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1588</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1328333507285149069" datatype="html">
+        <source>Every template download, export, trial check and load of a catalog spreadsheet by every business, newest first. A new entry appears a few seconds after the transfer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1589</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7493162780053502687" datatype="html">
+        <source>Could not load the catalog transfer history.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1590</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="920342704081678348" datatype="html">
+        <source>No catalog transfers match the filters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1591</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6849725902312323996" datatype="html">
+        <source>Reset filters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1594</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4588618843305891254" datatype="html">
+        <source>Catalog</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1597</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2392488717875840729" datatype="html">
+        <source>User</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1604</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5610425955750546094" datatype="html">
+        <source>Template</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1605</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7462301153729425254" datatype="html">
+        <source>Export</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1606</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6234485896280027457" datatype="html">
+        <source>Trial check</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1607</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6459496991878633918" datatype="html">
+        <source>Refused</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1610</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7239750919884229270" datatype="html">
+        <source>Updated</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1613</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7304948312686053217" datatype="html">
+        <source>Rows with errors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1616</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3493177290519833460" datatype="html">
+        <source>Exported rows</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1617</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9051845103484303680" datatype="html">
+        <source>Remove old entries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1618</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4822110868056334055" datatype="html">
+        <source>Remove old catalog transfer entries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1619</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7367670762429309667" datatype="html">
+        <source>Removes the entries of every business that occurred before the chosen date. This cannot be undone.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1620</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="37903298336550019" datatype="html">
+        <source>Remove entries before</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1621</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2974224736027638921" datatype="html">
+        <source>I understand that removed entries cannot be restored</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1622</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4814285799071780083" datatype="html">
+        <source>Remove</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1623</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="189111528530031397" datatype="html">
+        <source>Removed <x id="count" equiv-text="count"/> entries.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1626</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6954423838971155901" datatype="html">
+        <source><x id="value" equiv-text="value"/> B</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1630</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6755963751318589443" datatype="html">
+        <source><x id="value" equiv-text="value"/> KB</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1634</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5877522591293735669" datatype="html">
+        <source><x id="value" equiv-text="value"/> MB</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1638</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3024352918195545398" datatype="html">
+        <source><x id="seconds" equiv-text="seconds"/> s</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1642</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8433263439578205214" datatype="html">

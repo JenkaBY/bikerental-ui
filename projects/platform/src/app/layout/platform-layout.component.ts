@@ -14,6 +14,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: Labels.PlatformManagersNavLabel, route: 'managers', icon: 'admin_panel_settings' },
   { label: Labels.ClientsNavLabel, route: 'clients', icon: 'business' },
   { label: Labels.UsageRecountsNavLabel, route: 'recounts', icon: 'calculate' },
+  { label: Labels.CatalogTransfersNavLabel, route: 'catalog-transfers', icon: 'swap_vert' },
   { label: Labels.PlatformSettingsNavLabel, route: 'settings', icon: 'tune' },
 ];
 
