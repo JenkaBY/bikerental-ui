@@ -6,9 +6,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { EMPTY } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { ApiErrorParser } from '../../../../core/errors/api-error.parser';
+import { NotificationService } from '../../../../core/errors/notification.service';
+import { ErrorMessageResolver } from '../../../../core/errors/error-message.resolver';
+import { applyServerErrors, clearServerErrors } from '../../../../core/errors/server-errors.util';
 import { CancelButtonComponent } from '../../cancel-button/cancel-button.component';
 import { CustomerStore } from '../../../../core/state/customer.store';
 import { FormErrorMessages } from '../../../validators/form-error-messages';
@@ -40,7 +41,9 @@ import { CustomerFormProvider } from '../customer-form.provider';
           @if (
             formProvider.form.controls.phone.invalid && formProvider.form.controls.phone.touched
           ) {
-            <mat-error>{{ FormErrorMessages.phoneRequired }}</mat-error>
+            <mat-error>{{
+              formProvider.form.controls.phone.getError('server') ?? FormErrorMessages.phoneRequired
+            }}</mat-error>
           }
         </mat-form-field>
 
@@ -51,7 +54,10 @@ import { CustomerFormProvider } from '../customer-form.provider';
             formProvider.form.controls.firstName.invalid &&
             formProvider.form.controls.firstName.touched
           ) {
-            <mat-error>{{ FormErrorMessages.firstNameRequired }}</mat-error>
+            <mat-error>{{
+              formProvider.form.controls.firstName.getError('server') ??
+                FormErrorMessages.firstNameRequired
+            }}</mat-error>
           }
         </mat-form-field>
 
@@ -62,7 +68,10 @@ import { CustomerFormProvider } from '../customer-form.provider';
             formProvider.form.controls.lastName.invalid &&
             formProvider.form.controls.lastName.touched
           ) {
-            <mat-error>{{ FormErrorMessages.lastNameRequired }}</mat-error>
+            <mat-error>{{
+              formProvider.form.controls.lastName.getError('server') ??
+                FormErrorMessages.lastNameRequired
+            }}</mat-error>
           }
         </mat-form-field>
 
@@ -72,7 +81,9 @@ import { CustomerFormProvider } from '../customer-form.provider';
           @if (
             formProvider.form.controls.email.invalid && formProvider.form.controls.email.touched
           ) {
-            <mat-error>{{ FormErrorMessages.emailInvalid }}</mat-error>
+            <mat-error>{{
+              formProvider.form.controls.email.getError('server') ?? FormErrorMessages.emailInvalid
+            }}</mat-error>
           }
         </mat-form-field>
 
@@ -85,13 +96,19 @@ import { CustomerFormProvider } from '../customer-form.provider';
             formProvider.form.controls.birthDate.invalid &&
             formProvider.form.controls.birthDate.touched
           ) {
-            <mat-error>{{ FormErrorMessages.birthDateFuture }}</mat-error>
+            <mat-error>{{
+              formProvider.form.controls.birthDate.getError('server') ??
+                FormErrorMessages.birthDateFuture
+            }}</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.CustomerNotesLabel }}</mat-label>
           <textarea matInput formControlName="notes" rows="3"></textarea>
+          @if (formProvider.form.controls.notes.hasError('server')) {
+            <mat-error>{{ formProvider.form.controls.notes.getError('server') }}</mat-error>
+          }
         </mat-form-field>
       </form>
     </mat-dialog-content>
@@ -110,24 +127,29 @@ export class CustomerCreateDialogComponent {
   protected readonly customerStore = inject(CustomerStore);
 
   private readonly dialogRef = inject<MatDialogRef<CustomerCreateDialogComponent>>(MatDialogRef);
-  private readonly snackBar = inject(MatSnackBar);
+  private readonly notifications = inject(NotificationService);
+  private readonly resolver = inject(ErrorMessageResolver);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly formProvider = inject(CustomerFormProvider);
 
   public submit(): void {
     if (!this.formProvider.isValid || this.customerStore.saving()) return;
 
+    clearServerErrors(this.formProvider.form);
     this.customerStore
       .create(this.formProvider.getCustomerWrite())
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        catchError(() => {
-          this.snackBar.open(Labels.CustomerCreateError, undefined, { duration: 4000 });
-          return EMPTY;
-        }),
-      )
-      .subscribe((customer) => {
-        this.dialogRef.close(customer.id);
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (customer) => this.dialogRef.close(customer.id),
+        error: (err: unknown) => {
+          const apiError = ApiErrorParser.parse(err);
+          const unmatched = applyServerErrors(this.formProvider.form, apiError);
+          if (apiError.fieldErrors.length === 0) {
+            this.notifications.error(this.resolver.resolve(apiError));
+          } else if (unmatched.length > 0) {
+            this.notifications.error(unmatched.join(' '));
+          }
+        },
       });
   }
 

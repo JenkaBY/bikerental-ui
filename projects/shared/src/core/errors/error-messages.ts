@@ -160,6 +160,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   'validation.negative_or_zero': $localize`Must be zero or less.`,
   'validation.email': $localize`Enter a valid email address.`,
   'validation.pattern': $localize`The value does not match the required format.`,
+  'validation.not_before': validationNotBeforeMessage,
   'validation.past': $localize`Must be a date in the past.`,
   'validation.past_or_present': $localize`Must be today or earlier.`,
   'validation.country_code': $localize`Enter a valid two-letter country code, for example DE.`,
@@ -603,6 +604,14 @@ const DATE_RANGE_PARAM_LABELS: Record<string, string> = {
   activeTo: $localize`Active to`,
 };
 
+function validationNotBeforeMessage(params: Record<string, unknown>): string {
+  const value = params['value'];
+  if (typeof value === 'string' && value.length > 0) {
+    return $localize`Must be on or after ${value}:value:.`;
+  }
+  return $localize`The date is too early.`;
+}
+
 function validDateRangeMessage(params: Record<string, unknown>): string {
   const from = params['from'];
   const to = params['to'];
@@ -701,9 +710,9 @@ function catalogFileTooLargeMessage(params: Record<string, unknown>): string {
 function catalogFileTooManyRowsMessage(params: Record<string, unknown>): string {
   const maxRows = params['maxRows'];
   if (typeof maxRows === 'number') {
-    return $localize`The file has too many rows. The limit is ${maxRows}:maxRows: rows. Split it into smaller files.`;
+    return $localize`Too many rows: the limit is ${maxRows}:maxRows: rows. Split the file into smaller files, or ask the platform to raise the limit if the catalog itself is larger.`;
   }
-  return $localize`The file has too many rows. Split it into smaller files.`;
+  return $localize`Too many rows. Split the file into smaller files, or ask the platform to raise the limit if the catalog itself is larger.`;
 }
 
 function catalogFileRowsInvalidMessage(params: Record<string, unknown>): string {

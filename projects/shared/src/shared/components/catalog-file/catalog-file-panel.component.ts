@@ -57,6 +57,12 @@ type ResultTab = 'changes' | 'errors';
   host: { class: 'flex w-full max-w-[1100px] flex-col gap-4 p-4' },
   templateUrl: './catalog-file-panel.component.html',
   styles: `
+    .get-file {
+      --mat-button-outlined-label-text-color: #3f51b5;
+      --mat-button-outlined-outline-color: #3f51b5;
+      --mat-button-outlined-state-layer-color: #3f51b5;
+      --mat-button-outlined-ripple-color: rgba(63, 81, 181, 0.12);
+    }
     .load-ready {
       --mat-button-protected-container-color: #059669;
       --mat-button-protected-label-text-color: #fff;

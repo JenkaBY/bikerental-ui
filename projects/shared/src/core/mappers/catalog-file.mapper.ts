@@ -2,6 +2,7 @@ import type { HttpResponse } from '@angular/common/http';
 import type {
   CatalogCellError as CatalogCellErrorResponse,
   CatalogImportReport as CatalogImportReportResponse,
+  ExtraOutcome,
   FieldChange,
   RowResult,
 } from '@api-models';
@@ -18,7 +19,10 @@ import { extractFilenameFromContentDisposition } from '../api/generated/utils/fi
 export class CatalogFileMapper {
   static reportFromResponse(r: CatalogImportReportResponse): CatalogImportReport {
     const errors = (r.errors ?? []).map(CatalogFileMapper.cellError);
-    const rows = (r.rows ?? []).map(CatalogFileMapper.row);
+    const rows = [
+      ...(r.rows ?? []).map(CatalogFileMapper.row),
+      ...(r.extraOutcomes ?? []).map(CatalogFileMapper.extra),
+    ];
     const t = r.totals;
     const totals: CatalogImportTotals = {
       rows: t?.rows ?? rows.length,
@@ -62,6 +66,16 @@ export class CatalogFileMapper {
       key: r.key ?? '',
       outcome: r.outcome ?? 'UNCHANGED',
       changes: (r.changes ?? []).map(CatalogFileMapper.change),
+    };
+  }
+
+  private static extra(e: ExtraOutcome): CatalogImportRow {
+    return {
+      sheet: '',
+      row: null,
+      key: e.label ? `${e.label} (${e.key ?? ''})` : (e.key ?? ''),
+      outcome: e.outcome ?? 'DEACTIVATE',
+      changes: [],
     };
   }
 

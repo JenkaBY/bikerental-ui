@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, input, OnInit, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  OnInit,
+  output,
+} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
@@ -11,6 +19,8 @@ import { CancelButtonComponent } from '../../cancel-button/cancel-button.compone
 import { SaveButtonComponent } from '../../save-button/save-button.component';
 import { CustomerFormProvider } from '../customer-form.provider';
 import { FormErrorMessages } from '../../../validators/form-error-messages';
+import type { ApiError } from '../../../../core/errors/api-error.model';
+import { applyServerErrors, clearServerErrors } from '../../../../core/errors/server-errors.util';
 
 @Component({
   selector: 'app-customer-edit',
@@ -31,7 +41,9 @@ import { FormErrorMessages } from '../../../validators/form-error-messages';
         <mat-label>{{ Labels.CustomerPhoneLabel }}</mat-label>
         <input matInput formControlName="phone" />
         @if (formProvider.form.controls.phone.invalid && formProvider.form.controls.phone.touched) {
-          <mat-error>{{ FormErrorMessages.phoneRequired }}</mat-error>
+          <mat-error>{{
+            formProvider.form.controls.phone.getError('server') ?? FormErrorMessages.phoneRequired
+          }}</mat-error>
         }
       </mat-form-field>
 
@@ -42,7 +54,10 @@ import { FormErrorMessages } from '../../../validators/form-error-messages';
           formProvider.form.controls.firstName.invalid &&
           formProvider.form.controls.firstName.touched
         ) {
-          <mat-error>{{ FormErrorMessages.firstNameRequired }}</mat-error>
+          <mat-error>{{
+            formProvider.form.controls.firstName.getError('server') ??
+              FormErrorMessages.firstNameRequired
+          }}</mat-error>
         }
       </mat-form-field>
 
@@ -52,7 +67,10 @@ import { FormErrorMessages } from '../../../validators/form-error-messages';
         @if (
           formProvider.form.controls.lastName.invalid && formProvider.form.controls.lastName.touched
         ) {
-          <mat-error>{{ FormErrorMessages.lastNameRequired }}</mat-error>
+          <mat-error>{{
+            formProvider.form.controls.lastName.getError('server') ??
+              FormErrorMessages.lastNameRequired
+          }}</mat-error>
         }
       </mat-form-field>
 
@@ -60,7 +78,9 @@ import { FormErrorMessages } from '../../../validators/form-error-messages';
         <mat-label>{{ Labels.CustomerEmailLabel }}</mat-label>
         <input matInput formControlName="email" type="email" />
         @if (formProvider.form.controls.email.invalid && formProvider.form.controls.email.touched) {
-          <mat-error>{{ FormErrorMessages.emailInvalid }}</mat-error>
+          <mat-error>{{
+            formProvider.form.controls.email.getError('server') ?? FormErrorMessages.emailInvalid
+          }}</mat-error>
         }
       </mat-form-field>
 
@@ -73,13 +93,19 @@ import { FormErrorMessages } from '../../../validators/form-error-messages';
           formProvider.form.controls.birthDate.invalid &&
           formProvider.form.controls.birthDate.touched
         ) {
-          <mat-error>{{ FormErrorMessages.birthDateFuture }}</mat-error>
+          <mat-error>{{
+            formProvider.form.controls.birthDate.getError('server') ??
+              FormErrorMessages.birthDateFuture
+          }}</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="w-full mb-4">
         <mat-label>{{ Labels.CustomerNotesLabel }}</mat-label>
         <textarea matInput formControlName="notes" rows="3"></textarea>
+        @if (formProvider.form.controls.notes.hasError('server')) {
+          <mat-error>{{ formProvider.form.controls.notes.getError('server') }}</mat-error>
+        }
       </mat-form-field>
 
       <div class="flex gap-2 justify-end items-center">
@@ -92,6 +118,8 @@ import { FormErrorMessages } from '../../../validators/form-error-messages';
 export class CustomerEditComponent implements OnInit {
   readonly customer = input.required<Customer>();
   readonly saving = input<boolean>(false);
+  readonly serverError = input<ApiError | null>(null);
+  readonly unmatchedErrors = output<string[]>();
   readonly saveCustomer = output<CustomerWrite>();
   readonly cancelEdit = output<void>();
 
@@ -99,12 +127,22 @@ export class CustomerEditComponent implements OnInit {
   protected readonly FormErrorMessages = FormErrorMessages;
   protected readonly formProvider = inject(CustomerFormProvider);
 
+  constructor() {
+    effect(() => {
+      const error = this.serverError();
+      if (!error) return;
+      const unmatched = applyServerErrors(this.formProvider.form, error);
+      if (unmatched.length > 0) this.unmatchedErrors.emit(unmatched);
+    });
+  }
+
   ngOnInit(): void {
     this.formProvider.patchValue(this.customer());
   }
 
   protected submit(): void {
     if (!this.canSave()) return;
+    clearServerErrors(this.formProvider.form);
     this.saveCustomer.emit(this.formProvider.getCustomerWrite());
   }
 

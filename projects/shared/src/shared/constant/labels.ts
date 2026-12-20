@@ -1486,6 +1486,13 @@ export class Labels {
   static readonly ImpexPointsCatalog = $localize`rental points`;
   static readonly ImpexEquipmentPageTitle = $localize`Equipment — spreadsheet`;
   static readonly ImpexEquipmentCatalog = $localize`equipment`;
+  static readonly ImpexCustomersPageTitle = $localize`Customers — spreadsheet`;
+  static readonly ImpexCustomersCatalog = $localize`customers`;
+  static readonly ImpexTariffsPageTitle = $localize`Tariffs — spreadsheet`;
+  static readonly ImpexTariffsCatalog = $localize`tariffs`;
+  static readonly ImpexExistingTariffsTitle = $localize`Active tariffs that are not in the file`;
+  static readonly ImpexExistingTariffsKeep = $localize`Keep them active`;
+  static readonly ImpexExistingTariffsDeactivate = $localize`Deactivate them`;
   static readonly ImpexColCountry = $localize`Country`;
   static readonly ImpexColCity = $localize`City`;
   static readonly ImpexColStreet = $localize`Street`;
@@ -1518,7 +1525,7 @@ export class Labels {
   static readonly ImpexTotalNew = $localize`New`;
   static readonly ImpexTotalChanged = $localize`Changed`;
   static readonly ImpexTotalUnchanged = $localize`Unchanged`;
-  static readonly ImpexTotalRemoved = $localize`Removed`;
+  static readonly ImpexTotalRemoved = $localize`:catalog import outcome|:Deactivated`;
   static readonly ImpexTotalErrors = $localize`Errors`;
   static readonly ImpexColRow = $localize`Row`;
   static readonly ImpexColAction = $localize`Action`;
@@ -1541,7 +1548,7 @@ export class Labels {
   static readonly ImpexActionNew = $localize`New`;
   static readonly ImpexActionChanged = $localize`Changed`;
   static readonly ImpexActionUnchanged = $localize`Unchanged`;
-  static readonly ImpexActionRemoved = $localize`Removed`;
+  static readonly ImpexActionRemoved = $localize`:catalog import outcome|:Deactivated`;
 
   static impexSizeLimit(maxSize: string): string {
     return $localize`.xlsx, up to ${maxSize}:maxSize:`;
@@ -1552,7 +1559,7 @@ export class Labels {
   }
 
   static impexConfirmBodyWithRemoved(created: number, updated: number, removed: number): string {
-    return $localize`${created}:created: new, ${updated}:updated: changed, ${removed}:removed: removed. This changes the live catalog.`;
+    return $localize`${created}:created: new, ${updated}:updated: changed, ${removed}:removed: deactivated. This changes the live catalog.`;
   }
 
   static impexTabChanges(count: number): string {

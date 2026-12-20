@@ -56,6 +56,11 @@ export const routes: Routes = [
           import('./tariffs/tariff-list.component').then((m) => m.TariffListComponent),
       },
       {
+        path: 'tariffs/file',
+        loadComponent: () =>
+          import('./tariffs/tariff-file-page.component').then((m) => m.TariffFilePageComponent),
+      },
+      {
         path: 'agreements',
         loadComponent: () =>
           import('./agreements/agreement-list.component').then((m) => m.AgreementListComponent),
@@ -64,6 +69,13 @@ export const routes: Routes = [
         path: 'customers',
         loadComponent: () =>
           import('./customers/customer-list.component').then((m) => m.CustomerListComponent),
+      },
+      {
+        path: 'customers/file',
+        loadComponent: () =>
+          import('./customers/customer-file-page.component').then(
+            (m) => m.CustomerFilePageComponent,
+          ),
       },
       {
         path: 'customers/:id',

@@ -27,7 +27,7 @@ const OUTCOMES: Record<CatalogRowOutcome, OutcomeStyle> = {
   },
   DEACTIVATE: {
     label: Labels.ImpexActionRemoved,
-    icon: 'remove_circle',
+    icon: 'block',
     classes: 'bg-amber-100 text-amber-800',
   },
 };

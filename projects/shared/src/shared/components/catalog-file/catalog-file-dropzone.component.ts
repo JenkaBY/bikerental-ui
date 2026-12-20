@@ -54,12 +54,14 @@ import { FileSizePipe, formatFileSize } from '../../pipes/file-size.pipe';
       } @else {
         <span class="text-slate-700">{{ Labels.ImpexDropHint }}</span>
         <button
-          mat-button
+          mat-flat-button
+          color="primary"
           type="button"
           [disabled]="disabled()"
           aria-describedby="catalog-file-size-hint"
           (click)="picker.click()"
         >
+          <mat-icon>upload_file</mat-icon>
           {{ Labels.ImpexChooseFile }}
         </button>
         <span id="catalog-file-size-hint" class="text-sm text-slate-500">{{ sizeHint() }}</span>

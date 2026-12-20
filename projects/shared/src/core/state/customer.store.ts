@@ -4,6 +4,7 @@ import { CustomersService } from '../api/generated';
 import { CustomerMapper } from '../mappers';
 import type { Customer, CustomerWrite } from '@ui-models';
 import { tap } from 'rxjs/operators';
+import { suppressErrorNotification } from '../errors/http-error-context';
 
 @Injectable()
 export class CustomerStore {
@@ -37,21 +38,29 @@ export class CustomerStore {
 
   create(write: CustomerWrite): Observable<Customer> {
     this._saving.set(true);
-    return this.service.createCustomer(CustomerMapper.toRequest(write)).pipe(
-      map((r) => CustomerMapper.fromResponse(r)),
-      finalize(() => this._saving.set(false)),
-    );
+    return this.service
+      .createCustomer(CustomerMapper.toRequest(write), 'body', {
+        context: suppressErrorNotification(),
+      })
+      .pipe(
+        map((r) => CustomerMapper.fromResponse(r)),
+        finalize(() => this._saving.set(false)),
+      );
   }
 
   update(id: string, write: CustomerWrite) {
     this._saving.set(true);
-    return this.service.updateCustomer(id, CustomerMapper.toRequest(write)).pipe(
-      map((r) => {
-        const mapped = CustomerMapper.fromResponse(r);
-        this._customer.set(mapped);
-        return mapped;
-      }),
-      finalize(() => this._saving.set(false)),
-    );
+    return this.service
+      .updateCustomer(id, CustomerMapper.toRequest(write), 'body', {
+        context: suppressErrorNotification(),
+      })
+      .pipe(
+        map((r) => {
+          const mapped = CustomerMapper.fromResponse(r);
+          this._customer.set(mapped);
+          return mapped;
+        }),
+        finalize(() => this._saving.set(false)),
+      );
   }
 }
