@@ -190,7 +190,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.RESPONSIBLE_PARTY_REQUIRED]: $localize`Select either a rental or a customer to attach this report to — not both, not neither.`,
 
   // Rental point registry
-  [ErrorCode.POINT_SLUG_DUPLICATE]: $localize`A rental point with this slug already exists.`,
+  [ErrorCode.POINT_SLUG_DUPLICATE]: $localize`Your business already has a rental point with this slug. The slug must be unique among the points of your business.`,
   [ErrorCode.POINT_STATUS_TRANSITION_FORBIDDEN]: $localize`This status change is not allowed for the rental point. A permanently closed point cannot be edited.`,
   [ErrorCode.POINT_LOCATION_CURRENCY_MISMATCH]: $localize`The currency of the chosen country does not match the business currency. Choose a location in a country that uses the business currency.`,
   [ErrorCode.POINT_CATALOG_NEW_POINT_CLOSED]: $localize`A new rental point can't be added as permanently closed. Choose another status.`,
