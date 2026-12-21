@@ -10173,6 +10173,10 @@
         <source><x id="seconds" equiv-text="seconds"/> s</source>
         <target><x id="seconds" equiv-text="seconds"/> с</target>
       </trans-unit>
+      <trans-unit id="8257479288724867334" datatype="html">
+        <source>Show inactive</source>
+        <target>Показать неактивные</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

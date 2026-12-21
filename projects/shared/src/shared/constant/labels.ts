@@ -43,6 +43,11 @@ export class Labels {
   static readonly Tariff = $localize`Tariff`;
   static readonly Tariffs = $localize`Tariffs`;
   static readonly TariffsEmptyState = $localize`No tariffs found`;
+  static readonly TariffShowInactive = $localize`Show inactive`;
+  static readonly TariffEquipmentTypeFilter = $localize`Equipment types`;
+  static readonly TariffSortBy = $localize`Sort by`;
+  static readonly TariffSortByName = $localize`:tariff sort option:Name`;
+  static readonly TariffSortByEquipmentType = $localize`:tariff sort option:Equipment type`;
   static readonly EquipmentEmptyState = $localize`No equipment found`;
   static readonly EquipmentTypesEmptyState = $localize`No equipment types found`;
   static readonly CreateTariff = $localize`Create Tariff`;

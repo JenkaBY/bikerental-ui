@@ -5,11 +5,12 @@ import {
   DestroyRef,
   inject,
   OnInit,
+  computed,
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -18,9 +19,14 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Tariff } from '@ui-models';
-import { Labels, TariffStore } from '@bikerental/shared';
+import { Labels, PaginatorComponent, TariffStore } from '@bikerental/shared';
 import { MatDialog } from '@angular/material/dialog';
 import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.component';
+import {
+  DEFAULT_TARIFF_FILTERS,
+  TariffFilters,
+  TariffFiltersComponent,
+} from './tariff-filters.component';
 
 @Component({
   selector: 'app-tariff-list',
@@ -34,7 +40,8 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
     MatTooltipModule,
     MatButtonModule,
     MatSlideToggleModule,
-    MatPaginatorModule,
+    PaginatorComponent,
+    TariffFiltersComponent,
     MatProgressSpinnerModule,
   ],
   template: `
@@ -49,13 +56,14 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
           <span>{{ Labels.ImpexEntryButton }}</span>
         </a>
       </div>
+      <app-tariff-filters [filters]="filters()" (filtersChange)="onFilters($event)" />
       @if (loading()) {
         <div class="flex justify-center py-6">
           <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
         </div>
       }
       @if (!loading() && items().length > 0) {
-        <table mat-table [dataSource]="items()" class="min-w-full">
+        <table mat-table [dataSource]="pageItems()" class="min-w-full">
           <!-- Name -->
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
@@ -148,14 +156,12 @@ import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.compone
         </div>
       }
 
-      <mat-paginator
-        [length]="totalItems()"
+      <app-paginator
+        [length]="items().length"
         [pageIndex]="page()"
         [pageSize]="pageSize()"
-        [pageSizeOptions]="pageSizeOptions"
         (page)="onPage($event)"
-      >
-      </mat-paginator>
+      />
     </div>
   `,
 })
@@ -165,12 +171,27 @@ export class TariffListComponent implements OnInit {
   private store = inject(TariffStore);
   private dialog = inject(MatDialog);
 
-  readonly items = this.store.tariffs;
-  readonly totalItems = this.store.totalItems;
   readonly loading = this.store.loading;
-  readonly page = this.store.currentPage;
-  readonly pageSize = this.store.pageSize;
-  readonly pageSizeOptions = [5, 10, 25];
+  readonly filters = signal<TariffFilters>(DEFAULT_TARIFF_FILTERS);
+  readonly page = signal(0);
+  readonly pageSize = signal(10);
+
+  readonly items = computed(() => {
+    const { showInactive, equipmentTypeSlugs, sort } = this.filters();
+    const bySort = (t: Tariff) => (sort === 'name' ? t.name : t.equipmentType.name);
+    return this.store
+      .tariffs()
+      .filter((t) => showInactive || t.isActive)
+      .filter(
+        (t) => !equipmentTypeSlugs.length || equipmentTypeSlugs.includes(t.equipmentType.slug),
+      )
+      .sort((a, b) => bySort(a).localeCompare(bySort(b)) || a.name.localeCompare(b.name));
+  });
+
+  readonly pageItems = computed(() => {
+    const start = this.page() * this.pageSize();
+    return this.items().slice(start, start + this.pageSize());
+  });
 
   toggling = signal<Record<number, boolean>>({});
   protected readonly Labels = Labels;
@@ -194,7 +215,13 @@ export class TariffListComponent implements OnInit {
   }
 
   onPage(e: PageEvent): void {
-    this.store.setPage(e.pageIndex, e.pageSize);
+    this.page.set(e.pageIndex);
+    this.pageSize.set(e.pageSize);
+  }
+
+  onFilters(filters: TariffFilters): void {
+    this.filters.set(filters);
+    this.page.set(0);
   }
 
   openCreateDialog(): void {
