@@ -6094,9 +6094,9 @@
         <source>Rental point closed permanently</source>
         <target>Пункт проката закрыт навсегда</target>
       </trans-unit>
-      <trans-unit id="4222846916260318127" datatype="html">
-        <source>Cannot be changed after registration</source>
-        <target>Нельзя изменить после регистрации</target>
+      <trans-unit id="3047531142531393883" datatype="html">
+        <source>Unique among the points of your business. Cannot be changed after registration</source>
+        <target>Уникален среди пунктов вашего бизнеса. Нельзя изменить после регистрации</target>
       </trans-unit>
       <trans-unit id="4360306987409712828" datatype="html">
         <source>Rental point saved</source>
@@ -6118,9 +6118,9 @@
         <source>Country</source>
         <target>Страна</target>
       </trans-unit>
-      <trans-unit id="5359164678559943913" datatype="html">
-        <source>A rental point with this slug already exists.</source>
-        <target>Пункт проката с таким кодом уже существует.</target>
+      <trans-unit id="2319122449124947383" datatype="html">
+        <source>Your business already has a rental point with this slug. The slug must be unique among the points of your business.</source>
+        <target>У вашего бизнеса уже есть пункт проката с таким кодом. Код должен быть уникальным среди пунктов вашего бизнеса.</target>
       </trans-unit>
       <trans-unit id="5555255729162006348" datatype="html">
         <source>Street and building</source>

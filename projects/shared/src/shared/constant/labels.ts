@@ -757,7 +757,7 @@ export class Labels {
   static readonly PointNew = $localize`New Point`;
   static readonly PointsEmpty = $localize`No rental points yet`;
   static readonly PointRegisterTitle = $localize`Register rental point`;
-  static readonly PointSlugHint = $localize`Cannot be changed after registration`;
+  static readonly PointSlugHint = $localize`Unique among the points of your business. Cannot be changed after registration`;
   static readonly PointLocationTitle = $localize`Location and time zone`;
   static readonly PointTimeZoneHint = $localize`Filled in from the chosen city. You can choose another zone.`;
   static readonly PointLocationMissing = $localize`Location not set`;
