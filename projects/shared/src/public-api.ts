@@ -8,7 +8,6 @@ export * as api from './core/api/generated';
 export { provideDefaultClient } from './core/api/generated/providers';
 export * from './core/api/point-finance';
 export * from './core/api/geo';
-export * from './core/api/catalog-file';
 export * from './core/api/restore-run';
 
 // SSE
@@ -93,7 +92,6 @@ export * from './core/state/client-rebuilds.store';
 export * from './core/state/client-restore-runs.store';
 export * from './core/state/client-exports.store';
 export * from './core/state/stored-file-download.store';
-export * from './core/state/catalog-file.store';
 export * from './core/state/analytics-rebuild-details.store';
 export * from './core/state/usage-recounts.store';
 export * from './core/state/usage-recount-details.store';
@@ -177,7 +175,6 @@ export * from './shared/components/confirm-dialog/confirm-dialog.component';
 export * from './shared/components/client-export/client-export-status-badge.component';
 export * from './shared/components/client-export/client-exports-panel.component';
 export * from './shared/components/file-download/file-download-page.component';
-export * from './shared/components/catalog-file/catalog-file-panel.component';
 export * from './shared/components/setting-dialog/setting-value-dialog.component';
 export * from './shared/components/setting-dialog/date-pattern-legend.component';
 export * from './shared/components/finance-confirm-dialog/finance-confirm-dialog.component';

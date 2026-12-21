@@ -9,8 +9,7 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Labels } from '../../constant/labels';
-import { FileSizePipe, formatFileSize } from '../../pipes/file-size.pipe';
+import { Labels, FileSizePipe, formatFileSize } from '@bikerental/shared';
 
 @Component({
   selector: 'app-catalog-file-dropzone',

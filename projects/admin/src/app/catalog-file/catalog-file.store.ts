@@ -1,12 +1,15 @@
 import { computed, DOCUMENT, inject, Injectable, signal } from '@angular/core';
+import {
+  ApiError,
+  ApiErrorParser,
+  ErrorCode,
+  ErrorMessageResolver,
+  NotificationService,
+  Labels,
+} from '@bikerental/shared';
 import { Subscription } from 'rxjs';
 import { finalize } from 'rxjs/operators';
-import { ApiError } from '../errors/api-error.model';
-import { ApiErrorParser } from '../errors/api-error.parser';
-import { ErrorCode } from '../errors/error-code';
-import { ErrorMessageResolver } from '../errors/error-message.resolver';
-import { NotificationService } from '../errors/notification.service';
-import { CatalogFileMapper } from '../mappers/catalog-file.mapper';
+import { CatalogFileMapper } from './catalog-file.mapper';
 import {
   CATALOG_FILE_MAX_BYTES,
   CatalogFileConfig,
@@ -15,8 +18,7 @@ import {
   CatalogImportMode,
   CatalogImportReport,
   CatalogStatusBanner,
-} from '../models/catalog-file.model';
-import { Labels } from '../../shared/constant/labels';
+} from './catalog-file.model';
 
 export type CatalogDownloadKind = 'template' | 'export';
 

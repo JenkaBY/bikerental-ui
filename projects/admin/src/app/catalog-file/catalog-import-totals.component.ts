@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { CatalogImportMode, CatalogImportReport } from '../../../core/models/catalog-file.model';
-import { Labels } from '../../constant/labels';
+import { Labels } from '@bikerental/shared';
+import { CatalogImportMode, CatalogImportReport } from './catalog-file.model';
 
 interface TotalChip {
   readonly label: string;

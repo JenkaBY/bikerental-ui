@@ -3,9 +3,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTableModule } from '@angular/material/table';
-import { CatalogImportRow, CatalogRowOutcome } from '../../../core/models/catalog-file.model';
-import { Labels } from '../../constant/labels';
-import { PaginatorComponent } from '../paginator/paginator.component';
+import { Labels, PaginatorComponent } from '@bikerental/shared';
+import { CatalogImportRow, CatalogRowOutcome } from './catalog-file.model';
 
 interface OutcomeStyle {
   readonly label: string;
