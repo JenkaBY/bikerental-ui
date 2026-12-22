@@ -271,6 +271,7 @@ export * from './shared/utils/return-point.util';
 export * from './shared/validators/form-error-messages';
 export * from './shared/validators/slug-validators';
 export * from './shared/validators/phone-validators';
+export * from './shared/validators/phone-error';
 export * from './shared/validators/date-validators';
 export * from './shared/validators/number-validators';
 export * from './shared/validators/amount-validators';
