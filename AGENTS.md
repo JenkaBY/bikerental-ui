@@ -213,9 +213,9 @@ How to write them once the rule is lifted or the user asks: `docs/testing.md`.
 changes in the working tree, and report what changed — deciding when history moves is the user's call, not yours.
 
 - **Explicit means explicit.** "Commit this" / "push it" counts, and so does invoking a command whose documented job is
-  committing (`/smart-commit`, `/spec-delegate`, `/dependency-upgrade`). "Fix X", "implement the task", "update the
+  committing (`/smart-commit`, `/spec:delegate`, `/dependency-upgrade`). "Fix X", "implement the task", "update the
   docs", or "the tests pass now" are **not** permission to commit.
-- **`/spec-orchestrate`** is the one command whose documented job also includes publishing: for that run only it may
+- **`/spec:orchestrate`** is the one command whose documented job also includes publishing: for that run only it may
   commit in its own FR worktrees, push the FR branches it created and open one PR per FR — never push `master`,
   force-push, merge, tag or deploy.
 - **One approval, one action.** Permission to commit once does not carry over to the next change, and permission to

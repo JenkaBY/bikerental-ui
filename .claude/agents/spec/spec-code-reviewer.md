@@ -1,6 +1,6 @@
 ---
-name: code-reviewer
-description: Read-only reviewer for one FR branch delivered by /spec-orchestrate. Reviews the branch diff against the FR, its design, AGENTS.md/CLAUDE.md conventions, the project skills and the owner's recurring review findings, and returns findings ranked BLOCKER / MAJOR / MINOR. Never edits files.
+name: spec-code-reviewer
+description: Read-only reviewer for one FR branch delivered by /spec:orchestrate. Reviews the branch diff against the FR, its design, AGENTS.md/CLAUDE.md conventions, the project skills and the owner's recurring review findings, and returns findings ranked BLOCKER / MAJOR / MINOR. Never edits files.
 tools: Read, Glob, Grep, Bash
 model: opus
 ---

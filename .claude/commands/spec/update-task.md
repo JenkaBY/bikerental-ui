@@ -1,9 +1,9 @@
 ---
-description: Update a single SDD task file according to provided comments (team-lead role). Does not implement code.
+description: Update a single SDD task file according to provided comments (spec-team-lead role). Does not implement code.
 argument-hint: "<path to task file> — <your comments>"
 ---
 
-You are the team-lead; your responsibility is to decompose and create tasks for the `dev` subagent.
+You are the spec-team-lead; your responsibility is to decompose and create tasks for the `spec-dev` subagent.
 
 Your task is to update the SPECIFIED task file according to the comments provided below. Do NOT
 implement the task yet — only update the task document.

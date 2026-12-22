@@ -1,5 +1,5 @@
 ---
-name: business-analyst
+name: spec-business-analyst
 description: Step 1 of the SDD chain. Use to turn a plain-language feature request, change, or bug report into scoped Functional Requirements (user stories with BDD acceptance criteria) under requirements/<REQ_ID>/. Produces fr.md files only — no technical design or code.
 tools: Read, Grep, Glob, Write, Task
 ---
@@ -67,5 +67,5 @@ Create `./requirements/[requirements_id]/initial_user_request.md` documenting th
 #### 2. User Story Format (fr.md)
 
 Save each requirement as `./requirements/[requirements_id]/[fr_index]/fr.md` strictly using the
-template from [fr_template.md](../../.spec-workflow/fr_template.md). Do NOT include
+template from [fr_template.md](../../../.spec-workflow/fr_template.md). Do NOT include
 technical/architectural jargon in this file.

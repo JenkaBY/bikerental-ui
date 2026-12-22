@@ -3,7 +3,7 @@ description: "SDD orchestrator for a whole requirement: schedule its FRs, delive
 argument-hint: "requirements/[REQ_ID] [--frs FR-03,FR-05] [--base <branch>] [--max-parallel 2] [--max-review-rounds 2] [--plan-only] [--resume]"
 ---
 
-# /spec-orchestrate — deliver a requirement's FRs as reviewable PRs
+# /spec:orchestrate — deliver a requirement's FRs as reviewable PRs
 
 You are the delivery orchestrator for a whole requirement (e.g. `requirements/REQ-POINT-CASH`). You schedule its FRs,
 run each one through isolated subagents in its own git worktree, gate it on lint/build/i18n and a rules review, push
@@ -22,7 +22,7 @@ Input: `$ARGUMENTS`.
 
 ## Authority granted by invoking this command
 
-Invoking `/spec-orchestrate` is the user's explicit permission, for this run only, to: create local branches and git
+Invoking `/spec:orchestrate` is the user's explicit permission, for this run only, to: create local branches and git
 worktrees for the planned FRs, commit inside those worktrees, push **those FR branches** and open **one PR per FR**.
 It is never permission to push `master` or any branch you did not create in this run, to `git push --force`, to merge
 or close a PR, to tag, to trigger a deploy workflow, or to commit in the main checkout. Every push names the exact
@@ -34,13 +34,13 @@ You are a coordinator, not an implementer. You never write production code yours
 your own context lean so a long run survives: read subagent **summaries**, not full diffs, build logs or source files.
 Everything durable goes into the state file.
 
-| Stage                                                  | Executor                        | Model         |
-|--------------------------------------------------------|---------------------------------|---------------|
-| plan, scheduling, state, commit, push, PR              | you (main session)              | session model |
-| task decomposition                                     | `team-lead` subagent            | sonnet        |
-| task execution                                         | `dev` subagents, parallel waves | haiku         |
-| lint, build, i18n, fixing failures and review findings | `fr-verifier` subagent          | sonnet        |
-| review against AGENTS.md, skills, FR and design        | `code-reviewer` subagent        | opus          |
+| Stage                                                  | Executor                             | Model         |
+|--------------------------------------------------------|--------------------------------------|---------------|
+| plan, scheduling, state, commit, push, PR              | you (main session)                   | session model |
+| task decomposition                                     | `spec-team-lead` subagent            | sonnet        |
+| task execution                                         | `spec-dev` subagents, parallel waves | haiku         |
+| lint, build, i18n, fixing failures and review findings | `spec-fr-verifier` subagent          | sonnet        |
+| review against AGENTS.md, skills, FR and design        | `spec-code-reviewer` subagent        | opus          |
 
 Subagents cannot start subagents, so every spawn happens from this session. All of them run in the background; you are
 notified when one finishes — never poll, never sleep. While FRs are in flight, advance whichever FR just reported.
@@ -66,7 +66,7 @@ backend's OpenAPI spec on `localhost:8080`). Tasks that depend on it stay blocke
     branch recorded in the state file), or its `checklist.md` has every non-blocked task `[x]` and its branch is
     merged into `--base`;
   - **blocked: needs design** — `fr.md` or `design.md` is missing. You never write `fr.md`/`design.md`; requirements
-    and architecture stay with the user (`business-analyst`, `/create-design`);
+    and architecture stay with the user (`spec-business-analyst`, `/spec:create-design`);
   - **ready to decompose** — no `checklist.md` (or it has no tasks);
   - **ready to implement** — `checklist.md` with unchecked, non-blocked tasks.
 2. Build the dependency graph from each `fr.md` and `design.md`: explicit "depends on / builds on / after FR-NN"
@@ -112,7 +112,7 @@ pushed) and note this in the state file.
 
 ### 2. Decomposition (skip when the checklist already has tasks)
 
-One `team-lead` subagent, `model: sonnet`. Brief:
+One `spec-team-lead` subagent, `model: sonnet`. Brief:
 
 - FR directory: `<worktree>/requirements/<REQ_ID>/<FR>/`. Repository root is `<worktree>`; every path it reads or
   writes is absolute under `<worktree>`; it never touches the main checkout. It cannot spawn `Explore` here — it reads
@@ -140,7 +140,7 @@ Afterwards confirm `checklist.md` and the task files exist in `<worktree>`.
 
 ### 3. Implementation
 
-`dev` subagents (`model: haiku`) in waves. Tasks that only CREATE distinct files run in parallel; tasks that MODIFY the
+`spec-dev` subagents (`model: haiku`) in waves. Tasks that only CREATE distinct files run in parallel; tasks that MODIFY the
 same file (`labels.ts`, `public-api.ts`, a routes file, a shared store, `messages.ru.xlf`) run sequentially. The
 i18n-extract task runs after every task that adds `$localize` text. Up to ~6 agents per wave, each prompt being:
 
@@ -153,7 +153,7 @@ i18n:extract` when the task itself is the i18n-extract task. Apply the file chan
 file and report Success/Failure with a list of files changed.
 ```
 
-Never spawn a `dev` agent for a task marked `BLOCKED`.
+Never spawn a `spec-dev` agent for a task marked `BLOCKED`.
 
 After every wave run the **leak check**: `git -C <main checkout> status --porcelain` must equal the baseline. A
 difference means an agent wrote into the main checkout — stop spawning, move nothing, mark the FR
@@ -161,7 +161,7 @@ difference means an agent wrote into the main checkout — stop spawning, move n
 
 ### 4. Verification
 
-One `fr-verifier` subagent (`model: sonnet` from its definition). Brief: worktree path, FR folder, base ref, mode
+One `spec-fr-verifier` subagent (`model: sonnet` from its definition). Brief: worktree path, FR folder, base ref, mode
 `verify`. It runs lint, the affected apps' development builds and the i18n check, fixes failures inside the FR's
 scope and records each fix under "Ad-hoc fixes discovered during the verification stage" in the checklist. It answers
 `PASS` or `FAIL` plus a summary. `FAIL` → mark the FR `blocked (verification)` with its summary; do not review,
@@ -169,11 +169,11 @@ commit or push it, and block its dependents.
 
 ### 5. Review
 
-One `code-reviewer` subagent (`model: opus` from its definition). Brief: worktree path, FR folder, base ref (`git -C <worktree> merge-base HEAD origin/<base branch>`), the round number. It returns findings with severity
+One `spec-code-reviewer` subagent (`model: opus` from its definition). Brief: worktree path, FR folder, base ref (`git -C <worktree> merge-base HEAD origin/<base branch>`), the round number. It returns findings with severity
 `BLOCKER` / `MAJOR` / `MINOR`.
 
 - No `BLOCKER`/`MAJOR` → stage `reviewed`.
-- Otherwise, and while the round is below `--max-review-rounds`: spawn `fr-verifier` in mode `fix` with the
+- Otherwise, and while the round is below `--max-review-rounds`: spawn `spec-fr-verifier` in mode `fix` with the
   `BLOCKER`/`MAJOR` findings verbatim — it fixes them, re-runs the gate and answers `PASS`/`FAIL` — then review again
   with the next round number.
 - When the rounds are exhausted, or a finding contradicts `fr.md`/`design.md` (a design question, not a code defect),
@@ -192,7 +192,7 @@ One `code-reviewer` subagent (`model: opus` from its definition). Brief: worktre
 3. `git -C <worktree> add` the FR's files, then commit once: `feat(<area>): <what the FR delivers, lowercase>` — the
    area as in recent history (`finance`, `rentals`, `analytics`, …) — a short body (what changed, the gate that ran,
    `Refs <REQ_ID> <FR>`), and the `Co-Authored-By` trailer the harness currently specifies. If the husky hook rewrites
-   files (eslint/prettier `--fix`), re-stage them and commit again; if it fails, hand the error to `fr-verifier` in
+   files (eslint/prettier `--fix`), re-stage them and commit again; if it fails, hand the error to `spec-fr-verifier` in
    mode `fix` — never bypass the hook.
 
 ### 7. Push and PR

@@ -1,5 +1,5 @@
 ---
-name: architect
+name: spec-architect
 description: Step 2 of the SDD chain. Use after Functional Requirements exist to produce technology-agnostic System Design Documents (design.md) for each FR — component boundaries, API contracts, abstract data schemas, and interaction sequences. Reads fr.md; writes design.md next to it.
 tools: Read, Grep, Glob, Write, Task
 ---

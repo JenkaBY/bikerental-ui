@@ -3,7 +3,7 @@ description: "SDD orchestrator: deliver one FR end-to-end by delegating decompos
 argument-hint: "requirements/[REQ_ID]/[FR] [--branch feature/name] [--base <branch>] [--decomposer-model sonnet|opus] [--no-commit]"
 ---
 
-# /spec-delegate — delegate one FR to subagents
+# /spec:delegate — delegate one FR to subagents
 
 You are the delivery orchestrator for ONE functional requirement. You do not write production code yourself unless a
 subagent is unavailable (see Fallback). Input: `$ARGUMENTS` — the FR folder (e.g. `requirements/AGR-001/FR-03`),
@@ -11,8 +11,8 @@ optionally `--branch`/`--base`/`--decomposer-model`/`--no-commit`.
 
 ## Preconditions (verify before spawning anything)
 
-1. `fr.md` and `design.md` exist in the FR folder. If missing — STOP and tell the user to run `/spec-requirements` /
-   `/spec-design` first (or offer to produce them yourself in this session; the main-session model owns architecture).
+1. `fr.md` and `design.md` exist in the FR folder. If missing — STOP and tell the user to run the `spec-business-analyst` subagent /
+   `/spec:create-design` first (or offer to produce them yourself in this session; the main-session model owns architecture).
 2. Working tree contains no unrelated uncommitted changes you might sweep into the commit.
 3. Git branch: create `--branch` (default `feature/<req-id>-<fr>`), stacked on `--base` (default: current HEAD).
 
@@ -25,7 +25,7 @@ Stage 3/4 (that section is the decomposition-quality metric — compare it acros
 
 Spawn a single agent with a prompt built from this checklist — every bullet becomes an explicit instruction:
 
-- Read, in order: `.claude/commands/spec-tasks.md` (process; forbid it from executing builds), the two templates in
+- Read, in order: `.claude/agents/spec/spec-team-lead.md` (process; forbid it from executing builds), the two templates in
   `.spec-workflow/`, the FR's `fr.md` + `design.md`, ALL files in `.claude/rules/` matching the touched paths, and one
   recent task file + checklist from a completed FR as a style example.
 - Give it an EXPLICIT file list of the current sources it will prescribe edits for — targeted Reads, not broad exploration; opus agents
@@ -36,11 +36,11 @@ Spawn a single agent with a prompt built from this checklist — every bullet be
   commands WRITTEN but not executed; zero inline comments in Java; checklist.md in execution order; final message =
   task list + parallelizable vs sequential groups + risky assumptions.
 
-## Stage 2 — Implementation (parallel `dev` subagents, model **haiku**)
+## Stage 2 — Implementation (parallel `spec-dev` subagents, model **haiku**)
 
 - Build waves from the opus agent's dependency groups. Tasks that only CREATE distinct files are safe to parallelize;
   serialize only tasks that MODIFY the same file (master changelog, advice, controller, DbSteps).
-- Spawn up to ~6 dev agents per wave. Each prompt is EXACTLY:
+- Spawn up to ~6 spec-dev agents per wave. Each prompt is EXACTLY:
 
   ```
   <absolute path to task-XXX-*.md>
@@ -75,8 +75,8 @@ task files verbatim — never stall the FR waiting for quota. Record in the fina
 
 ## Model assignment
 
-| Stage                                             | Executor                        | Model                                                                     |
-|---------------------------------------------------|---------------------------------|---------------------------------------------------------------------------|
-| fr.md / design.md, failure analysis, ad-hoc fixes | main session                    | (session model)                                                           |
-| task decomposition                                | `general-purpose` subagent      | sonnet (default; `--decomposer-model opus` if Ad-hoc fixes sections grow) |
-| task execution                                    | `dev` subagents, parallel waves | haiku (fixed)                                                             |
+| Stage                                             | Executor                             | Model                                                                     |
+|---------------------------------------------------|--------------------------------------|---------------------------------------------------------------------------|
+| fr.md / design.md, failure analysis, ad-hoc fixes | main session                         | (session model)                                                           |
+| task decomposition                                | `general-purpose` subagent           | sonnet (default; `--decomposer-model opus` if Ad-hoc fixes sections grow) |
+| task execution                                    | `spec-dev` subagents, parallel waves | haiku (fixed)                                                             |
