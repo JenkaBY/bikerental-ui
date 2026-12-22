@@ -3,7 +3,7 @@
     <p class="text-slate-500">{{ labels.PointClosedReadOnly }}</p>
   }
 
-  <div class="grid grid-cols-2 gap-x-4">
+  <div class="grid grid-cols-2 gap-x-4 items-start">
     <mat-form-field appearance="outline">
       <mat-label>{{ labels.Slug }}</mat-label>
       <input matInput formControlName="slug" />
@@ -42,7 +42,7 @@
     (countryChanged)="onCountryChanged()"
     (zoneSuggested)="onZoneSuggested($event)"
   />
-  <div class="grid grid-cols-3 gap-x-4">
+  <div class="grid grid-cols-3 gap-x-4 items-start">
     <app-time-zone-select
       formControlName="timeZone"
       [countryCode]="countryCode()"
@@ -51,7 +51,7 @@
   </div>
 
   <h3 class="text-base font-medium m-0">{{ labels.PointContactsTitle }}</h3>
-  <div formGroupName="contacts" class="grid grid-cols-3 gap-x-4">
+  <div formGroupName="contacts" class="grid grid-cols-3 gap-x-4 items-start">
     @for (f of contactFields; track f.key) {
       <mat-form-field appearance="outline">
         <mat-label>{{ f.label }}</mat-label>
