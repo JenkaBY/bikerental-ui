@@ -781,6 +781,9 @@ export class Labels {
     return $localize`Unknown location #${id}:id:`;
   }
   static readonly PointContactsTitle = $localize`Contacts`;
+  static readonly PointFillFromUsers = $localize`Fill from users`;
+  static readonly PointFillFromUsersSearch = $localize`Search users by name, phone or email`;
+  static readonly PointFillFromUsersEmpty = $localize`No matching users with contacts`;
   static readonly PointPrimaryPhone = $localize`Primary phone`;
   static readonly PointAdditionalPhone = $localize`Additional phone`;
   static readonly PointStatusActive = $localize`Active`;

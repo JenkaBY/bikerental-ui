@@ -29,6 +29,7 @@ import {
   GeoLocationSaveError,
   isSameGeoLocation,
   Labels,
+  type ManagedUser,
   NotificationService,
   phonePatternValidator,
   type Point,
@@ -43,6 +44,7 @@ import {
   type PointLocationPresetChoice,
   PointLocationPresetsComponent,
 } from './point-location-presets.component';
+import { PointContactUserPickerComponent } from './point-contact-user-picker.component';
 
 export type PointProfileFormMode = 'create' | 'edit';
 
@@ -57,6 +59,7 @@ export type PointProfileFormMode = 'create' | 'edit';
     GeoLocationFieldsComponent,
     TimeZoneSelectComponent,
     PointLocationPresetsComponent,
+    PointContactUserPickerComponent,
   ],
   templateUrl: './point-profile-form.component.html',
 })
@@ -141,6 +144,17 @@ export class PointProfileFormComponent {
     else if (!sameCountry) this.form.controls.timeZone.setValue(null);
     group.markAsDirty();
     this.presetLocation = preset.location;
+  }
+
+  protected fillFromUser(user: ManagedUser): void {
+    const contacts = this.form.controls.contacts.controls;
+    if (user.phone) {
+      const target = contacts.primaryPhone.value ? contacts.additionalPhone : contacts.primaryPhone;
+      target.setValue(user.phone);
+    }
+    if (user.email && !contacts.email.value) contacts.email.setValue(user.email);
+    this.form.controls.contacts.markAsDirty();
+    this.form.controls.contacts.markAllAsTouched();
   }
 
   protected save(): void {

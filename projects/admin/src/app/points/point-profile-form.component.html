@@ -51,6 +51,9 @@
   </div>
 
   <h3 class="text-base font-medium m-0">{{ labels.PointContactsTitle }}</h3>
+  @if (editing()) {
+    <app-point-contact-user-picker (picked)="fillFromUser($event)" />
+  }
   <div formGroupName="contacts" class="grid grid-cols-3 gap-x-4 items-start">
     @for (f of contactFields; track f.key) {
       <mat-form-field appearance="outline">

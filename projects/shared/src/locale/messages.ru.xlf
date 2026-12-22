@@ -10177,6 +10177,18 @@
         <source>Show inactive</source>
         <target>Показать неактивные</target>
       </trans-unit>
+      <trans-unit id="5964696011205756430" datatype="html">
+        <source>Fill from users</source>
+        <target>Заполнить из пользователей</target>
+      </trans-unit>
+      <trans-unit id="5620801220543934170" datatype="html">
+        <source>Search users by name, phone or email</source>
+        <target>Поиск пользователей по имени, телефону или email</target>
+      </trans-unit>
+      <trans-unit id="5028744981714853144" datatype="html">
+        <source>No matching users with contacts</source>
+        <target>Нет подходящих пользователей с контактами</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
