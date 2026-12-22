@@ -88,7 +88,7 @@ describe('TariffStore', () => {
 
     store.load().subscribe();
 
-    expect(service.getAllTariffs).toHaveBeenCalledWith({ page: 0, size: 10 });
+    expect(service.getAllTariffs).toHaveBeenCalledWith({ page: 0, size: 1000 });
     expect(store.tariffs()).toEqual([
       expect.objectContaining({
         id: 1,
@@ -99,7 +99,6 @@ describe('TariffStore', () => {
         isActive: false,
       }),
     ]);
-    expect(store.totalItems()).toBe(1);
   });
 
   it('sets loading true while load request is in flight and resets on completion', () => {
@@ -124,21 +123,9 @@ describe('TariffStore', () => {
 
     expect(store.loading()).toBe(false);
     expect(store.tariffs()).toEqual([expect.objectContaining({ id: 1, name: 'Initial tariff' })]);
-    expect(store.totalItems()).toBe(1);
   });
 
-  it('setPage updates paging signals and reloads', () => {
-    service.getAllTariffs.mockReturnValue(of({ items: [], totalItems: 0 }));
-
-    store.setPage(3, 25);
-
-    expect(store.currentPage()).toBe(3);
-    expect(store.pageSize()).toBe(25);
-    expect(service.getAllTariffs).toHaveBeenLastCalledWith({ page: 3, size: 25 });
-  });
-
-  it('create resets page to zero and reloads after successful create', () => {
-    store.setPage(5, 10);
+  it('reloads all tariffs after successful create', () => {
     service.createTariff.mockReturnValue(of(initialTariffResponse));
     service.getAllTariffs.mockReturnValue(of({ items: [updatedTariffResponse], totalItems: 1 }));
 
@@ -154,8 +141,7 @@ describe('TariffStore', () => {
         pricingType: 'FLAT_HOURLY',
       }),
     );
-    expect(store.currentPage()).toBe(0);
-    expect(service.getAllTariffs).toHaveBeenLastCalledWith({ page: 0, size: 10 });
+    expect(service.getAllTariffs).toHaveBeenLastCalledWith({ page: 0, size: 1000 });
     expect(createdName).toBe('Initial tariff');
     expect(store.tariffs()).toEqual([
       expect.objectContaining({ id: 1, name: 'Updated tariff', status: TariffStatus.ACTIVE }),

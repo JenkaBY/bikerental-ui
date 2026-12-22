@@ -5,7 +5,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { of, Subject, throwError } from 'rxjs';
 import { Tariff, TariffStatus } from '@ui-models';
-import { Labels, TariffStore } from '@bikerental/shared';
+import { EquipmentTypeStore, Labels, TariffStore } from '@bikerental/shared';
 import { TariffListComponent } from './tariff-list.component';
 import { TariffDialogComponent } from './tariff-dialog.component';
 
@@ -57,27 +57,14 @@ const mockInactiveTariff: Tariff = withTariffFlags({
   status: TariffStatus.INACTIVE,
 });
 
-function makeTariffStore(
-  initialItems: Tariff[] = [mockTariff, mockInactiveTariff],
-  totalItems = 2,
-) {
+function makeTariffStore(initialItems: Tariff[] = [mockTariff, mockInactiveTariff]) {
   const tariffs = signal<Tariff[]>(initialItems);
   const loading = signal(false);
-  const currentPage = signal(0);
-  const pageSize = signal(10);
-  const total = signal(totalItems);
 
   return {
     tariffs,
     loading,
-    currentPage,
-    pageSize,
-    totalItems: total,
     load: vi.fn().mockReturnValue(of(void 0)),
-    setPage: vi.fn().mockImplementation((page: number, size: number) => {
-      currentPage.set(page);
-      pageSize.set(size);
-    }),
     activate: vi.fn().mockImplementation((id: number) => {
       const updated = withTariffFlags({ ...mockInactiveTariff, id, status: TariffStatus.ACTIVE });
       tariffs.update((items) => items.map((item) => (item.id === id ? updated : item)));
@@ -108,8 +95,8 @@ describe('TariffListComponent', () => {
   let snackBar: ReturnType<typeof makeSnackBar>;
   let dialogAfterClosed: Subject<boolean | undefined>;
 
-  async function setup(items: Tariff[] = [mockTariff, mockInactiveTariff], totalItems = 2) {
-    tariffStore = makeTariffStore(items, totalItems);
+  async function setup(items: Tariff[] = [mockTariff, mockInactiveTariff]) {
+    tariffStore = makeTariffStore(items);
     dialogAfterClosed = new Subject();
     dialog = makeDialog(dialogAfterClosed);
     snackBar = makeSnackBar();
@@ -119,6 +106,7 @@ describe('TariffListComponent', () => {
       providers: [
         provideRouter([]),
         { provide: TariffStore, useValue: tariffStore },
+        { provide: EquipmentTypeStore, useValue: { types: signal([bicycleType, scooterType]) } },
         { provide: MatDialog, useValue: dialog },
         { provide: MatSnackBar, useValue: snackBar },
       ],
@@ -136,15 +124,28 @@ describe('TariffListComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('loads tariffs on init and populates items', async () => {
+  it('loads tariffs on init and hides inactive ones by default', async () => {
     await setup();
     expect(tariffStore.load).toHaveBeenCalledOnce();
-    expect(component.items()).toEqual([mockTariff, mockInactiveTariff]);
+    expect(component.items()).toEqual([mockTariff]);
   });
 
-  it('sets totalItems from page response', async () => {
+  it('shows inactive tariffs when the filter allows them', async () => {
     await setup();
-    expect(component.totalItems()).toBe(2);
+    component.onFilters({ showInactive: true, equipmentTypeSlugs: [], sort: 'name' });
+    expect(component.items()).toEqual([mockInactiveTariff, mockTariff]);
+  });
+
+  it('filters by selected equipment types', async () => {
+    await setup();
+    component.onFilters({ showInactive: true, equipmentTypeSlugs: ['scooter'], sort: 'name' });
+    expect(component.items()).toEqual([mockInactiveTariff]);
+  });
+
+  it('sorts by equipment type name', async () => {
+    await setup();
+    component.onFilters({ showInactive: true, equipmentTypeSlugs: [], sort: 'equipmentType' });
+    expect(component.items()).toEqual([mockTariff, mockInactiveTariff]);
   });
 
   it('sets loading to false after data is loaded', async () => {
@@ -156,7 +157,7 @@ describe('TariffListComponent', () => {
     await setup();
     fixture.detectChanges();
     const rows = fixture.nativeElement.querySelectorAll('tr[mat-row]');
-    expect(rows.length).toBe(2);
+    expect(rows.length).toBe(1);
   });
 
   it('renders tariff name in the table', async () => {
@@ -173,7 +174,7 @@ describe('TariffListComponent', () => {
   });
 
   it('shows empty state message when items list is empty', async () => {
-    await setup([], 0);
+    await setup([]);
     fixture.detectChanges();
     const text: string = fixture.nativeElement.textContent;
     expect(text).toContain('No tariffs found');
@@ -181,17 +182,15 @@ describe('TariffListComponent', () => {
 
   // ─── Pagination ───────────────────────────────────────────────────────────
 
-  it('updates page signal and reloads when paginator fires page event', async () => {
+  it('updates page signal when paginator fires page event', async () => {
     await setup();
     component.onPage({ pageIndex: 2, pageSize: 10, length: 20 });
-    expect(tariffStore.setPage).toHaveBeenCalledWith(2, 10);
     expect(component.page()).toBe(2);
   });
 
   it('updates pageSize signal when page size changes', async () => {
     await setup();
     component.onPage({ pageIndex: 0, pageSize: 25, length: 20 });
-    expect(tariffStore.setPage).toHaveBeenCalledWith(0, 25);
     expect(component.pageSize()).toBe(25);
   });
 
@@ -214,7 +213,7 @@ describe('TariffListComponent', () => {
   it('updates the item in the list after successful deactivate', async () => {
     await setup();
     component.toggleStatus(mockTariff);
-    const updated = component.items().find((t) => t.id === mockTariff.id);
+    const updated = tariffStore.tariffs().find((t) => t.id === mockTariff.id);
     expect(updated?.status).toBe(TariffStatus.INACTIVE);
   });
 
