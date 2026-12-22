@@ -43,6 +43,7 @@ All commands, dev login and commit rules: [docs/development.md](docs/development
 | [docs/i18n.md](docs/i18n.md)                                   | adding and translating visible text                                 |
 | [docs/deployment.md](docs/deployment.md)                       | workflows, GitHub Pages, the `pi` container, repository setup       |
 | [docs/ghcr-retention.md](docs/ghcr-retention.md)               | which container images are deleted and which are kept                |
+| [docs/dependency-updates.md](docs/dependency-updates.md)       | weekly Dependabot pull request and what is upgraded by hand         |
 | [docs/pwa.md](docs/pwa.md)                                     | operator service worker, client version, kill switch                |
 | [docs/main-flow.md](docs/main-flow.md)                         | the rental business process (Russian)                               |
 | [docs/breakdown-codes.md](docs/breakdown-codes.md)             | cost breakdown codes and how to render them                         |

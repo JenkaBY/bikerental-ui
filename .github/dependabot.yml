@@ -1,0 +1,42 @@
+# One weekly pull request with every dependency update. What is left out and why: docs/dependency-updates.md
+version: 2
+
+multi-ecosystem-groups:
+  weekly-dependencies:
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Etc/UTC
+    commit-message:
+      prefix: build
+      include: scope
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    patterns: [ "*" ]
+    multi-ecosystem-group: weekly-dependencies
+    ignore:
+      # A new Angular major needs the `ng update` migrations, which Dependabot does not run.
+      - dependency-name: "@angular/*"
+        update-types: [ "version-update:semver-major" ]
+      - dependency-name: angular-eslint
+        update-types: [ "version-update:semver-major" ]
+      - dependency-name: angular-auth-oidc-client
+        update-types: [ "version-update:semver-major" ]
+      - dependency-name: ngx-echarts
+        update-types: [ "version-update:semver-major" ]
+      # Each Angular version accepts one TypeScript minor, so TypeScript moves together with Angular.
+      - dependency-name: typescript
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: [ "*" ]
+    multi-ecosystem-group: weekly-dependencies
+
+  - package-ecosystem: docker
+    directory: /docker
+    patterns: [ "*" ]
+    multi-ecosystem-group: weekly-dependencies

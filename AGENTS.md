@@ -19,6 +19,7 @@ This file holds the rules. Explanations and procedures live in `docs/`; read the
 | touch sign-in, guards, tokens, redirect URIs, password change     | `docs/auth.md`                               |
 | add or change visible text                                        | `docs/i18n.md`                               |
 | touch workflows, `docker/`, `scripts/`, base hrefs, `index.html`  | `docs/deployment.md`, `docs/ghcr-retention.md` |
+| upgrade a dependency or touch `.github/dependabot.yml`            | `docs/dependency-updates.md`                 |
 | touch the operator service worker or its caching                  | `docs/pwa.md`                                |
 | show how a rental cost was calculated                             | `docs/breakdown-codes.md`                    |
 | change the rental or return flow                                  | `docs/main-flow.md`                          |
