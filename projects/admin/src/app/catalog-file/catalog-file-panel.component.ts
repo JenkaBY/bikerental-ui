@@ -21,14 +21,15 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { CatalogFileStore } from '../../../core/state/catalog-file.store';
-import { CATALOG_FILE_MAX_BYTES, CatalogFileConfig } from '../../../core/models/catalog-file.model';
-import { Labels } from '../../constant/labels';
 import {
+  Labels,
   ConfirmDialogComponent,
   ConfirmDialogData,
-} from '../confirm-dialog/confirm-dialog.component';
-import { SegmentedTabsComponent, SegmentTab } from '../segmented-tabs/segmented-tabs.component';
+  SegmentedTabsComponent,
+  SegmentTab,
+} from '@bikerental/shared';
+import { CatalogFileStore } from './catalog-file.store';
+import { CATALOG_FILE_MAX_BYTES, CatalogFileConfig } from './catalog-file.model';
 import { CatalogFileDropzoneComponent } from './catalog-file-dropzone.component';
 import { CatalogImportChangesTableComponent } from './catalog-import-changes-table.component';
 import { CatalogImportErrorsTableComponent } from './catalog-import-errors-table.component';

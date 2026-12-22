@@ -1,14 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
-import {
-  CatalogFileConfig,
-  CatalogFilePanelComponent,
-  EquipmentTypeCatalogFileService,
-  EquipmentTypeStore,
-  Labels,
-  PageHeaderComponent,
-} from '@bikerental/shared';
+import { EquipmentTypeStore, Labels, PageHeaderComponent } from '@bikerental/shared';
+import { CatalogFileConfig } from '../catalog-file/catalog-file.model';
+import { CatalogFilePanelComponent } from '../catalog-file/catalog-file-panel.component';
+import { EquipmentTypeCatalogFileService } from './equipment-type-catalog-file.service';
 
 @Component({
   selector: 'app-equipment-type-file-page',

@@ -5,11 +5,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { ErrorMessageResolver } from '../../../core/errors/error-message.resolver';
-import { NotificationService } from '../../../core/errors/notification.service';
-import { CatalogCellError } from '../../../core/models/catalog-file.model';
-import { Labels } from '../../constant/labels';
-import { PaginatorComponent } from '../paginator/paginator.component';
+import {
+  ErrorMessageResolver,
+  NotificationService,
+  Labels,
+  PaginatorComponent,
+} from '@bikerental/shared';
+import { CatalogCellError } from './catalog-file.model';
 
 interface ErrorLine {
   readonly cell: string;

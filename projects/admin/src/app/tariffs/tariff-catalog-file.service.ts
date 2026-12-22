@@ -1,15 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { api, suppressErrorNotification, toIsoDate } from '@bikerental/shared';
 import {
-  api,
   CatalogFileDownload,
-  CatalogFileMapper,
   CatalogImportMode,
   CatalogImportReport,
-  suppressErrorNotification,
-  toIsoDate,
-} from '@bikerental/shared';
+} from '../catalog-file/catalog-file.model';
+import { CatalogFileMapper } from '../catalog-file/catalog-file.mapper';
 import { CatalogFileDownloadService } from '../catalog-file/catalog-file-download.service';
 
 export type ExistingTariffsPolicy = 'KEEP' | 'DEACTIVATE_OTHERS';

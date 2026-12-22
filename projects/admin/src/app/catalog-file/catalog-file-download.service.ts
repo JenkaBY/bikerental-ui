@@ -2,14 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { from, Observable } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
-import {
-  api,
-  CatalogFileDownload,
-  CatalogFileMapper,
-  readBlobError,
-  rethrow,
-  suppressErrorNotification,
-} from '@bikerental/shared';
+import { api, readBlobError, rethrow, suppressErrorNotification } from '@bikerental/shared';
+import { CatalogFileDownload } from './catalog-file.model';
+import { CatalogFileMapper } from './catalog-file.mapper';
 
 @Injectable({ providedIn: 'root' })
 export class CatalogFileDownloadService {

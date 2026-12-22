@@ -15,6 +15,8 @@ import { PricingTypeStore } from './pricing-type.store';
 
 @Injectable({ providedIn: 'root' })
 export class TariffStore {
+  private static readonly ALL_PAGE_SIZE = 1000;
+
   private service = inject(TariffsService);
   private equipmentTypeStore = inject(EquipmentTypeStore);
   private pricingTypeStore = inject(PricingTypeStore);
@@ -22,26 +24,17 @@ export class TariffStore {
   private readonly _tariffs = signal<Tariff[]>([]);
   private readonly _loading = signal(false);
   private readonly _saving = signal(false);
-  private readonly _currentPage = signal(0);
-  private readonly _pageSize = signal(10);
-  private readonly _totalItems = signal(0);
 
   private readonly _specialTariffId = signal<number | null>(null);
 
   readonly tariffs = computed(() => this._tariffs());
   readonly loading = computed(() => this._loading());
   readonly saving = computed(() => this._saving());
-  readonly currentPage = computed(() => this._currentPage());
-  readonly pageSize = computed(() => this._pageSize());
-  readonly totalItems = computed(() => this._totalItems());
   readonly specialTariffId = computed(() => this._specialTariffId());
 
   load(): Observable<void> {
     this._loading.set(true);
-    const pageableRequest = {
-      page: this._currentPage(),
-      size: this._pageSize(),
-    };
+    const pageableRequest = { page: 0, size: TariffStore.ALL_PAGE_SIZE };
     const equipmentTypes = this.equipmentTypeStore.types();
     const pricingTypes = this.pricingTypeStore.pricingTypes();
     return this.service.getAllTariffs(pageableRequest).pipe(
@@ -49,12 +42,9 @@ export class TariffStore {
         items: (response.items ?? []).map((r) =>
           TariffMapper.fromResponse(r, equipmentTypes, pricingTypes),
         ),
-        totalItems: response.totalItems ?? 0,
-        pageRequest: response.pageRequest,
       })),
       tap((page) => {
         this._tariffs.set(page.items);
-        this._totalItems.set(page.totalItems);
       }),
       map(() => undefined as void),
       finalize(() => this._loading.set(false)),
@@ -64,12 +54,6 @@ export class TariffStore {
     );
   }
 
-  setPage(page: number, size: number): void {
-    this._currentPage.set(page);
-    this._pageSize.set(size);
-    this.load().subscribe();
-  }
-
   create(write: TariffWrite): Observable<Tariff> {
     this._saving.set(true);
     const equipmentTypes = this.equipmentTypeStore.types();
@@ -77,7 +61,6 @@ export class TariffStore {
     return this.service.createTariff(TariffMapper.toRequest(write)).pipe(
       map((response) => TariffMapper.fromResponse(response, equipmentTypes, pricingTypes)),
       switchMap((created) => {
-        this._currentPage.set(0);
         return this.load().pipe(
           map(() => created),
           defaultIfEmpty(created),

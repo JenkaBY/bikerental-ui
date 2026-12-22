@@ -1,12 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatRadioModule } from '@angular/material/radio';
-import {
-  CatalogFileConfig,
-  CatalogFilePanelComponent,
-  Labels,
-  PageHeaderComponent,
-} from '@bikerental/shared';
+import { Labels, PageHeaderComponent } from '@bikerental/shared';
+import { CatalogFileConfig } from '../catalog-file/catalog-file.model';
+import { CatalogFilePanelComponent } from '../catalog-file/catalog-file-panel.component';
 import { ExistingTariffsPolicy, TariffCatalogFileService } from './tariff-catalog-file.service';
 
 @Component({

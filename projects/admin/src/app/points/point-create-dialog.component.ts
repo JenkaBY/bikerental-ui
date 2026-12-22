@@ -14,7 +14,7 @@ export interface PointCreateDialogResult {
   imports: [MatDialogModule, PointProfileFormComponent],
   template: `
     <h2 mat-dialog-title>{{ labels.PointRegisterTitle }}</h2>
-    <mat-dialog-content>
+    <mat-dialog-content class="!pt-2">
       <app-point-profile-form [mode]="'create'" (saved)="close($event)" (cancelled)="dismiss()" />
     </mat-dialog-content>
   `,

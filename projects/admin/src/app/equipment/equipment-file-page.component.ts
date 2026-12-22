@@ -1,12 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import {
-  CatalogFileConfig,
-  CatalogFilePanelComponent,
-  EquipmentCatalogFileService,
-  Labels,
-  PageHeaderComponent,
-} from '@bikerental/shared';
+import { Labels, PageHeaderComponent } from '@bikerental/shared';
+import { CatalogFileConfig } from '../catalog-file/catalog-file.model';
+import { CatalogFilePanelComponent } from '../catalog-file/catalog-file-panel.component';
+import { EquipmentCatalogFileService } from './equipment-catalog-file.service';
 
 @Component({
   selector: 'app-equipment-file-page',

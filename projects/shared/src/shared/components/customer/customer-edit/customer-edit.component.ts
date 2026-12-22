@@ -19,6 +19,7 @@ import { CancelButtonComponent } from '../../cancel-button/cancel-button.compone
 import { SaveButtonComponent } from '../../save-button/save-button.component';
 import { CustomerFormProvider } from '../customer-form.provider';
 import { FormErrorMessages } from '../../../validators/form-error-messages';
+import { phoneErrorMessage } from '../../../validators/phone-error';
 import type { ApiError } from '../../../../core/errors/api-error.model';
 import { applyServerErrors, clearServerErrors } from '../../../../core/errors/server-errors.util';
 
@@ -41,9 +42,7 @@ import { applyServerErrors, clearServerErrors } from '../../../../core/errors/se
         <mat-label>{{ Labels.CustomerPhoneLabel }}</mat-label>
         <input matInput formControlName="phone" />
         @if (formProvider.form.controls.phone.invalid && formProvider.form.controls.phone.touched) {
-          <mat-error>{{
-            formProvider.form.controls.phone.getError('server') ?? FormErrorMessages.phoneRequired
-          }}</mat-error>
+          <mat-error>{{ phoneError(formProvider.form.controls.phone) }}</mat-error>
         }
       </mat-form-field>
 
@@ -116,6 +115,7 @@ import { applyServerErrors, clearServerErrors } from '../../../../core/errors/se
   `,
 })
 export class CustomerEditComponent implements OnInit {
+  protected readonly phoneError = phoneErrorMessage;
   readonly customer = input.required<Customer>();
   readonly saving = input<boolean>(false);
   readonly serverError = input<ApiError | null>(null);

@@ -1,11 +1,11 @@
 import type { HttpResponse } from '@angular/common/http';
-import type {
-  CatalogCellError as CatalogCellErrorResponse,
-  CatalogImportReport as CatalogImportReportResponse,
-  ExtraOutcome,
-  FieldChange,
-  RowResult,
-} from '@api-models';
+import { api } from '@bikerental/shared';
+
+type CatalogCellErrorResponse = api.CatalogCellError;
+type CatalogImportReportResponse = api.CatalogImportReport;
+type ExtraOutcome = api.ExtraOutcome;
+type FieldChange = api.FieldChange;
+type RowResult = api.RowResult;
 import type {
   CatalogCellError,
   CatalogFieldChange,
@@ -13,8 +13,7 @@ import type {
   CatalogImportReport,
   CatalogImportRow,
   CatalogImportTotals,
-} from '../models/catalog-file.model';
-import { extractFilenameFromContentDisposition } from '../api/generated/utils/file-download';
+} from './catalog-file.model';
 
 export class CatalogFileMapper {
   static reportFromResponse(r: CatalogImportReportResponse): CatalogImportReport {
@@ -52,7 +51,7 @@ export class CatalogFileMapper {
   static downloadFromResponse(res: HttpResponse<Blob>, fallbackName: string): CatalogFileDownload {
     return {
       blob: res.body ?? new Blob(),
-      fileName: extractFilenameFromContentDisposition(
+      fileName: api.extractFilenameFromContentDisposition(
         res.headers.get('Content-Disposition'),
         fallbackName,
       ),

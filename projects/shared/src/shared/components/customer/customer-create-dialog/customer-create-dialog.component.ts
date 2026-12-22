@@ -13,6 +13,7 @@ import { applyServerErrors, clearServerErrors } from '../../../../core/errors/se
 import { CancelButtonComponent } from '../../cancel-button/cancel-button.component';
 import { CustomerStore } from '../../../../core/state/customer.store';
 import { FormErrorMessages } from '../../../validators/form-error-messages';
+import { phoneErrorMessage } from '../../../validators/phone-error';
 import { Labels } from '../../../constant/labels';
 import { CustomerFormProvider } from '../customer-form.provider';
 
@@ -41,9 +42,7 @@ import { CustomerFormProvider } from '../customer-form.provider';
           @if (
             formProvider.form.controls.phone.invalid && formProvider.form.controls.phone.touched
           ) {
-            <mat-error>{{
-              formProvider.form.controls.phone.getError('server') ?? FormErrorMessages.phoneRequired
-            }}</mat-error>
+            <mat-error>{{ phoneError(formProvider.form.controls.phone) }}</mat-error>
           }
         </mat-form-field>
 
@@ -122,6 +121,7 @@ import { CustomerFormProvider } from '../customer-form.provider';
   `,
 })
 export class CustomerCreateDialogComponent {
+  protected readonly phoneError = phoneErrorMessage;
   protected readonly Labels = Labels;
   protected readonly FormErrorMessages = FormErrorMessages;
   protected readonly customerStore = inject(CustomerStore);

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { CatalogStatusBanner } from '../../../core/models/catalog-file.model';
-import { Labels } from '../../constant/labels';
+import { Labels } from '@bikerental/shared';
+import { CatalogStatusBanner } from './catalog-file.model';
 
 const STYLES = {
   error: { icon: 'error', border: 'border-red-600', text: 'text-red-700' },

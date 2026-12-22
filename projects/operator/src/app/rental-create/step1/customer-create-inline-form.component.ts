@@ -22,6 +22,7 @@ import {
   FormErrorMessages,
   Labels,
   PhoneCharactersOnlyDirective,
+  phoneErrorMessage,
 } from '@bikerental/shared';
 import { MatIcon } from '@angular/material/icon';
 
@@ -51,7 +52,7 @@ import { MatIcon } from '@angular/material/icon';
         />
         <mat-hint>{{ Labels.PhoneFormatHint }}</mat-hint>
         @if (formProvider.form.controls.phone.invalid && formProvider.form.controls.phone.touched) {
-          <mat-error>{{ FormErrorMessages.phoneRequired }}</mat-error>
+          <mat-error>{{ phoneError(formProvider.form.controls.phone) }}</mat-error>
         }
       </mat-form-field>
 
@@ -84,6 +85,7 @@ import { MatIcon } from '@angular/material/icon';
   `,
 })
 export class CustomerCreateInlineFormComponent implements OnInit {
+  protected readonly phoneError = phoneErrorMessage;
   protected readonly customerStore = inject(CustomerStore);
   protected readonly formProvider = inject(CustomerFormProvider);
   private readonly snackBar = inject(MatSnackBar);
