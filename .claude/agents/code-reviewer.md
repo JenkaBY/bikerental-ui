@@ -30,13 +30,13 @@ carries only questions a human must decide. You never edit files and never run g
     nothing beyond the FR is added; the design's models, store shape, routes, component contracts, error codes and
     endpoint usage are followed; BLOCKED tasks are really left out, not half-implemented.
   - **Three-layer pipeline** — components/dialogs import only `core/models/` types; generated `*Response`/`*Request`
-    types appear only in `core/mappers/` and `core/api/` wrappers; mappers are pure static `fromResponse`/
+    types appear only in `core/mappers/`, `core/state/` stores and `core/api/` wrappers; mappers are pure static `fromResponse`/
     `toRequest`; dates mapped to `Date`; no direct `HttpClient` for spec-covered endpoints.
   - **State** — signal-store pattern (`private readonly _state = signal<T>()`, `computed` selectors, `update(patch)`);
     busy/saving flags, sorting and derived lists in the feature store, not component signals; feature stores
     provided in the parent component, global ones `providedIn: 'root'`; `pageIndex` reset when filters/IDs change;
     URL is the source of truth for IDs (`withComponentInputBinding`).
-  - **Angular patterns** — standalone, `OnPush`, `inject()`, `input()`/`output()`, no deprecated v21 APIs; smart vs
+  - **Angular patterns** — standalone, `OnPush`, `inject()`, `input()`/`output()`, no deprecated Angular APIs; smart vs
     dumb split; components within ~200 lines TS / ~100 lines HTML; more than 4–5 same-entity inputs folded into one
     object input; `takeUntilDestroyed()` on subscriptions; flat RxJS chains, no nested `subscribe`.
   - **Imports** — cross-project code imports shared symbols only from `@bikerental/shared`; inside `shared` only
@@ -50,8 +50,8 @@ carries only questions a human must decide. You never edit files and never run g
     translation (not a copy of the English source); the brand never `$localize`d (`BRAND`/`APP_BRAND`).
   - **Navigation** — no hand-built navigational URLs or hardcoded `/bikerental-ui`/locale prefixes; `DeployedPath`
     used for cross-app links, redirects and locale switches.
-  - **Hygiene** — no `any`, no code comments, no `console.*` (use `LoggerService`, never log PII), no tests added or
-    changed (MVP rule), docs (`overview.md`, `architecture.md`, `README.md`) updated when the FR changes what they
+  - **Hygiene** — no `any`, no code comments, no `console.*`, never log PII, no tests added or
+    changed (MVP rule), docs (`overview.md`, `architecture.md`, `docs/`) updated when the FR changes what they
     describe, no local-only files committed.
 5. Verify every finding against the code before reporting it: cite the exact line and, for convention findings, the
    `AGENTS.md`/`CLAUDE.md` section or skill. Drop anything you cannot point at.

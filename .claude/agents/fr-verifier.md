@@ -36,7 +36,7 @@ work only inside the worktree you are given and you leave the result green or re
    as `design question`.
 3. Determine the affected apps from the changed paths (`git -C <worktree> diff --name-only <base ref>` plus untracked
    files): `projects/admin/**` → `admin`, `projects/operator/**` → `operator`, `projects/gateway/**` → `gateway`,
-   `projects/shared/**` → all three apps.
+   `projects/platform/**` → `platform`, `projects/shared/**` → all four apps.
 4. Run, in order, stopping at the first failing step to fix it, then re-running from that step:
 
    ```bash
@@ -50,7 +50,7 @@ work only inside the worktree you are given and you leave the result green or re
    `i18n:check` fails when a `<trans-unit>` of `messages.xlf` has no non-empty `<target>` in `messages.ru.xlf`. A
    missing target is fixed by adding the Russian `<target>` in `messages.ru.xlf` (natural Russian, same
    placeholders/ICU structure as the source) — never by deleting the unit. If `i18n:extract` leaves per-app
-   `gateway.xlf`/`admin.xlf`/`operator.xlf` behind, delete those leftovers.
+   `gateway.xlf`/`admin.xlf`/`operator.xlf`/`platform.xlf` behind, delete those leftovers.
 5. Run long commands (builds, extract) in the background and read their log; judge success by the exit code of the
    command itself (`cmd > log 2>&1; echo "rc=$?"`), never by grepping the output for a word that appears in both
    outcomes. Build warnings are not failures, but report new budget or `NG8xxx` warnings in the FR's files.

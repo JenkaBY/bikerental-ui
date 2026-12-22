@@ -46,9 +46,9 @@ the frontend to translate using `params`. Monetary values inside `message`/`para
 value object's formatting (the examples below omit the currency suffix for brevity).
 
 Source of truth:
-[`BreakdownCostDetails`](../service/src/main/java/com/github/jenkaby/bikerental/tariff/BreakdownCostDetails.java)
+[`BreakdownCostDetails`](https://github.com/JenkaBY/bike-rental/blob/main/service/src/main/java/com/github/jenkaby/bikerental/tariff/BreakdownCostDetails.java)
 (codes + `params` records) and the `calculateCost` methods of each
-[`*TariffV2`](../service/src/main/java/com/github/jenkaby/bikerental/tariff/domain/model) model (message templates).
+[`*TariffV2`](https://github.com/JenkaBY/bike-rental/tree/main/service/src/main/java/com/github/jenkaby/bikerental/tariff/domain/model) model (message templates).
 
 > **Maintenance rule:** whenever you add or change a `BreakdownCostDetails` subtype, its `Details` record, or a
 > `calculateCost` message template, update this catalogue in the same change.

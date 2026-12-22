@@ -5,9 +5,9 @@ description: This skill must be used when new ui model, mapper or store to be cr
 
 ## Phase 1: Model Definition (The Blueprint)
 
-1. Identify the DTO: Locate the auto-generated DTO in `src/app/core/api/generated/models`. Never modify this.
+1. Identify the DTO: Locate the auto-generated DTO in `projects/shared/src/core/api/generated/models`. Never modify this.
 
-2. Create UI Model: Define a clean TypeScript interface in `src/app/core/models`.
+2. Create UI Model: Define a clean TypeScript interface in `projects/shared/src/core/models`.
 
 - Convert all ISO strings to Date or string formatted for the UI.
 - Flatten nested objects if beneficial for the UI.
@@ -15,10 +15,10 @@ description: This skill must be used when new ui model, mapper or store to be cr
 
 ## Phase 2: Mapper Implementation (The Bridge)
 
-1. Create a pure function in `src/app/core/mappers`.
-2. Name pattern: map[Entity]DtoToUi.
-3. Use strict typing: (dto: EntityDto, lookups?: any): EntityUI.
-4. Constraint: No side effects. No class-based logic. Only pure object transformation.
+1. Create a static class `[Entity]Mapper` in `projects/shared/src/core/mappers`.
+2. Methods: `static fromResponse(r: EntityResponse, …lookups): Entity` and `static toRequest(w: EntityWrite): EntityRequest`.
+3. Type every parameter, lookups included; never `any`.
+4. Constraint: No side effects, no instance state. Only pure object transformation.
 
 ## Phase 3: Store Implementation (The Engine)
 
@@ -30,7 +30,7 @@ description: This skill must be used when new ui model, mapper or store to be cr
 
 3. The Enrichment Loop:
 
-- Inject required LookupStores (e.g., `EquipmentStatusStore`).
+- Inject required LookupStores (e.g., `EquipmentTypeStore`).
 - Create a `readonly items = computed(() => ...)` signal.
 
 - Inside computed, iterate through the raw data and call the Mapper, passing items from LookupStores to resolve slugs/IDs into full metadata.

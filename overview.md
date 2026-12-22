@@ -79,7 +79,7 @@
 
 - PATH: `projects/shared/src/environments/`
   PURPOSE: Build-time configuration swapped by `fileReplacements`
-  ENTRY_FILES: `environment.ts`, `environment.prod.ts`, `environment.staging.ts`, `environment.lan.ts`
+  ENTRY_FILES: `environment.ts`, `environment.prod.ts`, `environment.dev.ts`, `environment.lan.ts`
 
 - PATH: `projects/shared/src/locale/`
   PURPOSE: The workspace's only locale directory — `messages.xlf` (generated English source) and `messages.ru.xlf` (hand-maintained Russian)
@@ -98,12 +98,12 @@
   ENTRY_FILES: `Dockerfile`, `Caddyfile.generated` (generated at build time)
 
 - PATH: `.github/workflows/`
-  PURPOSE: CI/CD — lint, type-check, test, dual-target build, GitHub Pages deploy, GHCR image publish, production-host dispatch
-  ENTRY_FILES: `build-and-deploy.yml`
+  PURPOSE: CI/CD — lint, type-check, test, build, GHCR image publish and dispatch; separate manual GitHub Pages deploy; image retention
+  ENTRY_FILES: `build-and-deploy.yml`, `deploy-pages.yml`, `ghcr-cleanup.yml`
 
 - PATH: `requirements/`
   PURPOSE: Spec-Driven Development artifacts (`fr.md`, `design.md`, `task-*.md`, `checklist.md`) per requirement
-  ENTRY_FILES: `_index.md`
+  ENTRY_FILES: NONE
 
 ---
 
@@ -1280,9 +1280,10 @@ TYPE: Store
 PURPOSE: Writes the current user's profile, preferences and password.
 RESPONSIBILITIES:
 
-- Save profile fields and preference patches, updating `UserStore` on success.
+- Save preferences, working point and phone through the backend, updating `UserStore` on success.
+- Save email and display name locally only: the backend has no self-service endpoint for them, so the change is lost on reload.
 - Change the password, letting the error reach the caller.
-- Honour `PROFILE_STUB_MODE` where no backend endpoint exists.
+- Skip the backend when `PROFILE_STUB_MODE` is true; no app provides it any more.
   SOURCE: `projects/shared/src/core/state/profile.store.ts`
   CALLS:
 - UsersService — persist profile, settings and password.
@@ -6038,12 +6039,12 @@ providers: [{
 - SOURCE_TYPE: Build-time environment file (swapped by `fileReplacements`)
   KEYS: `production`, `appVersion`, `apiUrl`, `healthPollIntervalMs`, `defaultLocale`, `brand`, `timeTravelEnabled`
   SENSITIVE: NO
-  LOCATION: `projects/shared/src/environments/environment.ts` (dev: `http://localhost:8080`, `defaultLocale: 'ru'`), `environment.lan.ts` (hardcoded LAN IP), `environment.staging.ts` and `environment.prod.ts` (both carry `BIKE_API_PLACEHOLDER` and `BIKE_VERSION_PLACEHOLDER`, `defaultLocale: 'en'`)
+  LOCATION: `projects/shared/src/environments/environment.ts` (dev: `http://localhost:8080`, `defaultLocale: 'ru'`), `environment.lan.ts` (hardcoded LAN IP), `environment.dev.ts` (GitHub Pages; API address injected at build time) and `environment.prod.ts` (API is `window.location.origin`), both with `defaultLocale: 'en'`
 
-- SOURCE_TYPE: CI repository variables substituted into the environment file at build time
-  KEYS: `BIKE_RENTAL_TEST_API` (pages target), `BIKE_RENTAL_API` (pi target)
-  SENSITIVE: NO (host names, not credentials; the build fails hard when either is missing)
-  LOCATION: `.github/workflows/build-and-deploy.yml`, step "Inject Bike Rental API host into all apps"
+- SOURCE_TYPE: CI repository variable substituted into the environment file at build time
+  KEYS: `BIKE_RENTAL_TEST_API` (pages target)
+  SENSITIVE: NO (a host name; the build fails hard when it is missing)
+  LOCATION: `.github/workflows/deploy-pages.yml`, step "Inject Bike Rental API host into pages"
 
 - SOURCE_TYPE: CI secret
   KEYS: `PI_DEPLOY_TOKEN` (GitHub dispatch token), `GITHUB_TOKEN` (GHCR login)
@@ -6235,22 +6236,19 @@ KNOWN_RISKS:
 - OIDC tokens live in `sessionStorage`, so any XSS in a shipped bundle can read them; the single mitigation in this repo is the absence of `innerHTML` sinks outside the sanitized agreement PDF iframe.
 - `AgreementPdfPreviewDialogComponent` calls `bypassSecurityTrustResourceUrl` on a blob URL; safe only while the blob is one the backend just returned.
 - `environment.lan.ts` hardcodes a private LAN IP and is checked in.
-- `environment.staging.ts` and `environment.prod.ts` are byte-identical apart from which CI variable is substituted, so the GitHub Pages demo is built against a real API host from repository variables.
+- The GitHub Pages demo is built against a real API host taken from a repository variable.
 - Role checks are visual; a user who alters client state can reach admin views but cannot bypass backend authorization.
-- The operator service worker can pin clients to a stale build; the kill switch (below) is the only fleet-wide recovery path.
+- The operator service worker can pin clients to a stale build; the kill switch (`docs/pwa.md`) is the only fleet-wide recovery path.
 
 OBSERVABILITY:
 
 - Backend health and version are polled every 5 minutes by `HealthPollerService` and surfaced in both layouts by `HealthIndicatorComponent` (status colour plus a tooltip listing components, server info and last check time).
 - `ErrorService` retains the last parsed `ApiError` as a signal; `errorInterceptor` parses `traceId` / `correlationId` from RFC 7807 bodies for cross-referencing with backend logs.
 - The running build is identifiable two ways: `environment.appVersion` is baked into the bundle (accurate even when a stale service worker is serving), and `appData` in the deployed `ngsw.json` describes the manifest.
-- There is no analytics, RUM or remote error-reporting integration; `LoggerService` is described in the project conventions but is not present in the source tree.
+- There is no analytics, RUM or remote error-reporting integration; there is no `LoggerService`.
 
 DEPLOYMENT:
 
-- CI (`.github/workflows/build-and-deploy.yml`) runs `quality` (Prettier check, ESLint, `tsc --noEmit`), `test` (four Vitest projects with merged coverage), then a `build` matrix over two targets that share one build definition.
-- Target `pages`: configuration `production,staging`, base href `/<repo>/…`, API from `BIKE_RENTAL_TEST_API`. Static-only, so the job writes a root redirect to `/en/`, per-app locale redirects, and a smart root `404.html` that bounces deep links with the original path in a `redirect` parameter; the matching restore script lives in each checked-in `index.html` and must stay there because `index.html` is SHA1-pinned in `ngsw.json`.
-- Target `pi`: configuration `production`, no base-href prefix, API from `BIKE_RENTAL_API`. `npm run gen:ui-config` turns the assembled tree into `docker/Caddyfile.generated`, the tree is packed into a `caddy:2-alpine` image running as UID 1201 on port 8080, and pushed to GHCR for `linux/amd64,linux/arm64` tagged `sha-<7hex>`; a repository dispatch then notifies the production host.
-- `npm run verify:ngsw` is the last step to touch the staging tree: it recomputes SHA1 for every file in each `ngsw.json` hash table and asserts one manifest per app/locale declared in `angular.json`, so a post-build mutation cannot silently pin clients to a stale version.
-- Emergency kill switch: running the workflow with `disable_service_worker: true` replaces the operator `ngsw-worker.js` with Angular's `safety-worker.js`, which unregisters the worker and deletes every `ngsw:` cache on each client's next navigation.
-- Local development runs three dev servers concurrently (gateway 4200 with the proxy, admin 4201, operator 4202); `npm run start:ru` serves the Russian locale builds.
+- Workflows, the two deployment targets, container routing and `verify:ngsw`: `docs/deployment.md`.
+- Operator service worker, client version and the kill switch: `docs/pwa.md`.
+- Dev servers and commands: `docs/development.md`.

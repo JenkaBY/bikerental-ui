@@ -29,9 +29,8 @@ scan source code, and write task files into the FR directory. Use the Task tool
 
 ### SKILL ACQUISITION DIRECTIVE (CRITICAL)
 
-The project's coding standards are defined in the skills under `.claude/skills/` (Angular component,
-signals, forms, http, routing, di, directives, testing, ssr, tooling, data-flow-orchestrator, plus
-`typescript-es2022`). Read the relevant `SKILL.md` files with your file tools to determine *how* to
+The project's coding standards are defined in the skills under `.claude/skills/` (`angular-developer`,
+`angular-data-flow-orchestrator`, `angular-rxjs-streams`, `error-handling`, `typescript-es2022`). Read the relevant `SKILL.md` files with your file tools to determine *how* to
 write the code — do not rely on general pre-training for coding standards.
 
 ---
@@ -62,8 +61,8 @@ Break the FR into logical, sequential tasks a Junior Dev can execute linearly.
 
 * *Standard Sequence (this project):* generated API client (`npm run generate:api` if the OpenAPI
   spec changed) → `core/models/` domain models → `core/mappers/` → `core/api/` wrapper services →
-  `core/state/` stores → components/dialogs → i18n labels (`shared/constant/labels.ts`) → unit/
-  component tests.
+  `core/state/` stores → components/dialogs → i18n labels (`shared/constant/labels.ts`). No
+  test tasks while the MVP rule in `AGENTS.md` → *Testing* is in force.
 * **Dependency Check:** ensure dependencies required by a later task are created in an earlier one.
 
 #### Phase 4: Task Generation (Hyper-Detailing & Validation)

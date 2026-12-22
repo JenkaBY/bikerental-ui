@@ -4,7 +4,7 @@
 
 - Four independently deployable Angular SPAs (`gateway`, `admin`, `operator`, `platform`) plus one shared Angular library (`shared`), built from a single workspace and one commit.
 - All communication is synchronous HTTP/REST against one external Spring Boot backend (out of this repo), reached through an `ng-openapi`-generated client; a development-only SSE stream carries a simulated clock for the "time travel" testing feature.
-- Two deployment targets share one build definition: GitHub Pages (static hosting, cross-origin to a test API) and a Caddy container image (`pi` target, same-origin to the production API, published to GHCR and rolled out by a separate repository via `repository_dispatch`; old images are pruned by `ghcr-cleanup.yml`, see `docs/ghcr-retention.md`).
+- Two deployment targets, each with its own workflow (`docs/deployment.md`): GitHub Pages (static hosting, cross-origin to a test API) and a Caddy container image (`pi` target, same-origin to the production API, published to GHCR and rolled out by a separate repository via `repository_dispatch`; old images are pruned by `ghcr-cleanup.yml`, see `docs/ghcr-retention.md`).
 - Authentication is OIDC (`angular-auth-oidc-client`), one client id per authenticated SPA (`admin`, `operator`, `platform`); `gateway` is unauthenticated.
 - No backend code, database, message broker, or infrastructure-as-code lives in this repository — the backend is an external dependency identified only by its OpenAPI spec and base URL.
 
@@ -394,7 +394,7 @@ INFRA_NAME: Environment configuration
 TYPE: Infrastructure
 USED_BY_SERVICES: gateway, admin, operator (all import the same file via `fileReplacements`)
 PURPOSE: Per-build-configuration values — API base URL, app version, health-poll interval, default locale, brand, time-travel flag
-CONFIG_REF: `projects/shared/src/environments/{environment.ts,environment.prod.ts,environment.staging.ts,environment.lan.ts}`, swapped by `angular.json` `fileReplacements`
+CONFIG_REF: `projects/shared/src/environments/{environment.ts,environment.prod.ts,environment.dev.ts,environment.lan.ts}`, swapped by `angular.json` `fileReplacements`
 
 INFRA_NAME: i18n locale directory
 TYPE: Infrastructure
@@ -405,13 +405,13 @@ CONFIG_REF: `projects/shared/src/locale/{messages.xlf,messages.ru.xlf}`, `npm ru
 INFRA_NAME: GitHub Actions CI/CD pipeline
 TYPE: Infrastructure
 USED_BY_SERVICES: gateway, admin, operator, shared
-PURPOSE: Lint/format/type-check gate, four-project Vitest run with merged coverage, dual-target production build, GitHub Pages deploy, GHCR image publish, and a cross-repo dispatch to the backend's repository
-CONFIG_REF: `.github/workflows/build-and-deploy.yml`
+PURPOSE: Lint/format/type-check gate, four-project Vitest run with merged coverage, production build, GHCR image publish and a cross-repo dispatch to the backend's repository (`build-and-deploy.yml`); a separate manual GitHub Pages build and deploy (`deploy-pages.yml`); image retention (`ghcr-cleanup.yml`)
+CONFIG_REF: `.github/workflows/`, `docs/deployment.md`
 
 INFRA_NAME: Container image build (`pi` target)
 TYPE: Infrastructure
-USED_BY_SERVICES: gateway, admin, operator (bundled together into one image)
-PURPOSE: Packages the three pre-built static trees behind a generated Caddy config, served same-origin on the production host
+USED_BY_SERVICES: gateway, admin, operator, platform (bundled together into one image)
+PURPOSE: Packages the four pre-built static trees behind a generated Caddy config, served same-origin on the production host
 CONFIG_REF: `docker/Dockerfile`, `scripts/gen-ui-config.mjs`, `scripts/apps.mjs` (generates `docker/Caddyfile.generated` at build time — not checked in)
 
 INFRA_NAME: Angular Service Worker (operator only)
@@ -456,7 +456,7 @@ CONFIG_REF: `projects/shared/src/shared/utils/deployed-path.ts`
 
 - PATH: `.github/workflows/`
   ROLE: Infrastructure
-  PURPOSE: CI/CD pipeline definition (`build-and-deploy.yml`)
+  PURPOSE: CI/CD pipeline definitions (`build-and-deploy.yml`, `deploy-pages.yml`, `ghcr-cleanup.yml`)
 
 - PATH: `.husky/`
   ROLE: Tool
@@ -476,7 +476,7 @@ CONFIG_REF: `projects/shared/src/shared/utils/deployed-path.ts`
 
 - PATH: `docs/`
   ROLE: Tool
-  PURPOSE: Hand-written developer notes (architecture notes, breakdown codes, GHCR retention, main flow); not consumed by any agent workflow
+  PURPOSE: Procedures and explanations by topic (development, API client, auth, i18n, deployment, PWA, testing, domain rules); `AGENTS.md` says which one to read before which work
 
 - PATH: `public/`
   ROLE: Config
@@ -502,9 +502,9 @@ CONFIG_REF: `projects/shared/src/shared/utils/deployed-path.ts`
   SCOPE: gateway, admin, operator, shared
   EVIDENCE: `no-restricted-imports` in `eslint.config.js` blocks deep `projects/shared/src/**` paths and the `@store.*` alias from the three apps, and blocks the `@bikerental/shared` barrel from inside `shared` itself (cyclic-init hazard)
 
-- PATTERN: One build definition, two deployment targets differentiated only by configuration
-  SCOPE: gateway, admin, operator
-  EVIDENCE: The `build` job matrix in `.github/workflows/build-and-deploy.yml` varies only `configuration`, `env_file` and `api_url` between `pages` and `pi`; no build flags differ, so the public demo cannot drift from production in anything but environment values
+- PATTERN: Two deployment targets, each with its own workflow
+  SCOPE: gateway, admin, operator, platform
+  EVIDENCE: `build-and-deploy.yml` builds `pi` with `--configuration production`; `deploy-pages.yml` builds `pages` with `--configuration production,dev` and its own base hrefs
 
 - PATTERN: Deployed-path abstraction instead of hardcoded cross-app URLs
   SCOPE: gateway, admin, operator, shared
@@ -524,7 +524,7 @@ CONFIG_REF: `projects/shared/src/shared/utils/deployed-path.ts`
 
 - PATTERN: Same build artifact, different trust boundary per deployment target
   SCOPE: gateway, admin, operator, bikerental-backend
-  EVIDENCE: The `pages` target is cross-origin to its API (needs CORS) while the `pi` target is same-origin behind one router (no CORS, no preflights) — documented in `README.md`'s deployment table
+  EVIDENCE: The `pages` target is cross-origin to its API (needs CORS) while the `pi` target is same-origin behind one router (no CORS, no preflights) — documented in `docs/deployment.md`
 
 - PATTERN: Feature flag disables an entire communication channel
   SCOPE: admin, operator, bikerental-backend
@@ -535,7 +535,7 @@ CONFIG_REF: `projects/shared/src/shared/utils/deployed-path.ts`
 ## Security Topology
 
 AUTHN_AUTHZ:
-  - Authentication: OIDC authorization-code flow via `angular-auth-oidc-client`, one client id per authenticated SPA (`bike-rental-admin`, `bike-rental-operator`); `gateway` has no authentication.
+  - Authentication: OIDC authorization-code flow via `angular-auth-oidc-client`, one client id per authenticated SPA (`bike-rental-admin`, `bike-rental-operator`, `bike-rental-platform`); `gateway` has no authentication. Pitfalls and design reasons: `docs/auth.md`.
   - Token attachment: `apiAuthInterceptor` attaches the bearer token to API-bound requests only, with a single refresh-and-replay on a 401 response.
   - Authorization: role and `mustChangePassword` claims are decoded client-side from the access token (`readAccessTokenClaims`) and gate route activation only (`authGuard`, `mustChangePasswordGuard`, `adminGuard`, `operatorGuard`, `customerProfileGuard`); the backend is the actual authorization authority for every API call.
   - Per-business sign-in: admin and operator are served under the business slug (`/{slug}/admin`, `/{slug}/operator`). `adoptTenantBase()` (`shared/utils/tenant-base.ts`, called by each app's `main.ts` before bootstrap) reads the slug from the path, rewrites `<base href>` to `{prefix}/{slug}/{app}/{locale}/`, writes the locale segment into an address that lacks one, and remembers the locale in the `bikerental_locale` cookie; an address without a slug is sent to the gateway. The OIDC config is built lazily (`StsConfigLoader`) from that base: `redirect_uri` = `post_logout_redirect_uri` = `{origin}{prefix}/{slug}/{app}/` (platform: `{origin}{prefix}/platform/`), the callback being recognised by the `code` + `state` query parameters; the authorization server resolves the business from the slug and puts it in the token's `tenant_id`. Token storage is keyed per client and slug (`oidc-<clientId>-<slug>`). A refused refresh (`invalid_grant` — business no longer active, account of another business) clears the local session and starts a new sign-in.
@@ -560,7 +560,7 @@ KNOWN_RISKS:
 
 ## Deployment Topology
 
-DEPLOYMENT_MODEL: One Git commit, one CI run, two independent deployment targets built by the same job matrix and gated by the same lint/test/build checks.
+DEPLOYMENT_MODEL: Two independent deployment targets, each with its own workflow, build and lint/test gate: `pi` on every push to `master`, `pages` by manual dispatch from any ref. Full description: `docs/deployment.md`.
 
 CONTAINER_RUNTIME: Docker (`caddy:2-alpine` base image), used only for the `pi` target; the `pages` target has no container — it is a static file tree.
 
@@ -572,8 +572,9 @@ SERVICES_AND_PORTS:
   - `pi` target: one Caddy container listening on port 8080 internally, serving gateway at `/`, admin at `/{slug}/admin/`, operator at `/{slug}/operator/` — no path prefix, because the container is the whole origin.
 
 CONFIG_REFS:
-  - `.github/workflows/build-and-deploy.yml` — the full pipeline: `quality` → `test` → `build` (matrix `pages`/`pi`) → `ci` gate → `deploy` (Pages) / `image` (GHCR) → `notify-server` (cross-repo dispatch).
-  - `docker/Dockerfile` — copies the pre-built `staging/{gateway,admin,operator}` trees into a non-root (`1201:1201`) Caddy container.
+  - `.github/workflows/build-and-deploy.yml` — the `pi` pipeline: `quality` → `test` → `build` → `ci` gate → `image` (GHCR) → `notify-server` (cross-repo dispatch; preview, or production for the service-worker kill switch).
+  - `.github/workflows/deploy-pages.yml` — the `pages` pipeline, manual only.
+  - `docker/Dockerfile` — copies the pre-built `staging/{gateway,admin,operator,platform}` trees into a non-root (`1201:1201`) Caddy container.
   - `scripts/gen-ui-config.mjs` + `scripts/apps.mjs` — generate `docker/Caddyfile.generated` from the assembled `staging/` tree's actual locale directories, failing the build if a required locale or app is missing.
   - `scripts/verify-ngsw-integrity.mjs` — the last step to touch `staging/` before upload; re-hashes every file an `ngsw.json` pins and fails the build on any mismatch.
   - `angular.json` — per-project `build`/`serve` targets, base-href-free in source (base href is passed as a CLI flag per target in CI).
@@ -589,7 +590,7 @@ CONFIG_REFS:
   BASIS: The literal repository path in the `notify-server` CI job's `repository_dispatch` URL and the comment referencing "run this workflow manually on master ... in JenkaBY/bike-rental".
 
 - ASSUMPTION: The `pi` production host is a Raspberry Pi.
-  BASIS: `README.md`'s deployment table names it "the production API on the Raspberry Pi"; no other evidence (e.g. architecture diagram or infra manifest) exists in this repository.
+  BASIS: `docs/deployment.md` calls the target "Pi hosts"; no other evidence (e.g. architecture diagram or infra manifest) exists in this repository.
 
 - ASSUMPTION: Root-level `public/` is unused dead weight, not a build input for any project.
   BASIS: Every project's `assets` glob in `angular.json` has `"input": "public"` resolved relative to that project's own `root` (e.g. `projects/gateway/public`), and no project's `root` is `.`; no other config file references the top-level `public/` directory.

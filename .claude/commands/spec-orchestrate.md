@@ -128,7 +128,7 @@ One `team-lead` subagent, `model: sonnet`. Brief:
   `NotificationService` + `ApiErrorParser`/`ErrorMessageResolver`, new error codes registered in
   `core/errors/error-code.ts` + `error-messages.ts`; every visible string a `Labels.*`/`FormErrorMessages.*`
   `$localize` entry plus one task that runs `npm run i18n:extract` and fills every new Russian `<target>`; standalone +
-  `OnPush` + `inject()` + `input()`/`output()`; components under ~200 lines TS / ~100 lines HTML; zero code comments; **no tests of any kind** (MVP rule); docs (`overview.md`, `architecture.md`, `README.md`) updated in the FR that
+  `OnPush` + `inject()` + `input()`/`output()`; components under ~200 lines TS / ~100 lines HTML; zero code comments; **no tests of any kind** (MVP rule); docs (`overview.md`, `architecture.md`, `docs/`) updated in the FR that
   changes them; a task lives in the FR whose feature needs it.
 - Tasks that need backend endpoints not yet in `core/api/generated/` (a `generate:api` regen, mappers/services over
   missing generated types) are written as `task-NNN-blocked-backend-*.md` and listed in `checklist.md` with
