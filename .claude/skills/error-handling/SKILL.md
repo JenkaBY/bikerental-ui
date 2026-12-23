@@ -5,7 +5,7 @@ description: Handle backend API errors in this Angular app — parse RFC 7807 Pr
 
 # API Error Handling
 
-All backend errors are RFC 7807 `ProblemDetail` bodies with a stable code in `properties.code`
+All backend errors are RFC 7807 `ProblemDetail` bodies with a stable code in the `errorCode` property
 (e.g. `finance.insufficient_balance`, `rental.equipment.not_available`). The toolkit lives in
 `projects/shared/src/core/errors/` and is exported from `@bikerental/shared`.
 
@@ -83,13 +83,13 @@ Template — render the server error alongside existing client-side ones:
 
 1. Add the constant to `core/errors/error-code.ts` (mirror the backend `ErrorCodes`), and to
    `isValidationCode`/`isDomainCode` if it should be classified.
-2. Add a `$localize` message to `core/errors/error-message.catalog.ts`. For dynamic values use a
+2. Add a `$localize` message to `core/errors/error-messages.ts`. For dynamic values use a
    function template that interpolates `params`:
    ```ts
    [ErrorCode.INSUFFICIENT_BALANCE]: (p) =>
      $localize`Insufficient balance. Short by ${p['amount'] as number}:amount:.`,
    ```
-3. Run `npm run i18n:extract`.
+3. Run `npm run i18n:extract` and add the Russian `<target>` (`docs/i18n.md`).
 
 Until a code has a catalog entry, the resolver falls back to a per-status generic — safe, but add
 real copy.
