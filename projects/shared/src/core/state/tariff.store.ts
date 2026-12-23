@@ -1,57 +1,113 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { EMPTY, Observable } from 'rxjs';
-import { catchError, defaultIfEmpty, finalize, map, switchMap, tap } from 'rxjs/operators';
+import { EMPTY, Observable, of, Subject } from 'rxjs';
+import {
+  catchError,
+  defaultIfEmpty,
+  finalize,
+  map,
+  switchMap,
+  takeUntil,
+  tap,
+} from 'rxjs/operators';
 import {
   CostCalculationV2Request,
   CostCalculationResponse,
   CostQuoteResponse,
   TariffsService,
 } from '../api/generated';
-import { Tariff, TariffWrite } from '../models';
+import { Tariff, TariffQuery, TariffSortKey, TariffWrite } from '../models';
 import { TariffMapper } from '../mappers';
 import { suppressErrorNotification } from '../errors';
 import { EquipmentTypeStore } from './equipment-type.store';
 import { PricingTypeStore } from './pricing-type.store';
 
+interface TariffPage {
+  items: Tariff[];
+  totalItems: number;
+}
+
+const DEFAULT_QUERY: TariffQuery = {
+  equipmentTypeSlugs: [],
+  sort: 'name',
+  pageIndex: 0,
+  pageSize: 10,
+};
+
+const SORT_PARAMS: Record<TariffSortKey, string[]> = {
+  name: ['name,asc'],
+  equipmentType: ['equipmentTypeName,asc', 'name,asc'],
+};
+
 @Injectable({ providedIn: 'root' })
 export class TariffStore {
-  private static readonly ALL_PAGE_SIZE = 1000;
-
   private service = inject(TariffsService);
   private equipmentTypeStore = inject(EquipmentTypeStore);
   private pricingTypeStore = inject(PricingTypeStore);
 
+  private readonly superseded$ = new Subject<void>();
+  private readonly _query = signal<TariffQuery>(DEFAULT_QUERY);
   private readonly _tariffs = signal<Tariff[]>([]);
+  private readonly _totalItems = signal(0);
   private readonly _loading = signal(false);
   private readonly _saving = signal(false);
 
   private readonly _specialTariffId = signal<number | null>(null);
 
   readonly tariffs = computed(() => this._tariffs());
+  readonly totalItems = computed(() => this._totalItems());
+  readonly pageIndex = computed(() => this._query().pageIndex);
+  readonly pageSize = computed(() => this._query().pageSize);
   readonly loading = computed(() => this._loading());
   readonly saving = computed(() => this._saving());
   readonly specialTariffId = computed(() => this._specialTariffId());
 
-  load(): Observable<void> {
+  load(query: TariffQuery = this._query()): Observable<void> {
+    const page$ = this.fetchCurrent(query);
     this._loading.set(true);
-    const pageableRequest = { page: 0, size: TariffStore.ALL_PAGE_SIZE };
-    const equipmentTypes = this.equipmentTypeStore.types();
-    const pricingTypes = this.pricingTypeStore.pricingTypes();
-    return this.service.getAllTariffs({}, pageableRequest).pipe(
-      map((response) => ({
-        items: (response.items ?? []).map((r) =>
-          TariffMapper.fromResponse(r, equipmentTypes, pricingTypes),
-        ),
-      })),
+    return page$.pipe(finalize(() => this._loading.set(false)));
+  }
+
+  refresh(): Observable<void> {
+    return this.fetchCurrent(this._query());
+  }
+
+  private fetchCurrent(query: TariffQuery): Observable<void> {
+    this.superseded$.next();
+    this._query.set(query);
+    return this.fetchPage(query).pipe(
+      switchMap((page) => {
+        const lastPageIndex = Math.max(Math.ceil(page.totalItems / query.pageSize) - 1, 0);
+        if (query.pageIndex <= lastPageIndex) return of(page);
+        const lastPage = { ...query, pageIndex: lastPageIndex };
+        this._query.set(lastPage);
+        return this.fetchPage(lastPage);
+      }),
       tap((page) => {
         this._tariffs.set(page.items);
+        this._totalItems.set(page.totalItems);
       }),
       map(() => undefined as void),
-      finalize(() => this._loading.set(false)),
-      catchError(() => {
-        return EMPTY;
-      }),
+      catchError(() => EMPTY),
+      takeUntil(this.superseded$),
     );
+  }
+
+  private fetchPage(query: TariffQuery): Observable<TariffPage> {
+    const equipmentTypes = this.equipmentTypeStore.types();
+    const pricingTypes = this.pricingTypeStore.pricingTypes();
+    return this.service
+      .getAllTariffs(
+        { status: query.status, equipmentType: [...query.equipmentTypeSlugs] },
+        { page: query.pageIndex, size: query.pageSize, sort: SORT_PARAMS[query.sort] },
+      )
+      .pipe(
+        map((response) => ({
+          items: (response.items ?? []).map((r) =>
+            TariffMapper.fromResponse(r, equipmentTypes, pricingTypes),
+          ),
+          totalItems: response.totalItems ?? 0,
+        })),
+      );
   }
 
   create(write: TariffWrite): Observable<Tariff> {

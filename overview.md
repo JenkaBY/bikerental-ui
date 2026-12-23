@@ -1986,7 +1986,8 @@ COMPONENT_NAME: TariffStore
 TYPE: Store
 PURPOSE: Tariff CRUD plus the cost-calculation and quote gateway used by every pricing surface.
 RESPONSIBILITIES:
-  - Load paged tariffs, create, update, activate and deactivate.
+  - Load one page of tariffs by `TariffQuery` (status, equipment types, sort, paging) with server-side filtering; `refresh()` repeats the last query and steps back to the last page if the current one is gone.
+  - Create, update, activate and deactivate tariffs.
   - Resolve and expose the special tariff id.
   - Proxy `calculateCost`, `createQuote` and `deleteQuote` to the backend.
 SOURCE: `projects/shared/src/core/state/tariff.store.ts`
@@ -3496,8 +3497,8 @@ COMPONENT_NAME: TariffListComponent
 TYPE: Gateway
 PURPOSE: Paged tariff table with activation control and create/edit dialogs.
 RESPONSIBILITIES:
-  - Page the tariff list; activate and deactivate tariffs.
-  - Open the tariff dialog and reload on success.
+  - Turn the filters, sort and page into a `TariffQuery` for the store; inactive tariffs are hidden by default.
+  - Activate and deactivate tariffs, open the tariff dialog, refresh the current page on success.
 SOURCE: `projects/admin/src/app/tariffs/tariff-list.component.ts`
 CALLS:
   - TariffStore — `load()`, `setPage()`, `activate()`, `deactivate()`, list signals.
