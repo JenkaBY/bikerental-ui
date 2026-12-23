@@ -53,7 +53,8 @@ export class BusinessPageComponent {
   protected readonly tabs: SegmentTab[] = [
     { id: 'profile', label: Labels.BusinessTabProfile, icon: 'storefront' },
     { id: 'settings', label: Labels.BusinessSettingsTabSettings, icon: 'tune' },
-    { id: 'history', label: Labels.BusinessSettingsTabHistory, icon: 'history' },
+    { id: 'changes', label: Labels.BusinessTabHistory, icon: 'history' },
+    { id: 'history', label: Labels.BusinessTabSettingsHistory, icon: 'manage_history' },
   ];
 
   constructor() {

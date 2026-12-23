@@ -37,7 +37,7 @@ export class TariffStore {
     const pageableRequest = { page: 0, size: TariffStore.ALL_PAGE_SIZE };
     const equipmentTypes = this.equipmentTypeStore.types();
     const pricingTypes = this.pricingTypeStore.pricingTypes();
-    return this.service.getAllTariffs(pageableRequest).pipe(
+    return this.service.getAllTariffs({}, pageableRequest).pipe(
       map((response) => ({
         items: (response.items ?? []).map((r) =>
           TariffMapper.fromResponse(r, equipmentTypes, pricingTypes),

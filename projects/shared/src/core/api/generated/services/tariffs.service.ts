@@ -26,6 +26,7 @@ import {
   TariffV2Request,
   CostCalculationV2Request,
   CostCalculationResponse,
+  TariffV2FilterParams,
   Pageable,
   PageTariffV2Response,
   CostQuoteResponse,
@@ -187,21 +188,26 @@ export class TariffsService {
   }
 
   getAllTariffs(
+    filterParams: TariffV2FilterParams,
     pageable: Pageable,
     observe?: 'body',
     options?: RequestOptions<'json'>,
   ): Observable<PageTariffV2Response>;
   getAllTariffs(
+    filterParams: TariffV2FilterParams,
     pageable: Pageable,
     observe?: 'response',
     options?: RequestOptions<'json'>,
   ): Observable<HttpResponse<PageTariffV2Response>>;
   getAllTariffs(
+    filterParams: TariffV2FilterParams,
     pageable: Pageable,
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<PageTariffV2Response>>;
+  /** Filters are optional and combine with paging. Sortable properties: name (default), equipmentTypeName (display name of the equipment type), equipmentType, pricingType, status, validFrom, validTo, createdAt, updatedAt, id */
   getAllTariffs(
+    filterParams: TariffV2FilterParams,
     pageable: Pageable,
     observe?: 'body' | 'events' | 'response',
     options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
@@ -209,6 +215,9 @@ export class TariffsService {
     const url = `${this.basePath}/api/tariffs`;
 
     let params = new HttpParams();
+    if (filterParams != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, filterParams, 'filterParams');
+    }
     if (pageable != null) {
       params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
     }

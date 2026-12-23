@@ -459,6 +459,7 @@ CALLS:
   - GeoService — `locations()`.
 CALLED_BY:
   - BusinessEditDialogComponent
+  - BusinessHistoryComponent
   - BusinessProfileComponent
   - ClientDetailsComponent
   - ClientFormDialogComponent
@@ -521,6 +522,7 @@ CALLED_BY:
   - BusinessSettingHistoryStore
   - ChangePasswordComponent
   - ManagedUserStore
+  - OwnBusinessHistoryStore
   - PasswordLinkStore
   - ProfileStore
   - TransactionDetailsStore
@@ -562,6 +564,7 @@ CALLED_BY:
   - ClientNotificationsStore
   - ClientPointsStore
   - ClientRegistryStore
+  - OwnBusinessHistoryStore
   - OwnBusinessStore
 
 COMPONENT_NAME: GeographyService
@@ -1687,6 +1690,7 @@ CALLS:
   - NONE
 CALLED_BY:
   - ClientChangeHistoryStore
+  - OwnBusinessHistoryStore
 
 COMPONENT_NAME: ClientExportMapper
 TYPE: Utility
@@ -3124,6 +3128,20 @@ CALLED_BY:
   - CatalogTransfersListComponent
   - CatalogTransfersPurgeDialogComponent
 
+COMPONENT_NAME: OwnBusinessHistoryStore
+TYPE: Store
+PURPOSE: Paged change history of the caller's own business, filtered by kind and period.
+RESPONSIBILITIES:
+  - Load a page (`GET /api/business/changes`) and resolve authors and handed-over administrators to user names.
+SOURCE: `projects/shared/src/core/state/own-business-history.store.ts`
+CALLS:
+  - ClientsService — `listOwnClientChanges`
+  - UsersService — `list`
+  - ClientChangeMapper — `fromResponse`
+  - suppressErrorNotification — `suppressErrorNotification()`
+CALLED_BY:
+  - BusinessHistoryComponent
+
 COMPONENT_NAME: ClientChangeHistoryStore
 TYPE: Store
 PURPOSE: Paged change history of one client.
@@ -3883,7 +3901,7 @@ CALLED_BY:
 
 COMPONENT_NAME: BusinessPageComponent
 TYPE: Gateway
-PURPOSE: `/business` shell — the administrator's own business as one page: identity header (display name, status badge, legal name), subtitle and the "Profile" / "Settings" / "Change history" segmented tabs (child routes `profile`, `settings`, `history`). Legacy `/business-settings[/values|/history]` URLs redirect here.
+PURPOSE: `/business` shell — the administrator's own business as one page: identity header (display name, status badge, legal name), subtitle and the "Profile" / "Settings" / "Business history" / "Settings history" segmented tabs (child routes `profile`, `settings`, `changes`, `history`). Legacy `/business-settings[/values|/history]` URLs redirect here.
 RESPONSIBILITIES:
   - Load the own business through `OwnBusinessStore.load()` (error toast suppressed; the Profile tab shows Retry).
   - Provide `BusinessSettingsStore` and `BusinessSettingHistoryStore` for the settings tabs.
@@ -3981,9 +3999,24 @@ CALLS:
 CALLED_BY:
   - SettingValueDialogComponent
 
+COMPONENT_NAME: BusinessHistoryComponent
+TYPE: Gateway
+PURPOSE: Business-history tab — changes of the own business (profile edits, administrator handovers, status changes, data exports) in a paged table (when, change with reason, fields with previous → new value, author), filtered by kind and from/to day.
+RESPONSIBILITIES:
+  - Keep `kind`, `from`, `to`, `page`, `size` in the URL query and search on every change.
+  - Show field names, statuses, locations and administrators as readable text; an author who is not a user of the business shows as "Unknown user".
+SOURCE: `projects/admin/src/app/business/business-history.component.ts`
+CALLS:
+  - OwnBusinessHistoryStore — `search()`, `reload()`; provided by this component.
+  - GeoLocationLookupStore — `ensure`, `describe`
+  - ValueChangePipe — rendered in the template
+  - PaginatorComponent — rendered in the template
+CALLED_BY:
+  - BusinessRoutes
+
 COMPONENT_NAME: BusinessSettingHistoryComponent
 TYPE: Gateway
-PURPOSE: Change-history tab — filter by setting and from/to day, paged table (changed at, setting, kind with previous → new value, author).
+PURPOSE: Settings-history tab — filter by setting and from/to day, paged table (changed at, setting, kind with previous → new value, author).
 RESPONSIBILITIES:
   - Keep `settingKey`, `from`, `to`, `page`, `size` in the URL query and search on every change.
 SOURCE: `projects/admin/src/app/business/business-setting-history.component.ts`
@@ -6798,6 +6831,7 @@ SOURCE: `projects/shared/src/shared/components/paginator/paginator.component.ts`
 CALLS:
   - NONE
 CALLED_BY:
+  - BusinessHistoryComponent
   - CatalogImportChangesTableComponent
   - CatalogImportErrorsTableComponent
   - CatalogTransfersListComponent
@@ -8209,6 +8243,7 @@ CALLED_BY:
   - ManagerCreateDialogComponent
   - ManagersListComponent
   - OperatorRevenueSource
+  - OwnBusinessHistoryStore
   - OwnBusinessStore
   - PasswordLinkStore
   - PlatformSettingChangesStore
@@ -8315,6 +8350,7 @@ SOURCE: `projects/shared/src/shared/pipes/value-change.pipe.ts`
 CALLS:
   - NONE
 CALLED_BY:
+  - BusinessHistoryComponent
   - BusinessSettingHistoryComponent
   - ClientChangeHistoryComponent
   - ClientLimitHistoryComponent

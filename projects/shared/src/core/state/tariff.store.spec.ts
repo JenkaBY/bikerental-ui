@@ -88,7 +88,7 @@ describe('TariffStore', () => {
 
     store.load().subscribe();
 
-    expect(service.getAllTariffs).toHaveBeenCalledWith({ page: 0, size: 1000 });
+    expect(service.getAllTariffs).toHaveBeenCalledWith({}, { page: 0, size: 1000 });
     expect(store.tariffs()).toEqual([
       expect.objectContaining({
         id: 1,
@@ -141,7 +141,7 @@ describe('TariffStore', () => {
         pricingType: 'FLAT_HOURLY',
       }),
     );
-    expect(service.getAllTariffs).toHaveBeenLastCalledWith({ page: 0, size: 1000 });
+    expect(service.getAllTariffs).toHaveBeenLastCalledWith({}, { page: 0, size: 1000 });
     expect(createdName).toBe('Initial tariff');
     expect(store.tariffs()).toEqual([
       expect.objectContaining({ id: 1, name: 'Updated tariff', status: TariffStatus.ACTIVE }),

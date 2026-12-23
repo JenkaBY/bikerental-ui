@@ -904,6 +904,13 @@ export class Labels {
   static readonly BusinessNavLabel = $localize`:admin nav business page:Business`;
   static readonly BusinessPageSubtitle = $localize`Your business details, how it operates, and every change made.`;
   static readonly BusinessTabProfile = $localize`:business page tab:Profile`;
+  static readonly BusinessTabHistory = $localize`:business page tab:Business history`;
+  static readonly BusinessTabSettingsHistory = $localize`:business page tab:Settings history`;
+  static readonly BusinessHistoryFilterKind = $localize`Type of change`;
+  static readonly BusinessHistoryFilterAll = $localize`:business history filter:All changes`;
+  static readonly BusinessHistoryFieldStatus = $localize`:business history field:Status`;
+  static readonly BusinessHistoryFieldExport = $localize`:business history field:Export ID`;
+  static readonly BusinessHistoryFieldFailureReference = $localize`:business history field:Failure reference`;
   static readonly BusinessSectionAdministrator = $localize`:business profile section:Administrator`;
   static readonly BusinessEditDetails = $localize`Edit details`;
   static readonly BusinessEditDialogTitle = $localize`Edit business details`;
