@@ -7,7 +7,6 @@ import {
   untracked,
 } from '@angular/core';
 import type { ComponentType } from '@angular/cdk/portal';
-import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -18,6 +17,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ClientRestoreRunsStore,
   Labels,
+  LocalTimestampPipe,
   NotificationService,
   PageHeaderComponent,
   restoreStepText,
@@ -36,7 +36,7 @@ import type { RestoreFinishDialogData } from './restore-finish-dialog.component'
   selector: 'app-restore-runbook',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatCardModule,
     MatExpansionModule,

@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
 import {
   FixedMoneyPipe,
   Labels,
+  LocalTimestampPipe,
   type Money,
   POINT_MOVEMENT_KIND_LABELS,
   type PointMovementRow,
@@ -19,25 +19,23 @@ const PRESET_COLUMNS: Record<PointMovementTablePreset, readonly string[]> = {
   history: ['recordedAtBy', 'kind', 'magnitude'],
 };
 
-const DATE_TIME_FORMAT = 'short';
-
 @Component({
   selector: 'app-point-movement-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, MatTableModule, FixedMoneyPipe, ShortIdPipe],
+  imports: [LocalTimestampPipe, RouterLink, MatTableModule, FixedMoneyPipe, ShortIdPipe],
   template: `
     <table mat-table [dataSource]="rows()" class="w-full">
       <ng-container matColumnDef="recordedAt">
         <th mat-header-cell *matHeaderCellDef>{{ labels.PointMovementColumnDate }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap tabular-nums">
-          {{ row.recordedAt | date: dateFormat }}
+          {{ row.recordedAt | localTimestamp }}
         </td>
       </ng-container>
       <ng-container matColumnDef="recordedAtBy">
         <th mat-header-cell *matHeaderCellDef>{{ labels.PointMovementColumnDate }}</th>
         <td mat-cell *matCellDef="let row">
           <div class="whitespace-nowrap tabular-nums">
-            {{ row.recordedAt | date: dateFormat }}
+            {{ row.recordedAt | localTimestamp }}
           </div>
           <div class="text-xs text-slate-500">{{ row.recordedByName }}</div>
         </td>
@@ -112,8 +110,6 @@ export class PointMovementTableComponent {
   readonly emptyText = input.required<string>();
 
   protected readonly columns = computed(() => PRESET_COLUMNS[this.preset()]);
-
-  protected readonly dateFormat = DATE_TIME_FORMAT;
 
   protected kindLabel(kind: PointMovementRow['kind']): string {
     return POINT_MOVEMENT_KIND_LABELS[kind];

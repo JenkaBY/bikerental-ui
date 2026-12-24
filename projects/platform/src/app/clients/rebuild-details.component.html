@@ -84,11 +84,11 @@
         </div>
         <div class="flex items-center gap-2">
           <dt class="text-slate-500">{{ Labels.RebuildColumnStartedAt }}</dt>
-          <dd class="m-0">{{ r.startedAt | date: 'dd MMM yyyy HH:mm' }}</dd>
+          <dd class="m-0">{{ r.startedAt | localTimestamp }}</dd>
         </div>
         <div class="flex items-center gap-2">
           <dt class="text-slate-500">{{ Labels.RebuildColumnFinishedAt }}</dt>
-          <dd class="m-0">{{ r.finishedAt ? (r.finishedAt | date: 'dd MMM yyyy HH:mm') : '—' }}</dd>
+          <dd class="m-0">{{ r.finishedAt ? (r.finishedAt | localTimestamp) : '—' }}</dd>
         </div>
         <div class="flex items-center gap-2">
           <dt class="text-slate-500">{{ Labels.RebuildColumnRequestedBy }}</dt>

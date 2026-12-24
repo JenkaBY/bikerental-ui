@@ -7,13 +7,17 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { AnalyticsRebuildDetailsStore, Labels, PageHeaderComponent } from '@bikerental/shared';
+import {
+  AnalyticsRebuildDetailsStore,
+  Labels,
+  LocalTimestampPipe,
+  PageHeaderComponent,
+} from '@bikerental/shared';
 import { RebuildStatusBadgeComponent } from './rebuild-status-badge.component';
 import { RebuildResultComponent } from './rebuild-result.component';
 import { RebuildComparisonComponent } from './rebuild-comparison.component';
@@ -23,7 +27,7 @@ import { RebuildComparisonComponent } from './rebuild-comparison.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AnalyticsRebuildDetailsStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatCardModule,
     MatIconModule,

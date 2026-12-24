@@ -6,7 +6,6 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import type { PageEvent } from '@angular/material/paginator';
@@ -16,6 +15,7 @@ import {
   CLIENT_CHANGE_KIND_LABELS,
   ClientChangeHistoryStore,
   Labels,
+  LocalTimestampPipe,
   PaginatorComponent,
   ValueChangePipe,
 } from '@bikerental/shared';
@@ -27,7 +27,7 @@ import type { ClientChangeKind } from '@bikerental/shared';
   providers: [ClientChangeHistoryStore],
   imports: [
     ValueChangePipe,
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatCardModule,
     PaginatorComponent,

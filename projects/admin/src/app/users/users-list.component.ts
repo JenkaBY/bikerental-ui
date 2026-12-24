@@ -8,7 +8,6 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
@@ -21,6 +20,7 @@ import {
   ConfirmDialogComponent,
   ErrorMessageResolver,
   Labels,
+  LocalTimestampPipe,
   ManagedUserStore,
   NotificationService,
   ROLE_LABELS,
@@ -40,7 +40,7 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [UsageStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MatTableModule,
     MatChipsModule,
     MatButtonModule,
@@ -120,7 +120,7 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
           <ng-container matColumnDef="lastLogin">
             <th mat-header-cell *matHeaderCellDef>{{ Labels.UserColumnLastLogin }}</th>
             <td mat-cell *matCellDef="let row">
-              {{ row.lastLoginAt ? (row.lastLoginAt | date: 'short') : Labels.UserLastLoginNever }}
+              {{ row.lastLoginAt ? (row.lastLoginAt | localTimestamp) : Labels.UserLastLoginNever }}
             </td>
           </ng-container>
 

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import {
@@ -7,6 +6,7 @@ import {
   GeoLocationLookupStore,
   isTerminalClientStatus,
   Labels,
+  LocalTimestampPipe,
 } from '@bikerental/shared';
 import type { Client, ClientStatusTransition } from '@bikerental/shared';
 import { ClientStatusActionsComponent } from './client-status-actions.component';
@@ -14,7 +14,7 @@ import { ClientStatusActionsComponent } from './client-status-actions.component'
 @Component({
   selector: 'app-client-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatButtonModule, MatIconModule, ClientStatusActionsComponent],
+  imports: [LocalTimestampPipe, MatButtonModule, MatIconModule, ClientStatusActionsComponent],
   templateUrl: './client-overview.component.html',
 })
 export class ClientOverviewComponent {

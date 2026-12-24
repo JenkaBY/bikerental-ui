@@ -1,18 +1,18 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DurationPipe } from '../../pipes/duration.pipe';
 import { RentalStore } from '../../../core/state/rental.store';
+import { LocalTimestampPipe } from '../../pipes/local-timestamp.pipe';
 
 @Component({
   selector: 'app-rental-period-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, DurationPipe],
+  imports: [LocalTimestampPipe, DurationPipe],
   template: `
     <div class="px-4 py-3 flex items-center flex-wrap gap-x-2 gap-y-1 text-sm text-slate-700">
-      <span>{{ store.startedAt() | date: 'dd.MM HH:mm' }}</span>
+      <span>{{ store.startedAt() | localTimestamp }}</span>
       <span class="text-slate-400">→</span>
       @if (store.actualReturnAt() ?? store.expectedReturnAt(); as returnAt) {
-        <span [class.text-amber-700]="store.isOverdue()">{{ returnAt | date: 'dd.MM HH:mm' }}</span>
+        <span [class.text-amber-700]="store.isOverdue()">{{ returnAt | localTimestamp }}</span>
       } @else {
         <span [class.text-amber-700]="store.isOverdue()">—</span>
       }

@@ -37,7 +37,7 @@
       <ng-container matColumnDef="requestedAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientExportColumnRequestedAt }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-          {{ row.export.requestedAt | date: 'dd MMM yyyy HH:mm' }}
+          {{ row.export.requestedAt | localTimestamp }}
         </td>
       </ng-container>
 
@@ -56,14 +56,14 @@
       <ng-container matColumnDef="readyAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientExportColumnReadyAt }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-          {{ row.export.readyAt ? (row.export.readyAt | date: 'dd MMM yyyy HH:mm') : '—' }}
+          {{ row.export.readyAt ? (row.export.readyAt | localTimestamp) : '—' }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="expiresAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientExportColumnExpiresAt }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-          {{ row.export.expiresAt ? (row.export.expiresAt | date: 'dd MMM yyyy HH:mm') : '—' }}
+          {{ row.export.expiresAt ? (row.export.expiresAt | localTimestamp) : '—' }}
         </td>
       </ng-container>
 

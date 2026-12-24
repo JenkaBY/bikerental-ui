@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { DatePipe, DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,13 +14,14 @@ import { DeployedPath } from '../../../../../utils/deployed-path';
 import { EquipmentBadgeComponent } from '../../../../equipment-badge/equipment-badge.component';
 import { CurrentPointStore } from '../../../../../../core/state/current-point.store';
 import { crossPointReturnName } from '../../../../../utils/return-point.util';
+import { LocalTimestampPipe } from '../../../../../pipes/local-timestamp.pipe';
 
 @Component({
   selector: 'app-customer-rental-list-item',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MoneyPipe,
     MatButtonModule,
     MatIconModule,
@@ -40,7 +41,7 @@ import { crossPointReturnName } from '../../../../../utils/return-point.util';
         }
         <div class="flex items-center justify-between gap-2">
           <span class="text-sm font-semibold text-slate-900">
-            #{{ r.id }}&nbsp;&middot;&nbsp;{{ r.createdAt | date: 'dd MMM, HH:mm' }}
+            #{{ r.id }}&nbsp;&middot;&nbsp;{{ r.createdAt | localTimestamp }}
           </span>
           <span
             [class]="badgeClasses()"

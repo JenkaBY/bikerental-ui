@@ -7,7 +7,6 @@ import {
   OnInit,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -18,6 +17,7 @@ import { MatTableModule } from '@angular/material/table';
 import {
   formatSettingValue,
   Labels,
+  LocalTimestampPipe,
   PlatformSettingChangesStore,
   PlatformSettingsStore,
   SETTING_CHANGE_KIND_LABELS,
@@ -34,7 +34,7 @@ const PAGE_SIZE = 20;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ValueChangePipe,
-    DatePipe,
+    LocalTimestampPipe,
     MatTableModule,
     MatButtonModule,
     MatFormFieldModule,

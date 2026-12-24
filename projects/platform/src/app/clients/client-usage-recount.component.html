@@ -18,9 +18,7 @@
       <span>{{ Labels.ClientUsageRecountLast }}</span>
       <app-recount-status-badge [status]="r.status" />
       @if (countedAt(); as at) {
-        <span
-          >{{ Labels.UsageRecountColumnCountedAt }} {{ at | date: 'dd MMM yyyy HH:mm:ss' }}</span
-        >
+        <span>{{ Labels.UsageRecountColumnCountedAt }} {{ at | localTimestamp }}</span>
       }
       <a class="text-indigo-700 underline" [routerLink]="['/recounts', r.recountId]">
         {{ Labels.ClientUsageRecountOpen }}

@@ -27,7 +27,7 @@
       <ng-container matColumnDef="requestedAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnRequestedAt }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-          {{ row.recount.requestedAt | date: 'dd MMM yyyy HH:mm:ss' }}
+          {{ row.recount.requestedAt | localTimestamp }}
         </td>
       </ng-container>
 

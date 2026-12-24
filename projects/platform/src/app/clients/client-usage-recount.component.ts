@@ -11,7 +11,6 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,6 +20,7 @@ import {
   ErrorMessageResolver,
   Labels,
   limitDimensionLabel,
+  LocalTimestampPipe,
   NotificationService,
   UsageRecountDetailsStore,
   UsageRecountsStore,
@@ -32,7 +32,7 @@ import { RecountStatusBadgeComponent } from '../recounts/recount-status-badge.co
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [UsageRecountsStore, UsageRecountDetailsStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     RouterLink,
     MatButtonModule,
     MatIconModule,

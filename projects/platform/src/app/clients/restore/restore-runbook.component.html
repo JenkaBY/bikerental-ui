@@ -37,9 +37,7 @@
             <span>
               <span class="text-xs text-slate-500">{{ Labels.RestoreBackupLabel }}</span>
               <span class="ml-1 font-mono">{{ run.backupName }}</span>
-              <span class="ml-1 text-slate-500"
-                >· {{ run.backupTakenAt | date: 'dd MMM yyyy HH:mm' }}</span
-              >
+              <span class="ml-1 text-slate-500">· {{ run.backupTakenAt | localTimestamp }}</span>
             </span>
             @if (run.incidentRef) {
               <span>
@@ -49,7 +47,7 @@
             }
             <span>
               <span class="text-xs text-slate-500">{{ Labels.RestoreStartedAtLabel }}</span>
-              <span class="ml-1">{{ run.startedAt | date: 'dd MMM yyyy HH:mm' }}</span>
+              <span class="ml-1">{{ run.startedAt | localTimestamp }}</span>
             </span>
           </div>
           <button mat-stroked-button [disabled]="store.saving()" (click)="finish(run)">
@@ -88,7 +86,7 @@
               <span class="font-mono text-sm">{{ run.backupName }}</span>
             </mat-panel-title>
             <mat-panel-description class="text-sm">
-              {{ run.startedAt | date: 'dd MMM yyyy HH:mm' }}
+              {{ run.startedAt | localTimestamp }}
               @if (run.incidentRef) {
                 · {{ run.incidentRef }}
               }

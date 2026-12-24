@@ -3599,6 +3599,7 @@ CALLS:
   - ConfirmDialogComponent — destructive confirmation.
   - NotificationService — success and failure toasts.
   - ApiErrorParser — localized failure copy.
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - AdminRoutes
 
@@ -3897,6 +3898,7 @@ CALLS:
   - UsageStore — `isBlocked`, `blockReason`, `load`
   - ApiErrorParser — `parse`
   - suppressErrorNotification — `suppressErrorNotification()`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - AdminRoutes
 
@@ -3932,6 +3934,7 @@ CALLS:
   - BusinessEditDialogComponent — opened as a dialog
   - BusinessAdministratorDialogComponent — opened as a dialog
   - suppressErrorNotification — `suppressErrorNotification()`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - BusinessRoutes
 
@@ -4027,6 +4030,7 @@ CALLS:
   - BusinessSettingsStore — `ensureLoaded()` for the setting filter.
   - ValueChangePipe — rendered in the template
   - PointAdminStore — `points`, `load`, `nameBySlug`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - BusinessRoutes
 
@@ -4503,6 +4507,7 @@ CALLS:
   - FixedMoneyPipe — rendered in the template
   - ShortIdPipe — rendered in the template
   - POINT_MOVEMENT_KIND_LABELS — helper
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PointCashTabComponent
   - PointOperationsTabComponent
@@ -5956,7 +5961,7 @@ RESPONSIBILITIES:
   - One lookup result — rental number, expected return, items out, and an amber "picked up at another point" notice naming the pick-up point.
 SOURCE: `projects/operator/src/app/return/returnable-rental-card.component.ts`
 CALLS:
-  - NONE
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - OtherPointReturnTabComponent
 
@@ -6025,6 +6030,7 @@ CALLS:
   - PaginatorComponent — rendered in the template
   - ErrorMessageResolver — `resolveCode`
   - CatalogTransfersPurgeDialogComponent — opened as a dialog
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6053,6 +6059,7 @@ CALLS:
   - ClientChangeHistoryStore — `load`, `setPage`
   - ValueChangePipe — rendered in the template
   - PaginatorComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6164,6 +6171,7 @@ CALLS:
   - ClientLimitHistoryStore — `load`, `setPage`
   - ValueChangePipe — rendered in the template
   - PaginatorComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientLimitsComponent
 
@@ -6192,6 +6200,7 @@ SOURCE: `projects/platform/src/app/clients/client-notifications.component.ts`
 CALLS:
   - ClientNotificationsStore — `load`, `setPage`
   - PaginatorComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6204,6 +6213,7 @@ SOURCE: `projects/platform/src/app/clients/client-overview.component.ts`
 CALLS:
   - ClientStatusActionsComponent — rendered in the template
   - GeoLocationLookupStore — injected dependency
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6240,6 +6250,7 @@ CALLS:
   - ErrorMessageResolver — `resolve`
   - ConfirmDialogComponent — opened as a dialog
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6284,6 +6295,7 @@ CALLS:
   - NotificationService — `success`, `error`
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientLimitsComponent
 
@@ -6302,6 +6314,7 @@ CALLS:
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
   - ClientFormDialogComponent — opened as a dialog
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6329,6 +6342,7 @@ CALLS:
   - RebuildStatusBadgeComponent — rendered in the template
   - RebuildResultComponent — rendered in the template
   - RebuildComparisonComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6402,7 +6416,7 @@ RESPONSIBILITIES:
   - Emit `complete` for a step and `copied` after copying a command.
 SOURCE: `projects/platform/src/app/clients/restore/restore-run-steps.component.ts`
 CALLS:
-  - NONE
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - RestoreRunbookComponent
 
@@ -6423,6 +6437,7 @@ CALLS:
   - RestoreStartDialogComponent — opened as a dialog
   - RestoreStepDialogComponent — opened as a dialog
   - RestoreFinishDialogComponent — opened as a dialog
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6517,6 +6532,7 @@ CALLS:
   - ConfirmDialogComponent — opened as a dialog
   - ApiErrorParser — `parse`
   - suppressErrorNotification — `suppressErrorNotification()`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6532,6 +6548,7 @@ CALLS:
   - ValueChangePipe — rendered in the template
   - PageHeaderComponent — rendered in the template
   - RecountStatusBadgeComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6560,6 +6577,7 @@ CALLS:
   - UsageRecountsStore — `load`, `setPage`
   - PaginatorComponent — rendered in the template
   - RecountStatusBadgeComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6621,6 +6639,7 @@ CALLS:
   - PaginatorComponent — rendered in the template
   - PlatformSettingChangesStore — `search`
   - PlatformSettingsStore — `ensureLoaded`, `byKey`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformSettingsRoutes
 
@@ -7282,6 +7301,7 @@ CALLS:
   - EquipmentBadgeComponent — rendered in the template
   - CurrentPointStore — `nameBySlug`
   - DeployedPath — `fromBase`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - CustomerRentalsComponent
 
@@ -7433,6 +7453,7 @@ SOURCE: `projects/shared/src/shared/components/rental-period-section/rental-peri
 CALLS:
   - RentalStore — period and overdue signals.
   - DurationPipe — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - RentalDetailComponent
   - RentalDetailSummaryComponent
@@ -7838,6 +7859,7 @@ CALLS:
   - NotificationService — `info`, `success`, `error`
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
   - ExportsPageComponent
@@ -7855,6 +7877,7 @@ CALLS:
   - NotificationService — `error`
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - AdminRoutes
   - PlatformRoutes
@@ -8051,14 +8074,39 @@ SOURCE: `projects/shared/src/shared/pipes/local-timestamp.pipe.ts`
 CALLS:
   - NONE
 CALLED_BY:
+  - AgreementListComponent
   - BusinessHistoryComponent
+  - BusinessProfileComponent
+  - BusinessSettingHistoryComponent
+  - CatalogTransfersListComponent
+  - ClientChangeHistoryComponent
+  - ClientExportsPanelComponent
+  - ClientLimitHistoryComponent
+  - ClientNotificationsComponent
+  - ClientOverviewComponent
+  - ClientRebuildsComponent
+  - ClientUsageRecountComponent
+  - ClientsListComponent
+  - CustomerRentalListItemComponent
   - DamageReportDetailComponent
   - DamageReportHistoryComponent
   - DamageReportListItemComponent
+  - FileDownloadPageComponent
+  - ManagersListComponent
+  - PlatformSettingChangesComponent
+  - PointMovementTableComponent
+  - RebuildDetailsComponent
+  - RecountDetailsComponent
+  - RecountsListComponent
   - RentalDetailPanelComponent
+  - RentalPeriodSectionComponent
   - RentalTableComponent
+  - RestoreRunStepsComponent
+  - RestoreRunbookComponent
+  - ReturnableRentalCardComponent
   - TransactionDetailsViewComponent
   - TransactionListItemComponent
+  - UsersListComponent
 
 COMPONENT_NAME: DurationPipe
 TYPE: Utility

@@ -47,7 +47,7 @@
       <ng-container matColumnDef="startedAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.RebuildColumnStartedAt }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-          {{ row.rebuild.startedAt | date: 'dd MMM yyyy HH:mm' }}
+          {{ row.rebuild.startedAt | localTimestamp }}
         </td>
       </ng-container>
 
@@ -76,7 +76,7 @@
       <ng-container matColumnDef="finishedAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.RebuildColumnFinishedAt }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-          {{ row.rebuild.finishedAt ? (row.rebuild.finishedAt | date: 'dd MMM yyyy HH:mm') : '—' }}
+          {{ row.rebuild.finishedAt ? (row.rebuild.finishedAt | localTimestamp) : '—' }}
         </td>
       </ng-container>
 

@@ -7,7 +7,6 @@ import {
   OnInit,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
@@ -23,6 +22,7 @@ import {
   BusinessSettingsStore,
   formatSettingValue,
   Labels,
+  LocalTimestampPipe,
   PointAdminStore,
   parseDate,
   SETTING_CHANGE_KIND_LABELS,
@@ -40,7 +40,7 @@ const PAGE_SIZE = 20;
   providers: [provideNativeDateAdapter()],
   imports: [
     ValueChangePipe,
-    DatePipe,
+    LocalTimestampPipe,
     MatTableModule,
     MatButtonModule,
     MatFormFieldModule,
