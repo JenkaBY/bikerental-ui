@@ -6,6 +6,7 @@ import { BusinessSettingsService, UsersService } from '../api/generated';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import { BusinessSettingMapper } from '../mappers/business-setting.mapper';
 import type { BusinessSettingChange, BusinessSettingChangeFilter } from '../models';
+import { startOfDay, startOfNextDay } from '../../shared/utils/date.util';
 
 export interface BusinessSettingHistoryQuery extends BusinessSettingChangeFilter {
   readonly pageIndex: number;
@@ -109,12 +110,4 @@ export class BusinessSettingHistoryStore {
       }),
     );
   }
-}
-
-function startOfDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function startOfNextDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
 }

@@ -9,7 +9,6 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -22,6 +21,7 @@ import { ClientExportsStore } from '../../../core/state/client-exports.store';
 import { Labels } from '../../constant/labels';
 import { FileSizePipe } from '../../pipes/file-size.pipe';
 import { ClientExportStatusBadgeComponent } from './client-export-status-badge.component';
+import { LocalTimestampPipe } from '../../pipes/local-timestamp.pipe';
 
 const BASE_COLUMNS = ['requestedAt', 'status', 'readyAt', 'expiresAt', 'size', 'download'];
 
@@ -30,7 +30,7 @@ const BASE_COLUMNS = ['requestedAt', 'status', 'readyAt', 'expiresAt', 'size', '
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ClientExportsStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     FileSizePipe,
     MatButtonModule,
     MatIconModule,

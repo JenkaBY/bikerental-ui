@@ -55,11 +55,11 @@
       <dl class="flex flex-col gap-2 text-sm m-0">
         <div class="min-w-0">
           <dt class="text-xs text-slate-500">{{ Labels.ClientCreatedAt }}</dt>
-          <dd class="break-words">{{ business.createdAt | date: 'dd MMM yyyy HH:mm' }}</dd>
+          <dd class="break-words">{{ business.createdAt | localTimestamp }}</dd>
         </div>
         <div class="min-w-0">
           <dt class="text-xs text-slate-500">{{ Labels.ClientUpdatedAt }}</dt>
-          <dd class="break-words">{{ business.updatedAt | date: 'dd MMM yyyy HH:mm' }}</dd>
+          <dd class="break-words">{{ business.updatedAt | localTimestamp }}</dd>
         </div>
       </dl>
     </section>

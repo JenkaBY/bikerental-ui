@@ -9,7 +9,6 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -22,6 +21,7 @@ import { NotificationService } from '../../../core/errors/notification.service';
 import { StoredFileDownloadStore } from '../../../core/state/stored-file-download.store';
 import { Labels } from '../../constant/labels';
 import { FileSizePipe } from '../../pipes/file-size.pipe';
+import { LocalTimestampPipe } from '../../pipes/local-timestamp.pipe';
 
 const LINK_ERROR_CODES: ReadonlySet<string> = new Set([
   ErrorCode.STORAGE_LINK_INVALID,
@@ -34,7 +34,7 @@ const LINK_ERROR_CODES: ReadonlySet<string> = new Set([
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [StoredFileDownloadStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     FileSizePipe,
     RouterLink,
     MatButtonModule,

@@ -10189,6 +10189,59 @@
         <source>No matching users with contacts</source>
         <target>Нет подходящих пользователей с контактами</target>
       </trans-unit>
+      <trans-unit id="1585946915704452013" datatype="html">
+        <source>Business history</source>
+        <target>История бизнеса</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">907</context>
+        </context-group>
+        <note priority="1" from="description">business page tab</note>
+      </trans-unit>
+      <trans-unit id="955965576771323743" datatype="html">
+        <source>Settings history</source>
+        <target>История настроек</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">908</context>
+        </context-group>
+        <note priority="1" from="description">business page tab</note>
+      </trans-unit>
+      <trans-unit id="2887223134201132589" datatype="html">
+        <source>Type of change</source>
+        <target>Тип изменения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">909</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8720880387233540550" datatype="html">
+        <source>All changes</source>
+        <target>Все изменения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">910</context>
+        </context-group>
+        <note priority="1" from="description">business history filter</note>
+      </trans-unit>
+      <trans-unit id="5874875704116697916" datatype="html">
+        <source>Export ID</source>
+        <target>ID экспорта</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">912</context>
+        </context-group>
+        <note priority="1" from="description">business history field</note>
+      </trans-unit>
+      <trans-unit id="5640399460595224287" datatype="html">
+        <source>Failure reference</source>
+        <target>Код ошибки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">913</context>
+        </context-group>
+        <note priority="1" from="description">business history field</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

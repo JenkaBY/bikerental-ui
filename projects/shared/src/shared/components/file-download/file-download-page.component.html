@@ -33,7 +33,7 @@
         <div>
           <dt class="text-xs text-slate-500">{{ Labels.FileDownloadExpiresAt }}</dt>
           <dd class="m-0">
-            {{ file.expiresAt ? (file.expiresAt | date: 'dd MMM yyyy HH:mm') : '—' }}
+            {{ file.expiresAt ? (file.expiresAt | localTimestamp) : '—' }}
           </dd>
         </div>
       </dl>

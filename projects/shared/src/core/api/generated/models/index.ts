@@ -1386,6 +1386,14 @@ export interface UsageResponse {
   limits: Array<UsageLimitResponse>;
 }
 
+/** Query parameters narrowing the list of tariffs; every parameter is optional */
+export interface TariffV2FilterParams {
+  /** Only tariffs in this status */
+  status?: 'ACTIVE' | 'INACTIVE';
+  /** Only tariffs of these equipment type slugs; repeat the parameter or separate the values by commas */
+  equipmentType?: Array<string>;
+}
+
 export interface Pageable {
   page?: number;
   size?: number;

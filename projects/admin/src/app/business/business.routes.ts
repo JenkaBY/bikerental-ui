@@ -17,6 +17,11 @@ export const BUSINESS_ROUTES: Routes = [
           import('./business-setting-list.component').then((m) => m.BusinessSettingListComponent),
       },
       {
+        path: 'changes',
+        loadComponent: () =>
+          import('./business-history.component').then((m) => m.BusinessHistoryComponent),
+      },
+      {
         path: 'history',
         loadComponent: () =>
           import('./business-setting-history.component').then(

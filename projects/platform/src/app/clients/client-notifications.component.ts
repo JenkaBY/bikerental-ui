@@ -6,13 +6,17 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
-import { ClientNotificationsStore, Labels, PaginatorComponent } from '@bikerental/shared';
+import {
+  ClientNotificationsStore,
+  Labels,
+  LocalTimestampPipe,
+  PaginatorComponent,
+} from '@bikerental/shared';
 import type { ClientNotificationKind, ClientNotificationStatus } from '@bikerental/shared';
 
 const KIND_LABELS: Record<ClientNotificationKind, string> = {
@@ -48,7 +52,7 @@ const FAILURE_LABELS: Record<string, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ClientNotificationsStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatCardModule,
     PaginatorComponent,

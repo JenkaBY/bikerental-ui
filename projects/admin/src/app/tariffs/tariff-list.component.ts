@@ -5,7 +5,6 @@ import {
   DestroyRef,
   inject,
   OnInit,
-  computed,
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -18,7 +17,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Tariff } from '@ui-models';
+import { Tariff, TariffStatus } from '@ui-models';
 import { Labels, PaginatorComponent, TariffStore } from '@bikerental/shared';
 import { MatDialog } from '@angular/material/dialog';
 import { TariffDialogComponent, TariffDialogData } from './tariff-dialog.component';
@@ -27,6 +26,8 @@ import {
   TariffFilters,
   TariffFiltersComponent,
 } from './tariff-filters.component';
+
+const DEFAULT_PAGE_SIZE = 10;
 
 @Component({
   selector: 'app-tariff-list',
@@ -63,7 +64,7 @@ import {
         </div>
       }
       @if (!loading() && items().length > 0) {
-        <table mat-table [dataSource]="pageItems()" class="min-w-full">
+        <table mat-table [dataSource]="items()" class="min-w-full">
           <!-- Name -->
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef class="bg-slate-50 font-semibold text-slate-700">
@@ -157,7 +158,7 @@ import {
       }
 
       <app-paginator
-        [length]="items().length"
+        [length]="totalItems()"
         [pageIndex]="page()"
         [pageSize]="pageSize()"
         (page)="onPage($event)"
@@ -173,25 +174,10 @@ export class TariffListComponent implements OnInit {
 
   readonly loading = this.store.loading;
   readonly filters = signal<TariffFilters>(DEFAULT_TARIFF_FILTERS);
-  readonly page = signal(0);
-  readonly pageSize = signal(10);
-
-  readonly items = computed(() => {
-    const { showInactive, equipmentTypeSlugs, sort } = this.filters();
-    const bySort = (t: Tariff) => (sort === 'name' ? t.name : t.equipmentType.name);
-    return this.store
-      .tariffs()
-      .filter((t) => showInactive || t.isActive)
-      .filter(
-        (t) => !equipmentTypeSlugs.length || equipmentTypeSlugs.includes(t.equipmentType.slug),
-      )
-      .sort((a, b) => bySort(a).localeCompare(bySort(b)) || a.name.localeCompare(b.name));
-  });
-
-  readonly pageItems = computed(() => {
-    const start = this.page() * this.pageSize();
-    return this.items().slice(start, start + this.pageSize());
-  });
+  readonly items = this.store.tariffs;
+  readonly totalItems = this.store.totalItems;
+  readonly page = this.store.pageIndex;
+  readonly pageSize = this.store.pageSize;
 
   toggling = signal<Record<number, boolean>>({});
   protected readonly Labels = Labels;
@@ -207,21 +193,34 @@ export class TariffListComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    this.load();
-  }
-
-  load(): void {
-    this.store.load().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+    this.load(0, DEFAULT_PAGE_SIZE);
   }
 
   onPage(e: PageEvent): void {
-    this.page.set(e.pageIndex);
-    this.pageSize.set(e.pageSize);
+    this.load(e.pageIndex, e.pageSize);
   }
 
   onFilters(filters: TariffFilters): void {
     this.filters.set(filters);
-    this.page.set(0);
+    this.load(0, this.pageSize());
+  }
+
+  private load(pageIndex: number, pageSize: number): void {
+    const { showInactive, equipmentTypeSlugs, sort } = this.filters();
+    this.store
+      .load({
+        status: showInactive ? undefined : TariffStatus.ACTIVE,
+        equipmentTypeSlugs,
+        sort,
+        pageIndex,
+        pageSize,
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe();
+  }
+
+  private refresh(): void {
+    this.store.refresh().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
   }
 
   openCreateDialog(): void {
@@ -245,8 +244,10 @@ export class TariffListComponent implements OnInit {
         width: '680px',
       })
       .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
         if (result) {
+          this.refresh();
           this.snackBar.open(Labels.Saved, Labels.Close, { duration: 3000 });
         }
       });
@@ -259,8 +260,9 @@ export class TariffListComponent implements OnInit {
     this.toggling.update((s) => ({ ...s, [id]: true }));
 
     const call$ = row.isActive ? this.store.deactivate(id) : this.store.activate(id);
-    call$.subscribe({
+    call$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
+        this.refresh();
         this.snackBar.open(Labels.StatusChanged ?? Labels.Close, Labels.Close, { duration: 3000 });
         this.toggling.update((s) => ({ ...s, [id]: false }));
       },

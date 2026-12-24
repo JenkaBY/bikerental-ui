@@ -29,7 +29,7 @@
       <ng-container matColumnDef="occurredAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.CatalogTransferColumnTime }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
-          {{ row.transfer.occurredAt | date: 'dd MMM yyyy HH:mm:ss' }}
+          {{ row.transfer.occurredAt | localTimestamp }}
         </td>
       </ng-container>
 

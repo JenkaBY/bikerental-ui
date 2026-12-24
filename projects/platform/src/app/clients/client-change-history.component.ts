@@ -6,31 +6,20 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import {
+  CLIENT_CHANGE_KIND_LABELS,
   ClientChangeHistoryStore,
   Labels,
+  LocalTimestampPipe,
   PaginatorComponent,
   ValueChangePipe,
 } from '@bikerental/shared';
 import type { ClientChangeKind } from '@bikerental/shared';
-
-const KIND_LABELS: Record<ClientChangeKind, string> = {
-  REGISTERED: Labels.ClientHistoryKindRegistered,
-  DETAILS_CHANGED: Labels.ClientHistoryKindDetailsChanged,
-  STATUS_CHANGED: Labels.ClientHistoryKindStatusChanged,
-  EXPORT_REQUESTED: Labels.ClientHistoryKindExportRequested,
-  EXPORT_READY: Labels.ClientHistoryKindExportReady,
-  EXPORT_FAILED: Labels.ClientHistoryKindExportFailed,
-  EXPORT_DOWNLOADED: Labels.ClientHistoryKindExportDownloaded,
-  EXPORT_DELETED: Labels.ClientHistoryKindExportDeleted,
-  RESTORED: Labels.ClientHistoryKindRestored,
-};
 
 @Component({
   selector: 'app-client-change-history',
@@ -38,7 +27,7 @@ const KIND_LABELS: Record<ClientChangeKind, string> = {
   providers: [ClientChangeHistoryStore],
   imports: [
     ValueChangePipe,
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatCardModule,
     PaginatorComponent,
@@ -64,7 +53,7 @@ export class ClientChangeHistoryComponent {
   }
 
   protected kindLabel(kind: ClientChangeKind): string {
-    return KIND_LABELS[kind];
+    return CLIENT_CHANGE_KIND_LABELS[kind];
   }
 
   protected onPageChange(event: PageEvent): void {

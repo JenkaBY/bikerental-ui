@@ -84,6 +84,7 @@ export * from './core/state/platform-manager.store';
 export * from './core/state/client-registry.store';
 export * from './core/state/own-business.store';
 export * from './core/state/client-change-history.store';
+export * from './core/state/own-business-history.store';
 export * from './core/state/client-limits.store';
 export * from './core/state/client-limit-history.store';
 export * from './core/state/usage.store';
@@ -252,6 +253,7 @@ export * from './shared/directives/max-decimals.directive';
 
 // Shared UI — utilities
 export * from './shared/utils/date.util';
+export * from './shared/client-change.meta';
 export * from './shared/utils/business-period.util';
 export * from './shared/utils/point-period.rule';
 export * from './shared/utils/point-money-action-availability';

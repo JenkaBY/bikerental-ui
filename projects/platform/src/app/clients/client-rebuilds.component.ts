@@ -8,7 +8,6 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { filter, switchMap } from 'rxjs/operators';
 import { MatButtonModule } from '@angular/material/button';
@@ -26,6 +25,7 @@ import {
   ErrorCode,
   ErrorMessageResolver,
   Labels,
+  LocalTimestampPipe,
   NotificationService,
   PaginatorComponent,
 } from '@bikerental/shared';
@@ -38,7 +38,7 @@ import { RebuildResultComponent } from './rebuild-result.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ClientRebuildsStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatCardModule,
     MatIconModule,

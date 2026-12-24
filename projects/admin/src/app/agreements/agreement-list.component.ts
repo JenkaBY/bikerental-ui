@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs/operators';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,6 +20,7 @@ import {
   ApiErrorParser,
   ConfirmDialogComponent,
   Labels,
+  LocalTimestampPipe,
   NotificationService,
   resolveErrorMessage,
 } from '@bikerental/shared';
@@ -47,7 +47,7 @@ const DIALOG_SIZE = { width: '80vw', maxWidth: '1000px', height: '85vh' } as con
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AgreementTemplateStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
@@ -103,20 +103,20 @@ const DIALOG_SIZE = { width: '80vw', maxWidth: '1000px', height: '85vh' } as con
                 <mat-icon class="!text-base">{{ sortIcon('createdAt') }}</mat-icon>
               </button>
             </th>
-            <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'short' }}</td>
+            <td mat-cell *matCellDef="let row">{{ row.createdAt | localTimestamp }}</td>
           </ng-container>
 
           <ng-container matColumnDef="activatedAt">
             <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnActivatedAt }}</th>
             <td mat-cell *matCellDef="let row">
-              {{ row.activatedAt ? (row.activatedAt | date: 'short') : '—' }}
+              {{ row.activatedAt ? (row.activatedAt | localTimestamp) : '—' }}
             </td>
           </ng-container>
 
           <ng-container matColumnDef="deactivatedAt">
             <th mat-header-cell *matHeaderCellDef>{{ Labels.AgreementColumnDeactivatedAt }}</th>
             <td mat-cell *matCellDef="let row">
-              {{ row.deactivatedAt ? (row.deactivatedAt | date: 'short') : '—' }}
+              {{ row.deactivatedAt ? (row.deactivatedAt | localTimestamp) : '—' }}
             </td>
           </ng-container>
 

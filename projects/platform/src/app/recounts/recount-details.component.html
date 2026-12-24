@@ -54,7 +54,7 @@
         </div>
         <div class="flex items-center gap-2">
           <dt class="text-slate-500">{{ Labels.UsageRecountColumnRequestedAt }}</dt>
-          <dd class="m-0">{{ r.requestedAt | date: 'dd MMM yyyy HH:mm' }}</dd>
+          <dd class="m-0">{{ r.requestedAt | localTimestamp }}</dd>
         </div>
         <div class="flex items-center gap-2">
           <dt class="text-slate-500">{{ Labels.UsageRecountColumnRequestedBy }}</dt>
@@ -111,7 +111,7 @@
           <ng-container matColumnDef="countedAt">
             <th mat-header-cell *matHeaderCellDef>{{ Labels.UsageRecountColumnCountedAt }}</th>
             <td mat-cell *matCellDef="let o" class="whitespace-nowrap">
-              {{ o.countedAt ? (o.countedAt | date: 'dd MMM yyyy HH:mm:ss') : '—' }}
+              {{ o.countedAt ? (o.countedAt | localTimestamp) : '—' }}
             </td>
           </ng-container>
 

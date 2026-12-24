@@ -459,6 +459,7 @@ CALLS:
   - GeoService — `locations()`.
 CALLED_BY:
   - BusinessEditDialogComponent
+  - BusinessHistoryComponent
   - BusinessProfileComponent
   - ClientDetailsComponent
   - ClientFormDialogComponent
@@ -521,6 +522,7 @@ CALLED_BY:
   - BusinessSettingHistoryStore
   - ChangePasswordComponent
   - ManagedUserStore
+  - OwnBusinessHistoryStore
   - PasswordLinkStore
   - ProfileStore
   - TransactionDetailsStore
@@ -562,6 +564,7 @@ CALLED_BY:
   - ClientNotificationsStore
   - ClientPointsStore
   - ClientRegistryStore
+  - OwnBusinessHistoryStore
   - OwnBusinessStore
 
 COMPONENT_NAME: GeographyService
@@ -1687,6 +1690,7 @@ CALLS:
   - NONE
 CALLED_BY:
   - ClientChangeHistoryStore
+  - OwnBusinessHistoryStore
 
 COMPONENT_NAME: ClientExportMapper
 TYPE: Utility
@@ -1982,7 +1986,8 @@ COMPONENT_NAME: TariffStore
 TYPE: Store
 PURPOSE: Tariff CRUD plus the cost-calculation and quote gateway used by every pricing surface.
 RESPONSIBILITIES:
-  - Load paged tariffs, create, update, activate and deactivate.
+  - Load one page of tariffs by `TariffQuery` (status, equipment types, sort, paging) with server-side filtering; `refresh()` repeats the last query and steps back to the last page if the current one is gone.
+  - Create, update, activate and deactivate tariffs.
   - Resolve and expose the special tariff id.
   - Proxy `calculateCost`, `createQuote` and `deleteQuote` to the backend.
 SOURCE: `projects/shared/src/core/state/tariff.store.ts`
@@ -3124,6 +3129,20 @@ CALLED_BY:
   - CatalogTransfersListComponent
   - CatalogTransfersPurgeDialogComponent
 
+COMPONENT_NAME: OwnBusinessHistoryStore
+TYPE: Store
+PURPOSE: Paged change history of the caller's own business, filtered by kind and period.
+RESPONSIBILITIES:
+  - Load a page (`GET /api/business/changes`) and resolve authors and handed-over administrators to user names.
+SOURCE: `projects/shared/src/core/state/own-business-history.store.ts`
+CALLS:
+  - ClientsService — `listOwnClientChanges`
+  - UsersService — `list`
+  - ClientChangeMapper — `fromResponse`
+  - suppressErrorNotification — `suppressErrorNotification()`
+CALLED_BY:
+  - BusinessHistoryComponent
+
 COMPONENT_NAME: ClientChangeHistoryStore
 TYPE: Store
 PURPOSE: Paged change history of one client.
@@ -3478,8 +3497,8 @@ COMPONENT_NAME: TariffListComponent
 TYPE: Gateway
 PURPOSE: Paged tariff table with activation control and create/edit dialogs.
 RESPONSIBILITIES:
-  - Page the tariff list; activate and deactivate tariffs.
-  - Open the tariff dialog and reload on success.
+  - Turn the filters, sort and page into a `TariffQuery` for the store; inactive tariffs are hidden by default.
+  - Activate and deactivate tariffs, open the tariff dialog, refresh the current page on success.
 SOURCE: `projects/admin/src/app/tariffs/tariff-list.component.ts`
 CALLS:
   - TariffStore — `load()`, `setPage()`, `activate()`, `deactivate()`, list signals.
@@ -3580,6 +3599,7 @@ CALLS:
   - ConfirmDialogComponent — destructive confirmation.
   - NotificationService — success and failure toasts.
   - ApiErrorParser — localized failure copy.
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - AdminRoutes
 
@@ -3878,12 +3898,13 @@ CALLS:
   - UsageStore — `isBlocked`, `blockReason`, `load`
   - ApiErrorParser — `parse`
   - suppressErrorNotification — `suppressErrorNotification()`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - AdminRoutes
 
 COMPONENT_NAME: BusinessPageComponent
 TYPE: Gateway
-PURPOSE: `/business` shell — the administrator's own business as one page: identity header (display name, status badge, legal name), subtitle and the "Profile" / "Settings" / "Change history" segmented tabs (child routes `profile`, `settings`, `history`). Legacy `/business-settings[/values|/history]` URLs redirect here.
+PURPOSE: `/business` shell — the administrator's own business as one page: identity header (display name, status badge, legal name), subtitle and the "Profile" / "Settings" / "Business history" / "Settings history" segmented tabs (child routes `profile`, `settings`, `changes`, `history`). Legacy `/business-settings[/values|/history]` URLs redirect here.
 RESPONSIBILITIES:
   - Load the own business through `OwnBusinessStore.load()` (error toast suppressed; the Profile tab shows Retry).
   - Provide `BusinessSettingsStore` and `BusinessSettingHistoryStore` for the settings tabs.
@@ -3913,6 +3934,7 @@ CALLS:
   - BusinessEditDialogComponent — opened as a dialog
   - BusinessAdministratorDialogComponent — opened as a dialog
   - suppressErrorNotification — `suppressErrorNotification()`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - BusinessRoutes
 
@@ -3981,9 +4003,25 @@ CALLS:
 CALLED_BY:
   - SettingValueDialogComponent
 
+COMPONENT_NAME: BusinessHistoryComponent
+TYPE: Gateway
+PURPOSE: Business-history tab — changes of the own business (profile edits, administrator handovers, status changes, data exports) in a paged table (when, change with reason, fields with previous → new value, author), filtered by kind and from/to day.
+RESPONSIBILITIES:
+  - Keep `kind`, `from`, `to`, `page`, `size` in the URL query and search on every change.
+  - Show field names, statuses, locations and administrators as readable text; an author who is not a user of the business shows as "Unknown user".
+SOURCE: `projects/admin/src/app/business/business-history.component.ts`
+CALLS:
+  - OwnBusinessHistoryStore — `search()`, `reload()`; provided by this component.
+  - GeoLocationLookupStore — `ensure`, `describe`
+  - LocalTimestampPipe — rendered in the template
+  - ValueChangePipe — rendered in the template
+  - PaginatorComponent — rendered in the template
+CALLED_BY:
+  - BusinessRoutes
+
 COMPONENT_NAME: BusinessSettingHistoryComponent
 TYPE: Gateway
-PURPOSE: Change-history tab — filter by setting and from/to day, paged table (changed at, setting, kind with previous → new value, author).
+PURPOSE: Settings-history tab — filter by setting and from/to day, paged table (changed at, setting, kind with previous → new value, author).
 RESPONSIBILITIES:
   - Keep `settingKey`, `from`, `to`, `page`, `size` in the URL query and search on every change.
 SOURCE: `projects/admin/src/app/business/business-setting-history.component.ts`
@@ -3992,6 +4030,7 @@ CALLS:
   - BusinessSettingsStore — `ensureLoaded()` for the setting filter.
   - ValueChangePipe — rendered in the template
   - PointAdminStore — `points`, `load`, `nameBySlug`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - BusinessRoutes
 
@@ -4468,6 +4507,7 @@ CALLS:
   - FixedMoneyPipe — rendered in the template
   - ShortIdPipe — rendered in the template
   - POINT_MOVEMENT_KIND_LABELS — helper
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PointCashTabComponent
   - PointOperationsTabComponent
@@ -5921,7 +5961,7 @@ RESPONSIBILITIES:
   - One lookup result — rental number, expected return, items out, and an amber "picked up at another point" notice naming the pick-up point.
 SOURCE: `projects/operator/src/app/return/returnable-rental-card.component.ts`
 CALLS:
-  - NONE
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - OtherPointReturnTabComponent
 
@@ -5990,6 +6030,7 @@ CALLS:
   - PaginatorComponent — rendered in the template
   - ErrorMessageResolver — `resolveCode`
   - CatalogTransfersPurgeDialogComponent — opened as a dialog
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6018,6 +6059,7 @@ CALLS:
   - ClientChangeHistoryStore — `load`, `setPage`
   - ValueChangePipe — rendered in the template
   - PaginatorComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6129,6 +6171,7 @@ CALLS:
   - ClientLimitHistoryStore — `load`, `setPage`
   - ValueChangePipe — rendered in the template
   - PaginatorComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientLimitsComponent
 
@@ -6157,6 +6200,7 @@ SOURCE: `projects/platform/src/app/clients/client-notifications.component.ts`
 CALLS:
   - ClientNotificationsStore — `load`, `setPage`
   - PaginatorComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6169,6 +6213,7 @@ SOURCE: `projects/platform/src/app/clients/client-overview.component.ts`
 CALLS:
   - ClientStatusActionsComponent — rendered in the template
   - GeoLocationLookupStore — injected dependency
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6205,6 +6250,7 @@ CALLS:
   - ErrorMessageResolver — `resolve`
   - ConfirmDialogComponent — opened as a dialog
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
 
@@ -6249,6 +6295,7 @@ CALLS:
   - NotificationService — `success`, `error`
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientLimitsComponent
 
@@ -6267,6 +6314,7 @@ CALLS:
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
   - ClientFormDialogComponent — opened as a dialog
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6294,6 +6342,7 @@ CALLS:
   - RebuildStatusBadgeComponent — rendered in the template
   - RebuildResultComponent — rendered in the template
   - RebuildComparisonComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6367,7 +6416,7 @@ RESPONSIBILITIES:
   - Emit `complete` for a step and `copied` after copying a command.
 SOURCE: `projects/platform/src/app/clients/restore/restore-run-steps.component.ts`
 CALLS:
-  - NONE
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - RestoreRunbookComponent
 
@@ -6388,6 +6437,7 @@ CALLS:
   - RestoreStartDialogComponent — opened as a dialog
   - RestoreStepDialogComponent — opened as a dialog
   - RestoreFinishDialogComponent — opened as a dialog
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6482,6 +6532,7 @@ CALLS:
   - ConfirmDialogComponent — opened as a dialog
   - ApiErrorParser — `parse`
   - suppressErrorNotification — `suppressErrorNotification()`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6497,6 +6548,7 @@ CALLS:
   - ValueChangePipe — rendered in the template
   - PageHeaderComponent — rendered in the template
   - RecountStatusBadgeComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6525,6 +6577,7 @@ CALLS:
   - UsageRecountsStore — `load`, `setPage`
   - PaginatorComponent — rendered in the template
   - RecountStatusBadgeComponent — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
 
@@ -6586,6 +6639,7 @@ CALLS:
   - PaginatorComponent — rendered in the template
   - PlatformSettingChangesStore — `search`
   - PlatformSettingsStore — `ensureLoaded`, `byKey`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformSettingsRoutes
 
@@ -6798,6 +6852,7 @@ SOURCE: `projects/shared/src/shared/components/paginator/paginator.component.ts`
 CALLS:
   - NONE
 CALLED_BY:
+  - BusinessHistoryComponent
   - CatalogImportChangesTableComponent
   - CatalogImportErrorsTableComponent
   - CatalogTransfersListComponent
@@ -7246,6 +7301,7 @@ CALLS:
   - EquipmentBadgeComponent — rendered in the template
   - CurrentPointStore — `nameBySlug`
   - DeployedPath — `fromBase`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - CustomerRentalsComponent
 
@@ -7397,6 +7453,7 @@ SOURCE: `projects/shared/src/shared/components/rental-period-section/rental-peri
 CALLS:
   - RentalStore — period and overdue signals.
   - DurationPipe — rendered in the template
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - RentalDetailComponent
   - RentalDetailSummaryComponent
@@ -7802,6 +7859,7 @@ CALLS:
   - NotificationService — `info`, `success`, `error`
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - ClientDetailsComponent
   - ExportsPageComponent
@@ -7819,6 +7877,7 @@ CALLS:
   - NotificationService — `error`
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
+  - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - AdminRoutes
   - PlatformRoutes
@@ -8010,18 +8069,44 @@ COMPONENT_NAME: LocalTimestampPipe
 TYPE: Utility
 PURPOSE: Formats a timestamp in the active locale.
 RESPONSIBILITIES:
-  - Render `dd.MM.yyyy HH:mm` or the empty placeholder.
+  - Render the locale's `short` date-time format or the empty placeholder.
 SOURCE: `projects/shared/src/shared/pipes/local-timestamp.pipe.ts`
 CALLS:
   - NONE
 CALLED_BY:
+  - AgreementListComponent
+  - BusinessHistoryComponent
+  - BusinessProfileComponent
+  - BusinessSettingHistoryComponent
+  - CatalogTransfersListComponent
+  - ClientChangeHistoryComponent
+  - ClientExportsPanelComponent
+  - ClientLimitHistoryComponent
+  - ClientNotificationsComponent
+  - ClientOverviewComponent
+  - ClientRebuildsComponent
+  - ClientUsageRecountComponent
+  - ClientsListComponent
+  - CustomerRentalListItemComponent
   - DamageReportDetailComponent
   - DamageReportHistoryComponent
   - DamageReportListItemComponent
+  - FileDownloadPageComponent
+  - ManagersListComponent
+  - PlatformSettingChangesComponent
+  - PointMovementTableComponent
+  - RebuildDetailsComponent
+  - RecountDetailsComponent
+  - RecountsListComponent
   - RentalDetailPanelComponent
+  - RentalPeriodSectionComponent
   - RentalTableComponent
+  - RestoreRunStepsComponent
+  - RestoreRunbookComponent
+  - ReturnableRentalCardComponent
   - TransactionDetailsViewComponent
   - TransactionListItemComponent
+  - UsersListComponent
 
 COMPONENT_NAME: DurationPipe
 TYPE: Utility
@@ -8209,6 +8294,7 @@ CALLED_BY:
   - ManagerCreateDialogComponent
   - ManagersListComponent
   - OperatorRevenueSource
+  - OwnBusinessHistoryStore
   - OwnBusinessStore
   - PasswordLinkStore
   - PlatformSettingChangesStore
@@ -8315,6 +8401,7 @@ SOURCE: `projects/shared/src/shared/pipes/value-change.pipe.ts`
 CALLS:
   - NONE
 CALLED_BY:
+  - BusinessHistoryComponent
   - BusinessSettingHistoryComponent
   - ClientChangeHistoryComponent
   - ClientLimitHistoryComponent

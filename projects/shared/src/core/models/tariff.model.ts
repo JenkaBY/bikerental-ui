@@ -29,6 +29,16 @@ export interface Tariff {
   isSpecial: boolean;
 }
 
+export type TariffSortKey = 'name' | 'equipmentType';
+
+export interface TariffQuery {
+  status?: TariffStatus;
+  equipmentTypeSlugs: readonly string[];
+  sort: TariffSortKey;
+  pageIndex: number;
+  pageSize: number;
+}
+
 export interface TariffWrite {
   name: string;
   description?: string;

@@ -4,7 +4,7 @@ import { signal } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { of, Subject, throwError } from 'rxjs';
-import { Tariff, TariffStatus } from '@ui-models';
+import { Tariff, TariffQuery, TariffStatus } from '@ui-models';
 import { EquipmentTypeStore, Labels, TariffStore } from '@bikerental/shared';
 import { TariffListComponent } from './tariff-list.component';
 import { TariffDialogComponent } from './tariff-dialog.component';
@@ -60,11 +60,22 @@ const mockInactiveTariff: Tariff = withTariffFlags({
 function makeTariffStore(initialItems: Tariff[] = [mockTariff, mockInactiveTariff]) {
   const tariffs = signal<Tariff[]>(initialItems);
   const loading = signal(false);
+  const totalItems = signal(initialItems.length);
+  const pageIndex = signal(0);
+  const pageSize = signal(10);
 
   return {
     tariffs,
     loading,
-    load: vi.fn().mockReturnValue(of(void 0)),
+    totalItems,
+    pageIndex,
+    pageSize,
+    load: vi.fn().mockImplementation((query: TariffQuery) => {
+      pageIndex.set(query.pageIndex);
+      pageSize.set(query.pageSize);
+      return of(void 0);
+    }),
+    refresh: vi.fn().mockReturnValue(of(void 0)),
     activate: vi.fn().mockImplementation((id: number) => {
       const updated = withTariffFlags({ ...mockInactiveTariff, id, status: TariffStatus.ACTIVE });
       tariffs.update((items) => items.map((item) => (item.id === id ? updated : item)));
@@ -124,28 +135,61 @@ describe('TariffListComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('loads tariffs on init and hides inactive ones by default', async () => {
+  it('requests the first page of active tariffs on init', async () => {
     await setup();
-    expect(tariffStore.load).toHaveBeenCalledOnce();
-    expect(component.items()).toEqual([mockTariff]);
+    expect(tariffStore.load).toHaveBeenCalledExactlyOnceWith({
+      status: TariffStatus.ACTIVE,
+      equipmentTypeSlugs: [],
+      sort: 'name',
+      pageIndex: 0,
+      pageSize: 10,
+    });
   });
 
-  it('shows inactive tariffs when the filter allows them', async () => {
+  it('requests tariffs of any status when inactive ones are shown', async () => {
     await setup();
     component.onFilters({ showInactive: true, equipmentTypeSlugs: [], sort: 'name' });
-    expect(component.items()).toEqual([mockInactiveTariff, mockTariff]);
+    expect(tariffStore.load).toHaveBeenLastCalledWith(
+      expect.objectContaining({ status: undefined }),
+    );
   });
 
-  it('filters by selected equipment types', async () => {
+  it('requests the selected equipment types and sort', async () => {
     await setup();
-    component.onFilters({ showInactive: true, equipmentTypeSlugs: ['scooter'], sort: 'name' });
-    expect(component.items()).toEqual([mockInactiveTariff]);
+    component.onFilters({
+      showInactive: false,
+      equipmentTypeSlugs: ['bike', 'scooter'],
+      sort: 'equipmentType',
+    });
+    expect(tariffStore.load).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        status: TariffStatus.ACTIVE,
+        equipmentTypeSlugs: ['bike', 'scooter'],
+        sort: 'equipmentType',
+      }),
+    );
   });
 
-  it('sorts by equipment type name', async () => {
+  it('returns to the first page and keeps the page size when filters change', async () => {
     await setup();
-    component.onFilters({ showInactive: true, equipmentTypeSlugs: [], sort: 'equipmentType' });
-    expect(component.items()).toEqual([mockTariff, mockInactiveTariff]);
+    component.onPage({ pageIndex: 2, pageSize: 20, length: 60 });
+    component.onFilters({ showInactive: true, equipmentTypeSlugs: [], sort: 'name' });
+    expect(tariffStore.load).toHaveBeenLastCalledWith(
+      expect.objectContaining({ pageIndex: 0, pageSize: 20 }),
+    );
+  });
+
+  it('keeps the filters when the page changes', async () => {
+    await setup();
+    component.onFilters({ showInactive: true, equipmentTypeSlugs: ['bike'], sort: 'name' });
+    component.onPage({ pageIndex: 1, pageSize: 10, length: 20 });
+    expect(tariffStore.load).toHaveBeenLastCalledWith({
+      status: undefined,
+      equipmentTypeSlugs: ['bike'],
+      sort: 'name',
+      pageIndex: 1,
+      pageSize: 10,
+    });
   });
 
   it('sets loading to false after data is loaded', async () => {
@@ -157,7 +201,7 @@ describe('TariffListComponent', () => {
     await setup();
     fixture.detectChanges();
     const rows = fixture.nativeElement.querySelectorAll('tr[mat-row]');
-    expect(rows.length).toBe(1);
+    expect(rows.length).toBe(2);
   });
 
   it('renders tariff name in the table', async () => {
@@ -222,6 +266,19 @@ describe('TariffListComponent', () => {
     component.toggleStatus(mockInactiveTariff);
     const updated = component.items().find((t) => t.id === mockInactiveTariff.id);
     expect(updated?.status).toBe(TariffStatus.ACTIVE);
+  });
+
+  it('refreshes the current page after a successful status toggle', async () => {
+    await setup();
+    component.toggleStatus(mockTariff);
+    expect(tariffStore.refresh).toHaveBeenCalledOnce();
+  });
+
+  it('does not refresh when the status toggle fails', async () => {
+    await setup();
+    tariffStore.deactivate.mockReturnValue(throwError(() => new Error('fail')));
+    component.toggleStatus(mockTariff);
+    expect(tariffStore.refresh).not.toHaveBeenCalled();
   });
 
   it('shows snackbar after successful status toggle', async () => {
@@ -302,12 +359,11 @@ describe('TariffListComponent', () => {
     expect(snackBar.open).toHaveBeenCalledWith(Labels.Saved, Labels.Close, { duration: 3000 });
   });
 
-  it('shows snackbar when edit dialog closes with true', async () => {
+  it('refreshes the current page and shows snackbar when edit dialog closes with true', async () => {
     await setup();
     component.openEditDialog(mockTariff);
-    const callsBefore = tariffStore.load.mock.calls.length;
     dialogAfterClosed.next(true);
-    expect(tariffStore.load.mock.calls.length).toBe(callsBefore);
+    expect(tariffStore.refresh).toHaveBeenCalledOnce();
     expect(snackBar.open).toHaveBeenCalledWith(Labels.Saved, Labels.Close, { duration: 3000 });
   });
 
@@ -320,12 +376,11 @@ describe('TariffListComponent', () => {
     expect(snackBar.open).not.toHaveBeenCalled();
   });
 
-  it('does not reload when edit dialog closes with false', async () => {
+  it('does not refresh when edit dialog closes with false', async () => {
     await setup();
     component.openEditDialog(mockTariff);
-    const callsBefore = tariffStore.load.mock.calls.length;
     dialogAfterClosed.next(false);
-    expect(tariffStore.load.mock.calls.length).toBe(callsBefore);
+    expect(tariffStore.refresh).not.toHaveBeenCalled();
     expect(snackBar.open).not.toHaveBeenCalled();
   });
 });

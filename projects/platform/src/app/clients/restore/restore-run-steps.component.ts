@@ -1,10 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { isRestoreStepDone, Labels, nextRestoreStep, restoreStepText } from '@bikerental/shared';
+import {
+  isRestoreStepDone,
+  Labels,
+  LocalTimestampPipe,
+  nextRestoreStep,
+  restoreStepText,
+} from '@bikerental/shared';
 import type { RestoreRun, RestoreStep, RestoreStepKey } from '@bikerental/shared';
 
 interface StepView {
@@ -25,7 +30,7 @@ const PLATFORM_FRAGMENTS: Partial<Record<RestoreStepKey, string>> = {
 @Component({
   selector: 'app-restore-run-steps',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, ClipboardModule, MatButtonModule, MatIconModule],
+  imports: [LocalTimestampPipe, RouterLink, ClipboardModule, MatButtonModule, MatIconModule],
   templateUrl: './restore-run-steps.component.html',
 })
 export class RestoreRunStepsComponent {

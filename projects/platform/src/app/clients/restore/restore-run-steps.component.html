@@ -25,7 +25,7 @@
             </span>
             @if (s.done) {
               <span class="text-xs text-green-700">
-                {{ Labels.RestoreStepDone }} · {{ s.step.completedAt | date: 'dd MMM yyyy HH:mm' }}
+                {{ Labels.RestoreStepDone }} · {{ s.step.completedAt | localTimestamp }}
               </span>
             }
           </div>

@@ -1250,4 +1250,60 @@ export class ClientsService {
       context: this.createContextWithClientId(options?.context),
     });
   }
+
+  listOwnClientChanges(
+    filterParams: ClientChangeFilterParams,
+    pageable: Pageable,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<ClientChangeResponse>;
+  listOwnClientChanges(
+    filterParams: ClientChangeFilterParams,
+    pageable: Pageable,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<ClientChangeResponse>>;
+  listOwnClientChanges(
+    filterParams: ClientChangeFilterParams,
+    pageable: Pageable,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<ClientChangeResponse>>;
+  /** Returns a page of the permanent change history of the acting account's business - its registration, every edit of its details, every status change and every export event - newest first, optionally narrowed by kind and by the period [from, to). Each record carries the id of its author; a record without an author is made by the system. The order is fixed; a sort parameter is ignored (administrator only) */
+  listOwnClientChanges(
+    filterParams: ClientChangeFilterParams,
+    pageable: Pageable,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/business/changes`;
+
+    let params = new HttpParams();
+    if (filterParams != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, filterParams, 'filterParams');
+    }
+    if (pageable != null) {
+      params = HttpParamsBuilder.addToHttpParams(params, pageable, 'pageable');
+    }
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+
+    return this.httpClient.request('get', url, {
+      observe,
+      headers,
+      params,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
 }

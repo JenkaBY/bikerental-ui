@@ -7,13 +7,13 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import {
   GeoLocationLookupStore,
   Labels,
+  LocalTimestampPipe,
   ManagedUserStore,
   OwnBusinessStore,
   suppressErrorNotification,
@@ -25,7 +25,7 @@ import { BusinessAdministratorDialogComponent } from './business-administrator-d
 @Component({
   selector: 'app-business-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatButtonModule, MatIconModule],
+  imports: [LocalTimestampPipe, MatButtonModule, MatIconModule],
   templateUrl: './business-profile.component.html',
 })
 export class BusinessProfileComponent {

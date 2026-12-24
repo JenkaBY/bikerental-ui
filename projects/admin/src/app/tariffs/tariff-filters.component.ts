@@ -2,9 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, input, output } from '@angu
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { TariffSortKey } from '@ui-models';
 import { EquipmentTypeStore, Labels } from '@bikerental/shared';
-
-export type TariffSortKey = 'name' | 'equipmentType';
 
 export interface TariffFilters {
   showInactive: boolean;

@@ -131,6 +131,8 @@ The detailed recipe lives in the `error-handling` skill.
   UI-specific state flags (`disabled`, `selected`, `showIcon`, etc.) as separate primitive inputs —
   don't fold those into the object. Never introduce a state store (NgRx/SignalStore) for
   dumb/presentational components to work around this; the object input is the fix, not a store.
+- **Dates with time** are rendered with the shared `localTimestamp` pipe (`LocalTimestampPipe`), never with `date: '…'` and
+  a hand-written format: the display format and locale are decided in that one pipe
 - **Styling**: Angular Material for complex components (tables, dialogs, steppers, date pickers), Tailwind for layout,
   spacing and responsive visibility
 

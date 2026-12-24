@@ -1,14 +1,13 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import type { ReturnableRental } from '@bikerental/shared';
-import { Labels } from '@bikerental/shared';
+import { Labels, LocalTimestampPipe } from '@bikerental/shared';
 
 @Component({
   selector: 'app-returnable-rental-card',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule],
+  imports: [LocalTimestampPipe, MatIconModule],
   template: `
     <button
       type="button"
@@ -19,7 +18,7 @@ import { Labels } from '@bikerental/shared';
         <span class="font-semibold text-slate-800">{{ Labels.RentalPrefix }}{{ rental().id }}</span>
         @if (rental().expectedReturnAt; as returnAt) {
           <span class="text-xs text-slate-500">
-            {{ Labels.ExpectedReturn }}: {{ returnAt | date: 'dd.MM HH:mm' }}
+            {{ Labels.ExpectedReturn }}: {{ returnAt | localTimestamp }}
           </span>
         }
       </div>

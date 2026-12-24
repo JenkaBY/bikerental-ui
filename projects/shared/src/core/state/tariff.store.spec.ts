@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { of, Subject, throwError } from 'rxjs';
-import { EquipmentType, PricingType, TariffStatus, TariffWrite } from '../models';
+import { EquipmentType, PricingType, TariffQuery, TariffStatus, TariffWrite } from '../models';
 import { TariffsService } from '../api/generated';
 import { EquipmentTypeStore } from './equipment-type.store';
 import { PricingTypeStore } from './pricing-type.store';
@@ -48,6 +48,14 @@ const write: TariffWrite = {
   validFrom: new Date('2026-01-01'),
 };
 
+const secondPageQuery: TariffQuery = {
+  status: TariffStatus.ACTIVE,
+  equipmentTypeSlugs: ['bike', 'scooter'],
+  sort: 'equipmentType',
+  pageIndex: 1,
+  pageSize: 10,
+};
+
 describe('TariffStore', () => {
   let store: TariffStore;
   let service: {
@@ -88,7 +96,11 @@ describe('TariffStore', () => {
 
     store.load().subscribe();
 
-    expect(service.getAllTariffs).toHaveBeenCalledWith({ page: 0, size: 1000 });
+    expect(service.getAllTariffs).toHaveBeenCalledWith(
+      { status: undefined, equipmentType: [] },
+      { page: 0, size: 10, sort: ['name,asc'] },
+    );
+    expect(store.totalItems()).toBe(1);
     expect(store.tariffs()).toEqual([
       expect.objectContaining({
         id: 1,
@@ -125,6 +137,48 @@ describe('TariffStore', () => {
     expect(store.tariffs()).toEqual([expect.objectContaining({ id: 1, name: 'Initial tariff' })]);
   });
 
+  it('sends filters, sort and paging and repeats them on refresh', () => {
+    service.getAllTariffs.mockReturnValue(of({ items: [initialTariffResponse], totalItems: 11 }));
+    const expected = [
+      { status: TariffStatus.ACTIVE, equipmentType: ['bike', 'scooter'] },
+      { page: 1, size: 10, sort: ['equipmentTypeName,asc', 'name,asc'] },
+    ];
+
+    store.load(secondPageQuery).subscribe();
+    store.refresh().subscribe();
+
+    expect(service.getAllTariffs.mock.calls).toEqual([expected, expected]);
+    expect(store.pageIndex()).toBe(1);
+    expect(store.totalItems()).toBe(11);
+  });
+
+  it('steps back to the last page when the requested one no longer exists', () => {
+    service.getAllTariffs
+      .mockReturnValueOnce(of({ items: [], totalItems: 10 }))
+      .mockReturnValueOnce(of({ items: [initialTariffResponse], totalItems: 10 }));
+
+    store.load(secondPageQuery).subscribe();
+
+    expect(service.getAllTariffs).toHaveBeenCalledTimes(2);
+    expect(service.getAllTariffs.mock.lastCall?.[1]).toMatchObject({ page: 0 });
+    expect(store.pageIndex()).toBe(0);
+    expect(store.tariffs()).toHaveLength(1);
+  });
+
+  it('ignores the response of a superseded request', () => {
+    const slow = new Subject<{ items: (typeof initialTariffResponse)[]; totalItems: number }>();
+    service.getAllTariffs
+      .mockReturnValueOnce(slow)
+      .mockReturnValueOnce(of({ items: [updatedTariffResponse], totalItems: 1 }));
+
+    store.load().subscribe();
+    store.load({ ...secondPageQuery, pageIndex: 0 }).subscribe();
+    slow.next({ items: [initialTariffResponse], totalItems: 1 });
+
+    expect(store.tariffs()).toEqual([expect.objectContaining({ name: 'Updated tariff' })]);
+    expect(store.loading()).toBe(false);
+  });
+
   it('reloads all tariffs after successful create', () => {
     service.createTariff.mockReturnValue(of(initialTariffResponse));
     service.getAllTariffs.mockReturnValue(of({ items: [updatedTariffResponse], totalItems: 1 }));
@@ -141,7 +195,10 @@ describe('TariffStore', () => {
         pricingType: 'FLAT_HOURLY',
       }),
     );
-    expect(service.getAllTariffs).toHaveBeenLastCalledWith({ page: 0, size: 1000 });
+    expect(service.getAllTariffs).toHaveBeenLastCalledWith(
+      { status: undefined, equipmentType: [] },
+      { page: 0, size: 10, sort: ['name,asc'] },
+    );
     expect(createdName).toBe('Initial tariff');
     expect(store.tariffs()).toEqual([
       expect.objectContaining({ id: 1, name: 'Updated tariff', status: TariffStatus.ACTIVE }),

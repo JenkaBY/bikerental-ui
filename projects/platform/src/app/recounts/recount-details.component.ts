@@ -6,7 +6,6 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -16,6 +15,7 @@ import { MatTableModule } from '@angular/material/table';
 import {
   Labels,
   limitDimensionLabel,
+  LocalTimestampPipe,
   PageHeaderComponent,
   UsageRecountDetailsStore,
   ValueChangePipe,
@@ -34,7 +34,7 @@ import {
   providers: [UsageRecountDetailsStore],
   imports: [
     ValueChangePipe,
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatCardModule,
     MatIconModule,

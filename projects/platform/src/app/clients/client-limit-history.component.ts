@@ -6,7 +6,6 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import type { PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -16,6 +15,7 @@ import {
   formatLimit,
   Labels,
   limitDimensionLabel,
+  LocalTimestampPipe,
   PaginatorComponent,
   ValueChangePipe,
 } from '@bikerental/shared';
@@ -27,7 +27,7 @@ import type { LimitStanding } from '@bikerental/shared';
   providers: [ClientLimitHistoryStore],
   imports: [
     ValueChangePipe,
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatProgressBarModule,
     MatTableModule,

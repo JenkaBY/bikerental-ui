@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -21,6 +20,7 @@ import {
   ClientStatusBadgeComponent,
   ErrorMessageResolver,
   Labels,
+  LocalTimestampPipe,
   PaginatorComponent,
 } from '@bikerental/shared';
 import type { Client, ClientStatus, ClientSummary } from '@bikerental/shared';
@@ -33,7 +33,7 @@ const SEARCH_MAX = 100;
   selector: 'app-clients-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     ReactiveFormsModule,
     MatTableModule,
     MatButtonModule,
