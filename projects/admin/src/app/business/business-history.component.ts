@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
@@ -18,6 +17,7 @@ import {
   CLIENT_STATUS_LABELS,
   GeoLocationLookupStore,
   Labels,
+  LocalTimestampPipe,
   LOCATION_FIELD,
   OwnBusinessHistoryStore,
   PAGE_SIZE_OPTIONS,
@@ -52,7 +52,7 @@ const STATUS_LABELS: Readonly<Record<string, string>> = CLIENT_STATUS_LABELS;
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideNativeDateAdapter(), OwnBusinessHistoryStore],
   imports: [
-    DatePipe,
+    LocalTimestampPipe,
     MatButtonModule,
     MatDatepickerModule,
     MatFormFieldModule,

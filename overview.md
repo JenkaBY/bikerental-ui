@@ -4010,6 +4010,7 @@ SOURCE: `projects/admin/src/app/business/business-history.component.ts`
 CALLS:
   - OwnBusinessHistoryStore — `search()`, `reload()`; provided by this component.
   - GeoLocationLookupStore — `ensure`, `describe`
+  - LocalTimestampPipe — rendered in the template
   - ValueChangePipe — rendered in the template
   - PaginatorComponent — rendered in the template
 CALLED_BY:
@@ -8045,11 +8046,12 @@ COMPONENT_NAME: LocalTimestampPipe
 TYPE: Utility
 PURPOSE: Formats a timestamp in the active locale.
 RESPONSIBILITIES:
-  - Render `dd.MM.yyyy HH:mm` or the empty placeholder.
+  - Render the locale's `short` date-time format or the empty placeholder.
 SOURCE: `projects/shared/src/shared/pipes/local-timestamp.pipe.ts`
 CALLS:
   - NONE
 CALLED_BY:
+  - BusinessHistoryComponent
   - DamageReportDetailComponent
   - DamageReportHistoryComponent
   - DamageReportListItemComponent

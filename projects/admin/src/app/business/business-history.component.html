@@ -54,7 +54,7 @@
       <ng-container matColumnDef="changedAt">
         <th mat-header-cell *matHeaderCellDef>{{ Labels.ClientHistoryColumnChangedAt }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap align-top !py-2">
-          {{ row.change.changedAt | date: 'dd MMM yyyy HH:mm' }}
+          {{ row.change.changedAt | localTimestamp }}
         </td>
       </ng-container>
 
