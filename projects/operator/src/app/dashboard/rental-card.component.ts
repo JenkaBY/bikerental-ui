@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -9,6 +8,7 @@ import {
   DurationPipe,
   EquipmentBadgeComponent,
   Labels,
+  LocalTimePipe,
   mapRentalStatus,
 } from '@bikerental/shared';
 import type { RentalListItem } from '@bikerental/shared';
@@ -18,7 +18,7 @@ import type { RentalListItem } from '@bikerental/shared';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
+    LocalTimePipe,
     DurationPipe,
     EquipmentBadgeComponent,
     MatButtonModule,
@@ -60,7 +60,7 @@ import type { RentalListItem } from '@bikerental/shared';
               @if (remainingMinutes()) {
                 &nbsp;&middot;&nbsp;
               }
-              {{ returnAt | date: 'HH:mm' }}
+              {{ returnAt | localTime: item().pickUpPointSlug }}
             }
           </span>
         }
@@ -73,13 +73,15 @@ import type { RentalListItem } from '@bikerental/shared';
           <span class="text-sm text-amber-600">
             {{ Labels.RentalStatusDebt }}
             @if (item().expectedReturnAt; as endedAt) {
-              &nbsp;&middot;&nbsp;{{ Labels.Ended }}&nbsp;{{ endedAt | date: 'HH:mm' }}
+              &nbsp;&middot;&nbsp;{{ Labels.Ended }}&nbsp;{{
+                endedAt | localTime: item().pickUpPointSlug
+              }}
             }
           </span>
         } @else {
           <span class="text-sm text-slate-500">
             @if (item().expectedReturnAt; as endedAt) {
-              {{ Labels.Ended }}&nbsp;{{ endedAt | date: 'HH:mm' }}
+              {{ Labels.Ended }}&nbsp;{{ endedAt | localTime: item().pickUpPointSlug }}
             }
           </span>
         }

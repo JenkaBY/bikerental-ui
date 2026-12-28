@@ -16,6 +16,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ApiErrorParser,
   BusinessPeriod,
+  isSameInstant,
   ErrorMessageResolver,
   Labels,
   NotificationService,
@@ -28,6 +29,7 @@ import {
   PointResultsStore,
   type RunningShiftState,
   TimeStore,
+  TimeZoneStore,
 } from '@bikerental/shared';
 import { PointMoneyMoveLauncher } from './point-money-move.launcher';
 import { POINT_MOVE_POSITIONS } from './point-money-move.meta';
@@ -113,6 +115,7 @@ const SHIFT_RULE_NOT_APPLIED: RunningShiftState = 'running';
       } @else {
         <app-point-movement-table
           [rows]="movements.rows()"
+          [pointSlug]="points.selectedSlug()"
           [preset]="'history'"
           [emptyText]="labels.PointTransfersEmpty"
         />
@@ -133,9 +136,14 @@ export class PointTransfersTabComponent {
   protected readonly results = inject(PointResultsStore);
 
   private readonly positions = inject(PointPositionsStore);
-  private readonly points = inject(PointAdminStore);
+  protected readonly points = inject(PointAdminStore);
   private readonly facade = inject(PointMoneyRefreshFacade);
   private readonly time = inject(TimeStore);
+  private readonly timeZones = inject(TimeZoneStore);
+  private readonly today = computed(
+    () => this.timeZones.calendarDay(this.time.getCurrentDate(), this.points.selectedSlug()),
+    { equal: isSameInstant },
+  );
   private readonly notifications = inject(NotificationService);
   private readonly resolver = inject(ErrorMessageResolver);
   private readonly destroyRef = inject(DestroyRef);
@@ -160,9 +168,10 @@ export class PointTransfersTabComponent {
   constructor() {
     effect(() => {
       const slug = this.points.selectedSlug();
+      const today = this.today();
       if (!slug) return;
       untracked(() => {
-        const period = BusinessPeriod.currentMonthToDate(this.time.getCurrentDate());
+        const period = BusinessPeriod.currentMonthToDate(today);
         this.movements.configure({
           pointSlug: slug,
           position: 'BANK',

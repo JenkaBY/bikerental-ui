@@ -68,7 +68,7 @@ const PAGE_SIZE = 20;
           <ng-container matColumnDef="reportedAt">
             <th mat-header-cell *matHeaderCellDef>{{ Labels.DamageReportColumnReportedAt }}</th>
             <td mat-cell *matCellDef="let row">
-              {{ row.reportedAt | localTimestamp }}
+              {{ row.reportedAt | localTimestamp: row.pointSlug }}
             </td>
           </ng-container>
 

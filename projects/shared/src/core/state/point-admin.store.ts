@@ -7,6 +7,7 @@ import { PointMapper } from '../mappers';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import type { GeoLocation, Point, PointDraft, PointStatus, PointWrite } from '../models';
 import { GeoLocationLookupStore } from './geo-location-lookup.store';
+import { TimeZoneStore } from './time-zone.store';
 
 const MAX_POINTS = 100;
 
@@ -15,6 +16,7 @@ export class PointAdminStore {
   private readonly service = inject(RentalPointsService);
   private readonly geo = inject(GeoService);
   private readonly lookup = inject(GeoLocationLookupStore);
+  private readonly timeZones = inject(TimeZoneStore);
 
   private readonly _points = signal<Point[]>([]);
   private readonly _selectedSlug = signal<string | null>(null);
@@ -43,6 +45,7 @@ export class PointAdminStore {
       map((page) => (page.items ?? []).map(PointMapper.fromResponse)),
       tap((points) => {
         this._points.set(points);
+        this.timeZones.setPoints(points);
         this.lookup.ensure(points.map((p) => p.geoLocationId));
       }),
       map(() => undefined as void),
@@ -83,7 +86,10 @@ export class PointAdminStore {
         this.service.registerPoint(PointMapper.toCreateRequest(write), undefined, options),
       ),
       map(PointMapper.fromResponse),
-      tap((created) => this._points.set([...this._points(), created])),
+      tap((created) => {
+        this._points.set([...this._points(), created]);
+        this.timeZones.setPoint(created);
+      }),
       finalize(() => this._saving.set(false)),
     );
   }
@@ -125,10 +131,12 @@ export class PointAdminStore {
   }
 
   private replace(point: Point): void {
+    this.timeZones.setPoint(point);
     this._points.set(this._points().map((p) => (p.slug === point.slug ? point : p)));
   }
 
   private upsert(point: Point): void {
+    this.timeZones.setPoint(point);
     const exists = this._points().some((p) => p.slug === point.slug);
     this._points.set(
       exists

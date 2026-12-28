@@ -10,7 +10,7 @@ import {
   type ClientChange,
   type OwnBusinessHistoryQuery,
 } from '../models/client-change.model';
-import { startOfDay, startOfNextDay } from '../../shared/utils/date.util';
+import { TimeZoneStore } from './time-zone.store';
 
 interface ClientChangePageResponse {
   items?: ClientChangeResponse[];
@@ -30,6 +30,7 @@ const DEFAULT_PAGE_SIZE = 20;
 export class OwnBusinessHistoryStore {
   private readonly service = inject(ClientsService);
   private readonly usersService = inject(UsersService);
+  private readonly timeZones = inject(TimeZoneStore);
 
   private readonly _query = signal<OwnBusinessHistoryQuery | null>(null);
   private readonly _page = signal<HistoryPage>(EMPTY_PAGE);
@@ -67,8 +68,8 @@ export class OwnBusinessHistoryStore {
       .listOwnClientChanges(
         {
           kind: query.kind ? [query.kind] : undefined,
-          from: query.from ? startOfDay(query.from).toISOString() : undefined,
-          to: query.to ? startOfNextDay(query.to).toISOString() : undefined,
+          from: query.from ? this.timeZones.startOfDay(query.from).toISOString() : undefined,
+          to: query.to ? this.timeZones.startOfNextDay(query.to).toISOString() : undefined,
         },
         { page: query.pageIndex, size: query.pageSize },
         'body',

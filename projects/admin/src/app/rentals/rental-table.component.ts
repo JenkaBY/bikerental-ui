@@ -59,7 +59,7 @@ export type RentalSortColumn = 'startedAt' | 'status';
         </th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap">
           @if (row.rental.startedAt; as startedAt) {
-            {{ startedAt | localTimestamp }}
+            {{ startedAt | localTimestamp: row.rental.pickUpPointSlug }}
           }
         </td>
       </ng-container>

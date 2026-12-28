@@ -8,12 +8,14 @@ import { ClientMapper } from '../mappers/client.mapper';
 import type { Client, ClientDetailsWrite, OwnBusinessWrite } from '../models/client.model';
 import type { ClientFormWrite, ClientLocationChoice } from './client-registry.store';
 import { GeoLocationLookupStore } from './geo-location-lookup.store';
+import { TimeZoneStore } from './time-zone.store';
 
 @Injectable({ providedIn: 'root' })
 export class OwnBusinessStore {
   private readonly service = inject(ClientsService);
   private readonly geo = inject(GeoService);
   private readonly geoLookup = inject(GeoLocationLookupStore);
+  private readonly timeZones = inject(TimeZoneStore);
 
   private readonly _business = signal<Client | null>(null);
   private readonly _loading = signal(false);
@@ -34,6 +36,7 @@ export class OwnBusinessStore {
       tap({
         next: (business) => {
           this._business.set(business);
+          this.timeZones.setBusinessZone(business.timeZone);
           this.geoLookup.ensure([business.businessGeoLocationId]);
         },
         error: (err: unknown) => this._loadError.set(err),

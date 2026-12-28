@@ -1,4 +1,3 @@
-import { formatDate } from '@angular/common';
 import { Observable } from 'rxjs';
 import { makeMoney } from '../../core/mappers/money.mapper';
 import type { Money, RunningShift, ShiftClosure } from '../../core/models';
@@ -39,6 +38,7 @@ export function describeShiftDifference(
 
 export function buildShiftClosureRows(
   closure: ShiftClosure,
+  closedAt: string,
   locale: string,
   symbol: string,
 ): readonly FinanceConfirmRow[] {
@@ -56,7 +56,7 @@ export function buildShiftClosureRows(
       label: Labels.ShiftClosureDifference,
       value: describeShiftDifference(difference, locale, symbol),
     },
-    { label: Labels.ShiftClosureClosedAt, value: formatDate(closure.closedAt, 'short', locale) },
+    { label: Labels.ShiftClosureClosedAt, value: closedAt },
   ];
 }
 

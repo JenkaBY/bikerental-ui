@@ -48,7 +48,9 @@ import { PenaltyStatusBadgeComponent } from '../penalty-status-badge/penalty-sta
             <span class="text-lg font-bold text-slate-900"
               >{{ Labels.DamageReportPrefix }}{{ r.id }}</span
             >
-            <span class="text-sm text-slate-500">{{ r.reportedAt | localTimestamp }}</span>
+            <span class="text-sm text-slate-500">{{
+              r.reportedAt | localTimestamp: r.pointSlug
+            }}</span>
           </div>
 
           <div class="flex gap-2">

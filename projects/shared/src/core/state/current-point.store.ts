@@ -8,6 +8,7 @@ import { suppressErrorNotification } from '../errors/http-error-context';
 import { PointMapper } from '../mappers';
 import type { Point } from '../models';
 import { ProfileStore } from './profile.store';
+import { TimeZoneStore } from './time-zone.store';
 import { UserStore } from './user.store';
 
 const MAX_POINTS = 100;
@@ -22,6 +23,7 @@ export class CurrentPointStore {
   private readonly service = inject(RentalPointsService);
   private readonly userStore = inject(UserStore);
   private readonly profileStore = inject(ProfileStore);
+  private readonly timeZones = inject(TimeZoneStore);
 
   private readonly _points = signal<Point[]>([]);
   private readonly _switching = signal(false);
@@ -49,6 +51,7 @@ export class CurrentPointStore {
         map((page) => (page.items ?? []).map(PointMapper.fromResponse)),
         tap((points) => {
           this._points.set(points);
+          this.timeZones.setPoints(points);
           this._loaded.set(true);
         }),
         map(() => undefined as void),
@@ -60,7 +63,10 @@ export class CurrentPointStore {
     if (!slug) return EMPTY;
     return this.service.getPoint(slug, undefined, { context: suppressErrorNotification() }).pipe(
       map(PointMapper.fromResponse),
-      tap((fresh) => this._points.update((list) => this.replaceOrAppend(list, fresh))),
+      tap((fresh) => {
+        this._points.update((list) => this.replaceOrAppend(list, fresh));
+        this.timeZones.setPoint(fresh);
+      }),
       map(() => undefined as void),
       catchError(() => of(undefined as void)),
     );

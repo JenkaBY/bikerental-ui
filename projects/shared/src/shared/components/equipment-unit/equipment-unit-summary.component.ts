@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Labels } from '../../constant/labels';
 import { normalizeToHuman } from '../../pipes/duration-formatter';
-import { formatSmartTimestamp } from '../../pipes/timestamp-formatter';
+import { ZonedTimeFormatter } from '../../pipes/zoned-time.formatter';
 
 export interface EquipmentUnitIdentity {
   uid: string;
   name: string;
   statusSlug?: string;
   plannedDurationMinutes: number | null;
+  pickUpPointSlug?: string | null;
   startedAt?: Date | null;
   actualReturnedAt?: Date | null;
   actualDurationMinutes?: number | null;
@@ -30,6 +31,8 @@ export interface EquipmentUnitIdentity {
   `,
 })
 export class EquipmentUnitSummaryComponent {
+  private readonly formatter = inject(ZonedTimeFormatter);
+
   readonly unit = input.required<EquipmentUnitIdentity>();
 
   protected readonly durationText = computed(() => {
@@ -43,8 +46,10 @@ export class EquipmentUnitSummaryComponent {
     const elapsed = normalizeToHuman(
       u.actualDurationMinutes ?? u.currentDurationMinutes ?? undefined,
     );
-    const startPart = formatSmartTimestamp(u.startedAt);
-    const endPart = u.actualReturnedAt ? formatSmartTimestamp(u.actualReturnedAt) : '...';
+    const startPart = this.formatter.timeOrDayTime(u.startedAt, u.pickUpPointSlug);
+    const endPart = u.actualReturnedAt
+      ? this.formatter.timeOrDayTime(u.actualReturnedAt, u.pickUpPointSlug)
+      : '...';
 
     return `${startPart} → ${endPart} · ${elapsed} (${planned})`;
   });

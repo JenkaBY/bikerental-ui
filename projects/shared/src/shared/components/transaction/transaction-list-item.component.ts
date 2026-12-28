@@ -40,7 +40,7 @@ import { DeployedPath } from '../../utils/deployed-path';
             @if (flow(); as f) {
               <span>{{ f.from }} → {{ f.to }} ·</span>
             }
-            <span>{{ t.recordedAt | localTimestamp }}</span>
+            <span>{{ t.recordedAt | localTimestamp: t.pointSlug }}</span>
             @if (paymentMethodLabel(); as pm) {
               <span>· {{ pm }}</span>
             }

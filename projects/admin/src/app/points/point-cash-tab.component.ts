@@ -13,7 +13,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ApiErrorParser,
-  BusinessPeriod,
   ErrorMessageResolver,
   Labels,
   NotificationService,
@@ -24,6 +23,7 @@ import {
   PointPositionsStore,
   RunningShiftStore,
   TimeStore,
+  TimeZoneStore,
 } from '@bikerental/shared';
 import { PointBankCardComponent } from './point-bank-card.component';
 import { PointCashCardComponent } from './point-cash-card.component';
@@ -83,6 +83,7 @@ type MoneyDialogOutcome = 'done' | 'statusChanged' | 'shiftChanged';
           } @else {
             <app-point-movement-table
               [rows]="movements.rows()"
+              [pointSlug]="points.selectedSlug()"
               [preset]="'shift'"
               [emptyText]="labels.PointShiftMovementsEmpty"
             />
@@ -111,9 +112,10 @@ export class PointCashTabComponent {
   protected readonly movements = inject(PointMovementsStore);
   protected readonly positions = inject(PointPositionsStore);
 
-  private readonly points = inject(PointAdminStore);
+  protected readonly points = inject(PointAdminStore);
   private readonly facade = inject(PointMoneyRefreshFacade);
   private readonly time = inject(TimeStore);
+  private readonly timeZones = inject(TimeZoneStore);
   private readonly notifications = inject(NotificationService);
   private readonly resolver = inject(ErrorMessageResolver);
   private readonly destroyRef = inject(DestroyRef);
@@ -149,7 +151,7 @@ export class PointCashTabComponent {
       untracked(() => this.shiftStore.load(slug));
     });
     effect(() => {
-      if (!this.shiftStore.shiftId()) return;
+      if (!this.shiftStore.shiftId() || !this.points.selected()) return;
       untracked(() => this.configureMovements());
     });
     effect(() => {
@@ -232,7 +234,10 @@ export class PointCashTabComponent {
     this.movements.configure({
       pointSlug: slug,
       position: 'CASH',
-      period: BusinessPeriod.sinceDayOf(shift.openedAt, this.time.getCurrentDate()),
+      period: {
+        from: this.timeZones.calendarDay(shift.openedAt, slug),
+        to: this.timeZones.calendarDay(this.time.getCurrentDate(), slug),
+      },
       order: 'newest',
       pageSize: PAGE_SIZE,
       notBefore: shift.openedAt,

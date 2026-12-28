@@ -8,6 +8,7 @@ export interface ShiftClosureWrite {
 
 export interface ShiftClosure {
   readonly shiftId: string;
+  readonly pointSlug: string;
   readonly sequence: number;
   readonly openedAt: Date;
   readonly closedAt: Date;

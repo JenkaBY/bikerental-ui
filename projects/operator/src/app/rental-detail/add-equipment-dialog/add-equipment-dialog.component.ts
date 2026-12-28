@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,6 +8,7 @@ import {
   EquipmentSearchItem,
   isStaleRentalError,
   Labels,
+  LocalTimePipe,
   RentalActionErrorNotifier,
   RentalDetailRefreshFacade,
   RentalStore,
@@ -20,7 +20,7 @@ import { RentalEquipmentSectionComponent } from '../../rental-create/step2/renta
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
+    LocalTimePipe,
     MatDialogModule,
     MatButtonModule,
     MatProgressSpinnerModule,
@@ -32,7 +32,8 @@ import { RentalEquipmentSectionComponent } from '../../rental-create/step2/renta
     <mat-dialog-content class="flex flex-col pt-1 !pb-0">
       @if (rentalStore.expectedReturnAt(); as returnAt) {
         <p class="text-sm text-slate-500 mb-3">
-          {{ Labels.AddEquipmentBillingNote }} {{ Labels.Expected }} {{ returnAt | date: 'HH:mm' }}.
+          {{ Labels.AddEquipmentBillingNote }} {{ Labels.Expected }}
+          {{ returnAt | localTime: rentalStore.pickUpPointSlug() }}.
         </p>
       }
       <app-rental-equipment-section

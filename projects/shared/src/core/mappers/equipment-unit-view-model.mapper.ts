@@ -27,6 +27,7 @@ export class EquipmentUnitViewModelMapper {
     plannedDurationMinutes: number | null,
     now: Date,
     pointNames: ReadonlyMap<string, string> = new Map(),
+    pickUpPointSlug: string | null = null,
   ): EquipmentUnitViewModel {
     const startedAt = item.startedAt ?? rentalStartedAt;
     return {
@@ -38,6 +39,7 @@ export class EquipmentUnitViewModelMapper {
       plannedCost: item.estimatedCost,
       breakdown,
       plannedDurationMinutes,
+      pickUpPointSlug,
       startedAt,
       actualReturnedAt: item.returnedAt ?? null,
       returnPointName: item.returnPointSlug

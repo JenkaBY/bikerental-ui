@@ -148,6 +148,7 @@ export class RentalEquipmentSectionComponent {
       this.store.durationMinutes(),
       this.timeStore.getCurrentDate(),
       this.pointStore.nameBySlug(),
+      this.store.pickUpPointSlug(),
     );
   }
 }
