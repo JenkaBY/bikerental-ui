@@ -41,7 +41,7 @@ import { LocalTimestampPipe } from '../../../../../pipes/local-timestamp.pipe';
         }
         <div class="flex items-center justify-between gap-2">
           <span class="text-sm font-semibold text-slate-900">
-            #{{ r.id }}&nbsp;&middot;&nbsp;{{ r.createdAt | localTimestamp }}
+            #{{ r.id }}&nbsp;&middot;&nbsp;{{ r.createdAt | localTimestamp: r.pickUpPointSlug }}
           </span>
           <span
             [class]="badgeClasses()"

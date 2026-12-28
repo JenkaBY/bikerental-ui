@@ -28,14 +28,14 @@ const PRESET_COLUMNS: Record<PointMovementTablePreset, readonly string[]> = {
       <ng-container matColumnDef="recordedAt">
         <th mat-header-cell *matHeaderCellDef>{{ labels.PointMovementColumnDate }}</th>
         <td mat-cell *matCellDef="let row" class="whitespace-nowrap tabular-nums">
-          {{ row.recordedAt | localTimestamp }}
+          {{ row.recordedAt | localTimestamp: pointSlug() }}
         </td>
       </ng-container>
       <ng-container matColumnDef="recordedAtBy">
         <th mat-header-cell *matHeaderCellDef>{{ labels.PointMovementColumnDate }}</th>
         <td mat-cell *matCellDef="let row">
           <div class="whitespace-nowrap tabular-nums">
-            {{ row.recordedAt | localTimestamp }}
+            {{ row.recordedAt | localTimestamp: pointSlug() }}
           </div>
           <div class="text-xs text-slate-500">{{ row.recordedByName }}</div>
         </td>
@@ -106,6 +106,7 @@ export class PointMovementTableComponent {
   protected readonly labels = Labels;
 
   readonly rows = input.required<readonly PointMovementRow[]>();
+  readonly pointSlug = input.required<string | null>();
   readonly preset = input<PointMovementTablePreset>('operations');
   readonly emptyText = input.required<string>();
 

@@ -11,7 +11,7 @@ import localeRu from '@angular/common/locales/ru';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { MatNativeDateModule } from '@angular/material/core';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { firstValueFrom, tap } from 'rxjs';
+import { catchError, EMPTY, firstValueFrom, tap } from 'rxjs';
 import { routes } from './app.routes';
 import {
   acceptLanguageInterceptor,
@@ -20,6 +20,9 @@ import {
   APP_BRAND,
   AuthService,
   BusinessCurrencyStore,
+  CurrentPointStore,
+  OwnBusinessStore,
+  suppressErrorNotification,
   BRAND,
   environment,
   errorInterceptor,
@@ -56,12 +59,22 @@ export const appConfig: ApplicationConfig = {
       const auth = inject(AuthService);
       const lookupFacade = inject(LookupInitializerFacade);
       const currency = inject(BusinessCurrencyStore);
+      const points = inject(CurrentPointStore);
+      const business = inject(OwnBusinessStore);
       return firstValueFrom(
         auth.checkAuth().pipe(
           tap((result) => {
             if (result.isAuthenticated && auth.isAdmin()) {
               lookupFacade.init({ loadEquipmentType: true, loadPricingType: true }).subscribe();
               currency.load();
+              points
+                .load()
+                .pipe(catchError(() => EMPTY))
+                .subscribe();
+              business
+                .load({ context: suppressErrorNotification() })
+                .pipe(catchError(() => EMPTY))
+                .subscribe();
             }
           }),
         ),

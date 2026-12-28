@@ -36,7 +36,7 @@
     <mat-card-content>
       @switch (activeTab()) {
         @case ('figures') {
-          <app-client-figures [slug]="c.slug" />
+          <app-client-figures [slug]="c.slug" [timeZone]="c.timeZone" />
         }
         @case ('limits') {
           <app-client-limits [slug]="c.slug" />

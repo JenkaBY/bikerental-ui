@@ -80,7 +80,7 @@ const STATUSES_WITHOUT_AGREEMENT = new Set(['DRAFT']);
             <h2 class="text-base font-semibold text-slate-900" [title]="rentalId">
               {{ Labels.RentalTitle }} {{ rentalId | shortId }}
               <span class="font-normal text-slate-500">
-                ({{ store.createdAt() | localTimestamp }})
+                ({{ store.createdAt() | localTimestamp: store.pickUpPointSlug() }})
               </span>
               @if (showOpenLink()) {
                 <a
@@ -174,6 +174,7 @@ export class RentalDetailPanelComponent {
     const plannedDurationMinutes = this.store.durationMinutes();
     const breakdowns = this.costStore.breakdowns();
     const pointNames = this.pointStore.nameBySlug();
+    const pickUpPointSlug = this.store.pickUpPointSlug();
     return this.store
       .rentalEquipmentItems()
       .map((item) =>
@@ -184,6 +185,7 @@ export class RentalDetailPanelComponent {
           plannedDurationMinutes,
           now,
           pointNames,
+          pickUpPointSlug,
         ),
       );
   });

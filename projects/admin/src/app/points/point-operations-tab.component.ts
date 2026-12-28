@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, effect, inject, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  untracked,
+} from '@angular/core';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -6,6 +13,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import {
   BusinessPeriod,
+  isSameInstant,
   Labels,
   POINT_MOVEMENT_FILTER_KINDS,
   POINT_MOVEMENT_KIND_LABELS,
@@ -15,6 +23,7 @@ import {
   PointMoneyRefreshFacade,
   PointMovementsStore,
   TimeStore,
+  TimeZoneStore,
 } from '@bikerental/shared';
 import { PointMovementTableComponent } from './point-movement-table.component';
 import { PointPeriodFilterComponent } from './point-period-filter.component';
@@ -88,6 +97,7 @@ const PAGE_SIZE = 50;
       } @else {
         <app-point-movement-table
           [rows]="movements.rows()"
+          [pointSlug]="points.selectedSlug()"
           [preset]="'operations'"
           [emptyText]="labels.PointMovementsEmpty"
         />
@@ -110,20 +120,26 @@ export class PointOperationsTabComponent {
   protected readonly kindLabels = POINT_MOVEMENT_KIND_LABELS;
   protected readonly movements = inject(PointMovementsStore);
 
-  private readonly points = inject(PointAdminStore);
+  protected readonly points = inject(PointAdminStore);
   private readonly facade = inject(PointMoneyRefreshFacade);
   private readonly time = inject(TimeStore);
+  private readonly timeZones = inject(TimeZoneStore);
+  private readonly today = computed(
+    () => this.timeZones.calendarDay(this.time.getCurrentDate(), this.points.selectedSlug()),
+    { equal: isSameInstant },
+  );
   private seenRevision = this.facade.revision();
 
   constructor() {
     effect(() => {
       const slug = this.points.selectedSlug();
+      const today = this.today();
       if (!slug) return;
       untracked(() =>
         this.movements.configure({
           pointSlug: slug,
           position: 'CASH',
-          period: BusinessPeriod.currentMonthToDate(this.time.getCurrentDate()),
+          period: BusinessPeriod.currentMonthToDate(today),
           order: 'newest',
           pageSize: PAGE_SIZE,
         }),

@@ -9,10 +9,12 @@ import { LocalTimestampPipe } from '../../pipes/local-timestamp.pipe';
   imports: [LocalTimestampPipe, DurationPipe],
   template: `
     <div class="px-4 py-3 flex items-center flex-wrap gap-x-2 gap-y-1 text-sm text-slate-700">
-      <span>{{ store.startedAt() | localTimestamp }}</span>
+      <span>{{ store.startedAt() | localTimestamp: store.pickUpPointSlug() }}</span>
       <span class="text-slate-400">→</span>
       @if (store.actualReturnAt() ?? store.expectedReturnAt(); as returnAt) {
-        <span [class.text-amber-700]="store.isOverdue()">{{ returnAt | localTimestamp }}</span>
+        <span [class.text-amber-700]="store.isOverdue()">{{
+          returnAt | localTimestamp: store.pickUpPointSlug()
+        }}</span>
       } @else {
         <span [class.text-amber-700]="store.isOverdue()">—</span>
       }

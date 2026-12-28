@@ -6,7 +6,7 @@ import { BusinessSettingsService, UsersService } from '../api/generated';
 import { suppressErrorNotification } from '../errors/http-error-context';
 import { BusinessSettingMapper } from '../mappers/business-setting.mapper';
 import type { BusinessSettingChange, BusinessSettingChangeFilter } from '../models';
-import { startOfDay, startOfNextDay } from '../../shared/utils/date.util';
+import { TimeZoneStore } from './time-zone.store';
 
 export interface BusinessSettingHistoryQuery extends BusinessSettingChangeFilter {
   readonly pageIndex: number;
@@ -35,6 +35,7 @@ const EMPTY_PAGE: HistoryPage = { rows: [], totalItems: 0 };
 export class BusinessSettingHistoryStore {
   private readonly service = inject(BusinessSettingsService);
   private readonly usersService = inject(UsersService);
+  private readonly timeZones = inject(TimeZoneStore);
 
   private readonly _query = signal<BusinessSettingHistoryQuery | null>(null);
   private readonly _page = signal<HistoryPage>(EMPTY_PAGE);
@@ -65,8 +66,8 @@ export class BusinessSettingHistoryStore {
       .getChanges(
         {
           settingKey: query.settingKey || undefined,
-          from: query.from ? startOfDay(query.from).toISOString() : undefined,
-          to: query.to ? startOfNextDay(query.to).toISOString() : undefined,
+          from: query.from ? this.timeZones.startOfDay(query.from).toISOString() : undefined,
+          to: query.to ? this.timeZones.startOfNextDay(query.to).toISOString() : undefined,
         },
         { page: query.pageIndex, size: query.pageSize },
       )

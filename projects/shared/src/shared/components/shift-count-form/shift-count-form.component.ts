@@ -1,4 +1,3 @@
-import { formatDate } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -6,7 +5,6 @@ import {
   computed,
   inject,
   input,
-  LOCALE_ID,
   output,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -20,10 +18,10 @@ import { Labels } from '../../constant/labels';
 import { pointShiftCaption } from '../../constant/point-money-messages';
 import { MaxDecimalsDirective } from '../../directives/max-decimals.directive';
 import { FixedMoneyPipe } from '../../pipes/fixed-money.pipe';
+import { ZonedTimeFormatter } from '../../pipes/zoned-time.formatter';
 import { countedAmountValidators } from '../../validators/amount-validators';
 import { FormErrorMessages } from '../../validators/form-error-messages';
 
-const OPENED_TIME_FORMAT = 'HH:mm';
 const MOBILE_INPUT_CLASS = '!text-2xl';
 
 export type ShiftCountFormLayout = 'dialog' | 'mobile';
@@ -70,7 +68,7 @@ export type ShiftCountFormLayout = 'dialog' | 'mobile';
 })
 export class ShiftCountFormComponent {
   protected readonly labels = Labels;
-  private readonly locale = inject(LOCALE_ID);
+  private readonly formatter = inject(ZonedTimeFormatter);
   private readonly cdr = inject(ChangeDetectorRef);
 
   readonly shift = input.required<RunningShift>();
@@ -87,7 +85,7 @@ export class ShiftCountFormComponent {
   protected readonly caption = computed(() =>
     pointShiftCaption(
       this.shift().sequence,
-      formatDate(this.shift().openedAt, OPENED_TIME_FORMAT, this.locale),
+      this.formatter.time(this.shift().openedAt, this.shift().pointSlug),
     ),
   );
   protected readonly inputClass = computed(() =>

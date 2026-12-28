@@ -43,6 +43,7 @@ import {
   PointPositionsStore,
   SERVER_ERROR_KEY,
   TimeStore,
+  TimeZoneStore,
 } from '@bikerental/shared';
 import { buildMoveConfirmData } from './point-money-move-confirm';
 import {
@@ -139,7 +140,10 @@ export class PointMoneyMoveDialogComponent {
   protected readonly title = POINT_MOVE_TITLES[this.data.operation];
   protected readonly source = POINT_MOVE_SOURCE_LABELS[this.data.operation];
   protected readonly isSettlement = this.data.operation === 'SETTLEMENT';
-  protected readonly today = inject(TimeStore).getCurrentDate();
+  protected readonly today = inject(TimeZoneStore).calendarDay(
+    inject(TimeStore).getCurrentDate(),
+    this.data.pointSlug,
+  );
   protected readonly statementDate = new FormControl<Date | null>(
     null,
     this.isSettlement ? [Validators.required, notFutureDateValidator(this.today)] : [],

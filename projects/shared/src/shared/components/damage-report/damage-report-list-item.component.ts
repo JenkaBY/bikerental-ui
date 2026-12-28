@@ -24,7 +24,7 @@ import { PenaltyStatusBadgeComponent } from '../penalty-status-badge/penalty-sta
             >{{ Labels.DamageReportPrefix }}{{ r.id }}</span
           >
           <span class="text-xs text-slate-400 flex items-center gap-1 flex-wrap">
-            <span>{{ r.reportedAt | localTimestamp }}</span>
+            <span>{{ r.reportedAt | localTimestamp: r.pointSlug }}</span>
             @if (r.pointSlug; as point) {
               <span>·</span>
               <span [title]="Labels.DamageReportPointLabel">{{ point }}</span>

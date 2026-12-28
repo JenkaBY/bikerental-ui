@@ -1,4 +1,3 @@
-import { formatDate } from '@angular/common';
 import {
   buildShiftClosureRows,
   type FinanceReceipt,
@@ -6,6 +5,7 @@ import {
   Labels,
   type Money,
   shiftClosedTitle,
+  type ZonedTimeFormatter,
 } from '@bikerental/shared';
 
 export interface FinanceReceiptRow {
@@ -21,6 +21,7 @@ export interface FinanceReceiptView {
 
 export function buildReceiptView(
   receipt: FinanceReceipt,
+  formatter: ZonedTimeFormatter,
   locale: string,
   symbol: string,
 ): FinanceReceiptView {
@@ -35,7 +36,7 @@ export function buildReceiptView(
           { label: Labels.PointMoveDestinationLabel, value: Labels.PointMoveBankAccount },
           {
             label: Labels.OperatorReceiptTime,
-            value: formatDate(collection.recordedAt, 'short', locale),
+            value: formatter.timestamp(collection.recordedAt, collection.pointSlug),
           },
           {
             label: Labels.OperatorReceiptRemaining,
@@ -46,11 +47,12 @@ export function buildReceiptView(
     }
     case 'SHIFT_CLOSURE': {
       const { closure, pointName } = receipt;
+      const closedAt = formatter.timestamp(closure.closedAt, closure.pointSlug);
       const pointRows = pointName ? [{ label: Labels.MoneyPointLabel, value: pointName }] : [];
       return {
         title: shiftClosedTitle(closure.sequence),
         amount: null,
-        rows: [...pointRows, ...buildShiftClosureRows(closure, locale, symbol)],
+        rows: [...pointRows, ...buildShiftClosureRows(closure, closedAt, locale, symbol)],
       };
     }
   }

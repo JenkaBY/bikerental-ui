@@ -165,6 +165,8 @@ export class ReturnEquipmentScreenComponent {
       this.rentalStore.startedAt(),
       this.rentalStore.durationMinutes(),
       this.timeStore.getCurrentDate(),
+      undefined,
+      this.rentalStore.pickUpPointSlug(),
     );
   }
 

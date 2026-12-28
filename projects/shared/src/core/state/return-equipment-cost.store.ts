@@ -17,11 +17,22 @@ import { makeMoney } from '../mappers/money.mapper';
 import { toIsoDate } from '../../shared/utils/date.util';
 import { TariffStore } from './tariff.store';
 import { RentalStore } from './rental.store';
+import { TimeZoneStore } from './time-zone.store';
 
 interface HeldAmountParams {
   rentalId: number;
   customerId: string;
-  startedAt: Date | null;
+  fromDate: string;
+  toDate: string;
+}
+
+function sameHeldAmountParams(a: HeldAmountParams | null, b: HeldAmountParams | null): boolean {
+  return (
+    a?.rentalId === b?.rentalId &&
+    a?.customerId === b?.customerId &&
+    a?.fromDate === b?.fromDate &&
+    a?.toDate === b?.toDate
+  );
 }
 
 @Injectable()
@@ -30,6 +41,7 @@ export class ReturnEquipmentCostStore {
   private readonly rentalStore = inject(RentalStore);
   private readonly costCalculationMapper = inject(CostCalculationMapper);
   private readonly financeService = inject(FinanceService);
+  private readonly timeZones = inject(TimeZoneStore);
 
   private readonly _quoteMode = signal(false);
   private readonly _quoteId = signal<string | null>(null);
@@ -125,19 +137,28 @@ export class ReturnEquipmentCostStore {
 
   readonly totalCurrent = computed<Money | null>(() => this.estimate()?.totalCost ?? null);
 
-  private readonly heldAmountParams = computed<HeldAmountParams | null>(() => {
-    const rentalId = this.rentalStore.id();
-    const customerId = this.rentalStore.customerId();
-    if (rentalId === null || !customerId) return null;
-    return { rentalId, customerId, startedAt: this.rentalStore.startedAt() };
-  });
+  private readonly heldAmountParams = computed<HeldAmountParams | null>(
+    () => {
+      const rentalId = this.rentalStore.id();
+      const customerId = this.rentalStore.customerId();
+      if (rentalId === null || !customerId) return null;
+      const pointSlug = this.rentalStore.pickUpPointSlug();
+      const startedAt = this.rentalStore.startedAt() ?? new Date(0);
+      return {
+        rentalId,
+        customerId,
+        fromDate: toIsoDate(this.timeZones.calendarDay(startedAt, pointSlug)),
+        toDate: toIsoDate(this.timeZones.calendarDay(new Date(), pointSlug)),
+      };
+    },
+    { equal: sameHeldAmountParams },
+  );
 
   private readonly heldAmountResource = rxResource<Money | null, HeldAmountParams | null>({
     params: () => this.heldAmountParams(),
     stream: ({ params }: { params: HeldAmountParams | null }) => {
       if (!params) return of(null);
-      const fromDate = toIsoDate(params.startedAt ?? new Date(0));
-      const toDate = toIsoDate(new Date());
+      const { fromDate, toDate } = params;
       return this.financeService
         .getTransactionHistory(
           params.customerId,

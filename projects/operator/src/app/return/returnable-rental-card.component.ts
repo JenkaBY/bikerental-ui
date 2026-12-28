@@ -18,7 +18,7 @@ import { Labels, LocalTimestampPipe } from '@bikerental/shared';
         <span class="font-semibold text-slate-800">{{ Labels.RentalPrefix }}{{ rental().id }}</span>
         @if (rental().expectedReturnAt; as returnAt) {
           <span class="text-xs text-slate-500">
-            {{ Labels.ExpectedReturn }}: {{ returnAt | localTimestamp }}
+            {{ Labels.ExpectedReturn }}: {{ returnAt | localTimestamp: rental().pickUpPointSlug }}
           </span>
         }
       </div>

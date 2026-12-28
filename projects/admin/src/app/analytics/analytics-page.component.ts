@@ -10,6 +10,7 @@ import {
   daysInclusive,
   EquipmentTypeRevenueSource,
   EquipmentUnitRevenueSource,
+  isSameInstant,
   Labels,
   MAX_CUSTOMER_SPEND_PAGE_SIZE,
   MAX_REVENUE_RANGE_DAYS,
@@ -21,6 +22,7 @@ import {
   REVENUE_REPORT_SOURCES,
   resolveFieldErrorMessage,
   SegmentedTabsComponent,
+  TimeZoneStore,
   toIsoDate,
   type AnalyticsTabId,
   type CustomerAnalyticsRange,
@@ -39,11 +41,10 @@ import { PointSelectComponent } from './point-select.component';
 import { RevenueFilterComponent, type RevenueFilterValue } from './revenue-filter.component';
 import { RevenueReportPanelComponent } from './revenue-report-panel.component';
 
-function defaultRange(): { from: Date; to: Date } {
-  const to = new Date();
-  const from = new Date();
+function defaultRange(today: Date): { from: Date; to: Date } {
+  const from = new Date(today);
   from.setDate(from.getDate() - 29);
-  return { from, to };
+  return { from, to: today };
 }
 
 @Component({
@@ -147,6 +148,7 @@ export class AnalyticsPageComponent {
   private readonly sources = inject(REVENUE_REPORT_SOURCES);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly timeZones = inject(TimeZoneStore);
 
   private readonly revenuePanel = viewChild(RevenueReportPanelComponent);
   private readonly customerPanel = viewChild(CustomerAnalyticsPanelComponent);
@@ -158,7 +160,10 @@ export class AnalyticsPageComponent {
     { id: CUSTOMERS_TAB_ID, label: Labels.AnalyticsCustomersTab },
   ]);
 
-  private readonly defaults = defaultRange();
+  private readonly today = computed(() => this.timeZones.calendarDay(new Date()), {
+    equal: isSameInstant,
+  });
+  private readonly defaults = computed(() => defaultRange(this.today()));
   private readonly params = toSignal(this.route.queryParams, { initialValue: {} as Params });
 
   protected readonly reportId = computed<AnalyticsTabId>(
@@ -168,8 +173,10 @@ export class AnalyticsPageComponent {
   protected readonly revenueReportId = computed<RevenueReportId>(
     () => this.reportId() as RevenueReportId,
   );
-  protected readonly from = computed(() => parseDate(this.params()['from']) ?? this.defaults.from);
-  protected readonly to = computed(() => parseDate(this.params()['to']) ?? this.defaults.to);
+  protected readonly from = computed(
+    () => parseDate(this.params()['from']) ?? this.defaults().from,
+  );
+  protected readonly to = computed(() => parseDate(this.params()['to']) ?? this.defaults().to);
   protected readonly granularity = computed<RevenueGranularity>(() => {
     const value = this.params()['granularity'];
     return REVENUE_GRANULARITIES.includes(value) ? (value as RevenueGranularity) : 'DAY';

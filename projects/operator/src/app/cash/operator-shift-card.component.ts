@@ -1,13 +1,4 @@
-import { formatDate } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  LOCALE_ID,
-  output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {
   type ActionAvailability,
@@ -15,9 +6,8 @@ import {
   pointShiftCaption,
   type RunningShift,
   ShiftBreakdownComponent,
+  ZonedTimeFormatter,
 } from '@bikerental/shared';
-
-const OPENED_TIME_FORMAT = 'HH:mm';
 
 @Component({
   selector: 'app-operator-shift-card',
@@ -60,7 +50,7 @@ const OPENED_TIME_FORMAT = 'HH:mm';
   `,
 })
 export class OperatorShiftCardComponent {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly formatter = inject(ZonedTimeFormatter);
 
   protected readonly labels = Labels;
 
@@ -75,7 +65,7 @@ export class OperatorShiftCardComponent {
     const current = this.shift();
     return pointShiftCaption(
       current.sequence,
-      formatDate(current.openedAt, OPENED_TIME_FORMAT, this.locale),
+      this.formatter.time(current.openedAt, current.pointSlug),
     );
   });
 }

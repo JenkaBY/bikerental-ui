@@ -20,6 +20,7 @@ import {
   PointMoneyOverviewStore,
   pointsClosedHidden,
   TimeStore,
+  TimeZoneStore,
   UsageStore,
 } from '@bikerental/shared';
 import {
@@ -94,6 +95,7 @@ export class PointsPageComponent implements OnInit {
   protected readonly usage = inject(UsageStore);
 
   private readonly time = inject(TimeStore);
+  private readonly timeZones = inject(TimeZoneStore);
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
@@ -103,7 +105,7 @@ export class PointsPageComponent implements OnInit {
   );
 
   ngOnInit(): void {
-    this.view.load(this.time.getCurrentDate());
+    this.view.load(this.timeZones.calendarDay(this.time.getCurrentDate()));
     this.usage.load();
   }
 

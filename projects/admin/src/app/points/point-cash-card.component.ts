@@ -1,13 +1,4 @@
-import { formatDate } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  LOCALE_ID,
-  output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
@@ -19,9 +10,8 @@ import {
   type RunningShift,
   type RunningShiftState,
   ShiftBreakdownComponent,
+  ZonedTimeFormatter,
 } from '@bikerental/shared';
-
-const OPENED_TIME_FORMAT = 'HH:mm';
 
 @Component({
   selector: 'app-point-cash-card',
@@ -81,7 +71,7 @@ const OPENED_TIME_FORMAT = 'HH:mm';
   `,
 })
 export class PointCashCardComponent {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly formatter = inject(ZonedTimeFormatter);
 
   protected readonly labels = Labels;
 
@@ -99,7 +89,7 @@ export class PointCashCardComponent {
     if (!current) return '';
     return pointShiftCaption(
       current.sequence,
-      formatDate(current.openedAt, OPENED_TIME_FORMAT, this.locale),
+      this.formatter.time(current.openedAt, current.pointSlug),
     );
   });
 }

@@ -1,13 +1,22 @@
-import { ChangeDetectionStrategy, Component, effect, inject, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  untracked,
+} from '@angular/core';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   BusinessPeriod,
+  isSameInstant,
   FixedMoneyPipe,
   Labels,
   PointAdminStore,
   PointMoneyRefreshFacade,
   PointResultsStore,
   TimeStore,
+  TimeZoneStore,
 } from '@bikerental/shared';
 import { PointPeriodFilterComponent } from './point-period-filter.component';
 
@@ -60,15 +69,19 @@ export class PointResultsTabComponent {
   private readonly points = inject(PointAdminStore);
   private readonly facade = inject(PointMoneyRefreshFacade);
   private readonly time = inject(TimeStore);
+  private readonly timeZones = inject(TimeZoneStore);
+  private readonly today = computed(
+    () => this.timeZones.calendarDay(this.time.getCurrentDate(), this.points.selectedSlug()),
+    { equal: isSameInstant },
+  );
   private seenRevision = this.facade.revision();
 
   constructor() {
     effect(() => {
       const slug = this.points.selected()?.slug;
+      const today = this.today();
       if (!slug) return;
-      untracked(() =>
-        this.results.configure(slug, BusinessPeriod.currentMonthToDate(this.time.getCurrentDate())),
-      );
+      untracked(() => this.results.configure(slug, BusinessPeriod.currentMonthToDate(today)));
     });
     effect(() => {
       const revision = this.facade.revision();

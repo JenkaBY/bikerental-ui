@@ -5,11 +5,13 @@ import { map } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   CurrentPointStore,
+  isSameInstant,
   Labels,
   RentalFilter,
   RentalListStore,
   SegmentedTabsComponent,
   SegmentTab,
+  TimeZoneStore,
 } from '@bikerental/shared';
 import { RentalHistoryCardListComponent } from './rental-history-card-list.component';
 import { REFRESHABLE_TAB, RefreshableTab } from './refreshable-tab';
@@ -38,7 +40,7 @@ const FILTER_OPTIONS: SegmentTab[] = [
     />
     <div class="px-4 py-2 text-sm text-slate-500">
       @if (activeFilter() !== 'DRAFT' && activeFilter() !== 'DEBT') {
-        {{ today | date: 'd MMMM yyyy' }}&nbsp;&middot;&nbsp;
+        {{ today() | date: 'd MMMM yyyy' }}&nbsp;&middot;&nbsp;
       }
       {{ totalRecords() }}&nbsp;{{ Labels.Records }}
     </div>
@@ -48,6 +50,7 @@ const FILTER_OPTIONS: SegmentTab[] = [
 export class RentalHistoryTabComponent implements RefreshableTab {
   protected readonly store = inject(RentalListStore);
   private readonly pointStore = inject(CurrentPointStore);
+  private readonly timeZones = inject(TimeZoneStore);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -66,7 +69,10 @@ export class RentalHistoryTabComponent implements RefreshableTab {
 
   protected readonly filterOptions = FILTER_OPTIONS;
   protected readonly Labels = Labels;
-  protected readonly today = new Date();
+  protected readonly today = computed(
+    () => this.timeZones.calendarDay(new Date(), this.pointStore.currentSlug()),
+    { equal: isSameInstant },
+  );
 
   constructor() {
     effect(() => {
@@ -75,7 +81,7 @@ export class RentalHistoryTabComponent implements RefreshableTab {
       if (currentFilter === 'DRAFT' || currentFilter === 'DEBT') {
         this.store.loadByFilter(currentFilter, pointSlug);
       } else {
-        this.store.loadHistory(this.today, this.today, currentFilter, pointSlug);
+        this.store.loadHistory(this.today(), this.today(), currentFilter, pointSlug);
       }
     });
   }

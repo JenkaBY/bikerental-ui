@@ -30,7 +30,7 @@ import { TransactionListItemComponent } from './transaction-list-item.component'
 
         <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
           <dt class="text-slate-400">{{ Labels.TransactionDateLabel }}</dt>
-          <dd>{{ d.recordedAt | localTimestamp }}</dd>
+          <dd>{{ d.recordedAt | localTimestamp: d.pointSlug }}</dd>
 
           <dt class="text-slate-400">{{ Labels.PaymentMethod }}</dt>
           <dd>{{ paymentMethodLabel() }}</dd>

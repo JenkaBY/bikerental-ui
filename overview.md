@@ -2125,6 +2125,32 @@ CALLED_BY:
   - OperatorAppConfig
   - `time-travel-store.token.ts`
 
+COMPONENT_NAME: TimeZoneStore
+TYPE: Store
+PURPOSE: Decides the time zone a moment is shown in: rental point, then business, then the working point.
+RESPONSIBILITIES:
+  - Hold the zones of the points and of the business; resolve `zoneFor(pointSlug)`.
+  - Convert an instant to a calendar day and a picked day to an instant (`calendarDay`, `startOfDay`, `startOfNextDay`).
+SOURCE: `projects/shared/src/core/state/time-zone.store.ts`
+CALLS:
+  - UserStore — `workingPointSlug`
+CALLED_BY:
+  - ZonedTimeFormatter
+  - AnalyticsPageComponent
+  - CurrentPointStore
+  - PointAdminStore
+  - OwnBusinessStore
+  - OwnBusinessHistoryStore
+  - BusinessSettingHistoryStore
+  - ReturnEquipmentCostStore
+  - RentalHistoryTabComponent
+  - PointCashTabComponent
+  - PointMoneyMoveDialogComponent
+  - PointOperationsTabComponent
+  - PointResultsTabComponent
+  - PointsPageComponent
+  - PointTransfersTabComponent
+
 COMPONENT_NAME: TimeStore
 TYPE: Store
 PURPOSE: Single source of "now" for the whole UI.

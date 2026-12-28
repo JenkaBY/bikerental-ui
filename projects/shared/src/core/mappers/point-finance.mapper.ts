@@ -182,6 +182,7 @@ export class PointFinanceMapper {
     return {
       shiftId: r.shift.shiftId,
       sequence: r.shift.sequence,
+      pointSlug: r.shift.pointSlug,
       openedAt: new Date(r.shift.openedAt),
       closedAt: new Date(r.shift.closedAt),
       expectedCash: PointFinanceMapper.money(r.shift.expectedAmount),

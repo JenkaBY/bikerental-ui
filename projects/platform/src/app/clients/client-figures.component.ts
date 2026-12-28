@@ -25,6 +25,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   applyServerErrors,
   type ApiError,
+  calendarDayInZone,
   clearServerErrors,
   ClientFiguresStore,
   ErrorMessageResolver,
@@ -45,14 +46,9 @@ function periodValidator(group: AbstractControl): ValidationErrors | null {
   return days > MAX_CLIENT_FIGURES_RANGE_DAYS ? { rangeTooLong: true } : null;
 }
 
-function startOfMonth(): Date {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), 1);
-}
-
-function today(): Date {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+function monthToDate(timeZone: string): { from: Date; to: Date } {
+  const to = calendarDayInZone(new Date(), timeZone);
+  return { from: new Date(to.getFullYear(), to.getMonth(), 1), to };
 }
 
 @Component({
@@ -73,14 +69,15 @@ function today(): Date {
 })
 export class ClientFiguresComponent {
   readonly slug = input.required<string>();
+  readonly timeZone = input.required<string>();
 
   protected readonly Labels = Labels;
   protected readonly FormErrorMessages = FormErrorMessages;
   protected readonly store = inject(ClientFiguresStore);
   protected readonly form = new FormGroup(
     {
-      from: new FormControl<Date | null>(startOfMonth(), Validators.required),
-      to: new FormControl<Date | null>(today(), Validators.required),
+      from: new FormControl<Date | null>(null, Validators.required),
+      to: new FormControl<Date | null>(null, Validators.required),
     },
     { validators: periodValidator },
   );
@@ -95,7 +92,11 @@ export class ClientFiguresComponent {
     });
     effect(() => {
       this.slug();
-      untracked(() => this.apply());
+      const timeZone = this.timeZone();
+      untracked(() => {
+        if (this.form.pristine) this.form.setValue(monthToDate(timeZone));
+        this.apply();
+      });
     });
   }
 

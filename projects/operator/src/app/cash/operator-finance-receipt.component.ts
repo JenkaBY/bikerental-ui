@@ -7,6 +7,7 @@ import {
   FinanceReceiptStore,
   FixedMoneyPipe,
   Labels,
+  ZonedTimeFormatter,
 } from '@bikerental/shared';
 import { buildReceiptView, type FinanceReceiptView } from './finance-receipt.view';
 
@@ -50,7 +51,12 @@ export class OperatorFinanceReceiptComponent {
   constructor() {
     const receipt = inject(FinanceReceiptStore).take();
     this.view = receipt
-      ? buildReceiptView(receipt, inject(LOCALE_ID), inject(BusinessCurrencyStore).symbol())
+      ? buildReceiptView(
+          receipt,
+          inject(ZonedTimeFormatter),
+          inject(LOCALE_ID),
+          inject(BusinessCurrencyStore).symbol(),
+        )
       : null;
     if (!this.view) this.onDone();
   }

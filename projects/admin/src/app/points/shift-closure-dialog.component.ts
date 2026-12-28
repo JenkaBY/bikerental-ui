@@ -20,6 +20,7 @@ import {
   type ApiError,
   buildShiftClosureConfirm,
   buildShiftClosureRows,
+  ZonedTimeFormatter,
   CancelButtonComponent,
   ErrorMessageResolver,
   type FinanceConfirmData,
@@ -97,6 +98,7 @@ export class ShiftClosureDialogComponent {
   private readonly notifications = inject(NotificationService);
   private readonly resolver = inject(ErrorMessageResolver);
   private readonly locale = inject(LOCALE_ID);
+  private readonly formatter = inject(ZonedTimeFormatter);
   private readonly currency = inject(BusinessCurrencyStore);
   private readonly destroyRef = inject(DestroyRef);
   private readonly form = viewChild(ShiftCountFormComponent);
@@ -107,7 +109,9 @@ export class ShiftClosureDialogComponent {
   });
   protected readonly resultRows = computed(() => {
     const closure = this.store.closure();
-    return closure ? buildShiftClosureRows(closure, this.locale, this.currency.symbol()) : [];
+    if (!closure) return [];
+    const closedAt = this.formatter.timestamp(closure.closedAt, closure.pointSlug);
+    return buildShiftClosureRows(closure, closedAt, this.locale, this.currency.symbol());
   });
 
   constructor() {
