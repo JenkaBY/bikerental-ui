@@ -176,7 +176,7 @@ Dialog closes with `true` on success (triggers list refresh), or `undefined`/`fa
 Look in `shared/components/` before building a new one; `overview.md` describes each. The ones to reuse on every screen:
 
 - `page-header/` — the one screen header: back button, `title`, `[actions]` slot, default slot for an identity block
-- `segmented-tabs/` — the one tab bar: `linkMode` for router child routes, `activeId`/`(tabSelect)` for state, `iconOnly`
+- `segmented-tabs/` — the one tab bar: `linkMode` for router child routes, `activeId`/`(tabSelect)` for state, `iconOnlyOnNarrow` (labels from `lg`)
 - `paginator/` — `app-paginator` for every paged table (sizes `[10, 20, 50]`, first/last buttons)
 - `button/`, `save-button/`, `cancel-button/`, `toggle-button/`, `confirm-dialog/`
 - `equipment-type-dropdown/` — works in reactive forms (`ControlValueAccessor`, as every custom form control must)

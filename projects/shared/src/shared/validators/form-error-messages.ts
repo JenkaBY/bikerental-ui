@@ -1,6 +1,6 @@
 export class FormErrorMessages {
   static readonly required = $localize`This field is required`;
-  static readonly limitValueInvalid = $localize`The limit must be a whole number of 0 or more`;
+  static readonly limitValueInvalid = $localize`Enter a whole number from 0, or -1 for unlimited`;
   static readonly restoreBackupNameInvalid = $localize`Use up to 255 letters, numbers, dots, hyphens or underscores, starting with a letter or number`;
   static readonly restoreIncidentRefMaxLength = $localize`Maximum 100 characters`;
   static readonly restoreNoteMaxLength = $localize`Maximum 500 characters`;

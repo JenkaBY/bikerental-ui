@@ -11,7 +11,7 @@ import { SegmentedTabsComponent, SegmentTab } from '../segmented-tabs/segmented-
   host: { class: 'block h-full' },
   template: `
     <div class="flex flex-col h-full">
-      <app-segmented-tabs [tabs]="tabs" linkMode iconOnly />
+      <app-segmented-tabs [tabs]="tabs" linkMode iconOnlyOnNarrow />
 
       <div class="flex-1 overflow-auto">
         <router-outlet />

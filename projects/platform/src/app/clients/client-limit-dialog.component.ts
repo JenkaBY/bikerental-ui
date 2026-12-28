@@ -28,6 +28,7 @@ export interface ClientLimitDialogData {
 }
 
 const REASON_MAX = 500;
+const UNLIMITED_INPUT = -1;
 
 const TITLES: Record<ClientLimitDialogMode, string> = {
   value: Labels.LimitSetAction,
@@ -61,7 +62,7 @@ export class ClientLimitDialogComponent {
     value: new FormControl<number | null>(this.data.limit.limit, {
       validators:
         this.data.mode === 'value'
-          ? [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]
+          ? [Validators.required, Validators.min(UNLIMITED_INPUT), Validators.pattern(/^(-1|\d+)$/)]
           : [],
     }),
     reason: new FormControl('', {
@@ -98,7 +99,8 @@ export class ClientLimitDialogComponent {
   private request(reason: string | null): Observable<ClientLimit> {
     const { slug, limit, mode } = this.data;
     if (mode === 'reset') return this.store.reset(slug, limit.dimension, reason);
-    const value = mode === 'unlimited' ? null : Number(this.form.controls.value.value);
+    const entered = Number(this.form.controls.value.value);
+    const value = mode === 'unlimited' || entered === UNLIMITED_INPUT ? null : entered;
     return this.store.set(slug, limit.dimension, { value, reason });
   }
 
