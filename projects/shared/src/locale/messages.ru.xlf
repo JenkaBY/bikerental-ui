@@ -7748,7 +7748,7 @@
       </trans-unit>
       <trans-unit id="7509754253312470838" datatype="html">
         <source>Confirmation expired</source>
-        <target>Срок подтверждения истёк</target>
+        <target>Подтверждение истекло</target>
       </trans-unit>
       <trans-unit id="5720143784467480174" datatype="html">
         <source>Send password link</source>
@@ -7780,7 +7780,7 @@
       </trans-unit>
       <trans-unit id="5822501160330784977" datatype="html">
         <source>Email history</source>
-        <target>История писем</target>
+        <target>Письма</target>
       </trans-unit>
       <trans-unit id="6210843973317950253" datatype="html">
         <source>No emails have been sent to this client yet</source>
@@ -8060,7 +8060,7 @@
       </trans-unit>
       <trans-unit id="4265142465374138363" datatype="html">
         <source>Inactive (never confirmed)</source>
-        <target>Неактивен (не подтверждён)</target>
+        <target>Неактивен</target>
       </trans-unit>
       <trans-unit id="6398806814219145008" datatype="html">
         <source>This client never confirmed its sign-up and became inactive. Its details can no longer be changed, and its address name can be registered again.</source>
@@ -8104,11 +8104,11 @@
       </trans-unit>
       <trans-unit id="1710773516351374715" datatype="html">
         <source>Client figures</source>
-        <target>Показатели клиента</target>
+        <target>Показатели</target>
       </trans-unit>
       <trans-unit id="1213751714128102525" datatype="html">
         <source>Reporting data rebuilds</source>
-        <target>Пересборки отчётных данных</target>
+        <target>Пересборки</target>
       </trans-unit>
       <trans-unit id="7695287623306114087" datatype="html">
         <source>A rebuild recounts the client&apos;s daily report figures from its recorded facts and compares them with the stored ones.</source>
@@ -8450,9 +8450,9 @@
           <context context-type="linenumber">1298</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6510259332805639660" datatype="html">
-        <source>0 allows nothing</source>
-        <target>0 — ничего не разрешено</target>
+      <trans-unit id="1824166659030622069" datatype="html">
+        <source>0 allows nothing, -1 means unlimited</source>
+        <target>0 — ничего не разрешено, -1 — без ограничений</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1301</context>
@@ -8557,9 +8557,9 @@
         </context-group>
         <note priority="1" from="description">limit standing</note>
       </trans-unit>
-      <trans-unit id="1138259496484585837" datatype="html">
-        <source>The limit must be a whole number of 0 or more</source>
-        <target>Лимит должен быть целым числом не меньше 0</target>
+      <trans-unit id="8135417551541177537" datatype="html">
+        <source>Enter a whole number from 0, or -1 for unlimited</source>
+        <target>Введите целое число от 0 или -1 (без ограничений)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/validators/form-error-messages.ts</context>
           <context context-type="linenumber">3</context>

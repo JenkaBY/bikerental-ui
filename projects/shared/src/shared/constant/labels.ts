@@ -1358,7 +1358,7 @@ export class Labels {
   static readonly LimitUnlimitedAction = $localize`Make unlimited`;
   static readonly LimitResetAction = $localize`Reset to default`;
   static readonly LimitValueField = $localize`:limit value field:Limit`;
-  static readonly LimitValueHint = $localize`0 allows nothing`;
+  static readonly LimitValueHint = $localize`0 allows nothing, -1 means unlimited`;
   static readonly LimitReasonOptional = $localize`:limit reason:Reason (optional)`;
   static readonly LimitUnlimitedWarning = $localize`The client will be able to add any number of these records.`;
   static readonly LimitResetWarning = $localize`The client's own value is removed and the installation default applies.`;

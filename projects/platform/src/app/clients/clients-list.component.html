@@ -16,16 +16,18 @@
       />
     </mat-form-field>
 
-    <mat-button-toggle-group
-      [value]="store.query().status"
-      (change)="onStatus($event.value)"
-      hideSingleSelectionIndicator
-    >
-      <mat-button-toggle [value]="null">{{ Labels.All }}</mat-button-toggle>
-      @for (status of statuses; track status) {
-        <mat-button-toggle [value]="status">{{ statusLabels[status] }}</mat-button-toggle>
-      }
-    </mat-button-toggle-group>
+    <div class="max-w-full overflow-x-auto">
+      <mat-button-toggle-group
+        [value]="store.query().status"
+        (change)="onStatus($event.value)"
+        hideSingleSelectionIndicator
+      >
+        <mat-button-toggle [value]="null">{{ Labels.All }}</mat-button-toggle>
+        @for (status of statuses; track status) {
+          <mat-button-toggle [value]="status">{{ statusLabels[status] }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+    </div>
   </div>
 
   @if (store.loading()) {
