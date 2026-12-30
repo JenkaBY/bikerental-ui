@@ -65,19 +65,19 @@ from current data, so `must_change_password` is false in it and no new sign-in i
 carries the claim, the person signs in again. Startup data (`SESSION_DATA_LOADER`, provided in the `app.config.ts` of admin
 and operator) is not loaded while the claim is set; it is loaded after the change.
 
-### First password of a new business
+### Activation of a new business
 
 A business is `WAITING_FOR_CONFIRMATION` until its administrator replaces the emailed temporary password. Until then the
 backend allows only `GET /api/auth/me` and `POST /api/auth/password`; everything else answers 403
 `tenants.client.first_password_required`, which `errorInterceptor` turns into a move to `/change-password` without a toast.
 
-- **The claim does not tell a first password from a reset one.** `FirstPasswordService.isRequired()` finds out by calling
+- **The claim does not tell whether the business waits for activation.** `BusinessActivationService.isPending()` finds out by calling
   `GET /api/business`, so one 403 in the console is expected on this screen.
 - **Admin** explains why the password is needed. **Operator** shows `OperatorChangePasswordComponent`, which sends the person
   to the admin app; staff with a reset password still change it in the operator app.
-- **No token refresh while the change is running.** Setting the first password ends every other session, and the backend
+- **No token refresh while the change is running.** Replacing the temporary password ends every other session, and the backend
   recognises the current one by the access token of the request. `AuthService.withoutTokenRefresh()` holds the refresh back.
-- **Activation is asynchronous.** `FirstPasswordService.waitUntilActive()` repeats the call for about 10 seconds, then the
+- **Activation is asynchronous.** `BusinessActivationService.waitUntilActive()` repeats the call for about 10 seconds, then the
   screen offers to try again.
 
 An expired temporary password looks like wrong credentials at sign-in. The email has a link for a new one:

@@ -8,7 +8,7 @@ import {
   operatorGuard,
 } from '@bikerental/shared';
 import { OperatorLayoutComponent } from './layout/operator-layout.component';
-import { OperatorChangePasswordComponent } from './first-password/operator-change-password.component';
+import { OperatorChangePasswordComponent } from './change-password/operator-change-password.component';
 import { financeReceiptGuard } from './cash/finance-receipt.guard';
 
 export const routes: Routes = [

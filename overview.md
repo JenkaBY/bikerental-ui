@@ -47,7 +47,7 @@
 
 - PATH: `projects/shared/src/core/auth/`
   PURPOSE: OIDC wiring, bearer-token interceptor, route guards, password-policy validators, forbidden/change-password/signed-out screens, dev auto-login
-  ENTRY_FILES: `auth.config.ts`, `auth.service.ts`, `auth.interceptor.ts`, `auth.guard.ts`, `admin.guard.ts`, `operator.guard.ts`, `platform-manager.guard.ts`, `must-change-password.guard.ts`, `first-password.service.ts`, `session-data-loader.token.ts`, `customer-profile.guard.ts`, `session-end-reason.store.ts`, `signed-out.component.ts`, `index.ts`
+  ENTRY_FILES: `auth.config.ts`, `auth.service.ts`, `auth.interceptor.ts`, `auth.guard.ts`, `admin.guard.ts`, `operator.guard.ts`, `platform-manager.guard.ts`, `must-change-password.guard.ts`, `business-activation.service.ts`, `session-data-loader.token.ts`, `customer-profile.guard.ts`, `session-end-reason.store.ts`, `signed-out.component.ts`, `index.ts`
 
 - PATH: `projects/shared/src/core/errors/`
   PURPOSE: RFC 7807 `ProblemDetail` → typed `ApiError`, localized message catalog keyed by backend error code, snackbar facade, form server-error binding, suppression context token
@@ -559,13 +559,13 @@ SOURCE: `projects/shared/src/core/api/generated/services/clients.service.ts`
 CALLS:
   - HttpClient — transport.
 CALLED_BY:
+  - BusinessActivationService
   - BusinessRegistrationStore
   - CatalogTransfersStore
   - ClientChangeHistoryStore
   - ClientNotificationsStore
   - ClientPointsStore
   - ClientRegistryStore
-  - FirstPasswordService
   - OwnBusinessHistoryStore
   - OwnBusinessStore
 
@@ -644,10 +644,10 @@ CALLED_BY:
   - AdminLayoutComponent
   - apiAuthInterceptor
   - authGuard
+  - BusinessActivationService
   - ChangePasswordComponent
   - customerProfileGuard
   - errorInterceptor
-  - FirstPasswordService
   - ForbiddenComponent
   - ManagersListComponent
   - mustChangePasswordGuard
@@ -757,13 +757,13 @@ TYPE: Utility
 PURPOSE: Standalone screen for changing the current user's password.
 RESPONSIBILITIES:
   - Validate the new password against the shared password policy.
-  - Explain the first password of a new business and wait for its activation after the change.
+  - Explain that the password activates a new business and wait for the activation after the change.
   - Submit the change, refresh the token and load the startup data.
 SOURCE: `projects/shared/src/core/auth/change-password.component.ts`
 CALLS:
   - UsersService — change password.
   - AuthService — `withoutTokenRefresh`, `refresh`, `mustChangePassword`, `login`
-  - FirstPasswordService — `isRequired`, `waitUntilActive`
+  - BusinessActivationService — `isPending`, `waitUntilActive`
   - SESSION_DATA_LOADER — load the startup data of the app
   - Router — navigation.
   - NotificationService — success and error toasts.
@@ -776,13 +776,13 @@ CALLED_BY:
   - OperatorChangePasswordComponent
   - PlatformRoutes
 
-COMPONENT_NAME: FirstPasswordService
+COMPONENT_NAME: BusinessActivationService
 TYPE: Service
-PURPOSE: Tells whether the business still waits for the first own password of its administrator.
+PURPOSE: Tells whether the business still waits for its activation.
 RESPONSIBILITIES:
   - Detect `tenants.client.first_password_required` with a call to the own business.
   - Repeat the call until the business is active.
-SOURCE: `projects/shared/src/core/auth/first-password.service.ts`
+SOURCE: `projects/shared/src/core/auth/business-activation.service.ts`
 CALLS:
   - ClientsService — `getOwnClient`
   - AuthService — `isPlatformManager`
@@ -796,12 +796,12 @@ COMPONENT_NAME: OperatorChangePasswordComponent
 TYPE: Gateway
 PURPOSE: Operator page `/change-password`.
 RESPONSIBILITIES:
-  - Send the administrator of a new business to the admin app for the first password.
+  - Send the administrator of a new business to the admin app to activate it.
   - Show the shared password form to everyone else.
-SOURCE: `projects/operator/src/app/first-password/operator-change-password.component.ts`
+SOURCE: `projects/operator/src/app/change-password/operator-change-password.component.ts`
 CALLS:
   - ChangePasswordComponent — rendered in the template
-  - FirstPasswordService — `isRequired`
+  - BusinessActivationService — `isPending`
   - deployed-path.ts — `DeployedPath.fromBase()`, `tenantAppAddress()`
 CALLED_BY:
   - OperatorRoutes
@@ -833,6 +833,7 @@ CALLED_BY:
   - AgreementListComponent
   - AnalyticsRebuildDetailsStore
   - AnalyticsRevenueStore
+  - BusinessActivationService
   - BusinessAdministratorDialogComponent
   - BusinessEditDialogComponent
   - BusinessSettingListComponent
@@ -862,7 +863,6 @@ CALLED_BY:
   - errorInterceptor
   - FileDownloadPageComponent
   - FinanceConfirmDialogComponent
-  - FirstPasswordService
   - `geo-location.form.ts`
   - ManagerCreateDialogComponent
   - ManagersListComponent
@@ -8360,6 +8360,7 @@ CALLED_BY:
   - AgreementSigningStore
   - AgreementTemplateStore
   - AnalyticsRebuildDetailsStore
+  - BusinessActivationService
   - BusinessAdministratorDialogComponent
   - BusinessCurrencyStore
   - BusinessEditDialogComponent
@@ -8397,7 +8398,6 @@ CALLED_BY:
   - EquipmentTypeCatalogFileService
   - EquipmentTypeRevenueSource
   - EquipmentUnitRevenueSource
-  - FirstPasswordService
   - ManagerCreateDialogComponent
   - ManagersListComponent
   - OperatorRevenueSource

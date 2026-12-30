@@ -31,7 +31,7 @@ import {
 import { Labels } from '../../shared/constant/labels';
 import { FormErrorMessages } from '../../shared/validators/form-error-messages';
 import { AuthService } from './auth.service';
-import { FirstPasswordService } from './first-password.service';
+import { BusinessActivationService } from './business-activation.service';
 import { SESSION_DATA_LOADER } from './session-data-loader.token';
 import { passwordPolicyValidator, passwordsMatchValidator } from './password-policy.validator';
 
@@ -56,7 +56,7 @@ export class ChangePasswordComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly notifications = inject(NotificationService);
   private readonly resolver = inject(ErrorMessageResolver);
-  private readonly firstPassword = inject(FirstPasswordService);
+  private readonly activation = inject(BusinessActivationService);
   private readonly loadSessionData = inject(SESSION_DATA_LOADER);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -67,12 +67,12 @@ export class ChangePasswordComponent implements OnInit {
   protected readonly saving = signal(false);
   protected readonly step = signal<ChangePasswordStep>('form');
   protected readonly formError = signal<string | null>(null);
-  private readonly firstPasswordRequired = signal(false);
+  private readonly activationPending = signal(false);
   protected readonly subtitle = computed(() =>
-    this.firstPasswordRequired() ? Labels.FirstPasswordSubtitle : Labels.ChangePasswordSubtitle,
+    this.activationPending() ? Labels.BusinessActivationSubtitle : Labels.ChangePasswordSubtitle,
   );
   protected readonly currentPasswordLabel = computed(() =>
-    this.firstPasswordRequired() ? Labels.FirstPasswordTemporary : Labels.CurrentPassword,
+    this.activationPending() ? Labels.BusinessActivationTemporaryPassword : Labels.CurrentPassword,
   );
 
   protected readonly form = new FormGroup(
@@ -94,10 +94,10 @@ export class ChangePasswordComponent implements OnInit {
   );
 
   ngOnInit(): void {
-    this.firstPassword
-      .isRequired()
+    this.activation
+      .isPending()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((required) => this.firstPasswordRequired.set(required));
+      .subscribe((pending) => this.activationPending.set(pending));
   }
 
   submit(): void {
@@ -145,7 +145,7 @@ export class ChangePasswordComponent implements OnInit {
 
   protected continueToApp(): void {
     this.step.set('activating');
-    this.firstPassword
+    this.activation
       .waitUntilActive()
       .pipe(
         switchMap(() => {

@@ -6,7 +6,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import {
   ChangePasswordComponent,
   DeployedPath,
-  FirstPasswordService,
+  BusinessActivationService,
   Labels,
   tenantAppAddress,
 } from '@bikerental/shared';
@@ -17,18 +17,20 @@ import {
   imports: [ChangePasswordComponent, MatButtonModule, MatProgressBarModule],
   host: { class: 'block h-full' },
   template: `
-    @switch (firstPasswordRequired()) {
+    @switch (activationPending()) {
       @case (undefined) {
         <mat-progress-bar mode="indeterminate" />
       }
       @case (true) {
         <div class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
           <h1 class="m-0 text-xl font-semibold text-slate-800">
-            {{ Labels.FirstPasswordInAdminTitle }}
+            {{ Labels.BusinessActivationInAdminTitle }}
           </h1>
-          <p class="m-0 max-w-sm text-sm text-slate-600">{{ Labels.FirstPasswordInAdminText }}</p>
+          <p class="m-0 max-w-sm text-sm text-slate-600">
+            {{ Labels.BusinessActivationInAdminText }}
+          </p>
           <a mat-flat-button color="primary" [href]="adminAddress">
-            {{ Labels.FirstPasswordOpenAdmin }}
+            {{ Labels.BusinessActivationOpenAdmin }}
           </a>
         </div>
       }
@@ -42,7 +44,7 @@ export class OperatorChangePasswordComponent {
   private readonly baseURI = inject(DOCUMENT).baseURI;
 
   protected readonly Labels = Labels;
-  protected readonly firstPasswordRequired = toSignal(inject(FirstPasswordService).isRequired());
+  protected readonly activationPending = toSignal(inject(BusinessActivationService).isPending());
   protected readonly adminAddress = tenantAppAddress(
     'admin',
     DeployedPath.fromBase(this.baseURI).slug ?? '',

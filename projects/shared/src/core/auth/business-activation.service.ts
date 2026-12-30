@@ -8,11 +8,11 @@ const ACTIVATION_RETRIES = 10;
 const ACTIVATION_RETRY_DELAY_MS = 1_000;
 
 @Injectable({ providedIn: 'root' })
-export class FirstPasswordService {
+export class BusinessActivationService {
   private readonly clients = inject(ClientsService);
   private readonly auth = inject(AuthService);
 
-  isRequired(): Observable<boolean> {
+  isPending(): Observable<boolean> {
     return this.probe().pipe(
       map(() => false),
       catchError(() => of(true)),
