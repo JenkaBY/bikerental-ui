@@ -24,6 +24,7 @@ export class FormErrorMessages {
   static readonly pointRequired = $localize`Rental point is required`;
   static readonly serialNumberRequired = $localize`Serial number is required`;
   static readonly serialNumberMaxLength = $localize`Maximum 50 characters`;
+  static readonly usernameMaxLength = $localize`Maximum 100 characters`;
   static readonly nameMaxLength = $localize`Maximum 200 characters`;
   static readonly pricingTypeRequired = $localize`Pricing type is required`;
   static readonly validFromRequired = $localize`Valid from date is required`;

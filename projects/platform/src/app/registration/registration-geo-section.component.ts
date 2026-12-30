@@ -15,12 +15,12 @@ import { catchError, distinctUntilChanged, map, of, startWith, switchMap } from 
 import {
   FormErrorMessages,
   GeoLocationFieldsComponent,
+  GeoService,
   Labels,
-  PublicGeoService,
   syncGeoLocationEnabled,
   TimeZoneSelectComponent,
 } from '@bikerental/shared';
-import type { RegistrationGeoGroup } from './client-registration-form';
+import type { RegistrationGeoGroup } from './registration-form';
 
 @Component({
   selector: 'app-registration-geo-section',
@@ -56,6 +56,7 @@ import type { RegistrationGeoGroup } from './client-registration-form';
               <mat-option disabled>{{ Labels.GeoCountryFirstHint }}</mat-option>
             }
           </mat-select>
+          <mat-hint>{{ Labels.ClientCurrencyHint }}</mat-hint>
           @if (group().controls.currency.hasError('server')) {
             <mat-error>{{ group().controls.currency.getError('server') }}</mat-error>
           } @else if (group().controls.currency.hasError('required')) {
@@ -69,7 +70,7 @@ import type { RegistrationGeoGroup } from './client-registration-form';
 export class RegistrationGeoSectionComponent implements OnInit {
   readonly group = input.required<RegistrationGeoGroup>();
 
-  private readonly geo = inject(PublicGeoService);
+  private readonly geo = inject(GeoService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
   protected readonly Labels = Labels;

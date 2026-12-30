@@ -21,18 +21,20 @@ export type RegistrationGeoGroup = FormGroup<{
   currency: FormControl<string>;
 }>;
 
+export type RegistrationAccountGroup = FormGroup<{
+  displayName: FormControl<string>;
+  username: FormControl<string>;
+  email: FormControl<string>;
+  phone: FormControl<string>;
+}>;
+
 export type ClientRegistrationFormGroup = FormGroup<{
   displayName: FormControl<string>;
   legalName: FormControl<string>;
   registrationNumber: FormControl<string>;
   slug: FormControl<string>;
   geo: RegistrationGeoGroup;
-  account: FormGroup<{
-    displayName: FormControl<string>;
-    username: FormControl<string>;
-    email: FormControl<string>;
-    phone: FormControl<string>;
-  }>;
+  account: RegistrationAccountGroup;
 }>;
 
 export function createClientRegistrationForm(): ClientRegistrationFormGroup {
@@ -51,8 +53,8 @@ export function createClientRegistrationForm(): ClientRegistrationFormGroup {
       currency: text([Validators.required, Validators.pattern(CLIENT_CURRENCY_PATTERN)]),
     }),
     account: new FormGroup({
-      displayName: text([Validators.required]),
-      username: text([Validators.required]),
+      displayName: text([Validators.required, Validators.maxLength(200)]),
+      username: text([Validators.required, Validators.maxLength(100)]),
       email: text([Validators.required, Validators.email, Validators.maxLength(255)]),
       phone: text([
         Validators.required,

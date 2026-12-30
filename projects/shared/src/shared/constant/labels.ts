@@ -1140,10 +1140,11 @@ export class Labels {
   static readonly ClientsLoadFailed = $localize`The clients could not be loaded.`;
   static readonly ClientSearchPlaceholder = $localize`Name, legal name or slug`;
   static readonly NewClientButton = $localize`New Client`;
-  static readonly RegisterClientDialogTitle = $localize`Register client`;
+  static readonly RegisterClientTitle = $localize`Register client`;
   static readonly EditClientDialogTitle = $localize`Edit client`;
-  static readonly RegisterClientConfirmButton = $localize`Register`;
   static readonly ClientRegisteredSuccess = $localize`Client registered.`;
+  static readonly ClientRegisteredText = $localize`We are emailing the administrator a temporary password and the addresses below. The business becomes active when they sign in to the admin app and set their own password.`;
+  static readonly ClientRegisteredOpen = $localize`Go to the client`;
   static readonly ClientUpdatedSuccess = $localize`Client updated.`;
   static readonly ClientNotFound = $localize`The client could not be loaded.`;
   static readonly ClientStaleVersion = $localize`This client was changed by someone else. Reload it to see the latest details, then edit again.`;
@@ -1155,7 +1156,7 @@ export class Labels {
   static readonly ClientContactEmail = $localize`Contact email`;
   static readonly ClientContactPhone = $localize`Contact phone`;
   static readonly ClientCurrency = $localize`Currency`;
-  static readonly ClientCurrencyHint = $localize`Filled in from the country, e.g. EUR, USD, BYN. Cannot be changed later.`;
+  static readonly ClientCurrencyHint = $localize`Cannot be changed later`;
   static readonly ClientBusinessLocation = $localize`Business location`;
   static readonly ClientBusinessLocationHint = $localize`The country of this location is the client's country.`;
   static readonly ClientTimeZone = $localize`:client field:Time zone`;
@@ -1183,8 +1184,6 @@ export class Labels {
     return $localize`A temporary password is on its way by email. It is valid until ${until}:until:.`;
   }
   static readonly ClientTemporaryPasswordNotAllowed = $localize`A temporary password cannot be sent now: the business is no longer waiting for it, or its administrator has already set a password.`;
-  static readonly ClientContactEmailAccountHint = $localize`The temporary password is sent here`;
-  static readonly ClientAccountSection = $localize`Administrator account`;
   static readonly ClientAccountHint = $localize`The administrator receives a temporary password by email and replaces it at the first sign-in`;
   static readonly ClientAccountDisplayName = $localize`Administrator name`;
   static readonly ClientAccountUsername = $localize`Administrator username`;
@@ -1281,9 +1280,9 @@ export class Labels {
   static readonly SignUpSlug = $localize`Business address name`;
   static readonly SignUpSlugUnlock = $localize`Edit the business address name`;
   static readonly SignUpSlugLock = $localize`Follow the display name again`;
-  static readonly SignUpAddressesPreview = $localize`Your app addresses will be:`;
+  static readonly SignUpAddressesPreview = $localize`App addresses will be:`;
   static readonly SignUpAddressesFollowSlug = $localize`The addresses change automatically with the business address name.`;
-  static readonly SignUpSlugHint = $localize`Part of your admin and operator addresses. Suggested from the display name.`;
+  static readonly SignUpSlugHint = $localize`Part of the admin and operator addresses. Suggested from the display name.`;
   static readonly SignUpSlugChecking = $localize`Checking availability…`;
   static readonly SignUpSlugAvailable = $localize`This address name is available`;
   static readonly SignUpSlugUnavailable = $localize`This address name is not available. Choose another one.`;

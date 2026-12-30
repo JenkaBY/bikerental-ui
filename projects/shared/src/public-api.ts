@@ -7,6 +7,7 @@ export * from './shared/form-field.provider';
 export * as api from './core/api/generated';
 export { provideDefaultClient } from './core/api/generated/providers';
 export * from './core/api/point-finance';
+export * from './core/api/business-registration';
 export * from './core/api/geo';
 export * from './core/api/restore-run';
 

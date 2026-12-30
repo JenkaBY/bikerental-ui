@@ -7446,14 +7446,6 @@
           <context context-type="linenumber">1083</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3301086086650990787" datatype="html">
-        <source>Register</source>
-        <target>Зарегистрировать</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1084</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="8089944477212472539" datatype="html">
         <source>Client registered.</source>
         <target>Клиент зарегистрирован.</target>
@@ -7750,10 +7742,6 @@
         <source>Confirmation expired</source>
         <target>Подтверждение истекло</target>
       </trans-unit>
-      <trans-unit id="8277036044354944149" datatype="html">
-        <source>Administrator account</source>
-        <target>Учётная запись администратора</target>
-      </trans-unit>
       <trans-unit id="5877832705040596037" datatype="html">
         <source>Administrator name</source>
         <target>Имя администратора</target>
@@ -7885,10 +7873,6 @@
       <trans-unit id="6371408362348413120" datatype="html">
         <source>Business address name</source>
         <target>Имя бизнеса в адресе</target>
-      </trans-unit>
-      <trans-unit id="3081285628782858729" datatype="html">
-        <source>Part of your admin and operator addresses. Suggested from the display name.</source>
-        <target>Входит в адреса приложений администратора и оператора. Предлагается по отображаемому названию.</target>
       </trans-unit>
       <trans-unit id="3470963739006455555" datatype="html">
         <source>Checking availability…</source>
@@ -8273,10 +8257,6 @@
       <trans-unit id="4462507310930282192" datatype="html">
         <source>Could not load the figures.</source>
         <target>Не удалось загрузить показатели.</target>
-      </trans-unit>
-      <trans-unit id="3316151716769013819" datatype="html">
-        <source>Filled in from the country, e.g. EUR, USD, BYN. Cannot be changed later.</source>
-        <target>Подставляется по стране, например EUR, USD, BYN. Изменить позже нельзя.</target>
       </trans-unit>
       <trans-unit id="5284360504662394080" datatype="html">
         <source>Business name and address</source>
@@ -9509,10 +9489,6 @@
         <source>Follow the display name again</source>
         <target>Снова брать из названия</target>
       </trans-unit>
-      <trans-unit id="7991389212809529332" datatype="html">
-        <source>Your app addresses will be:</source>
-        <target>Адреса ваших приложений будут такими:</target>
-      </trans-unit>
       <trans-unit id="3978928570129764577" datatype="html">
         <source>The addresses change automatically with the business address name.</source>
         <target>Адреса меняются автоматически вместе с именем адреса бизнеса.</target>
@@ -10334,14 +10310,6 @@
           <context context-type="linenumber">1185</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3626306098461565514" datatype="html">
-        <source>The temporary password is sent here</source>
-        <target>Сюда придёт временный пароль</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
-          <context context-type="linenumber">1186</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="4742395591104060791" datatype="html">
         <source>The administrator receives a temporary password by email and replaces it at the first sign-in</source>
         <target>Администратор получит временный пароль по email и сменит его при первом входе</target>
@@ -10493,6 +10461,26 @@
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1273</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="4171495970962616307" datatype="html">
+        <source>We are emailing the administrator a temporary password and the addresses below. The business becomes active when they sign in to the admin app and set their own password.</source>
+        <target>Мы отправляем администратору письмо с временным паролем и адресами ниже. Бизнес станет активным, когда администратор войдёт в приложение администратора и задаст свой пароль.</target>
+      </trans-unit>
+      <trans-unit id="3604526715548606785" datatype="html">
+        <source>Go to the client</source>
+        <target>К клиенту</target>
+      </trans-unit>
+      <trans-unit id="7010649804612596439" datatype="html">
+        <source>Cannot be changed later</source>
+        <target>Изменить позже нельзя</target>
+      </trans-unit>
+      <trans-unit id="565611946354394652" datatype="html">
+        <source>App addresses will be:</source>
+        <target>Адреса приложений будут такими:</target>
+      </trans-unit>
+      <trans-unit id="2772065264106377674" datatype="html">
+        <source>Part of the admin and operator addresses. Suggested from the display name.</source>
+        <target>Входит в адреса приложений администратора и оператора. Предлагается по отображаемому названию.</target>
       </trans-unit>
     </body>
   </file>

@@ -439,7 +439,7 @@ CALLS:
 CALLED_BY:
   - CityAutocompleteComponent
   - ClientFormDialogComponent
-  - ClientRegistrationComponent
+  - RegistrationFormComponent
   - ClientRegistryStore
   - CountryAutocompleteComponent
   - GeoLocationLookupStore
@@ -560,7 +560,8 @@ CALLS:
   - HttpClient — transport.
 CALLED_BY:
   - BusinessActivationService
-  - BusinessRegistrationStore
+  - PlatformBusinessRegistrationApi
+  - PublicBusinessRegistrationApi
   - CatalogTransfersStore
   - ClientChangeHistoryStore
   - ClientNotificationsStore
@@ -850,7 +851,7 @@ CALLED_BY:
   - ClientLimitDialogComponent
   - ClientPointsStore
   - ClientRebuildsComponent
-  - ClientRegistrationComponent
+  - RegistrationFormComponent
   - ClientsListComponent
   - ClientStatusDialogComponent
   - ClientUsageRecountComponent
@@ -997,7 +998,7 @@ CALLED_BY:
   - ClientFormDialogComponent
   - ClientLimitDialogComponent
   - ClientRebuildsComponent
-  - ClientRegistrationComponent
+  - RegistrationFormComponent
   - ClientStatusDialogComponent
   - ClientUsageRecountComponent
   - CustomerCreateDialogComponent
@@ -1703,12 +1704,13 @@ COMPONENT_NAME: BusinessRegistrationMapper
 TYPE: Utility
 PURPOSE: Converts the public sign-up request and responses.
 RESPONSIBILITIES:
-  - Map the registration write, slug availability and result.
+  - Map the registration write, both slug check shapes and both registration results.
 SOURCE: `projects/shared/src/core/mappers/business-registration.mapper.ts`
 CALLS:
   - NONE
 CALLED_BY:
-  - BusinessRegistrationStore
+  - PublicBusinessRegistrationApi
+  - PlatformBusinessRegistrationApi
 
 COMPONENT_NAME: CatalogTransferMapper
 TYPE: Utility
@@ -1794,7 +1796,7 @@ TYPE: Utility
 PURPOSE: Converts client registry data.
 RESPONSIBILITIES:
   - Map summary, details and temporary-password responses.
-  - Build registration, update, own-profile update and status requests with the expected version.
+  - Build update, own-profile update and status requests with the expected version.
 SOURCE: `projects/shared/src/core/mappers/client.mapper.ts`
 CALLS:
   - NONE
@@ -2331,14 +2333,14 @@ TYPE: Store
 PURPOSE: Client registry: searched list and the opened client.
 RESPONSIBILITIES:
   - Search, filter and page the list.
-  - Register and edit a client, saving its location first.
+  - Edit a client, saving its location first.
   - Change status and send a temporary password.
 SOURCE: `projects/shared/src/core/state/client-registry.store.ts`
 CALLS:
-  - ClientsService — `getClient`, `registerClient`, `changeClientStatus`, `sendClientTemporaryPassword`, `editClient`, `listClients`
+  - ClientsService — `getClient`, `changeClientStatus`, `sendClientTemporaryPassword`, `editClient`, `listClients`
   - GeoService — `saveLocation`
   - GeoLocationLookupStore — `put`
-  - ClientMapper — `fromResponse`, `toRequest`, `toStatusRequest`, `fromTemporaryPasswordResponse`, `toUpdateRequest`, `fromSummaryResponse`
+  - ClientMapper — `fromResponse`, `toStatusRequest`, `fromTemporaryPasswordResponse`, `toUpdateRequest`, `fromSummaryResponse`
   - PageMapper — `fromResponse`
   - suppressErrorNotification — `suppressErrorNotification()`
 CALLED_BY:
@@ -3176,17 +3178,30 @@ CALLED_BY:
 
 COMPONENT_NAME: BusinessRegistrationStore
 TYPE: Store
-PURPOSE: State of the public business sign-up.
+PURPOSE: State of a business registration, the same for the public sign-up and a platform manager.
 RESPONSIBILITIES:
   - Suggest and check a slug.
   - Register the business.
 SOURCE: `projects/shared/src/core/state/business-registration.store.ts`
 CALLS:
-  - ClientsService — `suggestBusinessSlug`, `checkBusinessSlug`, `registerBusiness`
-  - BusinessRegistrationMapper — `fromSlugAvailability`, `toRequest`, `fromResponse`
-  - suppressErrorNotification — `suppressErrorNotification()`
+  - BusinessRegistrationApi — `suggestSlug`, `checkSlug`, `register`; the page provides the public or the platform implementation
 CALLED_BY:
   - ClientRegistrationComponent
+  - ClientRegisterComponent
+  - RegistrationFormComponent
+
+COMPONENT_NAME: BusinessRegistrationApi
+TYPE: Utility
+PURPOSE: Contract of the calls a business registration needs; `PublicBusinessRegistrationApi` uses `/api/public/clients`, `PlatformBusinessRegistrationApi` uses `/api/platform/clients`.
+RESPONSIBILITIES:
+  - Give both entry points the same domain types; the platform implementation builds the app addresses itself and reports TAKEN and RESERVED slugs as unavailable and a 400 as a malformed slug.
+SOURCE: `projects/shared/src/core/api/business-registration/`
+CALLS:
+  - ClientsService — `suggestBusinessSlug`, `checkBusinessSlug`, `registerBusiness`, `suggestClientSlug`, `checkClientSlug`, `registerClient`
+  - BusinessRegistrationMapper — `toRequest`, `fromSlugAvailability`, `fromSlugCheck`, `fromResponse`, `fromClientResponse`
+  - suppressErrorNotification — `suppressErrorNotification()`
+CALLED_BY:
+  - BusinessRegistrationStore
 
 COMPONENT_NAME: CatalogTransfersStore
 TYPE: Store
@@ -6214,27 +6229,23 @@ CALLED_BY:
 
 COMPONENT_NAME: ClientFormDialogComponent
 TYPE: Utility
-PURPOSE: Dialog that registers a client or edits its details.
+PURPOSE: Dialog that edits the details of a client.
 RESPONSIBILITIES:
-  - Fill time zone and currency from the chosen country.
-  - Register or update through the registry store.
+  - Update through the registry store.
   - Offer a reload when the client was changed meanwhile.
   - Bind server validation errors.
 SOURCE: `projects/platform/src/app/clients/client-form-dialog.component.ts`
 CALLS:
   - CancelButtonComponent — rendered in the template
   - GeoLocationFieldsComponent — rendered in the template
-  - TimeZoneSelectComponent — rendered in the template
-  - ClientRegistryStore — `saving`, `update`, `register`, `loadClient`
+  - ClientRegistryStore — `saving`, `update`, `loadClient`
   - GeoLocationLookupStore — `ensure`, `byId`
   - NotificationService — `success`, `error`
-  - GeoService — `currencies`
   - ApiErrorParser — `parse`
   - suppressErrorNotification — `suppressErrorNotification()`
   - server-errors.util — `clearServerErrors()`
 CALLED_BY:
   - ClientDetailsComponent
-  - ClientsListComponent
 
 COMPONENT_NAME: ClientLimitDialogComponent
 TYPE: Utility
@@ -6395,7 +6406,7 @@ TYPE: Gateway
 PURPOSE: Page `/clients`: searchable client registry.
 RESPONSIBILITIES:
   - Search by text, filter by status and page.
-  - Open the registration dialog and go to the new client.
+  - Link to the registration page.
 SOURCE: `projects/platform/src/app/clients/clients-list.component.ts`
 CALLS:
   - Router — navigation.
@@ -6404,7 +6415,6 @@ CALLS:
   - ClientRegistryStore — `query`, `reload`, `setText`, `listError`, `setStatus`, `setPage`
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
-  - ClientFormDialogComponent — opened as a dialog
   - LocalTimestampPipe — rendered in the template
 CALLED_BY:
   - PlatformRoutes
@@ -6691,46 +6701,90 @@ COMPONENT_NAME: ClientRegistrationComponent
 TYPE: Gateway
 PURPOSE: Public page `/client/registration`: a business signs itself up.
 RESPONSIBILITIES:
+  - Provide the public registration and geography calls to the shared form.
+  - Show the result with a link to the admin sign-in.
+SOURCE: `projects/platform/src/app/registration/client-registration.component.ts`
+CALLS:
+  - RegistrationFormComponent — rendered in the template
+  - RegistrationSuccessComponent — rendered in the template
+  - BusinessRegistrationStore — `result`
+  - PublicBusinessRegistrationApi — provided for this component subtree
+  - PublicGeoService — provided for this component subtree
+CALLED_BY:
+  - PlatformRoutes
+
+COMPONENT_NAME: ClientRegisterComponent
+TYPE: Gateway
+PURPOSE: Page `/clients/registration`: a platform manager registers a business with the same form.
+RESPONSIBILITIES:
+  - Provide the platform registration calls to the shared form.
+  - Show the result with a link to the new client.
+SOURCE: `projects/platform/src/app/clients/client-register.component.ts`
+CALLS:
+  - PageHeaderComponent — rendered in the template
+  - RegistrationFormComponent — rendered in the template
+  - RegistrationSuccessComponent — rendered in the template
+  - BusinessRegistrationStore — `result`
+  - PlatformBusinessRegistrationApi — provided for this component subtree
+CALLED_BY:
+  - PlatformRoutes
+
+COMPONENT_NAME: RegistrationFormComponent
+TYPE: Utility
+PURPOSE: The one business registration form, used by both registration pages.
+RESPONSIBILITIES:
   - Suggest a slug from the name and check its availability.
   - Save the location, then register the business.
   - Bind server validation errors.
-SOURCE: `projects/platform/src/app/registration/client-registration.component.ts`
+SOURCE: `projects/platform/src/app/registration/registration-form.component.ts`
 CALLS:
   - RegistrationGeoSectionComponent — rendered in the template
-  - RegistrationSuccessComponent — rendered in the template
-  - BusinessRegistrationStore — `slugCheck`, `checking`, `saving`, `suggestSlug`, `clearSlugCheck`, `checkSlug`, …
-  - PublicGeoService — `saveLocation`
-  - GeoService — provided for this component subtree
+  - RegistrationAccountSectionComponent — rendered in the template
+  - BusinessRegistrationStore — `slugCheck`, `checking`, `saving`, `suggestSlug`, `clearSlugCheck`, `checkSlug`, `register`
+  - GeoService — `saveLocation`
   - NotificationService — `error`
   - ApiErrorParser — `parse`
   - suppressErrorNotification — `suppressErrorNotification()`
   - server-errors.util — `clearServerErrors()`
 CALLED_BY:
-  - PlatformRoutes
+  - ClientRegistrationComponent
+  - ClientRegisterComponent
+
+COMPONENT_NAME: RegistrationAccountSectionComponent
+TYPE: Utility
+PURPOSE: Administrator account section of the registration form.
+RESPONSIBILITIES:
+  - Render the account fields; `onBehalf` selects the hint for a platform manager.
+SOURCE: `projects/platform/src/app/registration/registration-account-section.component.ts`
+CALLS:
+  - NONE
+CALLED_BY:
+  - RegistrationFormComponent
 
 COMPONENT_NAME: RegistrationGeoSectionComponent
 TYPE: Utility
-PURPOSE: Location, time zone and currency section of the sign-up form.
+PURPOSE: Location, time zone and currency section of the registration form.
 RESPONSIBILITIES:
-  - Load choices through the public geography API.
+  - Load choices through the geography service the page provides.
 SOURCE: `projects/platform/src/app/registration/registration-geo-section.component.ts`
 CALLS:
   - GeoLocationFieldsComponent — rendered in the template
   - TimeZoneSelectComponent — rendered in the template
-  - PublicGeoService — `currencies`
+  - GeoService — `currencies`
 CALLED_BY:
-  - ClientRegistrationComponent
+  - RegistrationFormComponent
 
 COMPONENT_NAME: RegistrationSuccessComponent
 TYPE: Utility
-PURPOSE: Confirmation shown after a sign-up.
+PURPOSE: Confirmation shown after a registration.
 RESPONSIBILITIES:
-  - Render the registration result.
+  - Render the title, text and app addresses; the page projects its own action.
 SOURCE: `projects/platform/src/app/registration/registration-success.component.ts`
 CALLS:
   - NONE
 CALLED_BY:
   - ClientRegistrationComponent
+  - ClientRegisterComponent
 
 COMPONENT_NAME: PlatformSettingChangesComponent
 TYPE: Gateway
@@ -8321,11 +8375,11 @@ CALLED_BY:
   - ChangePasswordComponent
   - ChangePriceSheetComponent
   - `client-form.ts`
-  - `client-registration-form.ts`
+  - `registration-form.ts`
   - ClientFiguresComponent
   - ClientFormDialogComponent
   - ClientLimitDialogComponent
-  - ClientRegistrationComponent
+  - RegistrationFormComponent
   - ClientStatusDialogComponent
   - CustomerCreateDialogComponent
   - CustomerEditComponent
@@ -8366,7 +8420,8 @@ CALLED_BY:
   - BusinessEditDialogComponent
   - BusinessPageComponent
   - BusinessProfileComponent
-  - BusinessRegistrationStore
+  - PlatformBusinessRegistrationApi
+  - PublicBusinessRegistrationApi
   - BusinessSettingHistoryStore
   - BusinessSettingsStore
   - CatalogFileDownloadService
@@ -8382,7 +8437,7 @@ CALLED_BY:
   - ClientNotificationsStore
   - ClientPointsStore
   - ClientRebuildsStore
-  - ClientRegistrationComponent
+  - RegistrationFormComponent
   - ClientRegistryStore
   - CurrentPointStore
   - CustomerAnalyticsStore
