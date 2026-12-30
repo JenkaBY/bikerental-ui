@@ -55,6 +55,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.METHOD_ARGUMENT_TYPE_MISMATCH]: $localize`A request parameter has an invalid value.`,
   [ErrorCode.REQUEST_PARAMS_MISSING]: $localize`A required request parameter is missing.`,
   [ErrorCode.NOT_READABLE]: $localize`The request body is missing or malformed.`,
+  [ErrorCode.RATE_LIMITED]: rateLimitedMessage,
 
   // Request protocol errors (typically a frontend bug, not a user error)
   [ErrorCode.REQUEST_METHOD_NOT_ALLOWED]: $localize`This action is not supported.`,
@@ -110,6 +111,8 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.PHONE_DUPLICATE]: $localize`This phone number is already in use.`,
   [ErrorCode.PASSWORD_POLICY_VIOLATION]: $localize`The password does not meet the required policy (8–20 characters, at least one letter and one digit).`,
   [ErrorCode.PASSWORD_INVALID_CURRENT]: $localize`The current password is incorrect.`,
+  [ErrorCode.PASSWORD_SAME_AS_TEMPORARY]: $localize`Choose a password that differs from the temporary one.`,
+  [ErrorCode.PASSWORD_TEMPORARY_EXPIRED]: $localize`The temporary password has expired. Ask for a new one through the link in the email that brought it.`,
   [ErrorCode.ROLE_NOT_ASSIGNABLE]: $localize`This role cannot be assigned to a business account.`,
   [ErrorCode.CLIENT_ADMINISTRATOR_PROTECTED]: $localize`This is the main administrator of the business: it cannot be deactivated or lose the administrator role.`,
   [ErrorCode.PLATFORM_MANAGER_SELF_DEACTIVATION]: $localize`You cannot deactivate your own account.`,
@@ -134,6 +137,8 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
 
   // Emailed links
   [ErrorCode.USERS_LINK_UNUSABLE]: $localize`This link is not valid. Ask for a new one.`,
+  [ErrorCode.USERS_TEMPORARY_PASSWORD_STILL_VALID]: $localize`Your temporary password is still valid. Nothing was sent.`,
+  [ErrorCode.USERS_TEMPORARY_PASSWORD_RENEWAL_LIMIT_REACHED]: $localize`The limit of temporary password requests is reached. Contact a platform manager.`,
 
   // Damage reports (maintenance)
   [ErrorCode.MAINTENANCE_EQUIPMENT_NOT_IN_RENTAL]: maintenanceEquipmentNotInRentalMessage,
@@ -196,6 +201,7 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   [ErrorCode.POINT_CATALOG_NEW_POINT_CLOSED]: $localize`A new rental point can't be added as permanently closed. Choose another status.`,
   [ErrorCode.TENANTS_CLIENT_NOT_ESTABLISHED]: $localize`Your account is not linked to a business yet. Ask a platform manager to set it up.`,
   [ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE]: $localize`Your business is not active yet. Ask a platform manager to activate it.`,
+  [ErrorCode.TENANTS_CLIENT_FIRST_PASSWORD_REQUIRED]: $localize`Set your own password first. Nothing else is available until then.`,
   [ErrorCode.TENANTS_CLIENT_SUSPENDED]: $localize`Your business is suspended. Contact a platform manager to restore access.`,
   [ErrorCode.SELF_REGISTRATION_CLOSED]: $localize`Sign-up is closed at the moment. Please try again later.`,
   [ErrorCode.SELF_REGISTRATION_SOURCE_LIMIT]: selfRegistrationSourceLimitMessage,
@@ -653,6 +659,10 @@ function retryAfterText(params: Record<string, unknown>): string {
 function withRetryAfter(message: string, params: Record<string, unknown>): string {
   const retry = retryAfterText(params);
   return retry ? `${message} ${retry}` : message;
+}
+
+function rateLimitedMessage(params: Record<string, unknown>): string {
+  return withRetryAfter($localize`Too many requests from your network.`, params);
 }
 
 function selfRegistrationSourceLimitMessage(params: Record<string, unknown>): string {

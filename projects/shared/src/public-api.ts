@@ -100,6 +100,7 @@ export * from './core/state/catalog-transfers.store';
 export * from './core/state/client-figures.store';
 export * from './core/state/client-notifications.store';
 export * from './core/state/password-link.store';
+export * from './core/state/temporary-password.store';
 export * from './core/state/business-registration.store';
 export * from './core/state/client-points.store';
 export * from './core/state/business-settings.store';

@@ -24,6 +24,8 @@ import {
   RequestOptions,
   UserResponse,
   UpdateUserRequest,
+  RenewalTokenRequest,
+  RenewalLinkStateResponse,
   LinkActionRequest,
   CreateUserRequest,
   UserCreationResponse,
@@ -126,6 +128,102 @@ export class UsersService {
 
     return this.httpClient.request('put', url, {
       body: updateUserRequest,
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  renewTemporaryPassword(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<any>;
+  renewTemporaryPassword(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<any>>;
+  renewTemporaryPassword(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<any>>;
+  /** Public. Replaces an expired temporary password and uses the link. 202 means the password was requested, not that the email was delivered */
+  renewTemporaryPassword(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/temporary-passwords`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    return this.httpClient.request('post', url, {
+      body: renewalTokenRequest,
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  checkTemporaryPasswordLink(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<RenewalLinkStateResponse>;
+  checkTemporaryPasswordLink(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<RenewalLinkStateResponse>>;
+  checkTemporaryPasswordLink(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<RenewalLinkStateResponse>>;
+  /** Public. Never changes anything; it is a POST only to keep the token out of the address */
+  checkTemporaryPasswordLink(
+    renewalTokenRequest: RenewalTokenRequest,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/public/temporary-passwords/check`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+    // Set Content-Type for JSON requests if not already set
+    if (!headers.has('Content-Type')) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    return this.httpClient.request('post', url, {
+      body: renewalTokenRequest,
       observe,
       headers,
       reportProgress: options?.reportProgress,
@@ -417,7 +515,7 @@ export class UsersService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<any>>;
-  /** Changes the authenticated user's password */
+  /** Changes the authenticated user's password. Replacing the temporary password ends the other sessions of the account; the calling one stays. */
   changePassword(
     changePasswordRequest: ChangePasswordRequest,
     observe?: 'body' | 'events' | 'response',

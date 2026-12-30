@@ -7,6 +7,7 @@ export const ErrorCode = {
   METHOD_ARGUMENT_TYPE_MISMATCH: 'shared.request.type_mismatch',
   REQUEST_PARAMS_MISSING: 'shared.request.param_missing',
   NOT_READABLE: 'shared.request.not_readable',
+  RATE_LIMITED: 'shared.request.rate_limited',
   RESPONSIBLE_PARTY_REQUIRED: 'error.validation.responsible_party_required',
 
   // shared.* — request protocol (4xx, not user-data errors)
@@ -63,6 +64,8 @@ export const ErrorCode = {
   PHONE_DUPLICATE: 'identity.phone.duplicate',
   PASSWORD_POLICY_VIOLATION: 'identity.password.policy_violation',
   PASSWORD_INVALID_CURRENT: 'identity.password.invalid_current',
+  PASSWORD_SAME_AS_TEMPORARY: 'identity.password.same_as_temporary',
+  PASSWORD_TEMPORARY_EXPIRED: 'identity.password.temporary_expired',
   SETTINGS_WORKING_POINT_NOT_APPLICABLE: 'identity.settings.working_point_not_applicable',
   ROLE_NOT_ASSIGNABLE: 'identity.role.not_assignable',
   CLIENT_ADMINISTRATOR_PROTECTED: 'identity.client_administrator.protected',
@@ -99,6 +102,7 @@ export const ErrorCode = {
   // tenants.* — acting client
   TENANTS_CLIENT_NOT_ESTABLISHED: 'tenants.client.not_established',
   TENANTS_CLIENT_NOT_YET_ACTIVE: 'tenants.client.not_yet_active',
+  TENANTS_CLIENT_FIRST_PASSWORD_REQUIRED: 'tenants.client.first_password_required',
   TENANTS_CLIENT_SUSPENDED: 'tenants.client.suspended',
   TENANTS_CLIENT_CLOSED: 'tenants.client.closed',
   AUTH_SIGN_IN_REFUSED: 'identity.sign_in.refused',
@@ -182,6 +186,8 @@ export const ErrorCode = {
 
   // users.* — emailed links
   USERS_LINK_UNUSABLE: 'users.link.unusable',
+  USERS_TEMPORARY_PASSWORD_STILL_VALID: 'users.temporary_password.still_valid',
+  USERS_TEMPORARY_PASSWORD_RENEWAL_LIMIT_REACHED: 'users.temporary_password.renewal_limit_reached',
 } as const;
 
 export type ErrorCodeValue = (typeof ErrorCode)[keyof typeof ErrorCode];
@@ -236,6 +242,8 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.EMAIL_DUPLICATE,
   ErrorCode.PASSWORD_POLICY_VIOLATION,
   ErrorCode.PASSWORD_INVALID_CURRENT,
+  ErrorCode.PASSWORD_SAME_AS_TEMPORARY,
+  ErrorCode.PASSWORD_TEMPORARY_EXPIRED,
   ErrorCode.AGREEMENT_TEMPLATE_NOT_EDITABLE,
   ErrorCode.AGREEMENT_TEMPLATE_NOT_ACTIVATABLE,
   ErrorCode.AGREEMENT_TEMPLATE_NOT_DELETABLE,
@@ -264,11 +272,14 @@ const DOMAIN_CODES = new Set<string>([
   ErrorCode.CLIENT_STATUS_TRANSITION_FORBIDDEN,
   ErrorCode.CLIENT_CLOSED_NOT_EDITABLE,
   ErrorCode.USERS_LINK_UNUSABLE,
+  ErrorCode.USERS_TEMPORARY_PASSWORD_STILL_VALID,
+  ErrorCode.USERS_TEMPORARY_PASSWORD_RENEWAL_LIMIT_REACHED,
   ErrorCode.POINT_STATUS_TRANSITION_FORBIDDEN,
   ErrorCode.POINT_LOCATION_CURRENCY_MISMATCH,
   ErrorCode.POINT_CATALOG_NEW_POINT_CLOSED,
   ErrorCode.TENANTS_CLIENT_NOT_ESTABLISHED,
   ErrorCode.TENANTS_CLIENT_NOT_YET_ACTIVE,
+  ErrorCode.TENANTS_CLIENT_FIRST_PASSWORD_REQUIRED,
   ErrorCode.TENANTS_CLIENT_SUSPENDED,
   ErrorCode.TENANTS_CLIENT_CLOSED,
   ErrorCode.AUTH_SIGN_IN_REFUSED,

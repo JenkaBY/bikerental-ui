@@ -32,6 +32,7 @@ export * from './client-change.model';
 export * from './client-notification.model';
 export * from './client-point.model';
 export * from './business-registration.model';
+export * from './temporary-password.model';
 export * from './analytics-rebuild.model';
 export * from './usage-recount.model';
 export * from './restore-run.model';

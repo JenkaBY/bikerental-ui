@@ -12116,6 +12116,153 @@
           <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2561866481352047153" datatype="html">
+        <source>Choose a password that differs from the temporary one.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3393584689557930363" datatype="html">
+        <source>The temporary password has expired. Ask for a new one through the link in the email that brought it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7874972486261311061" datatype="html">
+        <source>Your temporary password is still valid. Nothing was sent.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6503615325106642192" datatype="html">
+        <source>The limit of temporary password requests is reached. Contact a platform manager.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3291451550025536151" datatype="html">
+        <source>Set your own password first. Nothing else is available until then.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5217572837335419867" datatype="html">
+        <source>Too many requests from your network.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/core/errors/error-messages.ts</context>
+          <context context-type="linenumber">665</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4178987503872678146" datatype="html">
+        <source>New temporary password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1221</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2711877793928981862" datatype="html">
+        <source>Checking the link…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1222</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8972558998914521304" datatype="html">
+        <source>Open this page with the link from the email that brought your temporary password.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="704807827231831104" datatype="html">
+        <source>Your temporary password still works</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1224</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2973672075654575505" datatype="html">
+        <source>Valid until:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1225</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7802613241402976017" datatype="html">
+        <source>Sign in with the password from the email. If it expires, open the link from the email again to get a new one.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2335337025226175634" datatype="html">
+        <source>Get a new temporary password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1227</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7212085111942028871" datatype="html">
+        <source>Your temporary password has expired. We can send a new one to the administrator&apos;s email.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4728090317770856420" datatype="html">
+        <source>Send a new password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1229</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6326555418985274562" datatype="html">
+        <source>Something changed while the request was processed, so nothing was sent. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8380732897386371794" datatype="html">
+        <source>New password requested</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1231</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7083950664396810660" datatype="html">
+        <source>The email with the new temporary password is on its way. It can take a few minutes. Use the link in that email from now on.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6133580431652460233" datatype="html">
+        <source>Request limit reached</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1233</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4703491488357321795" datatype="html">
+        <source>You cannot request more temporary passwords yourself. Contact a platform manager to get a new one.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1234</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8820987740562626169" datatype="html">
+        <source>This link cannot be used. If you received a newer email, use the link in it. Otherwise contact a platform manager.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1235</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

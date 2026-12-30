@@ -737,6 +737,26 @@ export interface RentalForSigningRequest {
   discountPercent?: number;
 }
 
+/** The token taken from the fragment of the renewal page address */
+export interface RenewalTokenRequest {
+  /** The secret token of the renewal link */
+  token: string;
+}
+
+/** A new temporary password was requested */
+export interface TemporaryPasswordRequestedResponse {
+  /** Until when the new temporary password is valid */
+  expiresAt?: string;
+}
+
+/** State of a temporary password renewal link */
+export interface RenewalLinkStateResponse {
+  /** What the link can do now */
+  state?: 'PASSWORD_VALID' | 'RENEWABLE' | 'LIMIT_REACHED';
+  /** Until when the temporary password is valid; only for PASSWORD_VALID */
+  validUntil?: string;
+}
+
 /** The action to perform through an emailed link; the action must match what the link was issued for */
 export interface LinkActionRequest {
   action: string;

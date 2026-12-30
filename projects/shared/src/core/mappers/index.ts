@@ -33,6 +33,7 @@ export * from './client-change.mapper';
 export * from './client-notification.mapper';
 export * from './client-point.mapper';
 export * from './business-registration.mapper';
+export * from './temporary-password.mapper';
 export * from './platform-setting.mapper';
 export * from './analytics-rebuild.mapper';
 export * from './restore-run.mapper';
