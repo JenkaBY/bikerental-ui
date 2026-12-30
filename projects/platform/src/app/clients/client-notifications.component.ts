@@ -25,6 +25,7 @@ const KIND_LABELS: Record<ClientNotificationKind, string> = {
   CLIENT_EXPORT_READY: Labels.ClientNotificationKindExportReady,
   CLIENT_EXPORT_PASSWORD: Labels.ClientNotificationKindExportPassword,
   CLIENT_EXPORT_FAILED: Labels.ClientNotificationKindExportFailed,
+  TEMPORARY_PASSWORD: Labels.ClientNotificationKindTemporaryPassword,
 };
 
 const STATUS_LABELS: Record<ClientNotificationStatus, string> = {

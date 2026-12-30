@@ -19,7 +19,7 @@ export const CLIENT_STATUSES: readonly ClientStatus[] = [
 
 export type ClientStatusTarget = 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
 
-const PASSWORD_LINK_STATUSES: ReadonlySet<ClientStatus> = new Set<ClientStatus>([
+const TEMPORARY_PASSWORD_STATUSES: ReadonlySet<ClientStatus> = new Set<ClientStatus>([
   'DRAFT',
   'WAITING_FOR_CONFIRMATION',
   'CONFIRMATION_EXPIRED',
@@ -29,8 +29,8 @@ export function isTerminalClientStatus(status: ClientStatus): boolean {
   return status === 'CLOSED' || status === 'INACTIVE';
 }
 
-export function canSendPasswordLink(status: ClientStatus): boolean {
-  return PASSWORD_LINK_STATUSES.has(status);
+export function canSendTemporaryPassword(status: ClientStatus): boolean {
+  return TEMPORARY_PASSWORD_STATUSES.has(status);
 }
 
 export interface ClientStatusTransition {
@@ -103,7 +103,7 @@ export interface ClientRegistrationWrite extends ClientDetailsWrite {
   account: ClientAccountWrite;
 }
 
-export interface PasswordLinkSent {
+export interface TemporaryPasswordSent {
   readonly expiresAt: Date;
 }
 

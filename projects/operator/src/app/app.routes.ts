@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import {
   authGuard,
-  ChangePasswordComponent,
   customerProfileGuard,
   ForbiddenComponent,
   SignedOutComponent,
@@ -9,12 +8,13 @@ import {
   operatorGuard,
 } from '@bikerental/shared';
 import { OperatorLayoutComponent } from './layout/operator-layout.component';
+import { OperatorChangePasswordComponent } from './first-password/operator-change-password.component';
 import { financeReceiptGuard } from './cash/finance-receipt.guard';
 
 export const routes: Routes = [
   { path: 'forbidden', component: ForbiddenComponent },
   { path: 'signed-out', component: SignedOutComponent },
-  { path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard] },
+  { path: 'change-password', component: OperatorChangePasswordComponent, canActivate: [authGuard] },
   {
     path: '',
     component: OperatorLayoutComponent,

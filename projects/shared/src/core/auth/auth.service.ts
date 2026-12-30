@@ -31,6 +31,7 @@ import { SessionEndReasonStore } from './session-end-reason.store';
 const RETURN_URL_STORAGE_KEY = 'auth_return_url';
 const ACCESS_TOKEN_STALE_MS = 60_000;
 const SIGNED_OUT_ROUTE = '/signed-out';
+const CHANGE_PASSWORD_ROUTE = '/change-password';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -58,6 +59,7 @@ export class AuthService {
 
   private refreshInFlight$: Observable<LoginResponse> | null = null;
   private loginRedirectInFlight = false;
+  private refreshOnHold = false;
 
   constructor() {
     const view = this.document.defaultView;
@@ -151,10 +153,30 @@ export class AuthService {
     return this.refreshInFlight$;
   }
 
+  withoutTokenRefresh<T>(request$: Observable<T>): Observable<T> {
+    return this.accessToken().pipe(
+      switchMap(() => {
+        this.refreshOnHold = true;
+        return request$;
+      }),
+      finalize(() => {
+        this.refreshOnHold = false;
+      }),
+    );
+  }
+
+  requirePasswordChange(): void {
+    if (!this.router.url.startsWith(CHANGE_PASSWORD_ROUTE)) {
+      void this.router.navigateByUrl(CHANGE_PASSWORD_ROUTE, { replaceUrl: true });
+    }
+  }
+
   accessToken(): Observable<string> {
     return this.oidc.getRefreshToken().pipe(
       take(1),
-      switchMap((refreshToken) => (refreshToken ? this.isAccessTokenStale() : of(false))),
+      switchMap((refreshToken) =>
+        refreshToken && !this.refreshOnHold ? this.isAccessTokenStale() : of(false),
+      ),
       switchMap((stale) => (stale ? this.refresh().pipe(catchError(() => of(null))) : of(null))),
       switchMap(() => this.oidc.getAccessToken().pipe(take(1))),
     );
@@ -191,9 +213,9 @@ export class AuthService {
       .getRefreshToken()
       .pipe(
         take(1),
-        filter((refreshToken) => !!refreshToken),
+        filter((refreshToken) => !!refreshToken && !this.refreshOnHold),
         switchMap(() => this.isAccessTokenStale()),
-        filter((stale) => stale),
+        filter((stale) => stale && !this.refreshOnHold),
         switchMap(() => this.refresh()),
         takeUntilDestroyed(this.destroyRef),
       )
@@ -266,7 +288,12 @@ export class AuthService {
   }
 
   private saveReturnUrl(url: string): void {
-    if (!url || url === '/' || url.startsWith('/forbidden') || url.startsWith('/change-password')) {
+    if (
+      !url ||
+      url === '/' ||
+      url.startsWith('/forbidden') ||
+      url.startsWith(CHANGE_PASSWORD_ROUTE)
+    ) {
       return;
     }
     try {

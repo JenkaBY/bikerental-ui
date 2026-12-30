@@ -6,12 +6,10 @@ import {
   effect,
   inject,
   input,
-  LOCALE_ID,
   signal,
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { formatDate } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -23,6 +21,7 @@ import {
   ClientExportsPanelComponent,
   ClientRegistryStore,
   ClientStatusBadgeComponent,
+  ErrorCode,
   ErrorMessageResolver,
   GeoLocationLookupStore,
   Labels,
@@ -30,6 +29,7 @@ import {
   PageHeaderComponent,
   SegmentedTabsComponent,
   suppressErrorNotification,
+  ZonedTimeFormatter,
 } from '@bikerental/shared';
 import type { Client, ClientStatusTransition, SegmentTab } from '@bikerental/shared';
 import { ClientFormDialogComponent } from './client-form-dialog.component';
@@ -101,7 +101,7 @@ export class ClientDetailsComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly notifications = inject(NotificationService);
-  private readonly locale = inject(LOCALE_ID);
+  private readonly time = inject(ZonedTimeFormatter);
 
   constructor() {
     effect(() => {
@@ -140,15 +140,28 @@ export class ClientDetailsComponent {
     );
   }
 
-  protected sendPasswordLink(client: Client): void {
+  protected sendTemporaryPassword(client: Client): void {
     this.store
-      .sendPasswordLink(client)
+      .sendTemporaryPassword(client)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((sent) => {
-        const until = formatDate(sent.expiresAt, 'dd MMM yyyy HH:mm', this.locale);
-        this.notifications.success(Labels.ClientPasswordLinkSent(until));
-        this.notificationsVersion.update((v) => v + 1);
+      .subscribe({
+        next: (sent) => {
+          const until = this.time.timestamp(sent.expiresAt);
+          this.notifications.success(Labels.ClientTemporaryPasswordSent(until));
+          this.notificationsVersion.update((v) => v + 1);
+        },
+        error: (err: unknown) => this.onTemporaryPasswordRefused(client, err),
       });
+  }
+
+  private onTemporaryPasswordRefused(client: Client, err: unknown): void {
+    const apiError = ApiErrorParser.parse(err);
+    this.notifications.error(
+      apiError.code === ErrorCode.CLIENT_STATUS_TRANSITION_FORBIDDEN
+        ? Labels.ClientTemporaryPasswordNotAllowed
+        : this.resolver.resolve(apiError),
+    );
+    if (apiError.status === 409) this.load(client.slug);
   }
 
   private load(slug: string): void {

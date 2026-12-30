@@ -7750,25 +7750,9 @@
         <source>Confirmation expired</source>
         <target>Подтверждение истекло</target>
       </trans-unit>
-      <trans-unit id="5720143784467480174" datatype="html">
-        <source>Send password link</source>
-        <target>Отправить ссылку для пароля</target>
-      </trans-unit>
-      <trans-unit id="336926288833083814" datatype="html">
-        <source>Password link sent. It is valid until <x id="until" equiv-text="until"/>.</source>
-        <target>Ссылка для пароля отправлена. Она действует до <x id="until" equiv-text="until"/>.</target>
-      </trans-unit>
-      <trans-unit id="3635588318511354998" datatype="html">
-        <source>The administrator account receives the password link here</source>
-        <target>На этот адрес учётная запись администратора получит ссылку для пароля</target>
-      </trans-unit>
       <trans-unit id="8277036044354944149" datatype="html">
         <source>Administrator account</source>
         <target>Учётная запись администратора</target>
-      </trans-unit>
-      <trans-unit id="1629513022003965591" datatype="html">
-        <source>The administrator sets a password through a link you send after registration</source>
-        <target>Администратор задаст пароль по ссылке, которую вы отправите после регистрации</target>
       </trans-unit>
       <trans-unit id="5877832705040596037" datatype="html">
         <source>Administrator name</source>
@@ -7890,10 +7874,6 @@
         <source>Register your rental business</source>
         <target>Зарегистрируйте свой прокат</target>
       </trans-unit>
-      <trans-unit id="154062803087712374" datatype="html">
-        <source>Create your business and its administrator account. The business is active right away.</source>
-        <target>Создайте бизнес и учётную запись его администратора. Бизнес начинает работать сразу.</target>
-      </trans-unit>
       <trans-unit id="4607581465689784056" datatype="html">
         <source>Business</source>
         <target>Бизнес</target>
@@ -7926,18 +7906,6 @@
         <source>This address name is not in a valid format.</source>
         <target>Это имя имеет недопустимый формат.</target>
       </trans-unit>
-      <trans-unit id="1854862533285987711" datatype="html">
-        <source>You sign in to the admin and operator apps with this username and password.</source>
-        <target>С этим именем пользователя и паролем вы входите в приложения администратора и оператора.</target>
-      </trans-unit>
-      <trans-unit id="1431416938026210429" datatype="html">
-        <source>Password</source>
-        <target>Пароль</target>
-      </trans-unit>
-      <trans-unit id="6415331632911986216" datatype="html">
-        <source>8–20 characters with at least one letter and one digit</source>
-        <target>От 8 до 20 символов, хотя бы одна буква и одна цифра</target>
-      </trans-unit>
       <trans-unit id="3825914940841359471" datatype="html">
         <source>Register business</source>
         <target>Зарегистрировать бизнес</target>
@@ -7945,10 +7913,6 @@
       <trans-unit id="3746020225336863837" datatype="html">
         <source>Your business is registered</source>
         <target>Ваш бизнес зарегистрирован</target>
-      </trans-unit>
-      <trans-unit id="3697304368846694319" datatype="html">
-        <source>The sign-in addresses were also sent to the contact email. Sign in to the admin app with the username and password you chose.</source>
-        <target>Адреса для входа также отправлены на контактный email. Войдите в приложение администратора с выбранными именем пользователя и паролем.</target>
       </trans-unit>
       <trans-unit id="4483643621258144062" datatype="html">
         <source>Admin address</source>
@@ -10290,6 +10254,102 @@
           <context context-type="linenumber">665</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4651821077177534564" datatype="html">
+        <source>You signed in with a temporary password. Set your own to activate your business and start working.</source>
+        <target>Вы вошли с временным паролем. Задайте собственный, чтобы активировать бизнес и начать работу.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">471</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4597526619627784615" datatype="html">
+        <source>Temporary password from the email</source>
+        <target>Временный пароль из письма</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">472</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2172857148793153271" datatype="html">
+        <source>Getting everything ready…</source>
+        <target>Всё подготавливаем…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">473</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2202353350404092583" datatype="html">
+        <source>Your password is saved, but the business is not active yet. Wait a moment and try again.</source>
+        <target>Пароль сохранён, но бизнес ещё не активен. Подождите немного и попробуйте снова.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">474</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6888102632713001624" datatype="html">
+        <source>Set your password in the admin app</source>
+        <target>Задайте пароль в приложении администратора</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">475</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4718377515274116246" datatype="html">
+        <source>Your business becomes active once you replace the temporary password with your own. Do it in the admin app, then come back here.</source>
+        <target>Бизнес станет активным, когда вы замените временный пароль собственным. Сделайте это в приложении администратора и вернитесь сюда.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">476</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6508774459902781490" datatype="html">
+        <source>Open the admin app</source>
+        <target>Открыть приложение администратора</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4970764942815515483" datatype="html">
+        <source>Send a temporary password</source>
+        <target>Отправить временный пароль</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1181</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4941477159970085650" datatype="html">
+        <source>A temporary password is on its way by email. It is valid until <x id="until" equiv-text="until"/>.</source>
+        <target>Временный пароль отправляется на email. Он действует до <x id="until" equiv-text="until"/>.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1183</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3122833630562233656" datatype="html">
+        <source>A temporary password cannot be sent now: the business is no longer waiting for it, or its administrator has already set a password.</source>
+        <target>Сейчас нельзя отправить временный пароль: бизнес его больше не ожидает или администратор уже задал свой пароль.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1185</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3626306098461565514" datatype="html">
+        <source>The temporary password is sent here</source>
+        <target>Сюда придёт временный пароль</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1186</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4742395591104060791" datatype="html">
+        <source>The administrator receives a temporary password by email and replaces it at the first sign-in</source>
+        <target>Администратор получит временный пароль по email и сменит его при первом входе</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1188</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4178987503872678146" datatype="html">
         <source>New temporary password</source>
         <target>Новый временный пароль</target>
@@ -10408,6 +10468,30 @@
         <context-group purpose="location">
           <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
           <context context-type="linenumber">1235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="76725183959888840" datatype="html">
+        <source>You sign in with this username. We will send a temporary password to the email below.</source>
+        <target>С этим именем пользователя вы будете входить. Временный пароль придёт на указанный ниже email.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1291</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8043762753824574145" datatype="html">
+        <source>We are sending an email with a temporary password and the addresses below. Sign in to the admin app with your username and that password, then set your own to activate the business.</source>
+        <target>Мы отправляем письмо с временным паролем и адресами, указанными ниже. Войдите в приложение администратора с вашим именем пользователя и этим паролем, затем задайте собственный, чтобы активировать бизнес.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="620647885952713755" datatype="html">
+        <source>Create your business and its administrator account. It becomes active when you replace the temporary password from the email with your own.</source>
+        <target>Создайте бизнес и учётную запись администратора. Бизнес станет активным, когда вы замените временный пароль из письма собственным.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/shared/src/shared/constant/labels.ts</context>
+          <context context-type="linenumber">1273</context>
         </context-group>
       </trans-unit>
     </body>

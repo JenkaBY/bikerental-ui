@@ -24,7 +24,6 @@ export class BusinessRegistrationMapper {
         username: w.account.username.trim(),
         email: w.account.email.trim(),
         phone: w.account.phone.trim(),
-        password: w.account.password,
       },
     };
   }

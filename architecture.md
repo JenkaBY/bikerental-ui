@@ -144,7 +144,7 @@ CONSUMES:
 
 SERVICE_NAME: platform
 TYPE: Frontend
-PURPOSE: Desktop-first SPA for the `PLATFORM_MANAGER` role — platform managers, client registry with limits, figures, exports, rebuilds and restore runbook, usage recounts, catalogue transfer history and platform settings; also hosts public business sign-up and password-link pages.
+PURPOSE: Desktop-first SPA for the `PLATFORM_MANAGER` role — platform managers, client registry with limits, figures, exports, rebuilds and restore runbook, usage recounts, catalogue transfer history and platform settings; also hosts public business sign-up, temporary-password renewal and password-link pages.
 OVERVIEW_REF: `overview.md` (see "Components" → platform feature components)
 ENTRY_POINT: `projects/platform/src/main.ts`
 EXPOSES:
@@ -663,7 +663,7 @@ AUTHN_AUTHZ:
 
 TRUST_BOUNDARIES:
   - Browser (any of the four SPAs) ↔ `bikerental-backend`: the only trust boundary this repository has code on either side of; every business rule and every persisted fact lives past this boundary.
-  - Signed-out visitor ↔ `/api/public/**`: platform sign-up and password-link pages call these endpoints without a token.
+  - Signed-out visitor ↔ `/api/public/**`: platform sign-up, temporary-password renewal and password-link pages call these endpoints without a token. The renewal token arrives in the URL fragment and is sent only in request bodies.
   - `pages` deployment ↔ its API: cross-origin — the browser enforces CORS, and the backend must allow the Pages origin explicitly.
   - `pi` deployment ↔ its API: same-origin, behind one reverse-router — no CORS, no preflight requests, because both are served from the same public host.
   - This repository's CI ↔ the backend's own repository (`JenkaBY/bike-rental`): a one-way `repository_dispatch` carrying only an image tag; the CI process never receives a response and holds no long-lived credential to that repository (`PI_DEPLOY_TOKEN` is scoped to triggering the dispatch, not to code access).

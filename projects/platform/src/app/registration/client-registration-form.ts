@@ -6,7 +6,6 @@ import {
   createGeoLocationGroup,
   ErrorCode,
   noConsecutiveSpacesValidator,
-  passwordPolicyValidator,
   resolveErrorMessage,
   SERVER_ERROR_KEY,
 } from '@bikerental/shared';
@@ -33,7 +32,6 @@ export type ClientRegistrationFormGroup = FormGroup<{
     username: FormControl<string>;
     email: FormControl<string>;
     phone: FormControl<string>;
-    password: FormControl<string>;
   }>;
 }>;
 
@@ -61,7 +59,6 @@ export function createClientRegistrationForm(): ClientRegistrationFormGroup {
         Validators.maxLength(20),
         Validators.pattern(CLIENT_PHONE_PATTERN),
       ]),
-      password: text([Validators.required, passwordPolicyValidator]),
     }),
   });
 }

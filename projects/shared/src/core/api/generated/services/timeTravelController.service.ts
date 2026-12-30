@@ -20,8 +20,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from '../tokens';
 import { HttpParamsBuilder } from '../utils/http-params-builder';
-import { ServerSentEvent, streamServerSentEvents } from '../utils/http-stream';
-import { RequestOptions, SetTimeRequest, TimeResponse } from '../models';
+import { RequestOptions, CurrentTimeResponse, SetTimeRequest, TimeResponse } from '../models';
 
 @Injectable({ providedIn: 'root' })
 export class TimeTravelControllerService {
@@ -34,7 +33,19 @@ export class TimeTravelControllerService {
     return context.set(this.clientContextToken, 'default');
   }
 
-  streamTime(options?: RequestOptions<'text'>): Observable<ServerSentEvent> {
+  getTime(observe?: 'body', options?: RequestOptions<'json'>): Observable<CurrentTimeResponse>;
+  getTime(
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<CurrentTimeResponse>>;
+  getTime(
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<CurrentTimeResponse>>;
+  getTime(
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
     const url = `${this.basePath}/api/dev/time`;
 
     let headers: HttpHeaders;
@@ -45,19 +56,16 @@ export class TimeTravelControllerService {
     }
     // Advertise the response content type declared in the spec
     if (!headers.has('Accept')) {
-      headers = headers.set('Accept', 'text/event-stream');
+      headers = headers.set('Accept', 'application/json');
     }
 
-    return this.httpClient
-      .request('get', url, {
-        observe: 'events',
-        headers,
-        responseType: 'text',
-        reportProgress: true,
-        withCredentials: options?.withCredentials,
-        context: this.createContextWithClientId(options?.context),
-      })
-      .pipe(streamServerSentEvents<ServerSentEvent>());
+    return this.httpClient.request('get', url, {
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
   }
 
   setTime(

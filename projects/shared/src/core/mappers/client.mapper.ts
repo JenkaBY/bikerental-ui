@@ -5,7 +5,7 @@ import type {
   ClientSummaryResponse,
   ClientUpdateRequest,
   OwnClientUpdateRequest,
-  PasswordLinkSentResponse,
+  TemporaryPasswordSentResponse,
 } from '@api-models';
 import type {
   Client,
@@ -14,7 +14,7 @@ import type {
   ClientStatusWrite,
   ClientSummary,
   OwnBusinessWrite,
-  PasswordLinkSent,
+  TemporaryPasswordSent,
 } from '../models/client.model';
 
 export class ClientMapper {
@@ -52,7 +52,6 @@ export class ClientMapper {
         username: w.account.username.trim(),
         email: w.account.email.trim(),
         phone: w.account.phone.trim(),
-        password: null,
       },
     };
   }
@@ -69,7 +68,7 @@ export class ClientMapper {
     return { status: w.status, reason: w.reason.trim() || undefined, expectedVersion };
   }
 
-  static fromPasswordLinkResponse(r: PasswordLinkSentResponse): PasswordLinkSent {
+  static fromTemporaryPasswordResponse(r: TemporaryPasswordSentResponse): TemporaryPasswordSent {
     return { expiresAt: new Date(r.expiresAt) };
   }
 

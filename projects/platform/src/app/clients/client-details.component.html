@@ -61,7 +61,7 @@
             [client]="c"
             [saving]="store.saving()"
             (edit)="edit(c)"
-            (sendPasswordLink)="sendPasswordLink(c)"
+            (sendTemporaryPassword)="sendTemporaryPassword(c)"
             (transition)="changeStatus(c, $event)"
           />
         }
