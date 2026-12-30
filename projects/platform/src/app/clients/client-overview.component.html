@@ -69,10 +69,10 @@
     (transition)="transition.emit($event)"
   />
   <span class="flex-1"></span>
-  @if (canSendPasswordLink(client().status)) {
-    <button mat-stroked-button [disabled]="saving()" (click)="sendPasswordLink.emit()">
+  @if (canSendTemporaryPassword(client().status)) {
+    <button mat-stroked-button [disabled]="saving()" (click)="sendTemporaryPassword.emit()">
       <mat-icon>forward_to_inbox</mat-icon>
-      <span>{{ Labels.ClientSendPasswordLink }}</span>
+      <span>{{ Labels.ClientSendTemporaryPassword }}</span>
     </button>
   }
   @if (!isTerminal(client().status)) {

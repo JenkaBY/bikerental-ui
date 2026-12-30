@@ -10,7 +10,6 @@ export interface BusinessAccountWrite {
   username: string;
   email: string;
   phone: string;
-  password: string;
 }
 
 export interface BusinessRegistrationWrite {

@@ -9,6 +9,8 @@ export * from './platform-manager.guard';
 export * from './customer-profile.guard';
 export * from './must-change-password.guard';
 export * from './password-policy.validator';
+export * from './session-data-loader.token';
+export * from './business-activation.service';
 export * from './change-password.component';
 export * from './forbidden.component';
 export * from './session-end-reason.store';

@@ -737,6 +737,26 @@ export interface RentalForSigningRequest {
   discountPercent?: number;
 }
 
+/** The token taken from the fragment of the renewal page address */
+export interface RenewalTokenRequest {
+  /** The secret token of the renewal link */
+  token: string;
+}
+
+/** A new temporary password was requested */
+export interface TemporaryPasswordRequestedResponse {
+  /** Until when the new temporary password is valid */
+  expiresAt?: string;
+}
+
+/** State of a temporary password renewal link */
+export interface RenewalLinkStateResponse {
+  /** What the link can do now */
+  state?: 'PASSWORD_VALID' | 'RENEWABLE' | 'LIMIT_REACHED';
+  /** Until when the temporary password is valid; only for PASSWORD_VALID */
+  validUntil?: string;
+}
+
 /** The action to perform through an emailed link; the action must match what the link was issued for */
 export interface LinkActionRequest {
   action: string;
@@ -820,12 +840,12 @@ export interface Account {
   displayName: string;
   /** User name the person signs in with, unique within the business */
   username: string;
-  /** Email of the administrator; the password link and the sign-in addresses are sent here */
+  /** Email of the administrator; the temporary password and the sign-in addresses are sent here */
   email: string;
   /** Phone of the administrator */
   phone: string;
-  /** Password chosen by the visitor (8-20 characters, at least one letter and one digit); required on the public route, refused on the platform route */
-  password: string | null;
+  /** Not accepted on either route: the platform generates a temporary password and emails it; a request that carries a value is refused */
+  password?: string | null;
 }
 
 /** Request body for registering a client */
@@ -844,7 +864,7 @@ export interface ClientRequest {
   currency: string;
   /** Standard IANA time zone of the client; never changes */
   timeZone: string;
-  /** The business administrator account created together with the client; on the platform route its owner sets the password through a link the platform manager sends later, on the public route the visitor chooses the password here */
+  /** The business administrator account created together with the client; the platform emails a temporary password to its email, on both routes */
   account: Account;
 }
 
@@ -936,6 +956,12 @@ export interface PlatformManagerResponse {
   deactivatedBy?: AccountRefResponse;
 }
 
+/** Result of sending a temporary password to the administrator of a business */
+export interface TemporaryPasswordSentResponse {
+  /** When the temporary password stops working */
+  expiresAt: string;
+}
+
 /** Request body for starting a restore run of one client from a nightly backup */
 export interface StartRestoreRunRequest {
   /** File name of the nightly dump in the backup directory */
@@ -1014,12 +1040,6 @@ export interface FinishRestoreRunRequest {
   outcome: 'COMPLETED' | 'ROLLED_BACK' | 'ABANDONED';
   /** Free note of the manager, kept in the history of the client */
   note?: string;
-}
-
-/** Result of sending the password link of a business */
-export interface PasswordLinkSentResponse {
-  /** When the sent link stops working */
-  expiresAt: string;
 }
 
 /** Returns a limit to the installation default */
@@ -1340,7 +1360,7 @@ export interface PointStatusChangeRequest {
 
 /** Request body for changing the lifecycle status of a client */
 export interface ClientStatusRequest {
-  /** Target status: ACTIVE (resume a suspended client), SUSPENDED (from active), CLOSED (from any status except closed, final). A client moves out of DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED only through the password link; ACTIVE is refused from them and the two confirmation statuses are never accepted as a target */
+  /** Target status: ACTIVE (resume a suspended client), SUSPENDED (from active), CLOSED (from any status except closed, final). A client moves out of DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED only through the temporary password; ACTIVE is refused from them and the two confirmation statuses are never accepted as a target */
   status:
     | 'DRAFT'
     | 'WAITING_FOR_CONFIRMATION'
@@ -1752,7 +1772,8 @@ export interface NotificationResponse {
     | 'PASSWORD_SETUP_LINK'
     | 'CLIENT_EXPORT_READY'
     | 'CLIENT_EXPORT_PASSWORD'
-    | 'CLIENT_EXPORT_FAILED';
+    | 'CLIENT_EXPORT_FAILED'
+    | 'TEMPORARY_PASSWORD';
   /** Channel the message goes through */
   channel: 'EMAIL';
   /** User the message is for */
@@ -2481,8 +2502,9 @@ export interface PageEquipmentResponse {
   pageRequest?: PageRequest;
 }
 
-export interface SseEmitter {
-  timeout?: number;
+export interface CurrentTimeResponse {
+  instant: string;
+  fixed?: boolean;
 }
 
 /** Compact customer info returned in search results */

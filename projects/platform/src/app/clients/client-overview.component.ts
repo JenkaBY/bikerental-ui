@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input, output } from '@angu
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import {
-  canSendPasswordLink,
+  canSendTemporaryPassword,
   GeoLocationLookupStore,
   isTerminalClientStatus,
   Labels,
@@ -21,11 +21,11 @@ export class ClientOverviewComponent {
   readonly client = input.required<Client>();
   readonly saving = input(false);
   readonly edit = output<void>();
-  readonly sendPasswordLink = output<void>();
+  readonly sendTemporaryPassword = output<void>();
   readonly transition = output<ClientStatusTransition>();
 
   protected readonly Labels = Labels;
   protected readonly lookup = inject(GeoLocationLookupStore);
-  protected readonly canSendPasswordLink = canSendPasswordLink;
+  protected readonly canSendTemporaryPassword = canSendTemporaryPassword;
   protected readonly isTerminal = isTerminalClientStatus;
 }

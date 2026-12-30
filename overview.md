@@ -47,7 +47,7 @@
 
 - PATH: `projects/shared/src/core/auth/`
   PURPOSE: OIDC wiring, bearer-token interceptor, route guards, password-policy validators, forbidden/change-password/signed-out screens, dev auto-login
-  ENTRY_FILES: `auth.config.ts`, `auth.service.ts`, `auth.interceptor.ts`, `auth.guard.ts`, `admin.guard.ts`, `operator.guard.ts`, `platform-manager.guard.ts`, `must-change-password.guard.ts`, `customer-profile.guard.ts`, `session-end-reason.store.ts`, `signed-out.component.ts`, `index.ts`
+  ENTRY_FILES: `auth.config.ts`, `auth.service.ts`, `auth.interceptor.ts`, `auth.guard.ts`, `admin.guard.ts`, `operator.guard.ts`, `platform-manager.guard.ts`, `must-change-password.guard.ts`, `business-activation.service.ts`, `session-data-loader.token.ts`, `customer-profile.guard.ts`, `session-end-reason.store.ts`, `signed-out.component.ts`, `index.ts`
 
 - PATH: `projects/shared/src/core/errors/`
   PURPOSE: RFC 7807 `ProblemDetail` → typed `ApiError`, localized message catalog keyed by backend error code, snackbar facade, form server-error binding, suppression context token
@@ -525,6 +525,7 @@ CALLED_BY:
   - OwnBusinessHistoryStore
   - PasswordLinkStore
   - ProfileStore
+  - TemporaryPasswordStore
   - TransactionDetailsStore
 
 COMPONENT_NAME: DefaultBaseInterceptor
@@ -558,6 +559,7 @@ SOURCE: `projects/shared/src/core/api/generated/services/clients.service.ts`
 CALLS:
   - HttpClient — transport.
 CALLED_BY:
+  - BusinessActivationService
   - BusinessRegistrationStore
   - CatalogTransfersStore
   - ClientChangeHistoryStore
@@ -642,6 +644,7 @@ CALLED_BY:
   - AdminLayoutComponent
   - apiAuthInterceptor
   - authGuard
+  - BusinessActivationService
   - ChangePasswordComponent
   - customerProfileGuard
   - errorInterceptor
@@ -754,11 +757,15 @@ TYPE: Utility
 PURPOSE: Standalone screen for changing the current user's password.
 RESPONSIBILITIES:
   - Validate the new password against the shared password policy.
-  - Submit the change and notify success or failure.
+  - Explain that the password activates a new business and wait for the activation after the change.
+  - Submit the change, refresh the token and load the startup data.
 SOURCE: `projects/shared/src/core/auth/change-password.component.ts`
 CALLS:
   - UsersService — change password.
-  - AuthService — refresh session state after the change.
+  - AuthService — `withoutTokenRefresh`, `refresh`, `mustChangePassword`, `login`
+  - BusinessActivationService — `isPending`, `waitUntilActive`
+  - SESSION_DATA_LOADER — load the startup data of the app
+  - Router — navigation.
   - NotificationService — success and error toasts.
   - ErrorMessageResolver — localized failure copy.
   - ApiErrorParser — `parse`
@@ -766,8 +773,38 @@ CALLS:
   - server-errors.util — `applyServerErrors()`, `clearServerErrors()`
 CALLED_BY:
   - AdminRoutes
-  - OperatorRoutes
+  - OperatorChangePasswordComponent
   - PlatformRoutes
+
+COMPONENT_NAME: BusinessActivationService
+TYPE: Service
+PURPOSE: Tells whether the business still waits for its activation.
+RESPONSIBILITIES:
+  - Detect `tenants.client.first_password_required` with a call to the own business.
+  - Repeat the call until the business is active.
+SOURCE: `projects/shared/src/core/auth/business-activation.service.ts`
+CALLS:
+  - ClientsService — `getOwnClient`
+  - AuthService — `isPlatformManager`
+  - ApiErrorParser — `parse`
+  - suppressErrorNotification — `suppressErrorNotification()`
+CALLED_BY:
+  - ChangePasswordComponent
+  - OperatorChangePasswordComponent
+
+COMPONENT_NAME: OperatorChangePasswordComponent
+TYPE: Gateway
+PURPOSE: Operator page `/change-password`.
+RESPONSIBILITIES:
+  - Send the administrator of a new business to the admin app to activate it.
+  - Show the shared password form to everyone else.
+SOURCE: `projects/operator/src/app/change-password/operator-change-password.component.ts`
+CALLS:
+  - ChangePasswordComponent — rendered in the template
+  - BusinessActivationService — `isPending`
+  - deployed-path.ts — `DeployedPath.fromBase()`, `tenantAppAddress()`
+CALLED_BY:
+  - OperatorRoutes
 
 COMPONENT_NAME: ForbiddenComponent
 TYPE: Utility
@@ -796,6 +833,7 @@ CALLED_BY:
   - AgreementListComponent
   - AnalyticsRebuildDetailsStore
   - AnalyticsRevenueStore
+  - BusinessActivationService
   - BusinessAdministratorDialogComponent
   - BusinessEditDialogComponent
   - BusinessSettingListComponent
@@ -849,6 +887,7 @@ CALLED_BY:
   - RunningShiftStore
   - SettingValueDialogComponent
   - StoredFileDownloadStore
+  - TemporaryPasswordComponent
   - TransactionDetailsStore
   - UsageRecountDetailsStore
   - UserCreateDialogComponent
@@ -908,6 +947,7 @@ CALLED_BY:
   - RunningShiftStore
   - server-errors.util
   - ShiftClosureDialogComponent
+  - TemporaryPasswordComponent
   - UsageRecountDetailsStore
   - UserCreateDialogComponent
   - UserEditDialogComponent
@@ -1023,6 +1063,7 @@ RESPONSIBILITIES:
   - Parse every failed response with `ApiErrorParser`.
   - Record it in `ErrorService`.
   - On `scope.not_established` (409): mark `OperatingScopeStore.notEstablished` and warn once — never a login redirect.
+  - On `tenants.client.first_password_required` (403): `AuthService.requirePasswordChange()`, no toast.
   - Otherwise toast the resolved message unless the status is 401 or the request carries `SUPPRESS_ERROR_NOTIFICATION`; client-defect codes (e.g. `scope.caller_supplied`, `scope.point_header_invalid`) get the correlation id appended by `ErrorMessageResolver`. `identity.settings.working_point_not_applicable` (422, non-operator setting a working point) and `rental.point.permanently_closed` (422 on availability, `params.pointSlug`) resolve to their own messages the same way, with no special store handling.
   - Rethrow so callers can still handle the error locally.
 SOURCE: `projects/shared/src/core/interceptors/error.interceptor.ts`
@@ -1737,11 +1778,22 @@ CALLS:
 CALLED_BY:
   - ClientPointsStore
 
+COMPONENT_NAME: TemporaryPasswordMapper
+TYPE: Utility
+PURPOSE: Converts renewal link data.
+RESPONSIBILITIES:
+  - Build the token request and map the link state and the requested password.
+SOURCE: `projects/shared/src/core/mappers/temporary-password.mapper.ts`
+CALLS:
+  - NONE
+CALLED_BY:
+  - TemporaryPasswordStore
+
 COMPONENT_NAME: ClientMapper
 TYPE: Utility
 PURPOSE: Converts client registry data.
 RESPONSIBILITIES:
-  - Map summary, details and password-link responses.
+  - Map summary, details and temporary-password responses.
   - Build registration, update, own-profile update and status requests with the expected version.
 SOURCE: `projects/shared/src/core/mappers/client.mapper.ts`
 CALLS:
@@ -2280,13 +2332,13 @@ PURPOSE: Client registry: searched list and the opened client.
 RESPONSIBILITIES:
   - Search, filter and page the list.
   - Register and edit a client, saving its location first.
-  - Change status and send a password link.
+  - Change status and send a temporary password.
 SOURCE: `projects/shared/src/core/state/client-registry.store.ts`
 CALLS:
-  - ClientsService — `getClient`, `registerClient`, `changeClientStatus`, `sendClientPasswordLink`, `editClient`, `listClients`
+  - ClientsService — `getClient`, `registerClient`, `changeClientStatus`, `sendClientTemporaryPassword`, `editClient`, `listClients`
   - GeoService — `saveLocation`
   - GeoLocationLookupStore — `put`
-  - ClientMapper — `fromResponse`, `toRequest`, `toStatusRequest`, `fromPasswordLinkResponse`, `toUpdateRequest`, `fromSummaryResponse`
+  - ClientMapper — `fromResponse`, `toRequest`, `toStatusRequest`, `fromTemporaryPasswordResponse`, `toUpdateRequest`, `fromSummaryResponse`
   - PageMapper — `fromResponse`
   - suppressErrorNotification — `suppressErrorNotification()`
 CALLED_BY:
@@ -3312,6 +3364,19 @@ CALLS:
   - suppressErrorNotification — `suppressErrorNotification()`
 CALLED_BY:
   - PasswordLinkComponent
+
+COMPONENT_NAME: TemporaryPasswordStore
+TYPE: Store
+PURPOSE: State of a temporary password renewal link and the request for a new password.
+RESPONSIBILITIES:
+  - Check the link and request a new temporary password, with the token in the request body only.
+SOURCE: `projects/shared/src/core/state/temporary-password.store.ts`
+CALLS:
+  - UsersService — `checkTemporaryPasswordLink`, `renewTemporaryPassword`
+  - TemporaryPasswordMapper — `toRequest`, `fromStateResponse`, `fromRequestedResponse`
+  - suppressErrorNotification — `suppressErrorNotification()`
+CALLED_BY:
+  - TemporaryPasswordComponent
 
 COMPONENT_NAME: PlatformSettingChangesStore
 TYPE: Store
@@ -6110,7 +6175,7 @@ CALLS:
   - ClientNotificationsComponent — rendered in the template
   - ClientRebuildsComponent — rendered in the template
   - ClientExportsPanelComponent — rendered in the template
-  - ClientRegistryStore — `client`, `sendPasswordLink`, `loadClient`
+  - ClientRegistryStore — `client`, `sendTemporaryPassword`, `loadClient`
   - GeoLocationLookupStore — `ensure`
   - ErrorMessageResolver — `resolve`
   - NotificationService — `success`
@@ -6234,7 +6299,7 @@ COMPONENT_NAME: ClientOverviewComponent
 TYPE: Utility
 PURPOSE: Main details of a client with its actions.
 RESPONSIBILITIES:
-  - Emit `edit`, `sendPasswordLink` and `transition`.
+  - Emit `edit`, `sendTemporaryPassword` and `transition`.
 SOURCE: `projects/platform/src/app/clients/client-overview.component.ts`
 CALLS:
   - ClientStatusActionsComponent — rendered in the template
@@ -6518,6 +6583,21 @@ CALLS:
   - ErrorMessageResolver — `resolve`
   - ApiErrorParser — `parse`
   - server-errors.util — `applyServerErrors()`, `clearServerErrors()`
+CALLED_BY:
+  - PlatformRoutes
+
+COMPONENT_NAME: TemporaryPasswordComponent
+TYPE: Gateway
+PURPOSE: Public page `/temporary-password`: ask for a new temporary password from an emailed link.
+RESPONSIBILITIES:
+  - Take the token from the URL fragment, remove it from the address and keep it in memory.
+  - Show the state of the link and request a new password after a confirmation.
+SOURCE: `projects/platform/src/app/temporary-password/temporary-password.component.ts`
+CALLS:
+  - Router — navigation.
+  - TemporaryPasswordStore — `check`, `request`, `requesting`
+  - ErrorMessageResolver — `resolve`
+  - ApiErrorParser — `parse`
 CALLED_BY:
   - PlatformRoutes
 
@@ -8280,6 +8360,7 @@ CALLED_BY:
   - AgreementSigningStore
   - AgreementTemplateStore
   - AnalyticsRebuildDetailsStore
+  - BusinessActivationService
   - BusinessAdministratorDialogComponent
   - BusinessCurrencyStore
   - BusinessEditDialogComponent
@@ -8343,6 +8424,7 @@ CALLED_BY:
   - StoredFileDownloadStore
   - TariffCatalogFileService
   - TariffStore
+  - TemporaryPasswordStore
   - TransactionDetailsStore
   - TransactionSearchStore
   - UsageRecountDetailsStore

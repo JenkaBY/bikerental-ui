@@ -29,6 +29,7 @@ import {
   pointInterceptor,
   provideDefaultClient,
   provideOidcAuth,
+  SESSION_DATA_LOADER,
   SseService,
   SSE_PROVIDER,
   TIME_TRAVEL_STORE_TOKEN,
@@ -61,27 +62,34 @@ export const appConfig: ApplicationConfig = {
       inject(PwaUpdateService).init();
       registerLocaleData(localeRu, 'ru');
       const auth = inject(AuthService);
-      const lookupFacade = inject(LookupInitializerFacade);
-      const pointStore = inject(CurrentPointStore);
-      const currency = inject(BusinessCurrencyStore);
+      const loadSessionData = inject(SESSION_DATA_LOADER);
       return firstValueFrom(
         auth.checkAuth().pipe(
           tap((result) => {
-            if (result.isAuthenticated && auth.isOperator()) {
-              lookupFacade
-                .init({
-                  loadEquipmentType: true,
-                  loadPricingType: true,
-                  loadSpecialTariffId: true,
-                })
-                .subscribe();
-              pointStore.load().subscribe();
-              currency.load();
+            if (result.isAuthenticated && !auth.mustChangePassword()) {
+              loadSessionData();
             }
           }),
         ),
       ).then(() => undefined);
     }),
+    {
+      provide: SESSION_DATA_LOADER,
+      useFactory: () => {
+        const auth = inject(AuthService);
+        const lookupFacade = inject(LookupInitializerFacade);
+        const pointStore = inject(CurrentPointStore);
+        const currency = inject(BusinessCurrencyStore);
+        return () => {
+          if (!auth.isOperator()) return;
+          lookupFacade
+            .init({ loadEquipmentType: true, loadPricingType: true, loadSpecialTariffId: true })
+            .subscribe();
+          pointStore.load().subscribe();
+          currency.load();
+        };
+      },
+    },
     { provide: LOCALE_ID, useValue: environment.defaultLocale },
     { provide: APP_BRAND, useValue: envBrand },
     provideDefaultClient({ basePath: environment.apiUrl }),

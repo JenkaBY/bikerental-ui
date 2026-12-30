@@ -468,6 +468,13 @@ export class Labels {
   static readonly Logout = $localize`Logout`;
   static readonly ChangePasswordTitle = $localize`Change your password`;
   static readonly ChangePasswordSubtitle = $localize`Your password must be updated before you can continue.`;
+  static readonly BusinessActivationSubtitle = $localize`You signed in with a temporary password. Set your own to activate your business and start working.`;
+  static readonly BusinessActivationTemporaryPassword = $localize`Temporary password from the email`;
+  static readonly BusinessActivationInProgress = $localize`Getting everything ready…`;
+  static readonly BusinessActivationDelayed = $localize`Your password is saved, but the business is not active yet. Wait a moment and try again.`;
+  static readonly BusinessActivationInAdminTitle = $localize`Set your password in the admin app`;
+  static readonly BusinessActivationInAdminText = $localize`Your business becomes active once you replace the temporary password with your own. Do it in the admin app, then come back here.`;
+  static readonly BusinessActivationOpenAdmin = $localize`Open the admin app`;
   static readonly CurrentPassword = $localize`Current password`;
   static readonly NewPassword = $localize`New password`;
   static readonly ConfirmPassword = $localize`Confirm new password`;
@@ -1171,13 +1178,14 @@ export class Labels {
   static readonly ClientStatusWaitingForConfirmation = $localize`Waiting for confirmation`;
   static readonly ClientStatusConfirmationExpired = $localize`Confirmation expired`;
   static readonly ClientStatusInactive = $localize`:client status:Inactive (never confirmed)`;
-  static readonly ClientSendPasswordLink = $localize`Send password link`;
-  static ClientPasswordLinkSent(until: string): string {
-    return $localize`Password link sent. It is valid until ${until}:until:.`;
+  static readonly ClientSendTemporaryPassword = $localize`Send a temporary password`;
+  static ClientTemporaryPasswordSent(until: string): string {
+    return $localize`A temporary password is on its way by email. It is valid until ${until}:until:.`;
   }
-  static readonly ClientContactEmailAccountHint = $localize`The administrator account receives the password link here`;
+  static readonly ClientTemporaryPasswordNotAllowed = $localize`A temporary password cannot be sent now: the business is no longer waiting for it, or its administrator has already set a password.`;
+  static readonly ClientContactEmailAccountHint = $localize`The temporary password is sent here`;
   static readonly ClientAccountSection = $localize`Administrator account`;
-  static readonly ClientAccountHint = $localize`The administrator sets a password through a link you send after registration`;
+  static readonly ClientAccountHint = $localize`The administrator receives a temporary password by email and replaces it at the first sign-in`;
   static readonly ClientAccountDisplayName = $localize`Administrator name`;
   static readonly ClientAccountUsername = $localize`Administrator username`;
   static readonly ClientNotificationsTitle = $localize`Email history`;
@@ -1195,6 +1203,7 @@ export class Labels {
   static readonly ClientNotificationKindExportReady = $localize`Data export download link`;
   static readonly ClientNotificationKindExportPassword = $localize`Data export password`;
   static readonly ClientNotificationKindExportFailed = $localize`Data export failed`;
+  static readonly ClientNotificationKindTemporaryPassword = $localize`:email kind:Temporary password`;
   static readonly ClientNotificationStatusPending = $localize`:email delivery:Pending`;
   static readonly ClientNotificationStatusSent = $localize`:email delivery:Delivered`;
   static readonly ClientNotificationStatusFailed = $localize`:email delivery:Failed`;
@@ -1209,6 +1218,21 @@ export class Labels {
   static readonly PasswordLinkCta = $localize`Set password`;
   static readonly PasswordLinkDoneTitle = $localize`Password set`;
   static readonly PasswordLinkDoneText = $localize`You can now sign in at your business's admin address from the email.`;
+  static readonly TemporaryPasswordPageTitle = $localize`New temporary password`;
+  static readonly TemporaryPasswordChecking = $localize`Checking the link…`;
+  static readonly TemporaryPasswordOpenFromEmail = $localize`Open this page with the link from the email that brought your temporary password.`;
+  static readonly TemporaryPasswordValidTitle = $localize`Your temporary password still works`;
+  static readonly TemporaryPasswordValidUntil = $localize`Valid until:`;
+  static readonly TemporaryPasswordValidText = $localize`Sign in with the password from the email. If it expires, open the link from the email again to get a new one.`;
+  static readonly TemporaryPasswordRenewTitle = $localize`Get a new temporary password`;
+  static readonly TemporaryPasswordRenewText = $localize`Your temporary password has expired. We can send a new one to the administrator's email.`;
+  static readonly TemporaryPasswordRenewCta = $localize`Send a new password`;
+  static readonly TemporaryPasswordChangedMeanwhile = $localize`Something changed while the request was processed, so nothing was sent. Try again.`;
+  static readonly TemporaryPasswordRequestedTitle = $localize`New password requested`;
+  static readonly TemporaryPasswordRequestedText = $localize`The email with the new temporary password is on its way. It can take a few minutes. Use the link in that email from now on.`;
+  static readonly TemporaryPasswordLimitTitle = $localize`Request limit reached`;
+  static readonly TemporaryPasswordLimitText = $localize`You cannot request more temporary passwords yourself. Contact a platform manager to get a new one.`;
+  static readonly TemporaryPasswordUnusableText = $localize`This link cannot be used. If you received a newer email, use the link in it. Otherwise contact a platform manager.`;
   static readonly LinkInvalidTitle = $localize`Link is not valid`;
   static readonly LinkInvalidText = $localize`This link cannot be used. Ask the person who sent it for a new one.`;
   static readonly ClientActivateAction = $localize`Activate`;
@@ -1246,7 +1270,7 @@ export class Labels {
   static readonly GatewaySignUpPrompt = $localize`Running a rental business without an account yet?`;
   static readonly GatewaySignUpLink = $localize`Register your business`;
   static readonly SignUpTitle = $localize`Register your rental business`;
-  static readonly SignUpSubtitle = $localize`Create your business and its administrator account. The business is active right away.`;
+  static readonly SignUpSubtitle = $localize`Create your business and its administrator account. It becomes active when you replace the temporary password from the email with your own.`;
   static readonly ClientSettingsSection = $localize`Location and settings`;
   static readonly ClientRecordSection = $localize`Record`;
   static readonly SignUpBusinessSection = $localize`Business`;
@@ -1264,12 +1288,10 @@ export class Labels {
   static readonly SignUpSlugAvailable = $localize`This address name is available`;
   static readonly SignUpSlugUnavailable = $localize`This address name is not available. Choose another one.`;
   static readonly SignUpSlugMalformed = $localize`This address name is not in a valid format.`;
-  static readonly SignUpAccountHint = $localize`You sign in to the admin and operator apps with this username and password.`;
-  static readonly SignUpPassword = $localize`:sign-up field:Password`;
-  static readonly SignUpPasswordHint = $localize`8–20 characters with at least one letter and one digit`;
+  static readonly SignUpAccountHint = $localize`You sign in with this username. We will send a temporary password to the email below.`;
   static readonly SignUpSubmit = $localize`Register business`;
   static readonly SignUpSuccessTitle = $localize`Your business is registered`;
-  static readonly SignUpSuccessText = $localize`The sign-in addresses were also sent to the contact email. Sign in to the admin app with the username and password you chose.`;
+  static readonly SignUpSuccessText = $localize`We are sending an email with a temporary password and the addresses below. Sign in to the admin app with your username and that password, then set your own to activate the business.`;
   static readonly SignUpAdminAddress = $localize`Admin address`;
   static readonly SignUpOperatorAddress = $localize`Operator address`;
   static readonly SignUpGoToAdmin = $localize`Go to admin sign-in`;

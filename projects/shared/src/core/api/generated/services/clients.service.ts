@@ -251,7 +251,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<ClientRegistrationResponse>>;
-  /** A visitor registers a business with its own account as the administrator. The business is active at once and the administrator signs in with the password given here. The addresses of the admin and operator applications are returned and emailed. Anyone may call it; a bearer token sent with the request is ignored. A refusal creates nothing; a visitor is limited per source address and the installation per day, and a platform manager can close registration */
+  /** A visitor registers a business with its own account as the administrator. The business waits for confirmation and a temporary password is emailed to the administrator; no password is accepted here. The addresses of the admin and operator applications are returned and emailed. Anyone may call it; a bearer token sent with the request is ignored. A refusal creates nothing; a visitor is limited per source address and the installation per day, and a platform manager can close registration */
   registerBusiness(
     clientRequest: ClientRequest,
     observe?: 'body' | 'events' | 'response',
@@ -390,7 +390,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<ClientResponse>>;
-  /** Registers a client as a draft together with the account of its administrator (no password is set yet; a request that carries account.password is refused). The currency must be legal tender in the country of the business location; without a slug a free one is derived from the display name; the slug, the currency and the time zone never change (platform manager only) */
+  /** Registers a client that waits for confirmation together with the account of its administrator, to whom a temporary password is emailed (a request that carries account.password is refused). The currency must be legal tender in the country of the business location; without a slug a free one is derived from the display name; the slug, the currency and the time zone never change (platform manager only) */
   registerClient(
     clientRequest: ClientRequest,
     observe?: 'body' | 'events' | 'response',
@@ -415,6 +415,50 @@ export class ClientsService {
 
     return this.httpClient.request('post', url, {
       body: clientRequest,
+      observe,
+      headers,
+      reportProgress: options?.reportProgress,
+      withCredentials: options?.withCredentials,
+      context: this.createContextWithClientId(options?.context),
+    });
+  }
+
+  sendClientTemporaryPassword(
+    clientSlug: string,
+    observe?: 'body',
+    options?: RequestOptions<'json'>,
+  ): Observable<any>;
+  sendClientTemporaryPassword(
+    clientSlug: string,
+    observe?: 'response',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpResponse<any>>;
+  sendClientTemporaryPassword(
+    clientSlug: string,
+    observe?: 'events',
+    options?: RequestOptions<'json'>,
+  ): Observable<HttpEvent<any>>;
+  /** Emails the business administrator a new temporary password and moves the client to WAITING_FOR_CONFIRMATION. The password is never part of the response. 202 means the password was requested, not that the email was delivered; delivery is visible in the notifications of the business. Every earlier temporary password, password link and session of the account stops working at once. Allowed from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED (platform manager only) */
+  sendClientTemporaryPassword(
+    clientSlug: string,
+    observe?: 'body' | 'events' | 'response',
+    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
+  ): Observable<any> {
+    const url = `${this.basePath}/api/platform/clients/${clientSlug}/temporary-passwords`;
+
+    let headers: HttpHeaders;
+    if (options?.headers instanceof HttpHeaders) {
+      headers = options.headers;
+    } else {
+      headers = new HttpHeaders(options?.headers);
+    }
+    // Advertise the response content type declared in the spec
+    if (!headers.has('Accept')) {
+      headers = headers.set('Accept', 'application/json');
+    }
+
+    return this.httpClient.request('post', url, {
+      body: null,
       observe,
       headers,
       reportProgress: options?.reportProgress,
@@ -634,50 +678,6 @@ export class ClientsService {
     });
   }
 
-  sendClientPasswordLink(
-    clientSlug: string,
-    observe?: 'body',
-    options?: RequestOptions<'json'>,
-  ): Observable<any>;
-  sendClientPasswordLink(
-    clientSlug: string,
-    observe?: 'response',
-    options?: RequestOptions<'json'>,
-  ): Observable<HttpResponse<any>>;
-  sendClientPasswordLink(
-    clientSlug: string,
-    observe?: 'events',
-    options?: RequestOptions<'json'>,
-  ): Observable<HttpEvent<any>>;
-  /** Emails the business administrator a link to set the account password and moves the client to WAITING_FOR_CONFIRMATION. Allowed from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED; sending again makes every earlier link stop working. The response never contains the link (platform manager only) */
-  sendClientPasswordLink(
-    clientSlug: string,
-    observe?: 'body' | 'events' | 'response',
-    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
-  ): Observable<any> {
-    const url = `${this.basePath}/api/platform/clients/${clientSlug}/password-links`;
-
-    let headers: HttpHeaders;
-    if (options?.headers instanceof HttpHeaders) {
-      headers = options.headers;
-    } else {
-      headers = new HttpHeaders(options?.headers);
-    }
-    // Advertise the response content type declared in the spec
-    if (!headers.has('Accept')) {
-      headers = headers.set('Accept', 'application/json');
-    }
-
-    return this.httpClient.request('post', url, {
-      body: null,
-      observe,
-      headers,
-      reportProgress: options?.reportProgress,
-      withCredentials: options?.withCredentials,
-      context: this.createContextWithClientId(options?.context),
-    });
-  }
-
   changeClientStatus(
     clientSlug: string,
     clientStatusRequest: ClientStatusRequest,
@@ -696,7 +696,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<ClientResponse>>;
-  /** Moves a client to the target status: ACTIVE to SUSPENDED, SUSPENDED to ACTIVE, any status to CLOSED (final). Suspending and closing need a reason. A client is activated only by setting its account password through the emailed link: ACTIVE is refused from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED, and WAITING_FOR_CONFIRMATION / CONFIRMATION_EXPIRED are never accepted as a target. A suspended or closed client's users are refused on their very next request; no business record changes (platform manager only) */
+  /** Moves a client to the target status: ACTIVE to SUSPENDED, SUSPENDED to ACTIVE, any status to CLOSED (final). Suspending and closing need a reason. A client is activated only when its administrator sets an own password: ACTIVE is refused from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED, and WAITING_FOR_CONFIRMATION / CONFIRMATION_EXPIRED are never accepted as a target. A suspended or closed client's users are refused on their very next request; no business record changes (platform manager only) */
   changeClientStatus(
     clientSlug: string,
     clientStatusRequest: ClientStatusRequest,

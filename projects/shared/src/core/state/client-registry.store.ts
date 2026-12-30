@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable, of, Subscription } from 'rxjs';
-import { finalize, map, switchMap, tap } from 'rxjs/operators';
+import { catchError, finalize, map, switchMap, tap } from 'rxjs/operators';
 import { GeoService } from '../api/geo/geo.service';
 import { ClientsService, RequestOptions } from '../api/generated';
 import { suppressErrorNotification } from '../errors/http-error-context';
@@ -14,9 +14,9 @@ import type {
   ClientStatus,
   ClientStatusWrite,
   ClientSummary,
-  PasswordLinkSent,
+  TemporaryPasswordSent,
 } from '../models/client.model';
-import type { PasswordLinkSentResponse } from '@api-models';
+import type { TemporaryPasswordSentResponse } from '@api-models';
 import type { GeoLocationWrite } from '../models/geo.model';
 import { GeoLocationLookupStore } from './geo-location-lookup.store';
 
@@ -119,15 +119,22 @@ export class ClientRegistryStore {
       );
   }
 
-  sendPasswordLink(client: Client): Observable<PasswordLinkSent> {
+  sendTemporaryPassword(client: Client): Observable<TemporaryPasswordSent> {
     this._saving.set(true);
-    return this.service.sendClientPasswordLink(client.slug, 'body').pipe(
-      map((response) =>
-        ClientMapper.fromPasswordLinkResponse(response as PasswordLinkSentResponse),
-      ),
-      switchMap((sent) => this.loadClient(client.slug).pipe(map(() => sent))),
-      finalize(() => this._saving.set(false)),
-    );
+    return this.service
+      .sendClientTemporaryPassword(client.slug, 'body', { context: suppressErrorNotification() })
+      .pipe(
+        map((response) =>
+          ClientMapper.fromTemporaryPasswordResponse(response as TemporaryPasswordSentResponse),
+        ),
+        switchMap((sent) =>
+          this.loadClient(client.slug).pipe(
+            map(() => sent),
+            catchError(() => of(sent)),
+          ),
+        ),
+        finalize(() => this._saving.set(false)),
+      );
   }
 
   update(

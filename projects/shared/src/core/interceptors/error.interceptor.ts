@@ -37,6 +37,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         if (error.status === 403 && isBusinessStoppedCode(apiError.code)) {
           endReason.record(apiError.code);
           auth.endSession();
+        } else if (apiError.code === ErrorCode.TENANTS_CLIENT_FIRST_PASSWORD_REQUIRED) {
+          auth.requirePasswordChange();
         } else if (apiError.code === ErrorCode.SCOPE_NOT_ESTABLISHED) {
           if (scope.markNotEstablished()) {
             notifications.warn(resolver.resolve(apiError));

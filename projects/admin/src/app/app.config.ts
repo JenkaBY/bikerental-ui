@@ -30,6 +30,7 @@ import {
   LookupInitializerFacade,
   provideDefaultClient,
   provideOidcAuth,
+  SESSION_DATA_LOADER,
   SseService,
   SSE_PROVIDER,
   TIME_TRAVEL_STORE_TOKEN,
@@ -57,29 +58,40 @@ export const appConfig: ApplicationConfig = {
       inject(HealthPollerService);
       registerLocaleData(localeRu, 'ru');
       const auth = inject(AuthService);
-      const lookupFacade = inject(LookupInitializerFacade);
-      const currency = inject(BusinessCurrencyStore);
-      const points = inject(CurrentPointStore);
-      const business = inject(OwnBusinessStore);
+      const loadSessionData = inject(SESSION_DATA_LOADER);
       return firstValueFrom(
         auth.checkAuth().pipe(
           tap((result) => {
-            if (result.isAuthenticated && auth.isAdmin()) {
-              lookupFacade.init({ loadEquipmentType: true, loadPricingType: true }).subscribe();
-              currency.load();
-              points
-                .load()
-                .pipe(catchError(() => EMPTY))
-                .subscribe();
-              business
-                .load({ context: suppressErrorNotification() })
-                .pipe(catchError(() => EMPTY))
-                .subscribe();
+            if (result.isAuthenticated && !auth.mustChangePassword()) {
+              loadSessionData();
             }
           }),
         ),
       ).then(() => undefined);
     }),
+    {
+      provide: SESSION_DATA_LOADER,
+      useFactory: () => {
+        const auth = inject(AuthService);
+        const lookupFacade = inject(LookupInitializerFacade);
+        const currency = inject(BusinessCurrencyStore);
+        const points = inject(CurrentPointStore);
+        const business = inject(OwnBusinessStore);
+        return () => {
+          if (!auth.isAdmin()) return;
+          lookupFacade.init({ loadEquipmentType: true, loadPricingType: true }).subscribe();
+          currency.load();
+          points
+            .load()
+            .pipe(catchError(() => EMPTY))
+            .subscribe();
+          business
+            .load({ context: suppressErrorNotification() })
+            .pipe(catchError(() => EMPTY))
+            .subscribe();
+        };
+      },
+    },
     { provide: LOCALE_ID, useValue: environment.defaultLocale },
     { provide: APP_BRAND, useValue: envBrand },
     { provide: ALWAYS_CHOOSE_MONEY_POINT, useValue: true },

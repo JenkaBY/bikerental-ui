@@ -3,7 +3,8 @@ export type ClientNotificationKind =
   | 'PASSWORD_SETUP_LINK'
   | 'CLIENT_EXPORT_READY'
   | 'CLIENT_EXPORT_PASSWORD'
-  | 'CLIENT_EXPORT_FAILED';
+  | 'CLIENT_EXPORT_FAILED'
+  | 'TEMPORARY_PASSWORD';
 
 export type ClientNotificationChannel = 'EMAIL';
 
