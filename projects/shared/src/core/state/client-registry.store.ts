@@ -10,7 +10,6 @@ import type {
   Client,
   ClientDetailsWrite,
   ClientListQuery,
-  ClientRegistrationWrite,
   ClientStatus,
   ClientStatusWrite,
   ClientSummary,
@@ -79,25 +78,6 @@ export class ClientRegistryStore {
       map(ClientMapper.fromResponse),
       tap((client) => this._client.set(client)),
       finalize(() => this._clientLoading.set(false)),
-    );
-  }
-
-  register(
-    write: ClientFormWrite<ClientRegistrationWrite>,
-    location: ClientLocationChoice,
-  ): Observable<Client> {
-    this._saving.set(true);
-    return this.resolveLocation(location).pipe(
-      switchMap((businessGeoLocationId) =>
-        this.service.registerClient(
-          ClientMapper.toRequest({ ...write, businessGeoLocationId }),
-          'body',
-          { context: suppressErrorNotification() },
-        ),
-      ),
-      map(ClientMapper.fromResponse),
-      tap((client) => this._client.set(client)),
-      finalize(() => this._saving.set(false)),
     );
   }
 

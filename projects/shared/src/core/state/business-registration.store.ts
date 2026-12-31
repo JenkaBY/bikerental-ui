@@ -1,9 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { catchError, finalize, map, tap } from 'rxjs/operators';
-import { ClientsService } from '../api/generated';
-import { suppressErrorNotification } from '../errors/http-error-context';
-import { BusinessRegistrationMapper } from '../mappers/business-registration.mapper';
+import { catchError, finalize, tap } from 'rxjs/operators';
+import { BusinessRegistrationApi } from '../api/business-registration';
 import type {
   BusinessRegistration,
   BusinessRegistrationWrite,
@@ -12,7 +10,7 @@ import type {
 
 @Injectable()
 export class BusinessRegistrationStore {
-  private readonly clients = inject(ClientsService);
+  private readonly api = inject(BusinessRegistrationApi);
   private readonly _saving = signal(false);
   private readonly _checking = signal(false);
   private readonly _slugCheck = signal<SlugCheck | null>(null);
@@ -24,24 +22,16 @@ export class BusinessRegistrationStore {
   readonly result = computed(() => this._result());
 
   suggestSlug(name: string): Observable<string | null> {
-    return this.clients
-      .suggestBusinessSlug(name, 'body', { context: suppressErrorNotification() })
-      .pipe(
-        map((r) => r.slugs[0] ?? null),
-        catchError(() => of(null)),
-      );
+    return this.api.suggestSlug(name).pipe(catchError(() => of(null)));
   }
 
   checkSlug(slug: string): Observable<SlugCheck | null> {
     this._checking.set(true);
-    return this.clients
-      .checkBusinessSlug(slug, 'body', { context: suppressErrorNotification() })
-      .pipe(
-        map((r) => BusinessRegistrationMapper.fromSlugAvailability(r)),
-        catchError(() => of(null)),
-        tap((check) => this._slugCheck.set(check)),
-        finalize(() => this._checking.set(false)),
-      );
+    return this.api.checkSlug(slug).pipe(
+      catchError(() => of(null)),
+      tap((check) => this._slugCheck.set(check)),
+      finalize(() => this._checking.set(false)),
+    );
   }
 
   clearSlugCheck(): void {
@@ -50,14 +40,9 @@ export class BusinessRegistrationStore {
 
   register(write: BusinessRegistrationWrite): Observable<BusinessRegistration> {
     this._saving.set(true);
-    return this.clients
-      .registerBusiness(BusinessRegistrationMapper.toRequest(write), 'body', {
-        context: suppressErrorNotification(),
-      })
-      .pipe(
-        map((r) => BusinessRegistrationMapper.fromResponse(r)),
-        tap((r) => this._result.set(r)),
-        finalize(() => this._saving.set(false)),
-      );
+    return this.api.register(write).pipe(
+      tap((r) => this._result.set(r)),
+      finalize(() => this._saving.set(false)),
+    );
   }
 }

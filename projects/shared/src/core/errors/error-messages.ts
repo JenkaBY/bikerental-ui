@@ -148,7 +148,6 @@ export const ErrorMessageCatalog: Record<string, MessageTemplate> = {
   // Derived from Bean Validation annotations as validation.<snake_case_annotation_name>
   // resolveFieldErrorMessage() uses these before falling back to field.message
 
-  'validation.password_confirmed': $localize`Passwords do not match`,
   'validation.reason_required_for_status': $localize`Give a reason for this status change.`,
   'validation.not_null': $localize`This field is required.`,
   'validation.not_blank': $localize`This field is required.`,

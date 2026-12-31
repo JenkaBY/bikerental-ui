@@ -1,0 +1,65 @@
+<section class="rounded-lg border border-slate-200 p-4 flex flex-col gap-4">
+  <fieldset
+    class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1 items-start"
+    [formGroup]="group()"
+  >
+    <legend class="text-base font-semibold text-slate-800">
+      {{ Labels.SignUpAdminGroup }}
+    </legend>
+    <p class="sm:col-span-3 text-xs text-slate-500 mb-2">
+      {{ onBehalf() ? Labels.ClientAccountHint : Labels.SignUpAccountHint }}
+    </p>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ Labels.ClientAccountDisplayName }}</mat-label>
+      <input matInput formControlName="displayName" />
+      @if (group().controls.displayName.hasError('required')) {
+        <mat-error>{{ errors.required }}</mat-error>
+      } @else if (group().controls.displayName.hasError('maxlength')) {
+        <mat-error>{{ errors.nameMaxLength }}</mat-error>
+      } @else if (group().controls.displayName.hasError('server')) {
+        <mat-error>{{ group().controls.displayName.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ Labels.ClientAccountUsername }}</mat-label>
+      <input
+        matInput
+        formControlName="username"
+        [attr.autocomplete]="onBehalf() ? 'off' : 'username'"
+      />
+      @if (group().controls.username.hasError('required')) {
+        <mat-error>{{ errors.required }}</mat-error>
+      } @else if (group().controls.username.hasError('maxlength')) {
+        <mat-error>{{ errors.usernameMaxLength }}</mat-error>
+      } @else if (group().controls.username.hasError('server')) {
+        <mat-error>{{ group().controls.username.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
+      <input matInput type="email" formControlName="email" />
+      @if (group().controls.email.hasError('required')) {
+        <mat-error>{{ errors.required }}</mat-error>
+      } @else if (group().controls.email.hasError('email')) {
+        <mat-error>{{ errors.emailInvalid }}</mat-error>
+      } @else if (group().controls.email.hasError('maxlength')) {
+        <mat-error>{{ errors.emailMaxLength }}</mat-error>
+      } @else if (group().controls.email.hasError('server')) {
+        <mat-error>{{ group().controls.email.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
+      <input matInput type="tel" formControlName="phone" />
+      @if (group().controls.phone.hasError('required')) {
+        <mat-error>{{ errors.required }}</mat-error>
+      } @else if (group().controls.phone.hasError('pattern')) {
+        <mat-error>{{ errors.phonePattern }}</mat-error>
+      } @else if (group().controls.phone.hasError('maxlength')) {
+        <mat-error>{{ errors.phoneMaxLength }}</mat-error>
+      } @else if (group().controls.phone.hasError('server')) {
+        <mat-error>{{ group().controls.phone.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+  </fieldset>
+</section>

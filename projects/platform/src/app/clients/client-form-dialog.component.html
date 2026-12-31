@@ -1,5 +1,5 @@
 <h2 mat-dialog-title>
-  {{ isEdit ? Labels.EditClientDialogTitle : Labels.RegisterClientDialogTitle }}
+  {{ Labels.EditClientDialogTitle }}
 </h2>
 <mat-dialog-content>
   @if (stale()) {
@@ -69,26 +69,15 @@
         {{ Labels.ClientBusinessLocation }}
       </legend>
       <div class="text-xs text-slate-500 mb-2">{{ Labels.ClientBusinessLocationHint }}</div>
-      <app-geo-location-fields
-        [group]="form.controls.location"
-        (countryChanged)="onCountryChanged()"
-        (zoneSuggested)="onZoneSuggested($event)"
-      />
+      <app-geo-location-fields [group]="form.controls.location" />
       <div class="grid grid-cols-3 gap-x-4">
-        @if (!isEdit) {
-          <app-time-zone-select formControlName="timeZone" [countryCode]="countryCode()" />
-        } @else {
-          <mat-form-field appearance="outline">
-            <mat-label>{{ Labels.GeoTimeZone }}</mat-label>
-            <input matInput [value]="client()?.timeZone ?? ''" disabled />
-          </mat-form-field>
-        }
+        <mat-form-field appearance="outline">
+          <mat-label>{{ Labels.GeoTimeZone }}</mat-label>
+          <input matInput [value]="client().timeZone" disabled />
+        </mat-form-field>
         <mat-form-field appearance="outline">
           <mat-label>{{ Labels.ClientCurrency }}</mat-label>
           <input matInput formControlName="currency" maxlength="3" class="uppercase" />
-          @if (!isEdit) {
-            <mat-hint>{{ Labels.ClientCurrencyHint }}</mat-hint>
-          }
           @if (form.controls.currency.hasError('required')) {
             <mat-error>{{ errors.required }}</mat-error>
           }
@@ -106,70 +95,6 @@
         </div>
       }
     </fieldset>
-
-    @if (!isEdit) {
-      <fieldset class="col-span-2 grid grid-cols-2 gap-x-4" formGroupName="account">
-        <legend class="col-span-2 text-sm font-medium text-slate-700">
-          {{ Labels.ClientAccountSection }}
-        </legend>
-        <div class="col-span-2 text-xs text-slate-500 mb-2">{{ Labels.ClientAccountHint }}</div>
-        <mat-form-field appearance="outline">
-          <mat-label>{{ Labels.ClientAccountDisplayName }}</mat-label>
-          <input matInput formControlName="displayName" />
-          @if (form.controls.account.controls.displayName.hasError('required')) {
-            <mat-error>{{ errors.required }}</mat-error>
-          }
-          @if (form.controls.account.controls.displayName.hasError('server')) {
-            <mat-error>{{
-              form.controls.account.controls.displayName.getError('server')
-            }}</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>{{ Labels.ClientAccountUsername }}</mat-label>
-          <input matInput formControlName="username" autocomplete="off" />
-          @if (form.controls.account.controls.username.hasError('required')) {
-            <mat-error>{{ errors.required }}</mat-error>
-          }
-          @if (form.controls.account.controls.username.hasError('server')) {
-            <mat-error>{{ form.controls.account.controls.username.getError('server') }}</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>{{ Labels.ClientContactEmail }}</mat-label>
-          <input matInput type="email" formControlName="email" />
-          <mat-hint>{{ Labels.ClientContactEmailAccountHint }}</mat-hint>
-          @if (form.controls.account.controls.email.hasError('required')) {
-            <mat-error>{{ errors.required }}</mat-error>
-          }
-          @if (form.controls.account.controls.email.hasError('email')) {
-            <mat-error>{{ errors.emailInvalid }}</mat-error>
-          }
-          @if (form.controls.account.controls.email.hasError('maxlength')) {
-            <mat-error>{{ errors.emailMaxLength }}</mat-error>
-          }
-          @if (form.controls.account.controls.email.hasError('server')) {
-            <mat-error>{{ form.controls.account.controls.email.getError('server') }}</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>{{ Labels.ClientContactPhone }}</mat-label>
-          <input matInput type="tel" formControlName="phone" />
-          @if (form.controls.account.controls.phone.hasError('required')) {
-            <mat-error>{{ errors.required }}</mat-error>
-          }
-          @if (form.controls.account.controls.phone.hasError('pattern')) {
-            <mat-error>{{ errors.phonePattern }}</mat-error>
-          }
-          @if (form.controls.account.controls.phone.hasError('maxlength')) {
-            <mat-error>{{ errors.phoneMaxLength }}</mat-error>
-          }
-          @if (form.controls.account.controls.phone.hasError('server')) {
-            <mat-error>{{ form.controls.account.controls.phone.getError('server') }}</mat-error>
-          }
-        </mat-form-field>
-      </fieldset>
-    }
   </form>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
@@ -180,6 +105,6 @@
     [disabled]="form.invalid || store.saving() || stale()"
     (click)="save()"
   >
-    {{ isEdit ? Labels.Save : Labels.RegisterClientConfirmButton }}
+    {{ Labels.Save }}
   </button>
 </mat-dialog-actions>

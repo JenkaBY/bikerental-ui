@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -23,9 +22,7 @@ import {
   LocalTimestampPipe,
   PaginatorComponent,
 } from '@bikerental/shared';
-import type { Client, ClientStatus, ClientSummary } from '@bikerental/shared';
-import { ClientFormDialogComponent } from './client-form-dialog.component';
-import type { ClientFormDialogData } from './client-form-dialog.component';
+import type { ClientStatus, ClientSummary } from '@bikerental/shared';
 
 const SEARCH_MAX = 100;
 
@@ -43,6 +40,7 @@ const SEARCH_MAX = 100;
     MatIconModule,
     PaginatorComponent,
     MatProgressBarModule,
+    RouterLink,
     ClientStatusBadgeComponent,
   ],
   templateUrl: './clients-list.component.html',
@@ -64,7 +62,6 @@ export class ClientsListComponent implements OnInit {
   protected readonly search = new FormControl(this.store.query().query, { nonNullable: true });
 
   private readonly resolver = inject(ErrorMessageResolver);
-  private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -90,17 +87,5 @@ export class ClientsListComponent implements OnInit {
 
   protected open(row: ClientSummary): void {
     void this.router.navigate(['clients', row.slug]);
-  }
-
-  protected openRegisterDialog(): void {
-    this.dialog
-      .open<ClientFormDialogComponent, ClientFormDialogData, Client>(ClientFormDialogComponent, {
-        data: {},
-      })
-      .afterClosed()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((client) => {
-        if (client) void this.router.navigate(['clients', client.slug]);
-      });
   }
 }

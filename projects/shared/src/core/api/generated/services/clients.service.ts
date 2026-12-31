@@ -438,7 +438,7 @@ export class ClientsService {
     observe?: 'events',
     options?: RequestOptions<'json'>,
   ): Observable<HttpEvent<any>>;
-  /** Emails the business administrator a new temporary password and moves the client to WAITING_FOR_CONFIRMATION. The password is never part of the response. 202 means the password was requested, not that the email was delivered; delivery is visible in the notifications of the business. Every earlier temporary password, password link and session of the account stops working at once. Allowed from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED (platform manager only) */
+  /** Emails the business administrator a new temporary password and moves the client to WAITING_FOR_CONFIRMATION. The password is never part of the response. 202 means the password was requested, not that the email was delivered; delivery is visible in the notifications of the business. Every earlier temporary password, renewal link and session of the account stops working at once. Allowed from DRAFT, WAITING_FOR_CONFIRMATION and CONFIRMATION_EXPIRED (platform manager only) */
   sendClientTemporaryPassword(
     clientSlug: string,
     observe?: 'body' | 'events' | 'response',

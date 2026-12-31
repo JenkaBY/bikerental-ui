@@ -52,7 +52,7 @@ export class BusinessEditDialogComponent {
   protected readonly errors = FormErrorMessages;
   protected readonly store = inject(OwnBusinessStore);
   protected readonly business = signal(inject<BusinessEditDialogData>(MAT_DIALOG_DATA).business);
-  protected readonly form = createClientForm(false);
+  protected readonly form = createClientForm();
   protected readonly stale = signal(false);
 
   private readonly lookup = inject(GeoLocationLookupStore);

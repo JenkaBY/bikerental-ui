@@ -26,7 +26,6 @@ import {
   UpdateUserRequest,
   RenewalTokenRequest,
   RenewalLinkStateResponse,
-  LinkActionRequest,
   CreateUserRequest,
   UserCreationResponse,
   ChangePasswordRequest,
@@ -224,89 +223,6 @@ export class UsersService {
 
     return this.httpClient.request('post', url, {
       body: renewalTokenRequest,
-      observe,
-      headers,
-      reportProgress: options?.reportProgress,
-      withCredentials: options?.withCredentials,
-      context: this.createContextWithClientId(options?.context),
-    });
-  }
-
-  openLink(token: string, observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
-  openLink(
-    token: string,
-    observe?: 'response',
-    options?: RequestOptions<'json'>,
-  ): Observable<HttpResponse<any>>;
-  openLink(
-    token: string,
-    observe?: 'events',
-    options?: RequestOptions<'json'>,
-  ): Observable<HttpEvent<any>>;
-  /** Public. Never changes anything. A usable link redirects to the page of the action it was issued for (the password page for a password link); anything else redirects to the page saying the link is not valid, without saying why */
-  openLink(
-    token: string,
-    observe?: 'body' | 'events' | 'response',
-    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
-  ): Observable<any> {
-    const url = `${this.basePath}/api/public/links/${token}`;
-
-    let headers: HttpHeaders;
-    if (options?.headers instanceof HttpHeaders) {
-      headers = options.headers;
-    } else {
-      headers = new HttpHeaders(options?.headers);
-    }
-
-    return this.httpClient.request('get', url, {
-      observe,
-      headers,
-      reportProgress: options?.reportProgress,
-      withCredentials: options?.withCredentials,
-      context: this.createContextWithClientId(options?.context),
-    });
-  }
-
-  useLink(
-    token: string,
-    linkActionRequest: LinkActionRequest,
-    observe?: 'body',
-    options?: RequestOptions<'json'>,
-  ): Observable<any>;
-  useLink(
-    token: string,
-    linkActionRequest: LinkActionRequest,
-    observe?: 'response',
-    options?: RequestOptions<'json'>,
-  ): Observable<HttpResponse<any>>;
-  useLink(
-    token: string,
-    linkActionRequest: LinkActionRequest,
-    observe?: 'events',
-    options?: RequestOptions<'json'>,
-  ): Observable<HttpEvent<any>>;
-  /** Public. Performs the requested action and uses the link. The action must match what the link was issued for; a mismatch is refused like any other unusable link */
-  useLink(
-    token: string,
-    linkActionRequest: LinkActionRequest,
-    observe?: 'body' | 'events' | 'response',
-    options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>,
-  ): Observable<any> {
-    const url = `${this.basePath}/api/public/links/${token}`;
-
-    let headers: HttpHeaders;
-    if (options?.headers instanceof HttpHeaders) {
-      headers = options.headers;
-    } else {
-      headers = new HttpHeaders(options?.headers);
-    }
-    // Set Content-Type for JSON requests if not already set
-    if (!headers.has('Content-Type')) {
-      headers = headers.set('Content-Type', 'application/json');
-    }
-
-    return this.httpClient.request('post', url, {
-      body: linkActionRequest,
       observe,
       headers,
       reportProgress: options?.reportProgress,

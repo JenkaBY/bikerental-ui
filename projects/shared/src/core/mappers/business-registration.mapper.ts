@@ -1,7 +1,9 @@
 import type {
   ClientRegistrationResponse,
   ClientRequest,
+  ClientResponse,
   SlugAvailabilityResponse,
+  SlugCheckResponse,
 } from '@api-models';
 import type {
   BusinessRegistration,
@@ -30,6 +32,18 @@ export class BusinessRegistrationMapper {
 
   static fromSlugAvailability(r: SlugAvailabilityResponse): SlugCheck {
     return { slug: r.slug, verdict: r.verdict };
+  }
+
+  static fromSlugCheck(r: SlugCheckResponse): SlugCheck {
+    const verdict = r.verdict === 'TAKEN' || r.verdict === 'RESERVED' ? 'UNAVAILABLE' : r.verdict;
+    return { slug: r.slug, verdict };
+  }
+
+  static fromClientResponse(
+    r: ClientResponse,
+    addresses: Pick<BusinessRegistration, 'adminAddress' | 'operatorAddress'>,
+  ): BusinessRegistration {
+    return { slug: r.slug, displayName: r.displayName, ...addresses };
   }
 
   static fromResponse(r: ClientRegistrationResponse): BusinessRegistration {

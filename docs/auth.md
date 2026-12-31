@@ -85,8 +85,6 @@ An expired temporary password looks like wrong credentials at sign-in. The email
 - `/platform/temporary-password#<token>` is public (`TemporaryPasswordComponent`). The token is a secret: it is read from the
   fragment, removed from the address at once, kept only in memory and sent only in the body of the two
   `/api/public/temporary-passwords` calls. Reloading the page therefore needs the link from the email again.
-- `/platform/password#<token>` serves the password links sent before temporary passwords. They live 72 hours; the page can be
-  removed once none is left.
 
 ## Checking it
 

@@ -23,13 +23,6 @@ export type ClientFormGroup = FormGroup<{
   legalName: FormControl<string>;
   registrationNumber: FormControl<string>;
   location: GeoLocationFormGroup;
-  timeZone: FormControl<string | null>;
-  account: FormGroup<{
-    displayName: FormControl<string>;
-    username: FormControl<string>;
-    email: FormControl<string>;
-    phone: FormControl<string>;
-  }>;
 }>;
 
 export function noConsecutiveSpacesValidator(control: AbstractControl): ValidationErrors | null {
@@ -42,8 +35,8 @@ function text(validators: ValidatorFn[] = []): FormControl<string> {
   return new FormControl('', { nonNullable: true, validators });
 }
 
-export function createClientForm(registering: boolean): ClientFormGroup {
-  const form: ClientFormGroup = new FormGroup({
+export function createClientForm(): ClientFormGroup {
+  return new FormGroup({
     currency: text([Validators.required, Validators.pattern(CLIENT_CURRENCY_PATTERN)]),
     displayName: text([
       Validators.required,
@@ -53,37 +46,16 @@ export function createClientForm(registering: boolean): ClientFormGroup {
     legalName: text([Validators.required, Validators.maxLength(300)]),
     registrationNumber: text([Validators.maxLength(50)]),
     location: createGeoLocationGroup(),
-    timeZone: new FormControl<string | null>(
-      { value: null, disabled: !registering },
-      { validators: [Validators.required] },
-    ),
-    account: new FormGroup({
-      displayName: text([Validators.required, Validators.maxLength(200)]),
-      username: text([Validators.required, Validators.maxLength(100)]),
-      email: text([Validators.required, Validators.email, Validators.maxLength(255)]),
-      phone: text([
-        Validators.required,
-        Validators.maxLength(20),
-        Validators.pattern(CLIENT_PHONE_PATTERN),
-      ]),
-    }),
   });
-  if (!registering) form.controls.account.disable();
-  return form;
 }
 
 const CODE_FIELDS: Record<string, string> = {
-  [ErrorCode.CLIENT_SLUG_DUPLICATE]: 'displayName',
-  [ErrorCode.CLIENT_SLUG_RESERVED]: 'displayName',
   [ErrorCode.CLIENT_CURRENCY_NOT_LEGAL_TENDER]: 'currency',
   [ErrorCode.CLIENT_LOCATION_UNKNOWN]: 'location.city',
   [ErrorCode.CLIENT_BUSINESS_LOCATION_OUTSIDE_COUNTRY]: 'location.country',
-  [ErrorCode.EMAIL_DUPLICATE]: 'account.email',
-  [ErrorCode.PHONE_DUPLICATE]: 'account.phone',
 };
 
 const FIELD_ALIASES: Record<string, string> = {
-  slug: 'displayName',
   businessGeoLocationId: 'location.city',
 };
 

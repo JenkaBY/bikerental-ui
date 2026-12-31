@@ -1,5 +1,4 @@
 import type {
-  ClientRequest,
   ClientResponse,
   ClientStatusRequest,
   ClientSummaryResponse,
@@ -10,7 +9,6 @@ import type {
 import type {
   Client,
   ClientDetailsWrite,
-  ClientRegistrationWrite,
   ClientStatusWrite,
   ClientSummary,
   OwnBusinessWrite,
@@ -39,20 +37,6 @@ export class ClientMapper {
       createdBy: r.createdBy || undefined,
       administratorId: r.administrator || undefined,
       updatedAt: ClientMapper.toDate(r.updatedAt),
-    };
-  }
-
-  static toRequest(w: ClientRegistrationWrite): ClientRequest {
-    return {
-      ...ClientMapper.details(w),
-      currency: w.currency.trim().toUpperCase(),
-      timeZone: w.timeZone,
-      account: {
-        displayName: w.account.displayName.trim(),
-        username: w.account.username.trim(),
-        email: w.account.email.trim(),
-        phone: w.account.phone.trim(),
-      },
     };
   }
 

@@ -144,7 +144,7 @@ CONSUMES:
 
 SERVICE_NAME: platform
 TYPE: Frontend
-PURPOSE: Desktop-first SPA for the `PLATFORM_MANAGER` role — platform managers, client registry with limits, figures, exports, rebuilds and restore runbook, usage recounts, catalogue transfer history and platform settings; also hosts public business sign-up, temporary-password renewal and password-link pages.
+PURPOSE: Desktop-first SPA for the `PLATFORM_MANAGER` role — platform managers, client registry with limits, figures, exports, rebuilds and restore runbook, usage recounts, catalogue transfer history and platform settings; also hosts public business sign-up and temporary-password renewal.
 OVERVIEW_REF: `overview.md` (see "Components" → platform feature components)
 ENTRY_POINT: `projects/platform/src/main.ts`
 EXPOSES:
@@ -152,7 +152,7 @@ EXPOSES:
     ENDPOINT_OR_TOPIC: `/platform/` (baseHref; dev server port 4203)
     DESCRIPTION: Compiled static bundle; the layout routes are guarded by `authGuard`, `mustChangePasswordGuard`, `platformManagerGuard`
   - PROTOCOL: HTTP
-    ENDPOINT_OR_TOPIC: `/platform/client/registration`, `/platform/password`, `/platform/link-invalid`, `/platform/signed-out`, `/platform/forbidden`
+    ENDPOINT_OR_TOPIC: `/platform/client/registration`, `/platform/temporary-password`, `/platform/signed-out`, `/platform/forbidden`
     DESCRIPTION: Routes without a guard — business sign-up, setting a password from a link, notices
 CONSUMES:
   - PROTOCOL: HTTP
@@ -188,7 +188,7 @@ CONSUMES:
     FROM_SERVICE: bikerental-backend
     DESCRIPTION: Request client data exports and download prepared files
   - PROTOCOL: HTTP
-    ENDPOINT_OR_TOPIC: `/api/public/clients/**`, `/api/public/geo/**`, `/api/public/links/{token}` (`ClientsService`, `GeographyService`, `UsersService`)
+    ENDPOINT_OR_TOPIC: `/api/public/clients/**`, `/api/public/geo/**`, `/api/public/temporary-passwords/**` (`ClientsService`, `GeographyService`, `UsersService`)
     FROM_SERVICE: bikerental-backend
     DESCRIPTION: Signed-out calls of business sign-up and of setting a password from a link
   - PROTOCOL: HTTP
@@ -663,7 +663,7 @@ AUTHN_AUTHZ:
 
 TRUST_BOUNDARIES:
   - Browser (any of the four SPAs) ↔ `bikerental-backend`: the only trust boundary this repository has code on either side of; every business rule and every persisted fact lives past this boundary.
-  - Signed-out visitor ↔ `/api/public/**`: platform sign-up, temporary-password renewal and password-link pages call these endpoints without a token. The renewal token arrives in the URL fragment and is sent only in request bodies.
+  - Signed-out visitor ↔ `/api/public/**`: platform sign-up and temporary-password renewal pages call these endpoints without a token. The renewal token arrives in the URL fragment and is sent only in request bodies.
   - `pages` deployment ↔ its API: cross-origin — the browser enforces CORS, and the backend must allow the Pages origin explicitly.
   - `pi` deployment ↔ its API: same-origin, behind one reverse-router — no CORS, no preflight requests, because both are served from the same public host.
   - This repository's CI ↔ the backend's own repository (`JenkaBY/bike-rental`): a one-way `repository_dispatch` carrying only an image tag; the CI process never receives a response and holds no long-lived credential to that repository (`PI_DEPLOY_TOKEN` is scoped to triggering the dispatch, not to code access).

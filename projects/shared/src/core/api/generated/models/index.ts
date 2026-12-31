@@ -757,19 +757,6 @@ export interface RenewalLinkStateResponse {
   validUntil?: string;
 }
 
-/** The action to perform through an emailed link; the action must match what the link was issued for */
-export interface LinkActionRequest {
-  action: string;
-}
-
-/** Sets the password of the account the link was sent to */
-export interface SetPasswordActionRequest {
-  /** The new password (8-20 characters, at least one letter and one digit) */
-  newPassword: string;
-  /** The new password typed again; must equal newPassword */
-  confirmPassword: string;
-}
-
 /** Request body for creating a location */
 export interface LocationRequest {
   /** ISO 3166-1 alpha-2 country code */
