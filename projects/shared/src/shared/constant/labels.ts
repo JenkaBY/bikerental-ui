@@ -1212,11 +1212,6 @@ export class Labels {
   static readonly ClientNotificationFailureSendFailed = $localize`The email could not be sent`;
   static readonly ClientNotificationFailureRecipientUnknown = $localize`Recipient could not be found`;
   static readonly ClientNotificationFailureUnknown = $localize`Unknown delivery error`;
-  static readonly PasswordLinkTitle = $localize`Set your password`;
-  static readonly PasswordLinkSubtitle = $localize`Choose the password for your administrator account`;
-  static readonly PasswordLinkCta = $localize`Set password`;
-  static readonly PasswordLinkDoneTitle = $localize`Password set`;
-  static readonly PasswordLinkDoneText = $localize`You can now sign in at your business's admin address from the email.`;
   static readonly TemporaryPasswordPageTitle = $localize`New temporary password`;
   static readonly TemporaryPasswordChecking = $localize`Checking the link…`;
   static readonly TemporaryPasswordOpenFromEmail = $localize`Open this page with the link from the email that brought your temporary password.`;
@@ -1233,7 +1228,6 @@ export class Labels {
   static readonly TemporaryPasswordLimitText = $localize`You cannot request more temporary passwords yourself. Contact a platform manager to get a new one.`;
   static readonly TemporaryPasswordUnusableText = $localize`This link cannot be used. If you received a newer email, use the link in it. Otherwise contact a platform manager.`;
   static readonly LinkInvalidTitle = $localize`Link is not valid`;
-  static readonly LinkInvalidText = $localize`This link cannot be used. Ask the person who sent it for a new one.`;
   static readonly ClientActivateAction = $localize`Activate`;
   static readonly ClientSuspendAction = $localize`Suspend`;
   static readonly ClientResumeAction = $localize`Resume`;

@@ -26,21 +26,11 @@ export const routes: Routes = [
     loadComponent: () => import('@bikerental/shared').then((m) => m.FileDownloadPageComponent),
   },
   {
-    path: 'password',
-    loadComponent: () =>
-      import('./link/password-link.component').then((m) => m.PasswordLinkComponent),
-  },
-  {
     path: 'temporary-password',
     loadComponent: () =>
       import('./temporary-password/temporary-password.component').then(
         (m) => m.TemporaryPasswordComponent,
       ),
-  },
-  {
-    path: 'link-invalid',
-    loadComponent: () =>
-      import('./link/link-invalid.component').then((m) => m.LinkInvalidComponent),
   },
   {
     path: '',

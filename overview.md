@@ -523,7 +523,6 @@ CALLED_BY:
   - ChangePasswordComponent
   - ManagedUserStore
   - OwnBusinessHistoryStore
-  - PasswordLinkStore
   - ProfileStore
   - TemporaryPasswordStore
   - TransactionDetailsStore
@@ -868,7 +867,6 @@ CALLED_BY:
   - ManagerCreateDialogComponent
   - ManagersListComponent
   - MoneyPointErrorHandler
-  - PasswordLinkComponent
   - PlatformSettingListComponent
   - PointCashTabComponent
   - PointDetailPageComponent
@@ -932,7 +930,6 @@ CALLED_BY:
   - MoneyPointErrorHandler
   - OperatorCashCollectionComponent
   - OperatorShiftClosureComponent
-  - PasswordLinkComponent
   - PointCashTabComponent
   - PointDetailPageComponent
   - PointMoneyMoveDialogComponent
@@ -1011,7 +1008,6 @@ CALLED_BY:
   - MoneyPointErrorHandler
   - OperatorCashCollectionComponent
   - OperatorShiftClosureComponent
-  - PasswordLinkComponent
   - PlatformSettingListComponent
   - PointCashTabComponent
   - PointDetailPageComponent
@@ -3367,18 +3363,6 @@ CALLED_BY:
   - RestoreRunbookComponent
   - RestoreStartDialogComponent
   - RestoreStepDialogComponent
-
-COMPONENT_NAME: PasswordLinkStore
-TYPE: Store
-PURPOSE: Saving state of setting a password by link.
-RESPONSIBILITIES:
-  - Send the token and the new password.
-SOURCE: `projects/shared/src/core/state/password-link.store.ts`
-CALLS:
-  - UsersService — `useLink`
-  - suppressErrorNotification — `suppressErrorNotification()`
-CALLED_BY:
-  - PasswordLinkComponent
 
 COMPONENT_NAME: TemporaryPasswordStore
 TYPE: Store
@@ -6568,34 +6552,6 @@ CALLS:
 CALLED_BY:
   - RestoreRunbookComponent
 
-COMPONENT_NAME: LinkInvalidComponent
-TYPE: Gateway
-PURPOSE: Public page `/link-invalid` shown for an unusable link.
-RESPONSIBILITIES:
-  - Render the explanation.
-SOURCE: `projects/platform/src/app/link/link-invalid.component.ts`
-CALLS:
-  - NONE
-CALLED_BY:
-  - PlatformRoutes
-
-COMPONENT_NAME: PasswordLinkComponent
-TYPE: Gateway
-PURPOSE: Public page `/password`: set a password from an emailed link.
-RESPONSIBILITIES:
-  - Read the link token and redirect to `/link-invalid` when it is missing.
-  - Set the password and bind server errors.
-SOURCE: `projects/platform/src/app/link/password-link.component.ts`
-CALLS:
-  - Router — navigation.
-  - PasswordLinkStore — `saving`, `setPassword`
-  - NotificationService — `error`
-  - ErrorMessageResolver — `resolve`
-  - ApiErrorParser — `parse`
-  - server-errors.util — `applyServerErrors()`, `clearServerErrors()`
-CALLED_BY:
-  - PlatformRoutes
-
 COMPONENT_NAME: TemporaryPasswordComponent
 TYPE: Gateway
 PURPOSE: Public page `/temporary-password`: ask for a new temporary password from an emailed link.
@@ -8388,7 +8344,6 @@ CALLED_BY:
   - `geo-location.form.ts`
   - ManagerCreateDialogComponent
   - OperatorCollectionFormComponent
-  - PasswordLinkComponent
   - PointMoneyMoveDialogComponent
   - PointProfileFormComponent
   - ProfileAccountComponent
@@ -8458,7 +8413,6 @@ CALLED_BY:
   - OperatorRevenueSource
   - OwnBusinessHistoryStore
   - OwnBusinessStore
-  - PasswordLinkStore
   - PlatformSettingChangesStore
   - PlatformSettingsStore
   - PointAdminStore
@@ -9208,7 +9162,7 @@ DeployedPath.fromBase(document.baseURI).withApp(app).withLocale(locale).toString
 
 AUTHN_AUTHZ:
 
-- OIDC authorization-code flow via `angular-auth-oidc-client`, configured per SPA by `provideOidcAuth(clientId)` — `bike-rental-admin`, `bike-rental-operator` and `bike-rental-platform`. The gateway is unauthenticated by design; platform also has public routes `client/registration`, `password`, `link-invalid`, `signed-out` and `forbidden`.
+- OIDC authorization-code flow via `angular-auth-oidc-client`, configured per SPA by `provideOidcAuth(clientId)` — `bike-rental-admin`, `bike-rental-operator` and `bike-rental-platform`. The gateway is unauthenticated by design; platform also has public routes `client/registration`, `temporary-password`, `signed-out` and `forbidden`.
 - `apiAuthInterceptor` attaches the bearer token to API requests and performs a single refresh-and-replay on 401; requests may opt out with `SKIP_AUTH_RETRY`.
 - Route authorization is guard-based: `authGuard` (session), `mustChangePasswordGuard` (forced rotation), then `adminGuard` / `operatorGuard` / `platformManagerGuard` on the layout route; `customerProfileGuard` protects the shared customer profile. Rejections land on `/forbidden`.
 - Roles and the `mustChangePassword` flag are read from access-token claims by `readAccessTokenClaims`; this is client-side gating only — the backend remains the authority.
